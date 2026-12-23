@@ -1,8 +1,7 @@
 import { action, query } from "@solidjs/router";
 import { reload } from "@solidjs/web";
-import { db } from "./db";
+import { db, live, softDelete, type ReportSeverity, type ReportType } from "./db";
 import { requireOwner, requireSessionFamilyAccess, requireChildAccess, assertFamilyExists } from "./auth";
-import type { ReportType, ReportSeverity } from "../generated/prisma-client/client.js";
 import { notifyIncidentReport } from "./notification-helpers";
 import { serverRedirect } from "./server-redirect";
 
@@ -10,28 +9,12 @@ export const getSessionReports = query(async (careSessionId: string) => {
   "use server";
   await requireOwner();
   await requireSessionFamilyAccess(careSessionId);
-  const reports = await db.sessionReport.findMany({
-    where: { careSessionId },
-    include: {
-      child: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-      reportedBy: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-    orderBy: {
-      timestamp: "desc",
-    },
-  });
+  const reports = await live(db.sessionReport)
+    .where({ careSessionId })
+    .include("child", (child) => child.select("id", "firstName", "lastName"))
+    .include("reportedBy", (user) => user.select("id", "firstName", "lastName"))
+    .orderBy((report) => report.timestamp.desc())
+    .all();
   return reports;
 }, "session-reports");
 
@@ -39,95 +22,42 @@ export const getChildReports = query(async (childId: string, limit?: number) => 
   "use server";
   await requireOwner();
   await requireChildAccess(childId);
-  const reports = await db.sessionReport.findMany({
-    where: { childId },
-    include: {
-      careSession: {
-        select: {
-          id: true,
-          scheduledStart: true,
-          scheduledEnd: true,
-        },
-      },
-      reportedBy: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-    orderBy: {
-      timestamp: "desc",
-    },
-    take: limit || undefined,
-  });
-  return reports;
+  let queryBuilder = live(db.sessionReport)
+    .where({ childId })
+    .include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd"))
+    .include("reportedBy", (user) => user.select("id", "firstName", "lastName"))
+    .orderBy((report) => report.timestamp.desc());
+  if (limit) {
+    queryBuilder = queryBuilder.limit(limit);
+  }
+  return queryBuilder.all();
 }, "child-reports");
 
 export const getFamilyReports = query(async (familyId: string, limit?: number) => {
   "use server";
   await requireOwner();
   await assertFamilyExists(familyId);
-  const reports = await db.sessionReport.findMany({
-    where: {
-      careSession: {
-        familyId,
-      },
-    },
-    include: {
-      child: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-      careSession: {
-        select: {
-          id: true,
-          scheduledStart: true,
-          scheduledEnd: true,
-        },
-      },
-      reportedBy: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-    orderBy: {
-      timestamp: "desc",
-    },
-    take: limit || undefined,
-  });
-  return reports;
+  let queryBuilder = live(db.sessionReport)
+    .where((report) => report.careSession.some({ familyId }))
+    .include("child", (child) => child.select("id", "firstName", "lastName"))
+    .include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd"))
+    .include("reportedBy", (user) => user.select("id", "firstName", "lastName"))
+    .orderBy((report) => report.timestamp.desc());
+  if (limit) {
+    queryBuilder = queryBuilder.limit(limit);
+  }
+  return queryBuilder.all();
 }, "family-reports");
 
 export const getSessionReport = query(async (id: string) => {
   "use server";
   await requireOwner();
-  const report = await db.sessionReport.findUnique({
-    where: { id },
-    include: {
-      child: true,
-      careSession: {
-        include: {
-          family: true,
-        },
-      },
-      reportedBy: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          email: true,
-        },
-      },
-    },
-  });
+  const report = await live(db.sessionReport)
+    .where({ id })
+    .include("child")
+    .include("careSession", (session) => session.include("family"))
+    .include("reportedBy", (user) => user.select("id", "firstName", "lastName", "email"))
+    .first();
   if (!report) throw new Error("Report not found");
   return report;
 }, "session-report");
@@ -166,25 +96,20 @@ export const createSessionReport = action(async (formData: FormData) => {
     await requireSessionFamilyAccess(careSessionId);
     await requireChildAccess(childId);
 
-    const report = await db.sessionReport.create({
-      data: {
-        careSessionId,
-        childId,
-        type,
-        severity,
-        title,
-        description,
-        timestamp: timestamp ? new Date(timestamp) : new Date(),
-        actionTaken: actionTaken || null,
-        followUpNeeded,
-        reportedById: reportedById || null,
-      },
+    await db.sessionReport.create({
+      careSessionId,
+      childId,
+      type,
+      severity,
+      title,
+      description,
+      timestamp: timestamp ? new Date(timestamp) : new Date(),
+      actionTaken: actionTaken || null,
+      followUpNeeded,
+      reportedById: reportedById || null,
     });
 
-    const session = await db.careSession.findUnique({
-      where: { id: careSessionId },
-      select: { familyId: true },
-    });
+    const session = await live(db.careSession).where({ id: careSessionId }).select("familyId").first();
 
     if (session && (severity === "SEVERE" || followUpNeeded)) {
       await notifyIncidentReport({
@@ -225,17 +150,14 @@ export const updateSessionReport = action(async (formData: FormData) => {
       return new Error("Description is required");
     }
 
-    await db.sessionReport.update({
-      where: { id },
-      data: {
-        type,
-        severity,
-        title,
-        description,
-        timestamp: timestamp ? new Date(timestamp) : new Date(),
-        actionTaken: actionTaken || null,
-        followUpNeeded,
-      },
+    await db.sessionReport.where({ id }).updateFirst({
+      type,
+      severity,
+      title,
+      description,
+      timestamp: timestamp ? new Date(timestamp) : new Date(),
+      actionTaken: actionTaken || null,
+      followUpNeeded,
     });
 
     return reload();
@@ -249,9 +171,7 @@ export const deleteSessionReport = action(async (id: string) => {
   "use server";
   await requireOwner();
   try {
-    await db.sessionReport.delete({
-      where: { id },
-    });
+    await softDelete(db.sessionReport, id);
     return reload();
   } catch (err) {
     console.error("Error deleting session report:", err);
@@ -259,120 +179,46 @@ export const deleteSessionReport = action(async (id: string) => {
   }
 });
 
-// Get reports that need follow-up
 export const getFollowUpReports = query(async () => {
   "use server";
   await requireOwner();
-  const reports = await db.sessionReport.findMany({
-    where: {
-      followUpNeeded: true,
-    },
-    include: {
-      child: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-      careSession: {
-        include: {
-          family: {
-            select: {
-              id: true,
-              familyName: true,
-            },
-          },
-        },
-      },
-      reportedBy: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-    orderBy: {
-      timestamp: "desc",
-    },
-  });
+  const reports = await live(db.sessionReport)
+    .where({ followUpNeeded: true })
+    .include("child", (child) => child.select("id", "firstName", "lastName"))
+    .include("careSession", (session) =>
+      session.include("family", (family) => family.select("id", "familyName")),
+    )
+    .include("reportedBy", (user) => user.select("id", "firstName", "lastName"))
+    .orderBy((report) => report.timestamp.desc())
+    .all();
   return reports;
 }, "follow-up-reports");
 
-// Get recent reports across all families
 export const getRecentReports = query(async (limit: number = 10) => {
   "use server";
   await requireOwner();
-  const reports = await db.sessionReport.findMany({
-    include: {
-      child: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-      careSession: {
-        include: {
-          family: {
-            select: {
-              id: true,
-              familyName: true,
-            },
-          },
-        },
-      },
-      reportedBy: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-    orderBy: {
-      timestamp: "desc",
-    },
-    take: limit,
-  });
+  const reports = await live(db.sessionReport)
+    .include("child", (child) => child.select("id", "firstName", "lastName"))
+    .include("careSession", (session) =>
+      session.include("family", (family) => family.select("id", "familyName")),
+    )
+    .include("reportedBy", (user) => user.select("id", "firstName", "lastName"))
+    .orderBy((report) => report.timestamp.desc())
+    .limit(limit)
+    .all();
   return reports;
 }, "recent-reports");
 
-// Full report log for filtering by type and severity.
 export const getReportLog = query(async () => {
   "use server";
   await requireOwner();
-  const reports = await db.sessionReport.findMany({
-    include: {
-      child: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-      careSession: {
-        include: {
-          family: {
-            select: {
-              id: true,
-              familyName: true,
-            },
-          },
-        },
-      },
-      reportedBy: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-    orderBy: {
-      timestamp: "desc",
-    },
-  });
+  const reports = await live(db.sessionReport)
+    .include("child", (child) => child.select("id", "firstName", "lastName"))
+    .include("careSession", (session) =>
+      session.include("family", (family) => family.select("id", "familyName")),
+    )
+    .include("reportedBy", (user) => user.select("id", "firstName", "lastName"))
+    .orderBy((report) => report.timestamp.desc())
+    .all();
   return reports;
 }, "report-log");

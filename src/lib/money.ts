@@ -1,72 +1,75 @@
 /**
- * Money utilities using Prisma Decimal for precise currency math.
+ * Money utilities using Prisma BigNumber for precise currency math.
  * Serialize amounts as strings at query boundaries (SolidStart wire format).
  */
 
-import { Decimal } from "../generated/prisma-client/internal/prismaNamespace.js";
+import { BigNumber } from "@prisma/orm-postgres/runtime";
 
-export type MoneyInput = Decimal | string | number | null | undefined;
+export type MoneyInput = BigNumber | string | number | null | undefined;
 
-export function toDecimal(value: MoneyInput): Decimal {
+export function toDecimal(value: MoneyInput): BigNumber {
   if (value == null) {
-    return new Decimal(0);
+    return new BigNumber(0);
   }
-  if (value instanceof Decimal) {
+  if (BigNumber.isBigNumber(value)) {
     return value;
   }
   if (typeof value === "number") {
     if (isNaN(value) || !isFinite(value)) {
-      return new Decimal(0);
+      return new BigNumber(0);
     }
-    return new Decimal(value.toFixed(2));
+    return new BigNumber(value.toFixed(2));
   }
 
   const cleaned = String(value).replace(/[$,\s]/g, "");
   if (!cleaned) {
-    return new Decimal(0);
+    return new BigNumber(0);
   }
 
   try {
-    return new Decimal(cleaned);
+    return new BigNumber(cleaned);
   } catch {
-    return new Decimal(0);
+    return new BigNumber(0);
   }
 }
 
 /** Serialize a money value for API responses and form display. */
 export function moneyToString(value: MoneyInput): string {
-  return toDecimal(value).toDecimalPlaces(2).toFixed(2);
+  return toDecimal(value).decimalPlaces(2).toFixed(2);
 }
 
-export function parseMoney(moneyString: string): Decimal {
+export function parseMoney(moneyString: string): BigNumber {
   return toDecimal(moneyString);
 }
 
-export function addMoney(amount1: MoneyInput, amount2: MoneyInput): Decimal {
+export function addMoney(amount1: MoneyInput, amount2: MoneyInput): BigNumber {
   return toDecimal(amount1).plus(toDecimal(amount2));
 }
 
-export function subtractMoney(amount1: MoneyInput, amount2: MoneyInput): Decimal {
+export function subtractMoney(amount1: MoneyInput, amount2: MoneyInput): BigNumber {
   return toDecimal(amount1).minus(toDecimal(amount2));
 }
 
-export function multiplyMoney(amount: MoneyInput, multiplier: number): Decimal {
-  return toDecimal(amount).times(multiplier).toDecimalPlaces(2);
+export function multiplyMoney(amount: MoneyInput, multiplier: number): BigNumber {
+  return toDecimal(amount).times(multiplier).decimalPlaces(2);
 }
 
-export function divideMoney(amount: MoneyInput, divisor: number): Decimal {
+export function divideMoney(amount: MoneyInput, divisor: number): BigNumber {
   if (divisor === 0) {
     throw new Error("Cannot divide by zero");
   }
-  return toDecimal(amount).dividedBy(divisor).toDecimalPlaces(2);
+  return toDecimal(amount).dividedBy(divisor).decimalPlaces(2);
 }
 
-export function sumMoney(amounts: MoneyInput[]): Decimal {
-  return amounts.reduce((total, amount) => total.plus(toDecimal(amount)), new Decimal(0));
+export function sumMoney(amounts: MoneyInput[]): BigNumber {
+  return amounts.reduce<BigNumber>(
+    (total, amount) => total.plus(toDecimal(amount)),
+    new BigNumber(0),
+  );
 }
 
-export function calculateSessionCost(hours: number, hourlyRate: MoneyInput): Decimal {
-  return toDecimal(hourlyRate).times(hours).toDecimalPlaces(2);
+export function calculateSessionCost(hours: number, hourlyRate: MoneyInput): BigNumber {
+  return toDecimal(hourlyRate).times(hours).decimalPlaces(2);
 }
 
 export function calculateHours(startTime: Date | number, endTime: Date | number): number {
@@ -89,15 +92,15 @@ export function formatMoney(
 }
 
 export function moneyEquals(amount1: MoneyInput, amount2: MoneyInput): boolean {
-  return toDecimal(amount1).equals(toDecimal(amount2));
+  return toDecimal(amount1).eq(toDecimal(amount2));
 }
 
 export function compareMoney(amount1: MoneyInput, amount2: MoneyInput): number {
-  return toDecimal(amount1).comparedTo(toDecimal(amount2));
+  return toDecimal(amount1).comparedTo(toDecimal(amount2)) ?? 0;
 }
 
 export function isPositiveMoney(amount: MoneyInput): boolean {
-  return toDecimal(amount).greaterThan(0);
+  return toDecimal(amount).gt(0);
 }
 
 /** Round to cents and return as a serialized string. */
@@ -136,7 +139,7 @@ export function serializeMoneyDeep<T>(value: T): T {
   }
 
   if (isDecimalLike(value)) {
-    return moneyToString(value) as T;
+    return value.toFixed(2) as T;
   }
 
   if (typeof value === "object") {

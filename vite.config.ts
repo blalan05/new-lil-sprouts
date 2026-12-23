@@ -56,10 +56,10 @@ export default defineConfig({
     },
   },
   ssr: {
-    external: ["@prisma/client", "@prisma/adapter-pg", "pg"],
+    external: ["@prisma/orm-postgres", "pg"],
   },
   optimizeDeps: {
-    exclude: ["@prisma/client", "@prisma/adapter-pg", "pg"],
+    exclude: ["@prisma/orm-postgres", "pg"],
   },
   build: {
     target: "esnext",

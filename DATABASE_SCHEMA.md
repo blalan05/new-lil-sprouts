@@ -307,17 +307,17 @@ Document ←→ Family, User (uploader)
 The initial migration has been created. To apply it:
 
 ```bash
-pnpm exec prisma migrate dev
+pnpm exec prisma db update
 ```
 
 To generate the Prisma Client:
 
 ```bash
-pnpm exec prisma generate
+pnpm exec prisma contract emit
 ```
 
 To reset the database (WARNING: deletes all data):
 
 ```bash
-pnpm exec prisma migrate reset
+pnpm exec prisma db migrate
 ```

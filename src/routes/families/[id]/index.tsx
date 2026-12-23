@@ -794,7 +794,7 @@ export default function FamilyDetailPage() {
                             <strong>Pattern:</strong> {schedule.recurrence}
                           </div>
                           <div>
-                            <strong>Days:</strong> {schedule.daysOfWeek.join(", ")}
+                            <strong>Days:</strong> {(schedule.daysOfWeek ?? []).join(", ")}
                           </div>
                           <div>
                             <strong>Time:</strong> {schedule.startTime} - {schedule.endTime}
@@ -804,7 +804,7 @@ export default function FamilyDetailPage() {
                             {schedule.children.map((c: any) => c.firstName).join(", ") || "None"}
                           </div>
                           <div>
-                            <strong>Sessions Generated:</strong> {schedule._count.careSessions}
+                            <strong>Sessions Generated:</strong> {schedule.careSessions}
                           </div>
                         </div>
                       </div>
@@ -1604,7 +1604,7 @@ export default function FamilyDetailPage() {
                   <div>
                     <strong style={{ color: "var(--color-text)" }}>Days of Week:</strong>
                     <p style={{ margin: "0.25rem 0 0 0" }}>
-                      {selectedSchedule()?.daysOfWeek.join(", ")}
+                      {(selectedSchedule()?.daysOfWeek ?? []).join(", ")}
                     </p>
                   </div>
                   <div>
@@ -1654,7 +1654,7 @@ export default function FamilyDetailPage() {
                   <div>
                     <strong style={{ color: "var(--color-text)" }}>Sessions Generated:</strong>
                     <p style={{ margin: "0.25rem 0 0 0" }}>
-                      {selectedSchedule()?._count.careSessions}
+                      {selectedSchedule()?.careSessions}
                     </p>
                   </div>
                   <Show when={selectedSchedule()?.notes}>
@@ -1858,7 +1858,7 @@ export default function FamilyDetailPage() {
                                 type="checkbox"
                                 name="daysOfWeek"
                                 value={day}
-                                checked={selectedSchedule()?.daysOfWeek.includes(day as any)}
+                                checked={(selectedSchedule()?.daysOfWeek ?? []).includes(day as any)}
                               />
                               <span style={{ "font-size": "0.875rem" }}>{day.slice(0, 3)}</span>
                             </label>

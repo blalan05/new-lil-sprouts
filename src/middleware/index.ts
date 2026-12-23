@@ -1,4 +1,5 @@
 import { createAPIHandler } from "filesystem-routing/api";
+import type { RequestEvent } from "@solidjs/web";
 import routes from "virtual:file-routes";
 import { db } from "~/lib/db";
 import {
@@ -18,13 +19,11 @@ type SessionProfile = {
 };
 
 async function resolveSessionProfile(userId: string): Promise<SessionProfile | null> {
-  const user = await db.user.findUnique({
-    where: { id: userId },
-    select: {
-      isOwner: true,
-      familyMember: { select: { familyId: true } },
-    },
-  });
+  const user = await db.user
+    .where({ id: userId })
+    .select("isOwner")
+    .include("familyMember", (member) => member.select("familyId"))
+    .first();
   if (!user) return null;
   return {
     isOwner: user.isOwner,
@@ -41,14 +40,15 @@ function redirectResponse(location: string, request: Request, cookieHeaders: str
 }
 
 async function authMiddleware(
-  request: Request,
-  next: (request?: Request) => Response | Promise<Response>,
+  event: RequestEvent,
+  next: () => Response | Promise<Response>,
 ) {
+  const request = event.request;
   const url = new URL(request.url);
   const pathname = url.pathname;
 
   if (shouldSkipRouteGuard(pathname, request.method)) {
-    return next(request);
+    return next();
   }
 
   const sessionData = await readSessionData(request);
@@ -56,7 +56,7 @@ async function authMiddleware(
 
   if (isPublicRoute(pathname)) {
     if (!userId) {
-      return next(request);
+      return next();
     }
     const profile = await resolveSessionProfile(userId);
     if (profile === null) {
@@ -95,7 +95,7 @@ async function authMiddleware(
   }
 
   if (isAuthRoute(pathname)) {
-    return next(request);
+    return next();
   }
 
   if (!isOwnerRoute(pathname) && !isAuthRoute(pathname) && pathname !== "/login") {
@@ -104,7 +104,7 @@ async function authMiddleware(
     }
   }
 
-  return next(request);
+  return next();
 }
 
 export default [createAPIHandler(routes), authMiddleware];

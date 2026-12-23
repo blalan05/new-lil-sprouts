@@ -1,6 +1,6 @@
 import { action, query } from "@solidjs/router";
 import { reload } from "@solidjs/web";
-import { db } from "./db";
+import { db, live, softDelete } from "./db";
 import { requireOwner } from "./auth";
 import { parseFormDate } from "./datetime";
 import { serverRedirect } from "./server-redirect";
@@ -8,31 +8,21 @@ import { serverRedirect } from "./server-redirect";
 export const getUnavailabilities = query(async (userId?: string) => {
   "use server";
   await requireOwner();
-  const unavailabilities = await db.unavailability.findMany({
-    where: userId ? { userId } : {},
-    orderBy: {
-      startDate: "desc",
-    },
-  });
+  let queryBuilder = live(db.unavailability);
+  if (userId) {
+    queryBuilder = queryBuilder.where({ userId });
+  }
+  const unavailabilities = await queryBuilder.orderBy((row) => row.startDate.desc()).all();
   return unavailabilities;
 }, "unavailabilities");
 
 export const getUnavailability = query(async (id: string) => {
   "use server";
   await requireOwner();
-  const unavailability = await db.unavailability.findUnique({
-    where: { id },
-    include: {
-      user: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          email: true,
-        },
-      },
-    },
-  });
+  const unavailability = await live(db.unavailability)
+    .where({ id })
+    .include("user", (user) => user.select("id", "firstName", "lastName", "email"))
+    .first();
   if (!unavailability) throw new Error("Unavailability not found");
   return unavailability;
 }, "unavailability");
@@ -70,16 +60,14 @@ export const createUnavailability = action(async (formData: FormData) => {
     }
 
     await db.unavailability.create({
-      data: {
-        userId: userId || null,
-        startDate: start,
-        endDate: end,
-        allDay,
-        startTime: !allDay && startTime ? startTime : null,
-        endTime: !allDay && endTime ? endTime : null,
-        reason: reason || null,
-        notes: notes || null,
-      },
+      userId: userId || null,
+      startDate: start,
+      endDate: end,
+      allDay,
+      startTime: !allDay && startTime ? startTime : null,
+      endTime: !allDay && endTime ? endTime : null,
+      reason: reason || null,
+      notes: notes || null,
     });
 
     return serverRedirect("/schedule");
@@ -122,18 +110,15 @@ export const updateUnavailability = action(async (formData: FormData) => {
       return new Error("End date must be after start date");
     }
 
-    await db.unavailability.update({
-      where: { id },
-      data: {
-        userId: userId || null,
-        startDate: start,
-        endDate: end,
-        allDay,
-        startTime: !allDay && startTime ? startTime : null,
-        endTime: !allDay && endTime ? endTime : null,
-        reason: reason || null,
-        notes: notes || null,
-      },
+    await db.unavailability.where({ id }).updateFirst({
+      userId: userId || null,
+      startDate: start,
+      endDate: end,
+      allDay,
+      startTime: !allDay && startTime ? startTime : null,
+      endTime: !allDay && endTime ? endTime : null,
+      reason: reason || null,
+      notes: notes || null,
     });
 
     return serverRedirect("/schedule");
@@ -147,9 +132,7 @@ export const deleteUnavailability = action(async (id: string) => {
   "use server";
   await requireOwner();
   try {
-    await db.unavailability.delete({
-      where: { id },
-    });
+    await softDelete(db.unavailability, id);
     return reload();
   } catch (err) {
     console.error("Error deleting unavailability:", err);
@@ -162,24 +145,16 @@ export const checkAvailability = query(
   async (date: Date, startTime?: string, endTime?: string) => {
     "use server";
     await requireOwner();
-    const conflicts = await db.unavailability.findMany({
-      where: {
-        AND: [
-          { startDate: { lte: date } },
-          { endDate: { gte: date } },
-        ],
-      },
-    });
+    const conflicts = await live(db.unavailability)
+      .where((row) => row.startDate.lte(date))
+      .where((row) => row.endDate.gte(date))
+      .all();
 
-    // If checking specific times and there are conflicts
     if (startTime && endTime && conflicts.length > 0) {
       return conflicts.filter((c) => {
-        // If the unavailability is all day, it conflicts
         if (c.allDay) return true;
 
-        // If it has specific times, check for overlap
         if (c.startTime && c.endTime) {
-          // Time overlap logic: conflicts if requested time overlaps with unavailable time
           return !(endTime <= c.startTime || startTime >= c.endTime);
         }
 
@@ -199,17 +174,12 @@ export const getUpcomingUnavailabilities = query(async (userId?: string) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const unavailabilities = await db.unavailability.findMany({
-    where: {
-      userId: userId || undefined,
-      endDate: {
-        gte: today,
-      },
-    },
-    orderBy: {
-      startDate: "asc",
-    },
-  });
+  let queryBuilder = live(db.unavailability).where((row) => row.endDate.gte(today));
+  if (userId) {
+    queryBuilder = queryBuilder.where({ userId });
+  }
+
+  const unavailabilities = await queryBuilder.orderBy((row) => row.startDate.asc()).all();
 
   return unavailabilities;
 }, "upcoming-unavailabilities");

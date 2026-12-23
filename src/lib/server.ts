@@ -1,5 +1,5 @@
 import { getRequestEvent } from "@solidjs/web";
-import { db } from "./db";
+import { countRows, db } from "./db";
 import { hashPassword, needsRehash, verifyPassword } from "./password";
 import { clearRoleCookie } from "~/server/role-cookie";
 import { getSession } from "~/server/session";
@@ -24,16 +24,13 @@ export function validatePassword(password: unknown) {
 
 export async function login(usernameOrEmail: string, password: string) {
   const loginId = usernameOrEmail.trim();
-  let user = await db.user.findUnique({ where: { username: loginId } });
+  let user = await db.user.where({ username: loginId }).first();
   if (!user && loginId.includes("@")) {
-    user = await db.user.findUnique({ where: { email: loginId } });
+    user = await db.user.where({ email: loginId }).first();
   }
   if (!user || !verifyPassword(password, user.password)) throw new Error("Invalid login");
   if (needsRehash(user.password)) {
-    await db.user.update({
-      where: { id: user.id },
-      data: { password: hashPassword(password) },
-    });
+    await db.user.where({ id: user.id }).updateFirst({ password: hashPassword(password) });
   }
   return user;
 }
@@ -45,21 +42,19 @@ export async function logout() {
 }
 
 export async function register(username: string, email: string, password: string) {
-  const existingUser = await db.user.findUnique({ where: { username } });
+  const existingUser = await db.user.where({ username }).first();
   if (existingUser) throw new Error("Username already exists");
 
-  const existingEmail = await db.user.findUnique({ where: { email } });
+  const existingEmail = await db.user.where({ email }).first();
   if (existingEmail) throw new Error("Email already exists");
 
-  const isFirstUser = (await db.user.count()) === 0;
+  const isFirstUser = (await countRows(db.user)) === 0;
 
   return db.user.create({
-    data: {
-      username,
-      email,
-      password: hashPassword(password),
-      isOwner: isFirstUser,
-    },
+    username,
+    email,
+    password: hashPassword(password),
+    isOwner: isFirstUser,
   });
 }
 

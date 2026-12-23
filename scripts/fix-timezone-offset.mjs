@@ -1,12 +1,12 @@
 /**
  * Script to fix timezone offset issues in care sessions
- * 
+ *
  * This script adjusts scheduledStart and scheduledEnd times by adding the timezone offset
  * to convert from incorrectly stored UTC times to correct UTC times.
- * 
+ *
  * Usage: node scripts/fix-timezone-offset.mjs [timezone-offset-hours]
  * Example: node scripts/fix-timezone-offset.mjs -6  (for UTC-6, Central Time)
- * 
+ *
  * IMPORTANT: This assumes all times were stored incorrectly by the server's timezone.
  * If your server is in UTC and you're in UTC-6, times were stored 6 hours early.
  * So we need to ADD 6 hours to fix them.
@@ -16,34 +16,12 @@ import { resolve } from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
 import { Pool } from "pg";
-import { PrismaPg } from "@prisma/adapter-pg";
 import { config } from "dotenv";
-import { createRequire } from "module";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const require = createRequire(import.meta.url);
 
-// Load environment variables
 config({ path: resolve(__dirname, "..", ".env") });
-
-// Import Prisma Client using require (works with TypeScript files via ts-node/tsx or compiled JS)
-let PrismaClient;
-try {
-  // Use require to import the generated Prisma client
-  // This works because Node.js can resolve the path even if it's TypeScript
-  // (assuming the project is set up to handle TypeScript imports)
-  const prismaModule = require("../src/generated/prisma-client/client.ts");
-  PrismaClient = prismaModule.PrismaClient;
-  console.log("✅ Using Prisma Client from generated path");
-} catch (error) {
-  console.error("❌ Could not import Prisma Client");
-  console.error("   Error:", error.message);
-  console.error("\n   Prisma client needs to be generated.");
-  console.error("   Run: pnpm prisma:generate");
-  console.error("   Or: prisma generate");
-  process.exit(1);
-}
 
 const dbUrl = process.env.DATABASE_URL;
 if (!dbUrl) {
@@ -51,55 +29,41 @@ if (!dbUrl) {
   process.exit(1);
 }
 
-const pool = new Pool({ 
+const pool = new Pool({
   connectionString: dbUrl,
-  ssl: dbUrl.includes('sslcert=') || dbUrl.includes('sslrootcert=') ? {
-    rejectUnauthorized: false,
-  } : false
-});
-
-const adapter = new PrismaPg(pool);
-const prisma = new PrismaClient({ 
-  adapter,
-  log: ["error", "warn"],
+  ssl: dbUrl.includes("sslcert=") || dbUrl.includes("sslrootcert=")
+    ? {
+        rejectUnauthorized: false,
+      }
+    : false,
 });
 
 async function fixTimezoneOffset(offsetHours) {
   console.log(`\n🔧 Fixing timezone offset: ${offsetHours} hours`);
   console.log(`   This will ADD ${offsetHours} hours to all scheduledStart and scheduledEnd times\n`);
 
-  // Get all care sessions
-  const sessions = await prisma.careSession.findMany({
-    select: {
-      id: true,
-      scheduledStart: true,
-      scheduledEnd: true,
-    },
-  });
+  const { rows: sessions } = await pool.query(
+    'SELECT id, "scheduledStart", "scheduledEnd" FROM "CareSession"',
+  );
 
   console.log(`Found ${sessions.length} care sessions to process\n`);
 
   let updated = 0;
   let errors = 0;
+  const offsetMs = offsetHours * 60 * 60 * 1000;
 
   for (const session of sessions) {
     try {
-      // Add the offset hours (convert to milliseconds)
-      const offsetMs = offsetHours * 60 * 60 * 1000;
-      
-      const newStart = new Date(session.scheduledStart.getTime() + offsetMs);
-      const newEnd = new Date(session.scheduledEnd.getTime() + offsetMs);
+      const newStart = new Date(new Date(session.scheduledStart).getTime() + offsetMs);
+      const newEnd = new Date(new Date(session.scheduledEnd).getTime() + offsetMs);
 
-      await prisma.careSession.update({
-        where: { id: session.id },
-        data: {
-          scheduledStart: newStart,
-          scheduledEnd: newEnd,
-        },
-      });
+      await pool.query(
+        'UPDATE "CareSession" SET "scheduledStart" = $1, "scheduledEnd" = $2 WHERE id = $3',
+        [newStart, newEnd, session.id],
+      );
 
       updated++;
-      
+
       if (updated % 10 === 0) {
         console.log(`   Updated ${updated}/${sessions.length} sessions...`);
       }
@@ -116,7 +80,6 @@ async function fixTimezoneOffset(offsetHours) {
   }
 }
 
-// Get timezone offset from command line argument
 const offsetHours = process.argv[2] ? parseInt(process.argv[2]) : null;
 
 if (offsetHours === null || isNaN(offsetHours)) {
@@ -126,7 +89,6 @@ if (offsetHours === null || isNaN(offsetHours)) {
   process.exit(1);
 }
 
-// Confirm before proceeding
 console.log("\n⚠️  WARNING: This will modify all care session times in the database!");
 console.log(`   Timezone offset: ${offsetHours} hours`);
 console.log(`   This will ADD ${offsetHours} hours to all scheduledStart and scheduledEnd times`);
@@ -135,12 +97,10 @@ console.log("\n   Press Ctrl+C to cancel, or wait 5 seconds to continue...\n");
 setTimeout(async () => {
   try {
     await fixTimezoneOffset(offsetHours);
-    await prisma.$disconnect();
     await pool.end();
     process.exit(0);
   } catch (error) {
     console.error("❌ Fatal error:", error);
-    await prisma.$disconnect();
     await pool.end();
     process.exit(1);
   }

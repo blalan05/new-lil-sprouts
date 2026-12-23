@@ -1,46 +1,25 @@
 import { action, query } from "@solidjs/router";
-import { db } from "./db";
+import { and, or } from "@prisma/orm-postgres/orm-client";
+import { db, live } from "./db";
 import { requireOwner, assertFamilyExists } from "./auth";
-import { getSessionExpenseTotal } from "./expenses";
 import { calculateHours, calculateSessionCost, sumMoney, addMoney, roundMoney, parseMoney, isPositiveMoney, serializeMoneyDeep } from "./money";
 import { serverRedirect } from "./server-redirect";
 
-function unpaidSessionWhere(familyId?: string) {
-  return {
-    ...(familyId ? { familyId } : {}),
-    isConfirmed: true,
-    status: {
-      in: ["SCHEDULED", "IN_PROGRESS", "COMPLETED"] as ("SCHEDULED" | "IN_PROGRESS" | "COMPLETED")[],
-    },
-    payments: {
-      none: {
-        status: "PAID" as const,
-      },
-    },
-  };
+function unpaidSessionsQuery(familyId?: string) {
+  let queryBuilder = live(db.careSession)
+    .where({ isConfirmed: true })
+    .where((session) => session.status.in(["SCHEDULED", "IN_PROGRESS", "COMPLETED"]))
+    .where((session) => session.payments.none({ status: "PAID" }));
+  if (familyId) {
+    queryBuilder = queryBuilder.where({ familyId });
+  }
+  return queryBuilder
+    .include("service", (service) => service.select("id", "name", "code"))
+    .include("children")
+    .include("expenses", (expenses) => expenses.select("amount"))
+    .include("family", (family) => family.select("id", "familyName"))
+    .orderBy((session) => session.scheduledStart.asc());
 }
-
-const unpaidSessionInclude = {
-  service: {
-    select: {
-      id: true,
-      name: true,
-      code: true,
-    },
-  },
-  children: true,
-  expenses: {
-    select: {
-      amount: true,
-    },
-  },
-  family: {
-    select: {
-      id: true,
-      familyName: true,
-    },
-  },
-};
 
 // Get unpaid confirmed sessions for a family
 export const getUnpaidSessions = query(async (familyId: string) => {
@@ -48,14 +27,7 @@ export const getUnpaidSessions = query(async (familyId: string) => {
   await requireOwner();
   await assertFamilyExists(familyId);
 
-  const unpaidSessions = await db.careSession.findMany({
-    where: unpaidSessionWhere(familyId),
-    include: unpaidSessionInclude,
-    orderBy: {
-      scheduledStart: "asc",
-    },
-  });
-
+  const unpaidSessions = await unpaidSessionsQuery(familyId).all();
   return serializeMoneyDeep(unpaidSessions);
 }, "unpaidSessions");
 
@@ -67,14 +39,7 @@ export const getUnpaidQueue = query(async (familyId?: string) => {
     await assertFamilyExists(familyId);
   }
 
-  const unpaidSessions = await db.careSession.findMany({
-    where: unpaidSessionWhere(familyId),
-    include: unpaidSessionInclude,
-    orderBy: {
-      scheduledStart: "asc",
-    },
-  });
-
+  const unpaidSessions = await unpaidSessionsQuery(familyId).all();
   return serializeMoneyDeep(unpaidSessions);
 }, "unpaidQueue");
 
@@ -100,25 +65,16 @@ export const createPayment = action(async (formData: FormData) => {
       return new Error("Please select at least one session");
     }
 
-    // Get the sessions to calculate total
-    const sessions = await db.careSession.findMany({
-      where: {
-        id: {
-          in: sessionIds,
-        },
-        familyId,
-      },
-      include: {
-        children: true,
-      },
-    });
+    const sessions = await live(db.careSession)
+      .where({ familyId })
+      .where((session) => session.id.in(sessionIds))
+      .include("children")
+      .all();
 
     if (sessions.length === 0) {
       return new Error("No sessions found");
     }
 
-    // Calculate total amount using precise money math
-    // Note: hourlyRate is already the total rate (per-child rate * number of children)
     const sessionAmounts: ReturnType<typeof calculateSessionCost>[] = [];
 
     for (const session of sessions) {
@@ -130,10 +86,10 @@ export const createPayment = action(async (formData: FormData) => {
       const sessionCost = calculateSessionCost(hours, session.hourlyRate);
       sessionAmounts.push(sessionCost);
 
-      const expenses = await db.sessionExpense.findMany({
-        where: { sessionId: session.id },
-        select: { amount: true },
-      });
+      const expenses = await live(db.sessionExpense)
+        .where({ sessionId: session.id })
+        .select("amount")
+        .all();
       sessionAmounts.push(sumMoney(expenses.map((exp) => exp.amount)));
     }
 
@@ -148,7 +104,6 @@ export const createPayment = action(async (formData: FormData) => {
       return new Error("Total amount must be greater than 0");
     }
 
-    // Generate invoice number (simple format: INV-YYYYMMDD-XXX)
     const today = new Date();
     const dateStr = today.toISOString().split("T")[0].replace(/-/g, "");
     const randomSuffix = Math.floor(Math.random() * 1000)
@@ -156,7 +111,6 @@ export const createPayment = action(async (formData: FormData) => {
       .padStart(3, "0");
     const baseInvoiceNumber = `INV-${dateStr}-${randomSuffix}`;
 
-    // Create individual payment records for each session to mark them as paid
     let sessionIndex = 0;
     for (const sessionId of sessionIds) {
       const session = sessions.find((s) => s.id === sessionId);
@@ -167,42 +121,37 @@ export const createPayment = action(async (formData: FormData) => {
         );
         const sessionAmount = calculateSessionCost(hours, session.hourlyRate);
 
-        const expenses = await db.sessionExpense.findMany({
-          where: { sessionId },
-          select: { amount: true },
-        });
+        const expenses = await live(db.sessionExpense)
+          .where({ sessionId })
+          .select("amount")
+          .all();
         const totalSessionAmount = addMoney(sessionAmount, sumMoney(expenses.map((exp) => exp.amount)));
 
         await db.payment.create({
-          data: {
-            familyId,
-            careSessionId: sessionId,
-            amount: totalSessionAmount,
-            status: "PAID",
-            paidDate: new Date(paidDate),
-            method: method || null,
-            notes: notes || null,
-            invoiceNumber: `${baseInvoiceNumber}-${(sessionIndex + 1).toString().padStart(2, "0")}`,
-            taxYear: today.getFullYear(),
-          },
+          familyId,
+          careSessionId: sessionId,
+          amount: totalSessionAmount,
+          status: "PAID",
+          paidDate: new Date(paidDate),
+          method: method || null,
+          notes: notes || null,
+          invoiceNumber: `${baseInvoiceNumber}-${(sessionIndex + 1).toString().padStart(2, "0")}`,
+          taxYear: today.getFullYear(),
         });
         sessionIndex++;
       }
     }
 
-    // Create a separate payment record for tips if there are tips
     if (isPositiveMoney(tipsAmount)) {
       await db.payment.create({
-        data: {
-          familyId,
-          amount: tipsAmount,
-          status: "PAID",
-          paidDate: new Date(paidDate),
-          method: method || null,
-          notes: `Tips/Bonus${notes ? ` - ${notes}` : ""}`,
-          invoiceNumber: `${baseInvoiceNumber}-TIPS`,
-          taxYear: today.getFullYear(),
-        },
+        familyId,
+        amount: tipsAmount,
+        status: "PAID",
+        paidDate: new Date(paidDate),
+        method: method || null,
+        notes: `Tips/Bonus${notes ? ` - ${notes}` : ""}`,
+        invoiceNumber: `${baseInvoiceNumber}-TIPS`,
+        taxYear: today.getFullYear(),
       });
     }
 
@@ -217,38 +166,27 @@ export const createPayment = action(async (formData: FormData) => {
 export const getPayments = query(async (year?: number) => {
   "use server";
   await requireOwner();
-  const where: any = {};
 
-  // Filter by year if provided (based on paidDate or createdAt)
+  let queryBuilder = live(db.payment);
   if (year) {
     const startOfYear = new Date(year, 0, 1);
     const endOfYear = new Date(year, 11, 31, 23, 59, 59);
-    where.OR = [
-      { paidDate: { gte: startOfYear, lte: endOfYear } },
-      { paidDate: null, createdAt: { gte: startOfYear, lte: endOfYear } },
-    ];
+    queryBuilder = queryBuilder.where((payment) =>
+      or(
+        and(payment.paidDate.gte(startOfYear), payment.paidDate.lte(endOfYear)),
+        and(
+          payment.paidDate.isNull(),
+          payment.createdAt.gte(startOfYear),
+          payment.createdAt.lte(endOfYear),
+        ),
+      ),
+    );
   }
 
-  const payments = await db.payment.findMany({
-    where,
-    include: {
-      family: {
-        select: {
-          id: true,
-          familyName: true,
-        },
-      },
-      careSession: {
-        select: {
-          id: true,
-          scheduledStart: true,
-          scheduledEnd: true,
-        },
-      },
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+  const payments = await queryBuilder
+    .include("family", (family) => family.select("id", "familyName"))
+    .include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd"))
+    .orderBy((payment) => payment.createdAt.desc())
+    .all();
   return serializeMoneyDeep(payments);
 }, "payments");

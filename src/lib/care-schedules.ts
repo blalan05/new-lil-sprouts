@@ -1,45 +1,23 @@
 import { action, query } from "@solidjs/router";
 import { reload } from "@solidjs/web";
-import { db } from "./db";
+import { db, live, softDelete, type DayOfWeek, type RecurrencePattern } from "./db";
 import { requireOwner, assertFamilyExists, requireCareScheduleAccess, assertScheduleInFamily, requireSessionFamilyAccess } from "./auth";
 import { datetimeLocalToUTC, parseFormDate } from "./datetime";
-import { getSettingValue } from "./settings";
 import { calculateServiceRate } from "./services";
 import { parseMoney } from "./money";
-import type { DayOfWeek, RecurrencePattern } from "../generated/prisma-client/client.js";
 import { serverRedirect } from "./server-redirect";
 
 export const getCareSchedules = query(async (familyId: string) => {
   "use server";
   await requireOwner();
   await assertFamilyExists(familyId);
-  const schedules = await db.careSchedule.findMany({
-    where: { familyId },
-    include: {
-      children: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-      service: {
-        select: {
-          id: true,
-          name: true,
-          code: true,
-        },
-      },
-      _count: {
-        select: {
-          careSessions: true,
-        },
-      },
-    },
-    orderBy: {
-      startDate: "desc",
-    },
-  });
+  const schedules = await live(db.careSchedule)
+    .where({ familyId })
+    .include("children", (children) => children.select("id", "firstName", "lastName"))
+    .include("service", (service) => service.select("id", "name", "code"))
+    .include("careSessions", (sessions) => sessions.count())
+    .orderBy((schedule) => schedule.startDate.desc())
+    .all();
   return schedules;
 }, "care-schedules");
 
@@ -47,19 +25,14 @@ export const getCareSchedule = query(async (id: string) => {
   "use server";
   await requireOwner();
   await requireCareScheduleAccess(id);
-  const schedule = await db.careSchedule.findUnique({
-    where: { id },
-    include: {
-      family: true,
-      children: true,
-      careSessions: {
-        orderBy: {
-          scheduledStart: "desc",
-        },
-        take: 20,
-      },
-    },
-  });
+  const schedule = await live(db.careSchedule)
+    .where({ id })
+    .include("family")
+    .include("children")
+    .include("careSessions", (sessions) =>
+      sessions.orderBy((session) => session.scheduledStart.desc()).limit(20),
+    )
+    .first();
   if (!schedule) throw new Error("Care schedule not found");
   return schedule;
 }, "care-schedule");
@@ -79,7 +52,6 @@ export const createCareSchedule = action(async (formData: FormData) => {
     const endDate = String(formData.get("endDate") || "");
     const notes = String(formData.get("notes") || "");
 
-    // Get selected days of week
     const daysOfWeek: DayOfWeek[] = [];
     const allDays: DayOfWeek[] = [
       "SUNDAY",
@@ -96,14 +68,12 @@ export const createCareSchedule = action(async (formData: FormData) => {
       }
     }
 
-    // Get selected children
     const childIds: string[] = [];
     const childIdData = formData.getAll("childIds");
     for (const id of childIdData) {
       if (id) childIds.push(String(id));
     }
 
-    // For ONCE schedules, use auto-generated name if not provided
     const scheduleName =
       name ||
       (recurrence === "ONCE" ? `Session on ${new Date(startDate).toLocaleDateString()}` : "");
@@ -130,21 +100,16 @@ export const createCareSchedule = action(async (formData: FormData) => {
       return new Error("Please select a service");
     }
 
-    // Get the service to check requirements and calculate rate
-    const service = await db.service.findUnique({
-      where: { id: serviceId },
-    });
+    const service = await live(db.service).where({ id: serviceId }).first();
 
     if (!service) {
       return new Error("Service not found");
     }
 
-    // Check if service requires children
     if (service.requiresChildren && childIds.length === 0) {
       return new Error(`Please select at least one child for ${service.name}`);
     }
 
-    // Get default hourly rate from service if not provided
     let finalHourlyRate: Awaited<ReturnType<typeof calculateServiceRate>> = null;
     if (hourlyRate) {
       finalHourlyRate = parseMoney(hourlyRate);
@@ -152,59 +117,45 @@ export const createCareSchedule = action(async (formData: FormData) => {
       finalHourlyRate = await calculateServiceRate(serviceId, childIds.length);
     }
 
-    // For ONCE schedules, set daysOfWeek to empty array since it's not used
     const finalDaysOfWeek = recurrence === "ONCE" ? [] : daysOfWeek;
 
     const schedule = await db.careSchedule.create({
-      data: {
-        familyId,
-        name: scheduleName,
-        serviceId,
-        recurrence,
-        daysOfWeek: finalDaysOfWeek,
-        startTime,
-        endTime,
-        hourlyRate: finalHourlyRate,
-        startDate: parseFormDate(startDate),
-        endDate: endDate ? parseFormDate(endDate) : null,
-        notes: notes || null,
-        children: {
-          connect: childIds.map((id) => ({ id })),
-        },
-      },
+      familyId,
+      name: scheduleName,
+      serviceId,
+      recurrence,
+      daysOfWeek: finalDaysOfWeek,
+      startTime,
+      endTime,
+      hourlyRate: finalHourlyRate,
+      startDate: parseFormDate(startDate),
+      endDate: endDate ? parseFormDate(endDate) : null,
+      notes: notes || null,
+      children: (children) => children.connect(childIds.map((id) => ({ id }))),
     });
 
-    // Get timezone offset from form (in minutes, convert to hours for the function)
     const timezoneOffsetMinutes = formData.get("timezoneOffset")
       ? parseInt(String(formData.get("timezoneOffset")))
       : undefined;
     const timezoneOffsetHours = timezoneOffsetMinutes !== undefined ? timezoneOffsetMinutes / 60 : undefined;
 
-    // For ONCE schedules, automatically create the session
     if (recurrence === "ONCE") {
-      // Combine date and time into datetime-local format and convert to UTC
-      // This ensures the time is interpreted in the user's timezone, not the server's
       const sessionStart = datetimeLocalToUTC(`${startDate}T${startTime}`, timezoneOffsetHours);
       const sessionEnd = datetimeLocalToUTC(`${startDate}T${endTime}`, timezoneOffsetHours);
 
       await db.careSession.create({
-        data: {
-          familyId,
-          scheduleId: schedule.id,
-          serviceId,
-          scheduledStart: sessionStart,
-          scheduledEnd: sessionEnd,
-          hourlyRate: finalHourlyRate,
-          status: "SCHEDULED",
-          isConfirmed: true, // One-time sessions are auto-confirmed
-          notes: notes || null,
-          children: {
-            connect: childIds.map((id) => ({ id })),
-          },
-        },
+        familyId,
+        scheduleId: schedule.id,
+        serviceId,
+        scheduledStart: sessionStart,
+        scheduledEnd: sessionEnd,
+        hourlyRate: finalHourlyRate,
+        status: "SCHEDULED",
+        isConfirmed: true,
+        notes: notes || null,
+        children: (children) => children.connect(childIds.map((id) => ({ id }))),
       });
 
-      // Redirect to family page for one-time sessions
       return serverRedirect(`/families/${familyId}`);
     }
 
@@ -232,7 +183,6 @@ export const updateCareSchedule = action(async (formData: FormData) => {
     const notes = String(formData.get("notes") || "");
     const isActive = formData.get("isActive") === "true";
 
-    // Get selected days of week
     const daysOfWeek: DayOfWeek[] = [];
     const allDays: DayOfWeek[] = [
       "SUNDAY",
@@ -249,11 +199,10 @@ export const updateCareSchedule = action(async (formData: FormData) => {
       }
     }
 
-    // Get selected children
     const childIds: string[] = [];
     const childIdData = formData.getAll("childIds");
-    for (const id of childIdData) {
-      if (id) childIds.push(String(id));
+    for (const childId of childIdData) {
+      if (childId) childIds.push(String(childId));
     }
 
     if (!name) {
@@ -274,39 +223,42 @@ export const updateCareSchedule = action(async (formData: FormData) => {
       return new Error("Please select at least one day of the week");
     }
 
-    // Get the service to check requirements
-    const service = await db.service.findUnique({
-      where: { id: serviceId },
-    });
+    const service = await live(db.service).where({ id: serviceId }).first();
 
     if (!service) {
       return new Error("Service not found");
     }
 
-    // Check if service requires children
     if (service.requiresChildren && childIds.length === 0) {
       return new Error(`Please select at least one child for ${service.name}`);
     }
 
-    await db.careSchedule.update({
-      where: { id },
-      data: {
-        name,
-        serviceId,
-        recurrence,
-        daysOfWeek,
-        startTime,
-        endTime,
-        hourlyRate: hourlyRate ? parseMoney(hourlyRate) : null,
-        startDate: parseFormDate(startDate),
-        endDate: endDate ? parseFormDate(endDate) : null,
-        notes: notes || null,
-        isActive,
-        children: {
-          set: childIds.map((id) => ({ id })),
-        },
-      },
+    const current = await live(db.careSchedule).where({ id }).include("children").first();
+
+    await db.careSchedule.where({ id }).updateFirst({
+      name,
+      serviceId,
+      recurrence,
+      daysOfWeek,
+      startTime,
+      endTime,
+      hourlyRate: hourlyRate ? parseMoney(hourlyRate) : null,
+      startDate: parseFormDate(startDate),
+      endDate: endDate ? parseFormDate(endDate) : null,
+      notes: notes || null,
+      isActive,
     });
+
+    if (current?.children?.length) {
+      await db.careSchedule.where({ id }).updateFirst({
+        children: (children) => children.disconnect(current.children.map((child) => ({ id: child.id }))),
+      });
+    }
+    if (childIds.length) {
+      await db.careSchedule.where({ id }).updateFirst({
+        children: (children) => children.connect(childIds.map((childId) => ({ id: childId }))),
+      });
+    }
 
     return serverRedirect(`/families/${familyId}/schedules/${id}`);
   } catch (err) {
@@ -327,9 +279,7 @@ export const deleteCareSchedule = action(async (formData: FormData) => {
 
     await requireCareScheduleAccess(id);
 
-    await db.careSchedule.delete({
-      where: { id },
-    });
+    await softDelete(db.careSchedule, id);
     return reload();
   } catch (err) {
     console.error("Error deleting care schedule:", err);
@@ -337,7 +287,6 @@ export const deleteCareSchedule = action(async (formData: FormData) => {
   }
 });
 
-// Generate sessions from a schedule for a given date range
 export const generateSessionsFromSchedule = action(async (formData: FormData) => {
   "use server";
   await requireOwner();
@@ -348,13 +297,11 @@ export const generateSessionsFromSchedule = action(async (formData: FormData) =>
 
     await requireCareScheduleAccess(scheduleId);
 
-    const schedule = await db.careSchedule.findUnique({
-      where: { id: scheduleId },
-      include: {
-        children: true,
-        service: true,
-      },
-    });
+    const schedule = await live(db.careSchedule)
+      .where({ id: scheduleId })
+      .include("children")
+      .include("service")
+      .first();
 
     if (!schedule) {
       return new Error("Schedule not found");
@@ -364,7 +311,17 @@ export const generateSessionsFromSchedule = action(async (formData: FormData) =>
       return new Error("Cannot generate sessions from inactive schedule");
     }
 
-    const sessions: any[] = [];
+    const sessions: Array<{
+      familyId: string;
+      scheduleId: string;
+      serviceId: string;
+      scheduledStart: Date;
+      scheduledEnd: Date;
+      hourlyRate: typeof schedule.hourlyRate;
+      status: "SCHEDULED";
+      isConfirmed: boolean;
+      childIds: string[];
+    }> = [];
     const currentDate = new Date(startDate);
 
     while (currentDate <= endDate) {
@@ -378,35 +335,25 @@ export const generateSessionsFromSchedule = action(async (formData: FormData) =>
         "SATURDAY",
       ][currentDate.getDay()] as DayOfWeek;
 
-      // Check if this day is in the schedule
-      if (schedule.daysOfWeek.includes(dayOfWeek)) {
-        // Format the current date as YYYY-MM-DD
+      if ((schedule.daysOfWeek ?? []).includes(dayOfWeek)) {
         const year = currentDate.getFullYear();
         const month = String(currentDate.getMonth() + 1).padStart(2, "0");
         const day = String(currentDate.getDate()).padStart(2, "0");
         const dateString = `${year}-${month}-${day}`;
 
-        // Get timezone offset from form (in minutes, convert to hours for the function)
         const timezoneOffsetMinutes = formData.get("timezoneOffset")
           ? parseInt(String(formData.get("timezoneOffset")))
           : undefined;
         const timezoneOffsetHours = timezoneOffsetMinutes !== undefined ? timezoneOffsetMinutes / 60 : undefined;
 
-        // Combine date and time into datetime-local format and convert to UTC
-        // This ensures the time is interpreted in the user's timezone, not the server's
         const scheduledStart = datetimeLocalToUTC(`${dateString}T${schedule.startTime}`, timezoneOffsetHours);
         const scheduledEnd = datetimeLocalToUTC(`${dateString}T${schedule.endTime}`, timezoneOffsetHours);
 
-        // Check if session already exists for this date
-        const existingSession = await db.careSession.findFirst({
-          where: {
-            scheduleId,
-            scheduledStart,
-          },
-        });
+        const existingSession = await live(db.careSession)
+          .where({ scheduleId, scheduledStart })
+          .first();
 
         if (!existingSession) {
-          // Calculate hourly rate: if schedule has a rate, use it; otherwise use service default
           let sessionHourlyRate = schedule.hourlyRate;
           if (!sessionHourlyRate && schedule.service) {
             sessionHourlyRate = await calculateServiceRate(
@@ -424,21 +371,25 @@ export const generateSessionsFromSchedule = action(async (formData: FormData) =>
             hourlyRate: sessionHourlyRate,
             status: "SCHEDULED",
             isConfirmed: false,
-            children: {
-              connect: schedule.children.map((child) => ({ id: child.id })),
-            },
+            childIds: schedule.children.map((child) => child.id),
           });
         }
       }
 
-      // Move to next day
       currentDate.setDate(currentDate.getDate() + 1);
     }
 
-    // Create all sessions
     for (const sessionData of sessions) {
       await db.careSession.create({
-        data: sessionData,
+        familyId: sessionData.familyId,
+        scheduleId: sessionData.scheduleId,
+        serviceId: sessionData.serviceId,
+        scheduledStart: sessionData.scheduledStart,
+        scheduledEnd: sessionData.scheduledEnd,
+        hourlyRate: sessionData.hourlyRate,
+        status: sessionData.status,
+        isConfirmed: sessionData.isConfirmed,
+        children: (children) => children.connect(sessionData.childIds.map((id) => ({ id }))),
       });
     }
 
@@ -453,7 +404,6 @@ export const generateSessionsFromSchedule = action(async (formData: FormData) =>
   }
 });
 
-// Record drop-off
 export const recordDropOff = action(async (formData: FormData) => {
   "use server";
   await requireOwner();
@@ -473,15 +423,12 @@ export const recordDropOff = action(async (formData: FormData) => {
 
     await requireSessionFamilyAccess(sessionId);
 
-    await db.careSession.update({
-      where: { id: sessionId },
-      data: {
-        dropOffBy,
-        dropOffById: dropOffById || null,
-        dropOffTime: dropOffTime ? datetimeLocalToUTC(dropOffTime) : new Date(),
-        status: "IN_PROGRESS",
-        isConfirmed: true,
-      },
+    await db.careSession.where({ id: sessionId }).updateFirst({
+      dropOffBy,
+      dropOffById: dropOffById || null,
+      dropOffTime: dropOffTime ? datetimeLocalToUTC(dropOffTime) : new Date(),
+      status: "IN_PROGRESS",
+      isConfirmed: true,
     });
 
     return reload();
@@ -491,7 +438,6 @@ export const recordDropOff = action(async (formData: FormData) => {
   }
 });
 
-// Record pick-up
 export const recordPickUp = action(async (formData: FormData) => {
   "use server";
   await requireOwner();
@@ -511,15 +457,12 @@ export const recordPickUp = action(async (formData: FormData) => {
 
     await requireSessionFamilyAccess(sessionId);
 
-    await db.careSession.update({
-      where: { id: sessionId },
-      data: {
-        pickUpBy,
-        pickUpById: pickUpById || null,
-        pickUpTime: pickUpTime ? datetimeLocalToUTC(pickUpTime) : new Date(),
-        status: "COMPLETED",
-        isConfirmed: true,
-      },
+    await db.careSession.where({ id: sessionId }).updateFirst({
+      pickUpBy,
+      pickUpById: pickUpById || null,
+      pickUpTime: pickUpTime ? datetimeLocalToUTC(pickUpTime) : new Date(),
+      status: "COMPLETED",
+      isConfirmed: true,
     });
 
     return reload();

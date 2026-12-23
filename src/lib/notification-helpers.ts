@@ -1,4 +1,4 @@
-import { db } from "./db";
+import { db, live } from "./db";
 
 type CreateNotificationInput = {
   userId: string;
@@ -11,14 +11,12 @@ type CreateNotificationInput = {
 
 export async function createNotification(input: CreateNotificationInput) {
   return db.notification.create({
-    data: {
-      userId: input.userId,
-      type: input.type,
-      title: input.title,
-      body: input.body,
-      familyId: input.familyId ?? null,
-      careSessionId: input.careSessionId ?? null,
-    },
+    userId: input.userId,
+    type: input.type,
+    title: input.title,
+    body: input.body,
+    familyId: input.familyId ?? null,
+    careSessionId: input.careSessionId ?? null,
   });
 }
 
@@ -32,19 +30,14 @@ export async function notifyIncidentReport(params: {
 }) {
   const recipientIds = new Set<string>();
 
-  const owners = await db.user.findMany({
-    where: { isOwner: true },
-    select: { id: true },
-  });
+  const owners = await db.user.where({ isOwner: true }).select("id").all();
   owners.forEach((owner) => recipientIds.add(owner.id));
 
-  const parentMembers = await db.familyMember.findMany({
-    where: {
-      familyId: params.familyId,
-      userId: { not: null },
-    },
-    select: { userId: true },
-  });
+  const parentMembers = await live(db.familyMember)
+    .where({ familyId: params.familyId })
+    .where((member) => member.userId.isNotNull())
+    .select("userId")
+    .all();
   parentMembers.forEach((member) => {
     if (member.userId) recipientIds.add(member.userId);
   });

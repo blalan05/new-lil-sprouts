@@ -36,8 +36,7 @@ works well on a phone in the field.
 
 - **Solid 2.0 RC** with `@solidjs/vite-plugin` start mode (SSR + server functions)
 - **Solid Router 2** with filesystem routing
-- [Prisma 7](https://www.prisma.io/) ORM with the `@prisma/adapter-pg` driver
-  adapter
+- [Prisma 8](https://www.prisma.io/) ORM with PostgreSQL via `pg`
 - PostgreSQL database
 - `vite-plugin-pwa` / Workbox for the PWA service worker
 - TypeScript
@@ -84,7 +83,7 @@ start-mode `handleRequest` handler in `dist/server/server.js`.
 
 3. **Set up the database**
 
-   Generate the Prisma client and run migrations:
+   Emit the Prisma contract and update the database:
 
    ```bash
    pnpm prisma:generate
@@ -105,13 +104,13 @@ start-mode `handleRequest` handler in `dist/server/server.js`.
 | Script | Description |
 | --- | --- |
 | `pnpm dev` | Start the Vite dev server (Solid start mode) |
-| `pnpm build` | Check deps, generate Prisma client, build for production |
+| `pnpm build` | Check deps, emit the Prisma contract, build for production |
 | `pnpm check-deps` | Verify private Web Awesome package is installed |
 | `pnpm start` | Run the built production server (`server.js`) |
 | `pnpm serve` | Preview the production build locally |
-| `pnpm prisma:generate` | Generate the Prisma client into `src/generated/prisma-client` |
-| `pnpm prisma:migrate` | Create/apply a dev migration (`prisma migrate dev`) |
-| `pnpm prisma:migrate:deploy` | Apply migrations in production (`scripts/migrate.js deploy`) |
+| `pnpm prisma:generate` | Emit `src/prisma/contract.json` and `contract.d.ts` |
+| `pnpm prisma:migrate` | Update the database schema to match the contract (`prisma db update`) |
+| `pnpm prisma:migrate:deploy` | Apply planned migrations in production (`scripts/migrate.js deploy`) |
 | `pnpm prisma:migrate:status` | Show migration status (`scripts/migrate.js status`) |
 
 ## Environment variables
@@ -129,6 +128,7 @@ start-mode `handleRequest` handler in `dist/server/server.js`.
 ```
 prisma/
   schema.prisma          # Data model (families, children, sessions, payments, …)
+migrations/              # Prisma 8 migration history, snapshots, and db ref
 src/
   App.tsx                # Application root (router + shell)
   Document.tsx           # HTML document shell (meta, PWA, theme boot)
@@ -138,11 +138,11 @@ src/
   components/            # Shared UI
   routes/                # File-based routes
   lib/                   # Server data layer (queries/actions) + helpers
-    db.ts                # Prisma client + pg pool setup
+    db.ts                # Prisma 8 client + pg pool setup
     server.ts            # Auth helpers (login/register/session)
     money.ts             # Precise currency math (cents-based)
     ...
-  generated/prisma-client/  # Generated Prisma client (built artifact)
+  prisma/                # Emitted Prisma contract (`contract.json`, `contract.d.ts`)
   styles/                # Responsive CSS
 public/
   manifest.json          # PWA manifest

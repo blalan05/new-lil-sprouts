@@ -1,5 +1,5 @@
 import { action, query, revalidate } from "@solidjs/router";
-import { db } from "./db";
+import { countRows, db, live } from "./db";
 import { requireUser } from "./auth";
 import { hashPassword, verifyPassword } from "./password";
 import { serverRedirect } from "./server-redirect";
@@ -22,14 +22,10 @@ export const getUser = query(async () => {
   const userId = session.data?.userId;
   if (userId === undefined) return null;
 
-  const user = await db.user.findUnique({
-    where: { id: userId },
-    include: {
-      familyMember: {
-        select: { familyId: true },
-      },
-    },
-  });
+  const user = await db.user
+    .where({ id: userId })
+    .include("familyMember", (member) => member.select("familyId"))
+    .first();
   if (!user) return null;
 
   return {
@@ -59,19 +55,16 @@ export const updateUser = action(async (formData: FormData) => {
       return new Error("Email is required");
     }
 
-    const existingUser = await db.user.findUnique({ where: { email } });
+    const existingUser = await db.user.where({ email }).first();
     if (existingUser && existingUser.id !== userId) {
       return new Error("Email is already in use");
     }
 
-    await db.user.update({
-      where: { id: userId },
-      data: {
-        firstName: firstName || null,
-        lastName: lastName || null,
-        email,
-        phone: phone || null,
-      },
+    await db.user.where({ id: userId }).updateFirst({
+      firstName: firstName || null,
+      lastName: lastName || null,
+      email,
+      phone: phone || null,
     });
 
     return serverRedirect("/account");
@@ -101,16 +94,13 @@ export const updatePassword = action(async (formData: FormData) => {
     const passwordError = validatePassword(newPassword);
     if (passwordError) return new Error(passwordError);
 
-    const user = await db.user.findUnique({ where: { id: userId } });
+    const user = await db.user.where({ id: userId }).first();
     if (!user || !verifyPassword(currentPassword, user.password)) {
       return new Error("Current password is incorrect");
     }
 
-    await db.user.update({
-      where: { id: userId },
-      data: {
-        password: hashPassword(newPassword),
-      },
+    await db.user.where({ id: userId }).updateFirst({
+      password: hashPassword(newPassword),
     });
 
     return serverRedirect("/account");
@@ -134,7 +124,7 @@ export const loginOrRegister = action(async (formData: FormData) => {
     const emailError = validateEmail(email);
     if (emailError) return new Error(emailError);
 
-    const userCount = await db.user.count();
+    const userCount = await countRows(db.user);
     if (userCount > 0) {
       return new Error("Registration is closed. Ask the owner for a parent account.");
     }
@@ -151,10 +141,7 @@ export const loginOrRegister = action(async (formData: FormData) => {
     await setRoleCookie(roleCookieValue(user.isOwner));
     revalidate(getUser.key);
     if (!user.isOwner) {
-      const member = await db.familyMember.findUnique({
-        where: { userId: user.id },
-        select: { familyId: true },
-      });
+      const member = await live(db.familyMember).where({ userId: user.id }).select("familyId").first();
       return serverRedirect(authenticatedHomePath(false, member?.familyId ?? null));
     }
   } catch (err) {

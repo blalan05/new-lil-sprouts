@@ -1,30 +1,19 @@
 import { action, query } from "@solidjs/router";
 import { reload } from "@solidjs/web";
-import { db } from "./db";
+import { db, live, softDelete, type MemberRelationship } from "./db";
 import { requireOwner, assertFamilyExists, requireFamilyMemberAccess, assertFamilyMemberInFamily } from "./auth";
 import { hashPassword } from "./password";
-import type { MemberRelationship } from "../generated/prisma-client/client.js";
 import { serverRedirect } from "./server-redirect";
 
 export const getFamilyMembers = query(async (familyId: string) => {
   "use server";
   await requireOwner();
   await assertFamilyExists(familyId);
-  const members = await db.familyMember.findMany({
-    where: { familyId },
-    include: {
-      user: {
-        select: {
-          id: true,
-          email: true,
-          username: true,
-        },
-      },
-    },
-    orderBy: {
-      lastName: "asc",
-    },
-  });
+  const members = await live(db.familyMember)
+    .where({ familyId })
+    .include("user", (user) => user.select("id", "email", "username"))
+    .orderBy((member) => member.lastName.asc())
+    .all();
   return members;
 }, "family-members");
 
@@ -32,19 +21,11 @@ export const getFamilyMember = query(async (id: string) => {
   "use server";
   await requireOwner();
   await requireFamilyMemberAccess(id);
-  const member = await db.familyMember.findUnique({
-    where: { id },
-    include: {
-      family: true,
-      user: {
-        select: {
-          id: true,
-          email: true,
-          username: true,
-        },
-      },
-    },
-  });
+  const member = await live(db.familyMember)
+    .where({ id })
+    .include("family")
+    .include("user", (user) => user.select("id", "email", "username"))
+    .first();
   if (!member) throw new Error("Family member not found");
   return member;
 }, "family-member");
@@ -73,18 +54,16 @@ export const createFamilyMember = action(async (formData: FormData) => {
 
     await assertFamilyExists(familyId);
 
-    const member = await db.familyMember.create({
-      data: {
-        familyId,
-        firstName,
-        lastName,
-        relationship,
-        email: email || null,
-        phone: phone || null,
-        canPickup,
-        allergies: allergies || null,
-        notes: notes || null,
-      },
+    await db.familyMember.create({
+      familyId,
+      firstName,
+      lastName,
+      relationship,
+      email: email || null,
+      phone: phone || null,
+      canPickup,
+      allergies: allergies || null,
+      notes: notes || null,
     });
 
     return serverRedirect(`/families/${familyId}`);
@@ -119,18 +98,15 @@ export const updateFamilyMember = action(async (formData: FormData) => {
 
     await assertFamilyMemberInFamily(id, familyId);
 
-    await db.familyMember.update({
-      where: { id },
-      data: {
-        firstName,
-        lastName,
-        relationship,
-        email: email || null,
-        phone: phone || null,
-        canPickup,
-        allergies: allergies || null,
-        notes: notes || null,
-      },
+    await db.familyMember.where({ id }).updateFirst({
+      firstName,
+      lastName,
+      relationship,
+      email: email || null,
+      phone: phone || null,
+      canPickup,
+      allergies: allergies || null,
+      notes: notes || null,
     });
 
     return serverRedirect(`/families/${familyId}`);
@@ -145,9 +121,7 @@ export const deleteFamilyMember = action(async (id: string) => {
   await requireOwner();
   try {
     await requireFamilyMemberAccess(id);
-    await db.familyMember.delete({
-      where: { id },
-    });
+    await softDelete(db.familyMember, id);
     return reload();
   } catch (err) {
     console.error("Error deleting family member:", err);
@@ -163,9 +137,7 @@ export const inviteFamilyMember = action(async (formData: FormData) => {
     const username = String(formData.get("username"));
     const password = String(formData.get("password"));
 
-    const member = await db.familyMember.findUnique({
-      where: { id: memberId },
-    });
+    const member = await live(db.familyMember).where({ id: memberId }).first();
 
     if (!member) {
       return new Error("Family member not found");
@@ -179,37 +151,28 @@ export const inviteFamilyMember = action(async (formData: FormData) => {
       return new Error("This family member already has app access");
     }
 
-    // Check if username is already taken
-    const existingUser = await db.user.findUnique({ where: { username } });
+    const existingUser = await db.user.where({ username }).first();
     if (existingUser) {
       return new Error("Username already exists");
     }
 
-    // Check if email is already taken
-    const existingEmail = await db.user.findUnique({ where: { email: member.email } });
+    const existingEmail = await db.user.where({ email: member.email }).first();
     if (existingEmail) {
       return new Error("Email already registered");
     }
 
-    // Create user account
     const user = await db.user.create({
-      data: {
-        email: member.email,
-        username,
-        password: hashPassword(password),
-        firstName: member.firstName,
-        lastName: member.lastName,
-        phone: member.phone,
-        isOwner: false,
-      },
+      email: member.email,
+      username,
+      password: hashPassword(password),
+      firstName: member.firstName,
+      lastName: member.lastName,
+      phone: member.phone,
+      isOwner: false,
     });
 
-    // Link user to family member
-    await db.familyMember.update({
-      where: { id: memberId },
-      data: {
-        userId: user.id,
-      },
+    await db.familyMember.where({ id: memberId }).updateFirst({
+      userId: user.id,
     });
 
     return { success: true, message: "Family member invited successfully" };
@@ -223,28 +186,21 @@ export const revokeAccess = action(async (memberId: string) => {
   "use server";
   await requireOwner();
   try {
-    const member = await db.familyMember.findUnique({
-      where: { id: memberId },
-      include: { user: true },
-    });
+    const member = await live(db.familyMember)
+      .where({ id: memberId })
+      .include("user")
+      .first();
 
     if (!member || !member.userId) {
       return new Error("Family member does not have app access");
     }
 
-    // Unlink user from family member
-    await db.familyMember.update({
-      where: { id: memberId },
-      data: {
-        userId: null,
-      },
+    await db.familyMember.where({ id: memberId }).updateFirst({
+      userId: null,
     });
 
-    // Optionally delete the user account
     if (member.user && !member.user.isOwner) {
-      await db.user.delete({
-        where: { id: member.userId },
-      });
+      await db.user.where({ id: member.userId }).deleteFirst();
     }
 
     return reload();

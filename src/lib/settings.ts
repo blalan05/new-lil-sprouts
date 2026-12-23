@@ -7,9 +7,7 @@ import { serverRedirect } from "./server-redirect";
 export const getSetting = query(async (key: string) => {
   "use server";
   await requireOwner();
-  const setting = await db.setting.findUnique({
-    where: { key },
-  });
+  const setting = await db.setting.where({ key }).first();
   return setting;
 }, "setting");
 
@@ -17,9 +15,7 @@ export const getSetting = query(async (key: string) => {
 export const getAllSettings = query(async () => {
   "use server";
   await requireOwner();
-  const settings = await db.setting.findMany({
-    orderBy: { key: "asc" },
-  });
+  const settings = await db.setting.orderBy((setting) => setting.key.asc()).all();
   return settings;
 }, "settings");
 
@@ -27,9 +23,7 @@ export const getAllSettings = query(async () => {
 export const getSettingValue = async (key: string, defaultValue?: unknown) => {
   "use server";
   await requireOwner();
-  const setting = await db.setting.findUnique({
-    where: { key },
-  });
+  const setting = await db.setting.where({ key }).first();
 
   if (!setting) return defaultValue;
 
@@ -60,9 +54,9 @@ async function upsertNumberSetting(key: string, rawValue: string) {
   }
 
   await db.setting.upsert({
-    where: { key },
-    update: { value, type: "number" },
     create: { key, value, type: "number" },
+    update: { value, type: "number" },
+    conflictOn: ["key"],
   });
 }
 
@@ -82,9 +76,9 @@ export const setSetting = action(async (formData: FormData) => {
       await upsertNumberSetting(key, value);
     } else {
       await db.setting.upsert({
-        where: { key },
-        update: { value, type },
         create: { key, value, type },
+        update: { value, type },
+        conflictOn: ["key"],
       });
     }
 

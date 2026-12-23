@@ -1,5 +1,5 @@
 import { query } from "@solidjs/router";
-import { db } from "./db";
+import { db, live, countRows } from "./db";
 import { requireOwner } from "./auth";
 import {
   calculateHours as calcHours,
@@ -12,7 +12,6 @@ import {
   serializeMoneyDeep,
 } from "./money";
 
-// Get stats for a specific time period
 export const getStatsForPeriod = query(
   async (period: "lastWeek" | "thisWeek" | "month" | "ytd") => {
     "use server";
@@ -24,65 +23,47 @@ export const getStatsForPeriod = query(
 
     switch (period) {
       case "lastWeek": {
-        // Calculate last week (Monday to Sunday)
         const lastWeekStart = new Date(now);
-        lastWeekStart.setDate(now.getDate() - now.getDay() - 6); // Last Monday
+        lastWeekStart.setDate(now.getDate() - now.getDay() - 6);
         lastWeekStart.setHours(0, 0, 0, 0);
         startDate = lastWeekStart;
         const lastWeekEnd = new Date(lastWeekStart);
-        lastWeekEnd.setDate(lastWeekStart.getDate() + 6); // Last Sunday
+        lastWeekEnd.setDate(lastWeekStart.getDate() + 6);
         endDate = lastWeekEnd;
         endDate.setHours(23, 59, 59, 999);
         break;
       }
       case "thisWeek": {
-        // Calculate this week (Monday to Sunday)
         const thisWeekStart = new Date(now);
-        thisWeekStart.setDate(now.getDate() - now.getDay() + 1); // Monday
+        thisWeekStart.setDate(now.getDate() - now.getDay() + 1);
         thisWeekStart.setHours(0, 0, 0, 0);
         startDate = thisWeekStart;
         const thisWeekEnd = new Date(thisWeekStart);
-        thisWeekEnd.setDate(thisWeekStart.getDate() + 6); // Sunday
+        thisWeekEnd.setDate(thisWeekStart.getDate() + 6);
         endDate = thisWeekEnd;
         endDate.setHours(23, 59, 59, 999);
         break;
       }
       case "month": {
-        // This month
         startDate = new Date(now.getFullYear(), now.getMonth(), 1);
         startDate.setHours(0, 0, 0, 0);
         endDate = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
         break;
       }
       case "ytd": {
-        // Year to date
         startDate = new Date(now.getFullYear(), 0, 1);
         startDate.setHours(0, 0, 0, 0);
         break;
       }
     }
 
-    // Get completed sessions for the period
-    const sessions = await db.careSession.findMany({
-      where: {
-        scheduledStart: {
-          gte: startDate,
-          lte: endDate,
-        },
-        status: {
-          in: ["COMPLETED", "IN_PROGRESS"],
-        },
-      },
-      include: {
-        expenses: {
-          select: {
-            amount: true,
-          },
-        },
-      },
-    });
+    const sessions = await live(db.careSession)
+      .where((session) => session.scheduledStart.gte(startDate))
+      .where((session) => session.scheduledStart.lte(endDate))
+      .where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"]))
+      .include("expenses", (expenses) => expenses.select("amount"))
+      .all();
 
-    // Calculate hours worked
     const hours = sessions.reduce((total, session) => {
       const sessionHours = calcHours(
         new Date(session.scheduledStart),
@@ -91,8 +72,7 @@ export const getStatsForPeriod = query(
       return total + sessionHours;
     }, 0);
 
-    // Calculate money made (including expenses)
-    const moneyAmounts: number[] = [];
+    const moneyAmounts: ReturnType<typeof calculateSessionCost>[] = [];
     for (const session of sessions) {
       const sessionHours = calcHours(
         new Date(session.scheduledStart),
@@ -102,9 +82,8 @@ export const getStatsForPeriod = query(
       const sessionAmount = calculateSessionCost(sessionHours, rate);
       moneyAmounts.push(sessionAmount);
 
-      // Add expenses
       const expenses = session.expenses || [];
-      const expenseTotal = sumMoney(expenses.map((exp: { amount: unknown }) => exp.amount));
+      const expenseTotal = sumMoney(expenses.map((exp) => exp.amount));
       if (isPositiveMoney(expenseTotal)) {
         moneyAmounts.push(expenseTotal);
       }
@@ -120,69 +99,39 @@ export const getStatsForPeriod = query(
   "stats-for-period",
 );
 
-// Get weekly stats (hours worked and money made) - kept for backward compatibility
 export const getWeeklyStats = query(async () => {
   "use server";
   await requireOwner();
   const now = new Date();
 
-  // Calculate this week (Monday to Sunday)
   const thisWeekStart = new Date(now);
-  thisWeekStart.setDate(now.getDate() - now.getDay() + 1); // Monday
+  thisWeekStart.setDate(now.getDate() - now.getDay() + 1);
   thisWeekStart.setHours(0, 0, 0, 0);
 
   const thisWeekEnd = new Date(thisWeekStart);
-  thisWeekEnd.setDate(thisWeekStart.getDate() + 6); // Sunday
+  thisWeekEnd.setDate(thisWeekStart.getDate() + 6);
   thisWeekEnd.setHours(23, 59, 59, 999);
 
-  // Calculate last week
   const lastWeekStart = new Date(thisWeekStart);
   lastWeekStart.setDate(thisWeekStart.getDate() - 7);
 
   const lastWeekEnd = new Date(thisWeekEnd);
   lastWeekEnd.setDate(thisWeekEnd.getDate() - 7);
 
-  // Get completed sessions for this week
-  const thisWeekSessions = await db.careSession.findMany({
-    where: {
-      scheduledStart: {
-        gte: thisWeekStart,
-        lte: thisWeekEnd,
-      },
-      status: {
-        in: ["COMPLETED", "IN_PROGRESS"],
-      },
-    },
-    include: {
-      expenses: {
-        select: {
-          amount: true,
-        },
-      },
-    },
-  });
+  const thisWeekSessions = await live(db.careSession)
+    .where((session) => session.scheduledStart.gte(thisWeekStart))
+    .where((session) => session.scheduledStart.lte(thisWeekEnd))
+    .where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"]))
+    .include("expenses", (expenses) => expenses.select("amount"))
+    .all();
 
-  // Get completed sessions for last week
-  const lastWeekSessions = await db.careSession.findMany({
-    where: {
-      scheduledStart: {
-        gte: lastWeekStart,
-        lte: lastWeekEnd,
-      },
-      status: {
-        in: ["COMPLETED", "IN_PROGRESS"],
-      },
-    },
-    include: {
-      expenses: {
-        select: {
-          amount: true,
-        },
-      },
-    },
-  });
+  const lastWeekSessions = await live(db.careSession)
+    .where((session) => session.scheduledStart.gte(lastWeekStart))
+    .where((session) => session.scheduledStart.lte(lastWeekEnd))
+    .where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"]))
+    .include("expenses", (expenses) => expenses.select("amount"))
+    .all();
 
-  // Calculate hours worked
   const calculateHours = (sessions: any[]) => {
     return sessions.reduce((total, session) => {
       const hours = calcHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
@@ -190,16 +139,14 @@ export const getWeeklyStats = query(async () => {
     }, 0);
   };
 
-  // Calculate money made (including expenses)
   const calculateMoney = (sessions: any[]) => {
-    const moneyAmounts: number[] = [];
+    const moneyAmounts: ReturnType<typeof calculateSessionCost>[] = [];
     for (const session of sessions) {
       const hours = calcHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
       const rate = session.hourlyRate || 0;
       const sessionAmount = calculateSessionCost(hours, rate);
       moneyAmounts.push(sessionAmount);
 
-      // Add expenses
       const expenses = session.expenses || [];
       const expenseTotal = sumMoney(expenses.map((exp: { amount: unknown }) => exp.amount));
       if (isPositiveMoney(expenseTotal)) {
@@ -226,98 +173,55 @@ export const getWeeklyStats = query(async () => {
   };
 }, "weekly-stats");
 
-// Get dashboard stats
 export const getDashboardStats = query(async () => {
   "use server";
   await requireOwner();
   const now = new Date();
 
-  // This month
   const thisMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
   const thisMonthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
 
-  // Get active families count
-  const activeFamiliesCount = await db.family.count({
-    where: {
-      careSessions: {
-        some: {
-          scheduledStart: {
-            gte: thisMonthStart,
-          },
-        },
-      },
-    },
-  });
+  const activeFamiliesCount = await countRows(
+    live(db.family).where((family) =>
+      family.careSessions.some((session) => session.scheduledStart.gte(thisMonthStart)),
+    ),
+  );
 
-  // Get upcoming sessions count (next 7 days)
   const upcomingDate = new Date();
   upcomingDate.setDate(upcomingDate.getDate() + 7);
-  const upcomingSessionsCount = await db.careSession.count({
-    where: {
-      scheduledStart: {
-        gte: now,
-        lte: upcomingDate,
-      },
-      status: {
-        not: "CANCELLED",
-      },
-    },
-  });
+  const upcomingSessionsCount = await countRows(
+    live(db.careSession)
+      .where((session) => session.scheduledStart.gte(now))
+      .where((session) => session.scheduledStart.lte(upcomingDate))
+      .where((session) => session.status.neq("CANCELLED")),
+  );
 
-  // Get unpaid sessions count
-  const unpaidSessionsCount = await db.careSession.count({
-    where: {
-      isConfirmed: true,
-      status: {
-        in: ["SCHEDULED", "IN_PROGRESS", "COMPLETED"],
-      },
-      payments: {
-        none: {
-          status: "PAID",
-        },
-      },
-    },
-  });
+  const unpaidSessionsCount = await countRows(
+    live(db.careSession)
+      .where({ isConfirmed: true })
+      .where((session) => session.status.in(["SCHEDULED", "IN_PROGRESS", "COMPLETED"]))
+      .where((session) => session.payments.none({ status: "PAID" })),
+  );
 
-  // Get total hours this month
-  const thisMonthSessions = await db.careSession.findMany({
-    where: {
-      scheduledStart: {
-        gte: thisMonthStart,
-        lte: thisMonthEnd,
-      },
-      status: {
-        in: ["COMPLETED", "IN_PROGRESS"],
-      },
-    },
-  });
+  const thisMonthSessions = await live(db.careSession)
+    .where((session) => session.scheduledStart.gte(thisMonthStart))
+    .where((session) => session.scheduledStart.lte(thisMonthEnd))
+    .where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"]))
+    .all();
 
   const thisMonthHours = thisMonthSessions.reduce((total, session) => {
     const hours = calcHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
     return total + hours;
   }, 0);
 
-  // Get total money this month
-  const thisMonthSessionsWithExpenses = await db.careSession.findMany({
-    where: {
-      scheduledStart: {
-        gte: thisMonthStart,
-        lte: thisMonthEnd,
-      },
-      status: {
-        in: ["COMPLETED", "IN_PROGRESS"],
-      },
-    },
-    include: {
-      expenses: {
-        select: {
-          amount: true,
-        },
-      },
-    },
-  });
+  const thisMonthSessionsWithExpenses = await live(db.careSession)
+    .where((session) => session.scheduledStart.gte(thisMonthStart))
+    .where((session) => session.scheduledStart.lte(thisMonthEnd))
+    .where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"]))
+    .include("expenses", (expenses) => expenses.select("amount"))
+    .all();
 
-  const thisMonthMoneyAmounts: number[] = [];
+  const thisMonthMoneyAmounts: ReturnType<typeof calculateSessionCost>[] = [];
   for (const session of thisMonthSessionsWithExpenses) {
     const hours = calcHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
     const rate = session.hourlyRate || 0;
@@ -325,7 +229,7 @@ export const getDashboardStats = query(async () => {
     thisMonthMoneyAmounts.push(sessionAmount);
 
     const expenses = session.expenses || [];
-    const expenseTotal = sumMoney(expenses.map((exp: { amount: unknown }) => exp.amount));
+    const expenseTotal = sumMoney(expenses.map((exp) => exp.amount));
     if (isPositiveMoney(expenseTotal)) {
       thisMonthMoneyAmounts.push(expenseTotal);
     }

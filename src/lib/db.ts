@@ -11,18 +11,50 @@ if (process.env.NODE_ENV === "production") {
   }
 }
 
-import { PrismaClient } from "../generated/prisma-client/client.js";
+import postgres from "@prisma/orm-postgres/runtime";
+import { contractFromJson } from "@prisma/orm-postgres/static";
 import { Pool } from "pg";
-import { PrismaPg } from "@prisma/adapter-pg";
 import { existsSync } from "fs";
+import type { Contract } from "../prisma/contract.d.js";
+import contractJson from "../prisma/contract.json" with { type: "json" };
+
+export type DayOfWeek =
+  | "SUNDAY"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY";
+export type RecurrencePattern = "ONCE" | "WEEKLY" | "BIWEEKLY" | "MONTHLY";
+export type MemberRelationship =
+  | "PARENT"
+  | "GRANDPARENT"
+  | "AUNT_UNCLE"
+  | "SIBLING"
+  | "BABYSITTER"
+  | "NANNY"
+  | "OTHER";
+export type ReportType =
+  | "INCIDENT"
+  | "ACCIDENT"
+  | "BEHAVIOR"
+  | "MEAL"
+  | "NAP"
+  | "ACTIVITY"
+  | "MEDICATION"
+  | "MILESTONE"
+  | "GENERAL";
+export type ReportSeverity = "INFO" | "MINOR" | "MODERATE" | "SEVERE";
+export type SessionStatus = "SCHEDULED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+export type Gender = "MALE" | "FEMALE" | "OTHER" | "PREFER_NOT_TO_SAY";
 
 // Resolve SSL certificate path before Prisma Client reads DATABASE_URL
 function resolveDatabaseUrl() {
   const dbUrl = process.env.DATABASE_URL;
-  
-  // Log initial state for debugging
+
   console.log(`[DB] Initial DATABASE_URL check - contains slcert: ${dbUrl?.includes("slcert=")}`);
-  
+
   if (!dbUrl?.includes("slcert=")) {
     return dbUrl;
   }
@@ -33,68 +65,56 @@ function resolveDatabaseUrl() {
     return dbUrl;
   }
 
-  // URL decode the certificate path (in case it's encoded)
   let certPath = decodeURIComponent(certPathMatch[1]);
   const originalCertPath = certPath;
   const cwd = process.cwd();
-  
+
   console.log(`[DB] Original certificate path from env: ${originalCertPath}`);
   console.log(`[DB] Current working directory: ${cwd}`);
-  
-  // Build list of paths to try - prioritize current working directory (where app runs)
+
   const pathsToTry: string[] = [];
-  
+
   if (certPath.startsWith("/")) {
-    // Absolute path - try as-is
     pathsToTry.push(certPath);
   } else {
-    // Relative path - resolve from current working directory (where PM2 runs the app)
     if (certPath.startsWith("../")) {
-      // Handle paths like ../../lnpg-cert.crt
       pathsToTry.push(resolve(cwd, certPath));
     } else {
-      // Relative to cwd
       pathsToTry.push(resolve(cwd, certPath));
     }
-    
-    // Also try common locations
+
     pathsToTry.push(
-      resolve(cwd, "lnpg-cert.crt"),              // In project root (cwd)
-      resolve(cwd, "certs", "lnpg-cert.crt"),    // In certs folder
-      resolve(cwd, "..", "lnpg-cert.crt"),      // One level up
-      resolve(cwd, "..", "..", "lnpg-cert.crt"), // Two levels up
-      "/etc/ssl/certs/lnpg-cert.crt",            // System location
-      "/root/lnpg-cert.crt",                     // Root home directory
+      resolve(cwd, "lnpg-cert.crt"),
+      resolve(cwd, "certs", "lnpg-cert.crt"),
+      resolve(cwd, "..", "lnpg-cert.crt"),
+      resolve(cwd, "..", "..", "lnpg-cert.crt"),
+      "/etc/ssl/certs/lnpg-cert.crt",
+      "/root/lnpg-cert.crt",
     );
   }
-  
+
   console.log(`[DB] Trying certificate paths:`, pathsToTry);
-  
-  // Try each path
+
   for (const testPath of pathsToTry) {
     if (existsSync(testPath)) {
       console.log(`[DB] ✅ SSL certificate found at: ${testPath}`);
-      // Use forward slashes for URLs
       const urlPath = testPath.replace(/\\/g, "/");
       const updatedUrl = dbUrl.replace(/slcert=[^&]+/, `slcert=${encodeURIComponent(urlPath)}`);
       console.log(`[DB] ✅ Updated DATABASE_URL with resolved certificate path`);
       return updatedUrl;
     }
   }
-  
-  // Certificate not found anywhere
+
   console.error(`[DB] ❌ SSL certificate not found!`);
   console.error(`[DB] ❌ Original path: ${originalCertPath}`);
   console.error(`[DB] ❌ Current working directory: ${cwd}`);
   console.error(`[DB] ❌ Tried ${pathsToTry.length} locations:`, pathsToTry);
   console.error(`[DB] ❌ Please ensure lnpg-cert.crt is deployed to your production server.`);
   console.error(`[DB] ❌ Recommended: Place certificate at ${resolve(cwd, "lnpg-cert.crt")}`);
-  
-  // Return original URL - connection will fail but we've logged the issue
+
   return dbUrl;
 }
 
-// Resolve the database URL before creating Prisma Client
 console.log(`[DB] ===== Database Connection Initialization =====`);
 console.log(`[DB] NODE_ENV: ${process.env.NODE_ENV || "not set"}`);
 console.log(`[DB] DATABASE_URL is set: ${!!process.env.DATABASE_URL}`);
@@ -107,151 +127,111 @@ if (resolvedDatabaseUrl && resolvedDatabaseUrl !== process.env.DATABASE_URL) {
   console.log(`[DB] DATABASE_URL unchanged (no certificate path resolution needed or failed)`);
 }
 
-const prismaClientSingleton = () => {
-  // Log the final DATABASE_URL (without password) for debugging
+const contract = contractFromJson<Contract>(contractJson);
+
+function createPrismaClient() {
   const dbUrl = process.env.DATABASE_URL || "";
   if (!dbUrl) {
     console.error(`[DB] ❌ FATAL: DATABASE_URL is not set!`);
     throw new Error("DATABASE_URL environment variable is not set");
   }
-  
-  const maskedUrl = dbUrl.replace(/:([^:@]+)@/, ":****@"); // Mask password
+
+  const maskedUrl = dbUrl.replace(/:([^:@]+)@/, ":****@");
   console.log(`[DB] Connecting to database: ${maskedUrl.split("?")[0]}...`);
-  
-  // Create PostgreSQL connection pool with SSL configuration for self-signed certs
-  const pool = new Pool({ 
+
+  const pool = new Pool({
     connectionString: dbUrl,
-    ssl: dbUrl.includes('sslcert=') ? {
-      rejectUnauthorized: false, // Accept self-signed certificates
-    } : false
+    ssl: dbUrl.includes("sslcert=")
+      ? {
+          rejectUnauthorized: false,
+        }
+      : false,
   });
-  
-  // Create Prisma adapter for PostgreSQL
-  const adapter = new PrismaPg(pool);
-  
-  // Create Prisma Client with adapter (Prisma v7 requirement)
-  return new PrismaClient({
-    adapter,
-    log: process.env.NODE_ENV === "production" ? ["error", "warn"] : ["query", "error", "warn"],
+
+  return postgres({
+    contract,
+    pg: pool,
   });
+}
+
+type PrismaClientInstance = ReturnType<typeof createPrismaClient>;
+
+const globalForPrisma = globalThis as typeof globalThis & {
+  prismaGlobal?: PrismaClientInstance;
 };
 
-const SOFT_DELETE_MODELS = new Set([
-  "Family",
-  "Child",
-  "FamilyMember",
-  "FamilyService",
-  "CareSchedule",
-  "CareSession",
-  "Service",
-  "Payment",
-  "SessionReport",
-  "Expense",
-  "SessionExpense",
-  "Document",
-  "Unavailability",
-]);
-
-function withActiveOnly<T extends { where?: Record<string, unknown> }>(args: T): T {
-  if (!args.where) {
-    return { ...args, where: { deletedAt: null } };
-  }
-  if (Object.prototype.hasOwnProperty.call(args.where, "deletedAt")) {
-    return args;
-  }
-  return {
-    ...args,
-    where: { ...args.where, deletedAt: null },
-  };
-}
-
-function modelDelegateName(model: string): string {
-  return model.charAt(0).toLowerCase() + model.slice(1);
-}
-
-function createSoftDeleteExtension(client: PrismaClient) {
-  return client.$extends({
-    query: {
-      $allModels: {
-        async findMany({ model, args, query }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            return query(withActiveOnly(args));
-          }
-          return query(args);
-        },
-        async findFirst({ model, args, query }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            return query(withActiveOnly(args));
-          }
-          return query(args);
-        },
-        async findUnique({ model, args, query }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            return query(withActiveOnly(args));
-          }
-          return query(args);
-        },
-        async count({ model, args, query }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            return query(withActiveOnly(args));
-          }
-          return query(args);
-        },
-        async aggregate({ model, args, query }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            return query(withActiveOnly(args));
-          }
-          return query(args);
-        },
-        async groupBy({ model, args, query }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            return query(withActiveOnly(args));
-          }
-          return query(args);
-        },
-        async delete({ model, args }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            const delegate = (client as Record<string, { update: (args: unknown) => Promise<unknown> }>)[
-              modelDelegateName(model)
-            ];
-            return delegate.update({
-              where: args.where,
-              data: { deletedAt: new Date() },
-            });
-          }
-          return (client as Record<string, { delete: (args: unknown) => Promise<unknown> }>)[
-            modelDelegateName(model)
-          ].delete(args);
-        },
-        async deleteMany({ model, args }) {
-          if (SOFT_DELETE_MODELS.has(model)) {
-            const delegate = (client as Record<string, { updateMany: (args: unknown) => Promise<unknown> }>)[
-              modelDelegateName(model)
-            ];
-            return delegate.updateMany({
-              where: withActiveOnly(args).where,
-              data: { deletedAt: new Date() },
-            });
-          }
-          return (client as Record<string, { deleteMany: (args: unknown) => Promise<unknown> }>)[
-            modelDelegateName(model)
-          ].deleteMany(args);
-        },
-      },
-    },
-  });
-}
-
-declare const globalThis: {
-  prismaGlobal: ReturnType<typeof prismaClientSingleton> | undefined;
-  dbGlobal: ReturnType<typeof createSoftDeleteExtension> | undefined;
-} & typeof global;
-
-const baseClient = globalThis.prismaGlobal ?? prismaClientSingleton();
-export const dbIncludingDeleted = baseClient;
-export const db = globalThis.dbGlobal ?? createSoftDeleteExtension(baseClient);
+export const prisma: PrismaClientInstance =
+  globalForPrisma.prismaGlobal ?? createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") {
-  globalThis.prismaGlobal = baseClient;
-  globalThis.dbGlobal = db;
+  globalForPrisma.prismaGlobal = prisma;
+}
+
+const models = prisma.orm.public;
+
+/** Unfiltered collections, including soft-deleted rows. */
+export const dbIncludingDeleted = {
+  family: models.Family,
+  child: models.Child,
+  familyMember: models.FamilyMember,
+  familyService: models.FamilyService,
+  careSchedule: models.CareSchedule,
+  careSession: models.CareSession,
+  service: models.Service,
+  payment: models.Payment,
+  sessionReport: models.SessionReport,
+  expense: models.Expense,
+  sessionExpense: models.SessionExpense,
+  document: models.Document,
+  unavailability: models.Unavailability,
+  user: models.User,
+  notification: models.Notification,
+  setting: models.Setting,
+  transaction: prisma.transaction.bind(prisma),
+};
+
+/** Restrict a soft-delete model to rows that have not been deleted. */
+export function live<T>(collection: T): T {
+  return (collection as { where: (filter: (row: any) => T) => T }).where((row) =>
+    row.deletedAt.isNull(),
+  );
+}
+
+/** Default model collections. Soft-delete reads should go through live(). */
+export const db = {
+  family: models.Family,
+  child: models.Child,
+  familyMember: models.FamilyMember,
+  familyService: models.FamilyService,
+  careSchedule: models.CareSchedule,
+  careSession: models.CareSession,
+  service: models.Service,
+  payment: models.Payment,
+  sessionReport: models.SessionReport,
+  expense: models.Expense,
+  sessionExpense: models.SessionExpense,
+  document: models.Document,
+  unavailability: models.Unavailability,
+  user: models.User,
+  notification: models.Notification,
+  setting: models.Setting,
+  transaction: prisma.transaction.bind(prisma),
+};
+
+export async function countRows(collection: {
+  aggregate: (fn: (agg: any) => any) => Promise<any>;
+}): Promise<number> {
+  const { total } = await collection.aggregate((agg: any) => ({ total: agg.count() }));
+  return Number(total);
+}
+
+export async function softDelete(
+  collection: {
+    where: (filter: { id: string }) => {
+      updateFirst: (data: { deletedAt: Date }) => Promise<unknown>;
+    };
+  },
+  id: string,
+): Promise<void> {
+  await collection.where({ id }).updateFirst({ deletedAt: new Date() });
 }

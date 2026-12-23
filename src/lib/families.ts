@@ -1,83 +1,47 @@
 import { query, action } from "@solidjs/router";
 import { reload } from "@solidjs/web";
-import { db } from "./db";
+import { all } from "@prisma/orm-postgres/orm-client";
+import { db, live } from "./db";
 import { requireOwner, requireFamilyAccess } from "./auth";
 import { calculateHours, calculateSessionCost, sumMoney, roundMoney, serializeMoneyDeep } from "./money";
 import { cascadeSoftDeleteFamily } from "./soft-delete";
 import { serverRedirect } from "./server-redirect";
 
-// Helper function to format parent names
 export function formatParentNames(
   parentFirstName: string,
   parentLastName: string,
   familyMembers?: Array<{ firstName: string; lastName: string; relationship: string }>,
 ): string {
-  // Find spouse/partner (family member with PARENT relationship)
   const spouse = familyMembers?.find((member) => member.relationship === "PARENT");
 
   if (spouse && spouse.lastName === parentLastName) {
-    // Same last name - format as "First1 & First2 Last"
     return `${parentFirstName} & ${spouse.firstName} ${parentLastName}`;
   } else if (spouse) {
-    // Different last names - format as "First1 Last1 & First2 Last2"
     return `${parentFirstName} ${parentLastName} & ${spouse.firstName} ${spouse.lastName}`;
   }
 
-  // No spouse found - just return main parent
   return `${parentFirstName} ${parentLastName}`;
 }
 
 export const getFamilies = query(async () => {
   "use server";
   await requireOwner();
-  const families = await db.family.findMany({
-    include: {
-      children: {
-        orderBy: {
-          firstName: "asc",
-        },
-      },
-      familyMembers: {
-        where: {
-          relationship: "PARENT", // Only get spouse/partner
-        },
-        select: {
-          firstName: true,
-          lastName: true,
-          relationship: true,
-        },
-      },
-      _count: {
-        select: {
-          children: true,
-        },
-      },
-    },
-    orderBy: {
-      familyName: "asc",
-    },
-  });
+  const families = await live(db.family)
+    .include("children", (children) => children.orderBy((child) => child.firstName.asc()))
+    .include("familyMembers", (members) =>
+      members
+        .where({ relationship: "PARENT" })
+        .select("firstName", "lastName", "relationship"),
+    )
+    .orderBy((family) => family.familyName.asc())
+    .all();
 
-  // Single query for all unpaid confirmed sessions across families
-  const unpaidSessions = await db.careSession.findMany({
-    where: {
-      isConfirmed: true,
-      status: {
-        in: ["SCHEDULED", "COMPLETED"],
-      },
-      payments: {
-        none: {
-          status: "PAID",
-        },
-      },
-    },
-    select: {
-      familyId: true,
-      scheduledStart: true,
-      scheduledEnd: true,
-      hourlyRate: true,
-    },
-  });
+  const unpaidSessions = await live(db.careSession)
+    .where({ isConfirmed: true })
+    .where((session) => session.status.in(["SCHEDULED", "COMPLETED"]))
+    .where((session) => session.payments.none({ status: "PAID" }))
+    .select("familyId", "scheduledStart", "scheduledEnd", "hourlyRate")
+    .all();
 
   const owedByFamily = new Map<string, { total: ReturnType<typeof sumMoney>; count: number }>();
 
@@ -109,86 +73,41 @@ export const getFamilies = query(async () => {
 export const getFamily = query(async (id: string) => {
   "use server";
   await requireFamilyAccess(id);
-  const family = await db.family.findUnique({
-    where: { id },
-    include: {
-      children: {
-        orderBy: {
-          firstName: "asc",
-        },
-      },
-      familyMembers: {
-        where: {
-          relationship: "PARENT", // Only get spouse/partner
-        },
-        select: {
-          firstName: true,
-          lastName: true,
-          relationship: true,
-        },
-      },
-      careSchedules: {
-        include: {
-          children: {
-            select: {
-              id: true,
-              firstName: true,
-              lastName: true,
-            },
-          },
-          service: {
-            select: {
-              id: true,
-              name: true,
-              code: true,
-            },
-          },
-          _count: {
-            select: {
-              careSessions: true,
-            },
-          },
-        },
-        orderBy: {
-          startDate: "desc",
-        },
-      },
-      careSessions: {
-        include: {
-          children: true,
-          service: {
-            select: {
-              id: true,
-              name: true,
-              code: true,
-            },
-          },
-        },
-        orderBy: {
-          scheduledStart: "desc",
-        },
-      },
-      payments: {
-        orderBy: {
-          createdAt: "desc",
-        },
-      },
-      services: {
-        include: {
-          service: {
-            select: {
-              id: true,
-              name: true,
-              code: true,
-              defaultHourlyRate: true,
-              pricingType: true,
-              requiresChildren: true,
-            },
-          },
-        },
-      },
-    },
-  });
+  const family = await live(db.family)
+    .where({ id })
+    .include("children", (children) => children.orderBy((child) => child.firstName.asc()))
+    .include("familyMembers", (members) =>
+      members
+        .where({ relationship: "PARENT" })
+        .select("firstName", "lastName", "relationship"),
+    )
+    .include("careSchedules", (schedules) =>
+      schedules
+        .include("children", (children) => children.select("id", "firstName", "lastName"))
+        .include("service", (service) => service.select("id", "name", "code"))
+        .include("careSessions", (sessions) => sessions.count())
+        .orderBy((schedule) => schedule.startDate.desc()),
+    )
+    .include("careSessions", (sessions) =>
+      sessions
+        .include("children")
+        .include("service", (service) => service.select("id", "name", "code"))
+        .orderBy((session) => session.scheduledStart.desc()),
+    )
+    .include("payments", (payments) => payments.orderBy((payment) => payment.createdAt.desc()))
+    .include("services", (services) =>
+      services.include("service", (service) =>
+        service.select(
+          "id",
+          "name",
+          "code",
+          "defaultHourlyRate",
+          "pricingType",
+          "requiresChildren",
+        ),
+      ),
+    )
+    .first();
   if (!family) throw new Error("Family not found");
   return serializeMoneyDeep(family);
 }, "family");
@@ -210,13 +129,11 @@ export const createFamily = action(async (formData: FormData) => {
     const emergencyPhone = String(formData.get("emergencyPhone") || "");
     const notes = String(formData.get("notes") || "");
 
-    // Spouse/Partner information (optional)
     const spouseFirstName = String(formData.get("spouseFirstName") || "");
     const spouseLastName = String(formData.get("spouseLastName") || "");
     const spouseEmail = String(formData.get("spouseEmail") || "");
     const spousePhone = String(formData.get("spousePhone") || "");
 
-    // Children information (optional) - collect all children from form data
     const children: Array<{
       firstName: string;
       lastName: string;
@@ -232,7 +149,7 @@ export const createFamily = action(async (formData: FormData) => {
       const gender = String(formData.get(`childGender_${childIndex}`) || "");
 
       if (!firstName && !lastName && !dateOfBirth) {
-        break; // No more children
+        break;
       }
 
       if (firstName && lastName && dateOfBirth) {
@@ -242,7 +159,6 @@ export const createFamily = action(async (formData: FormData) => {
       childIndex++;
     }
 
-    // Get selected service IDs
     const selectedServiceIds = formData.getAll("serviceIds") as string[];
 
     if (!familyName) {
@@ -258,52 +174,41 @@ export const createFamily = action(async (formData: FormData) => {
     }
 
     const family = await db.family.create({
-      data: {
-        familyName,
-        parentFirstName,
-        parentLastName,
-        email,
-        phone: phone || null,
-        address: address || null,
-        city: city || null,
-        state: state || null,
-        zipCode: zipCode || null,
-        emergencyContact: emergencyContact || null,
-        emergencyPhone: emergencyPhone || null,
-        notes: notes || null,
-        services: {
-          create: selectedServiceIds.map((serviceId) => ({
-            serviceId,
-          })),
-        },
-      },
+      familyName,
+      parentFirstName,
+      parentLastName,
+      email,
+      phone: phone || null,
+      address: address || null,
+      city: city || null,
+      state: state || null,
+      zipCode: zipCode || null,
+      emergencyContact: emergencyContact || null,
+      emergencyPhone: emergencyPhone || null,
+      notes: notes || null,
+      services: (services) =>
+        services.create(selectedServiceIds.map((serviceId) => ({ serviceId }))),
     });
 
-    // Create spouse/partner as family member if information is provided
     if (spouseFirstName && spouseLastName) {
       await db.familyMember.create({
-        data: {
-          familyId: family.id,
-          firstName: spouseFirstName,
-          lastName: spouseLastName,
-          relationship: "PARENT", // Spouse/partner is also a parent
-          email: spouseEmail || null,
-          phone: spousePhone || null,
-          canPickup: true, // Default to authorized for pickup
-        },
+        familyId: family.id,
+        firstName: spouseFirstName,
+        lastName: spouseLastName,
+        relationship: "PARENT",
+        email: spouseEmail || null,
+        phone: spousePhone || null,
+        canPickup: true,
       });
     }
 
-    // Create children if information is provided
     for (const child of children) {
       await db.child.create({
-        data: {
-          familyId: family.id,
-          firstName: child.firstName,
-          lastName: child.lastName,
-          dateOfBirth: new Date(child.dateOfBirth),
-          gender: (child.gender as any) || null,
-        },
+        familyId: family.id,
+        firstName: child.firstName,
+        lastName: child.lastName,
+        dateOfBirth: new Date(child.dateOfBirth),
+        gender: (child.gender as any) || null,
       });
     }
 
@@ -332,7 +237,6 @@ export const updateFamily = action(async (formData: FormData) => {
     const emergencyPhone = String(formData.get("emergencyPhone") || "");
     const notes = String(formData.get("notes") || "");
 
-    // Get selected service IDs
     const selectedServiceIds = formData.getAll("serviceIds") as string[];
 
     if (!familyName) {
@@ -347,29 +251,28 @@ export const updateFamily = action(async (formData: FormData) => {
       return new Error("Email is required");
     }
 
-    await db.family.update({
-      where: { id },
-      data: {
-        familyName,
-        parentFirstName,
-        parentLastName,
-        email,
-        phone: phone || null,
-        address: address || null,
-        city: city || null,
-        state: state || null,
-        zipCode: zipCode || null,
-        emergencyContact: emergencyContact || null,
-        emergencyPhone: emergencyPhone || null,
-        notes: notes || null,
-        services: {
-          deleteMany: {}, // Remove all existing assignments
-          create: selectedServiceIds.map((serviceId) => ({
-            serviceId,
-          })),
-        },
-      },
+    await db.family.where({ id }).updateFirst({
+      familyName,
+      parentFirstName,
+      parentLastName,
+      email,
+      phone: phone || null,
+      address: address || null,
+      city: city || null,
+      state: state || null,
+      zipCode: zipCode || null,
+      emergencyContact: emergencyContact || null,
+      emergencyPhone: emergencyPhone || null,
+      notes: notes || null,
+      services: (services) => services.where(all()).deleteAll(),
     });
+
+    if (selectedServiceIds.length > 0) {
+      await db.family.where({ id }).updateFirst({
+        services: (services) =>
+          services.create(selectedServiceIds.map((serviceId) => ({ serviceId }))),
+      });
+    }
 
     return serverRedirect(`/families/${id}`);
   } catch (err) {

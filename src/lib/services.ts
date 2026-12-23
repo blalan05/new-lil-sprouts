@@ -1,5 +1,5 @@
 import { query, action } from "@solidjs/router";
-import { db } from "./db";
+import { db, live } from "./db";
 import { requireOwner } from "./auth";
 import { parseMoney, multiplyMoney, serializeMoneyDeep } from "./money";
 
@@ -7,14 +7,10 @@ import { parseMoney, multiplyMoney, serializeMoneyDeep } from "./money";
 export const getServices = query(async () => {
   "use server";
   await requireOwner();
-  const services = await db.service.findMany({
-    where: {
-      isActive: true,
-    },
-    orderBy: {
-      name: "asc",
-    },
-  });
+  const services = await live(db.service)
+    .where({ isActive: true })
+    .orderBy((service) => service.name.asc())
+    .all();
   return serializeMoneyDeep(services);
 }, "services");
 
@@ -22,11 +18,7 @@ export const getServices = query(async () => {
 export const getAllServices = query(async () => {
   "use server";
   await requireOwner();
-  const services = await db.service.findMany({
-    orderBy: {
-      name: "asc",
-    },
-  });
+  const services = await live(db.service).orderBy((service) => service.name.asc()).all();
   return serializeMoneyDeep(services);
 }, "all-services");
 
@@ -34,9 +26,7 @@ export const getAllServices = query(async () => {
 export const getService = query(async (id: string) => {
   "use server";
   await requireOwner();
-  const service = await db.service.findUnique({
-    where: { id },
-  });
+  const service = await live(db.service).where({ id }).first();
   if (!service) throw new Error("Service not found");
   return serializeMoneyDeep(service);
 }, "service");
@@ -45,9 +35,7 @@ export const getService = query(async (id: string) => {
 export const getServiceByCode = query(async (code: string) => {
   "use server";
   await requireOwner();
-  const service = await db.service.findUnique({
-    where: { code },
-  });
+  const service = await live(db.service).where({ code }).first();
   return service ? serializeMoneyDeep(service) : null;
 }, "service-by-code");
 
@@ -67,24 +55,19 @@ export const createService = action(async (formData: FormData) => {
       return new Error("Name and code are required");
     }
 
-    // Check if code already exists
-    const existing = await db.service.findUnique({
-      where: { code },
-    });
+    const existing = await live(db.service).where({ code }).first();
 
     if (existing) {
       return new Error("Service with this code already exists");
     }
 
     const service = await db.service.create({
-      data: {
-        name,
-        code: code.toUpperCase(),
-        description: description || null,
-        defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
-        pricingType,
-        requiresChildren,
-      },
+      name,
+      code: code.toUpperCase(),
+      description: description || null,
+      defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
+      pricingType,
+      requiresChildren,
     });
 
     return { success: true, service };
@@ -111,16 +94,13 @@ export const updateService = action(async (formData: FormData) => {
       return new Error("Name is required");
     }
 
-    await db.service.update({
-      where: { id },
-      data: {
-        name,
-        description: description || null,
-        defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
-        pricingType,
-        requiresChildren,
-        isActive,
-      },
+    await db.service.where({ id }).updateFirst({
+      name,
+      description: description || null,
+      defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
+      pricingType,
+      requiresChildren,
+      isActive,
     });
 
     return { success: true };
@@ -137,9 +117,7 @@ export const calculateServiceRate = async (
 ): Promise<ReturnType<typeof parseMoney> | null> => {
   "use server";
   await requireOwner();
-  const service = await db.service.findUnique({
-    where: { id: serviceId },
-  });
+  const service = await live(db.service).where({ id: serviceId }).first();
 
   if (!service || !service.defaultHourlyRate) {
     return null;
@@ -151,4 +129,3 @@ export const calculateServiceRate = async (
 
   return service.defaultHourlyRate;
 };
-

@@ -1,23 +1,19 @@
 import { action, query } from "@solidjs/router";
 import { reload } from "@solidjs/web";
-import { db } from "./db";
+import { db, live, softDelete } from "./db";
 import { requireOwner, requireSessionFamilyAccess, assertFamilyExists } from "./auth";
 import { parseMoney, sumMoney, roundMoney, serializeMoneyDeep } from "./money";
-
+import { parseFormDate } from "./datetime";
 
 // Get all expenses for a session
 export const getSessionExpenses = query(async (sessionId: string) => {
   "use server";
   await requireOwner();
   await requireSessionFamilyAccess(sessionId);
-  const expenses = await db.sessionExpense.findMany({
-    where: {
-      sessionId,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+  const expenses = await live(db.sessionExpense)
+    .where({ sessionId })
+    .orderBy((expense) => expense.createdAt.desc())
+    .all();
   return serializeMoneyDeep(expenses);
 }, "session-expenses");
 
@@ -39,13 +35,11 @@ export const createExpense = action(async (formData: FormData) => {
     await requireSessionFamilyAccess(sessionId);
 
     const expense = await db.sessionExpense.create({
-      data: {
-        sessionId,
-        description,
-        amount: parseMoney(amount),
-        category: category || null,
-        notes: notes || null,
-      },
+      sessionId,
+      description,
+      amount: parseMoney(amount),
+      category: category || null,
+      notes: notes || null,
     });
 
     return { success: true, expense };
@@ -70,23 +64,17 @@ export const updateExpense = action(async (formData: FormData) => {
       return new Error("Description and amount are required");
     }
 
-    const existing = await db.sessionExpense.findUnique({
-      where: { id },
-      select: { sessionId: true },
-    });
+    const existing = await live(db.sessionExpense).where({ id }).select("sessionId").first();
     if (!existing) {
       return new Error("Expense not found");
     }
     await requireSessionFamilyAccess(existing.sessionId);
 
-    await db.sessionExpense.update({
-      where: { id },
-      data: {
-        description,
-        amount: parseMoney(amount),
-        category: category || null,
-        notes: notes || null,
-      },
+    await db.sessionExpense.where({ id }).updateFirst({
+      description,
+      amount: parseMoney(amount),
+      category: category || null,
+      notes: notes || null,
     });
 
     return { success: true };
@@ -103,18 +91,13 @@ export const deleteExpense = action(async (formData: FormData) => {
   try {
     const id = String(formData.get("id"));
 
-    const existing = await db.sessionExpense.findUnique({
-      where: { id },
-      select: { sessionId: true },
-    });
+    const existing = await live(db.sessionExpense).where({ id }).select("sessionId").first();
     if (!existing) {
       return new Error("Expense not found");
     }
     await requireSessionFamilyAccess(existing.sessionId);
 
-    await db.sessionExpense.delete({
-      where: { id },
-    });
+    await softDelete(db.sessionExpense, id);
 
     return { success: true };
   } catch (err) {
@@ -128,14 +111,7 @@ export const getSessionExpenseTotal = query(async (sessionId: string) => {
   "use server";
   await requireOwner();
   await requireSessionFamilyAccess(sessionId);
-  const expenses = await db.sessionExpense.findMany({
-    where: {
-      sessionId,
-    },
-    select: {
-      amount: true,
-    },
-  });
+  const expenses = await live(db.sessionExpense).where({ sessionId }).select("amount").all();
 
   return roundMoney(sumMoney(expenses.map((expense) => expense.amount)));
 }, "session-expense-total");
@@ -147,20 +123,14 @@ export const getExpenses = query(async (familyId?: string) => {
   if (familyId) {
     await assertFamilyExists(familyId);
   }
-  const expenses = await db.expense.findMany({
-    where: familyId ? { familyId } : {},
-    include: {
-      family: {
-        select: {
-          id: true,
-          familyName: true,
-        },
-      },
-    },
-    orderBy: {
-      expenseDate: "desc",
-    },
-  });
+  let queryBuilder = live(db.expense);
+  if (familyId) {
+    queryBuilder = queryBuilder.where({ familyId });
+  }
+  const expenses = await queryBuilder
+    .include("family", (family) => family.select("id", "familyName"))
+    .orderBy((expense) => expense.expenseDate.desc())
+    .all();
   return serializeMoneyDeep(expenses);
 }, "expenses");
 
@@ -171,26 +141,16 @@ export const getExpensesByDateRange = query(async (startDate: Date, endDate: Dat
   if (familyId) {
     await assertFamilyExists(familyId);
   }
-  const expenses = await db.expense.findMany({
-    where: {
-      expenseDate: {
-        gte: startDate,
-        lte: endDate,
-      },
-      ...(familyId ? { familyId } : {}),
-    },
-    include: {
-      family: {
-        select: {
-          id: true,
-          familyName: true,
-        },
-      },
-    },
-    orderBy: {
-      expenseDate: "desc",
-    },
-  });
+  let queryBuilder = live(db.expense)
+    .where((expense) => expense.expenseDate.gte(startDate))
+    .where((expense) => expense.expenseDate.lte(endDate));
+  if (familyId) {
+    queryBuilder = queryBuilder.where({ familyId });
+  }
+  const expenses = await queryBuilder
+    .include("family", (family) => family.select("id", "familyName"))
+    .orderBy((expense) => expense.expenseDate.desc())
+    .all();
   return serializeMoneyDeep(expenses);
 }, "expenses-by-date-range");
 
@@ -215,14 +175,12 @@ export const createStandaloneExpense = action(async (formData: FormData) => {
     }
 
     await db.expense.create({
-      data: {
-        description,
-        amount: parseMoney(amount),
-        category: category || null,
-        expenseDate: expenseDate ? parseFormDate(expenseDate) : new Date(),
-        familyId: familyId || null,
-        notes: notes || null,
-      },
+      description,
+      amount: parseMoney(amount),
+      category: category || null,
+      expenseDate: expenseDate ? parseFormDate(expenseDate) : new Date(),
+      familyId: familyId || null,
+      notes: notes || null,
     });
 
     return reload();
@@ -249,16 +207,13 @@ export const updateStandaloneExpense = action(async (formData: FormData) => {
       return new Error("ID, description, and amount are required");
     }
 
-    await db.expense.update({
-      where: { id },
-      data: {
-        description,
-        amount: parseMoney(amount),
-        category: category || null,
-        expenseDate: expenseDate ? parseFormDate(expenseDate) : new Date(),
-        familyId: familyId || null,
-        notes: notes || null,
-      },
+    await db.expense.where({ id }).updateFirst({
+      description,
+      amount: parseMoney(amount),
+      category: category || null,
+      expenseDate: expenseDate ? parseFormDate(expenseDate) : new Date(),
+      familyId: familyId || null,
+      notes: notes || null,
     });
 
     return reload();
@@ -278,9 +233,7 @@ export const deleteStandaloneExpense = action(async (formData: FormData) => {
       return new Error("Expense ID is required");
     }
 
-    await db.expense.delete({
-      where: { id },
-    });
+    await softDelete(db.expense, id);
 
     return reload();
   } catch (err) {
@@ -288,4 +241,3 @@ export const deleteStandaloneExpense = action(async (formData: FormData) => {
     return new Error(err instanceof Error ? err.message : "Failed to delete expense");
   }
 });
-

@@ -1,4 +1,4 @@
-import { db } from "./db";
+import { db, live } from "./db";
 import { serverRedirect } from "./server-redirect";
 import { getSession } from "./server";
 
@@ -17,14 +17,10 @@ export type SessionUser = {
 };
 
 async function loadSessionUser(userId: string): Promise<SessionUser | null> {
-  const user = await db.user.findUnique({
-    where: { id: userId },
-    include: {
-      familyMember: {
-        select: { familyId: true },
-      },
-    },
-  });
+  const user = await db.user
+    .where({ id: userId })
+    .include("familyMember", (member) => member.select("familyId"))
+    .first();
 
   if (!user) {
     return null;
@@ -97,10 +93,7 @@ export async function requireParent(): Promise<SessionUser & { familyId: string 
 }
 
 export async function requireSessionFamilyAccess(sessionId: string): Promise<SessionUser> {
-  const session = await db.careSession.findUnique({
-    where: { id: sessionId },
-    select: { familyId: true },
-  });
+  const session = await live(db.careSession).where({ id: sessionId }).select("familyId").first();
   if (!session) {
     throw new Error("Session not found");
   }
@@ -108,20 +101,14 @@ export async function requireSessionFamilyAccess(sessionId: string): Promise<Ses
 }
 
 export async function assertFamilyExists(familyId: string): Promise<void> {
-  const family = await db.family.findUnique({
-    where: { id: familyId },
-    select: { id: true },
-  });
+  const family = await live(db.family).where({ id: familyId }).select("id").first();
   if (!family) {
     throw new Error("Family not found");
   }
 }
 
 export async function requireChildAccess(childId: string): Promise<SessionUser & { familyId: string }> {
-  const child = await db.child.findUnique({
-    where: { id: childId },
-    select: { familyId: true },
-  });
+  const child = await live(db.child).where({ id: childId }).select("familyId").first();
   if (!child) {
     throw new Error("Child not found");
   }
@@ -130,10 +117,7 @@ export async function requireChildAccess(childId: string): Promise<SessionUser &
 }
 
 export async function requireFamilyMemberAccess(memberId: string): Promise<SessionUser & { familyId: string }> {
-  const member = await db.familyMember.findUnique({
-    where: { id: memberId },
-    select: { familyId: true },
-  });
+  const member = await live(db.familyMember).where({ id: memberId }).select("familyId").first();
   if (!member) {
     throw new Error("Family member not found");
   }
@@ -142,10 +126,7 @@ export async function requireFamilyMemberAccess(memberId: string): Promise<Sessi
 }
 
 export async function requireCareScheduleAccess(scheduleId: string): Promise<SessionUser & { familyId: string }> {
-  const schedule = await db.careSchedule.findUnique({
-    where: { id: scheduleId },
-    select: { familyId: true },
-  });
+  const schedule = await live(db.careSchedule).where({ id: scheduleId }).select("familyId").first();
   if (!schedule) {
     throw new Error("Care schedule not found");
   }
@@ -155,10 +136,7 @@ export async function requireCareScheduleAccess(scheduleId: string): Promise<Ses
 
 /** Owner routes: verify a resource belongs to the claimed family. */
 export async function assertChildInFamily(childId: string, familyId: string): Promise<void> {
-  const child = await db.child.findUnique({
-    where: { id: childId },
-    select: { familyId: true },
-  });
+  const child = await live(db.child).where({ id: childId }).select("familyId").first();
   if (!child) {
     throw new Error("Child not found");
   }
@@ -168,10 +146,7 @@ export async function assertChildInFamily(childId: string, familyId: string): Pr
 }
 
 export async function assertSessionInFamily(sessionId: string, familyId: string): Promise<void> {
-  const session = await db.careSession.findUnique({
-    where: { id: sessionId },
-    select: { familyId: true },
-  });
+  const session = await live(db.careSession).where({ id: sessionId }).select("familyId").first();
   if (!session) {
     throw new Error("Session not found");
   }
@@ -181,10 +156,7 @@ export async function assertSessionInFamily(sessionId: string, familyId: string)
 }
 
 export async function assertFamilyMemberInFamily(memberId: string, familyId: string): Promise<void> {
-  const member = await db.familyMember.findUnique({
-    where: { id: memberId },
-    select: { familyId: true },
-  });
+  const member = await live(db.familyMember).where({ id: memberId }).select("familyId").first();
   if (!member) {
     throw new Error("Family member not found");
   }
@@ -194,10 +166,7 @@ export async function assertFamilyMemberInFamily(memberId: string, familyId: str
 }
 
 export async function assertScheduleInFamily(scheduleId: string, familyId: string): Promise<void> {
-  const schedule = await db.careSchedule.findUnique({
-    where: { id: scheduleId },
-    select: { familyId: true },
-  });
+  const schedule = await live(db.careSchedule).where({ id: scheduleId }).select("familyId").first();
   if (!schedule) {
     throw new Error("Care schedule not found");
   }

@@ -4,36 +4,30 @@ import { dbIncludingDeleted } from "./db";
 export async function cascadeSoftDeleteFamily(familyId: string): Promise<void> {
   const now = new Date();
 
-  await dbIncludingDeleted.$transaction(async (tx) => {
-    const sessions = await tx.careSession.findMany({
-      where: { familyId },
-      select: { id: true },
-    });
+  await dbIncludingDeleted.transaction(async (tx) => {
+    const sessions = await tx.orm.public.CareSession.where({ familyId }).select("id").all();
     const sessionIds = sessions.map((session) => session.id);
 
     if (sessionIds.length > 0) {
-      await tx.sessionExpense.updateMany({
-        where: { sessionId: { in: sessionIds } },
-        data: { deletedAt: now },
+      await tx.orm.public.SessionExpense.where((row) => row.sessionId.in(sessionIds)).updateAndCount({
+        deletedAt: now,
       });
-      await tx.sessionReport.updateMany({
-        where: { careSessionId: { in: sessionIds } },
-        data: { deletedAt: now },
+      await tx.orm.public.SessionReport.where((row) => row.careSessionId.in(sessionIds)).updateAndCount({
+        deletedAt: now,
       });
-      await tx.payment.updateMany({
-        where: { careSessionId: { in: sessionIds } },
-        data: { deletedAt: now },
+      await tx.orm.public.Payment.where((row) => row.careSessionId.in(sessionIds)).updateAndCount({
+        deletedAt: now,
       });
     }
 
-    await tx.careSession.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.careSchedule.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.child.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.familyMember.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.document.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.expense.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.familyService.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.payment.updateMany({ where: { familyId }, data: { deletedAt: now } });
-    await tx.family.update({ where: { id: familyId }, data: { deletedAt: now } });
+    await tx.orm.public.CareSession.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.CareSchedule.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.Child.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.FamilyMember.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.Document.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.Expense.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.FamilyService.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.Payment.where({ familyId }).updateAndCount({ deletedAt: now });
+    await tx.orm.public.Family.where({ id: familyId }).updateFirst({ deletedAt: now });
   });
 }

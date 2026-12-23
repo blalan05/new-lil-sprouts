@@ -1,12 +1,12 @@
-import { A as mockBase, C as useOptionalContext, D as comparablePath, E as setupNativeEvents, O as extractSearchParams, _ as resolveLazySubtree, a as query, b as unresolvedLazyMatches, c as RouterContextObj, d as createRouterContext, f as getIntent, g as registerFlightRouter, h as peekLazySubtrees, i as useSubmissions, j as normalizePath, k as mergeSearchString, l as createBranches, m as mergeParams, o as revalidate, p as getRouteMatches, s as RouteContextObj, t as action$1, u as createRouteContext, v as setInPreloadFn, x as useLocation, y as trackLazySubtrees } from "./assets/action-6MWjotYm.js";
-import { A as serverRedirect, C as serializeClearRoleCookie, D as roleCookieValue, E as readRoleCookie, M as dbIncludingDeleted, O as hashPassword, S as readSessionData, T as setRoleCookie, _ as validateEmail, a as getCurrentFamilyId, b as destroySessionCookie, c as requireFamilyAccess, d as requireParent, f as requireSessionFamilyAccess, g as register, h as logout$1, i as assertScheduleInFamily, j as db, k as verifyPassword, l as requireFamilyMemberAccess, m as login, n as assertFamilyExists, o as requireCareScheduleAccess, p as requireUser, r as assertFamilyMemberInFamily, s as requireChildAccess, t as assertChildInFamily, u as requireOwner, v as validatePassword, w as serializeRoleCookie, x as getSession, y as validateUsername } from "./assets/auth-CglT72yL.js";
-import { a as isPositiveMoney, c as parseMoney, d as subtractMoney, f as sumMoney, i as compareMoney, l as roundMoney, n as calculateHours, o as moneyToString, p as toDecimal, r as calculateSessionCost, s as multiplyMoney, t as addMoney, u as serializeMoneyDeep } from "./assets/money-BEIKlwwK.js";
-import { HydrationScript, commitEventResponse, composeMiddleware, createRequestEvent, createSSRResponse, escape, getRequestEvent, isServer, memo, registerElementClaim, reload, renderToStream, scope, ssr, ssrAttribute, ssrClassName, ssrGroup, ssrHydrationKey, ssrStyleProperty } from "@solidjs/web";
+import { $ as setInPreloadFn, A as serverRedirect, B as revalidate, C as serializeClearRoleCookie, D as roleCookieValue, E as readRoleCookie, F as softDelete, G as createRouteContext, H as RouteContextObj, I as action$1, J as getRouteMatches, K as createRouterContext, M as db, N as dbIncludingDeleted, O as hashPassword, P as live, Q as resolveLocationWrite, R as useSubmissions, S as readSessionData, T as setRoleCookie, U as RouterContextObj, V as setupFlightDataConsumer, W as createBranches, X as peekLazySubtrees, Y as mergeParams, Z as resolveLazySubtree, _ as validateEmail, a as getCurrentFamilyId, b as destroySessionCookie, c as requireFamilyAccess, ct as serverRouteArgs, d as requireParent, dt as createPathsProxy, et as trackLazySubtrees, f as requireSessionFamilyAccess, ft as setupNativeEvents, g as register, gt as mockBase, h as logout$1, ht as extractSearchParams, i as assertScheduleInFamily, it as useOptionalContext, j as countRows, k as verifyPassword, l as requireFamilyMemberAccess, lt as serverRouteOf, m as login, mt as setupServerLinkClaims, n as assertFamilyExists, nt as useLocation, o as requireCareScheduleAccess, p as requireUser, pt as setupLinkClaims, q as getIntent, r as assertFamilyMemberInFamily, s as requireChildAccess, t as assertChildInFamily, tt as unresolvedLazyMatches, u as requireOwner, ut as HREF, v as validatePassword, w as serializeRoleCookie, x as getSession, y as validateUsername, z as query } from "./assets/auth-CBj-FR_V.js";
+import { a as isPositiveMoney, c as parseMoney, d as subtractMoney, f as sumMoney, i as compareMoney, l as roundMoney, n as calculateHours, o as moneyToString, p as toDecimal, r as calculateSessionCost, s as multiplyMoney, t as addMoney, u as serializeMoneyDeep } from "./assets/money-DqQ4xDmu.js";
+import { HydrationScript, commitEventResponse, createRequestEvent, createSSRResponse, escape, getRequestEvent, isResponseEnvelope, isServer, isServerFunction, memo, reload, renderToStream, reportRequestFailure, scope, ssr, ssrAttribute, ssrClassName, ssrGroup, ssrHydrationKey, ssrIn, ssrLinkClaim, ssrOption, ssrSelect, ssrStyle, ssrStyleProperties, ssrStyleProperty } from "@solidjs/web";
 import { provideRequestEvent } from "@solidjs/web/storage";
-import { DEV, Errored, For, Loading, Show, createContext, createEffect, createMemo, createRenderEffect, createRoot, createSignal, getOwner, lazy, onCleanup, onSettled, runWithOwner, sharedConfig, untrack, useContext } from "solid-js";
+import { DEV, Errored, For, Loading, OBSERVE, Show, createContext, createEffect, createMemo, createOwner, createRoot, createSignal, getOwner, isHydrating, lazy, onCleanup, onSettled, runWithOwner, untrack, useContext } from "solid-js";
 import { configureServerFunctionsServer, createServerReference, handleServerFunctionRequest, registerServerReference } from "@solidjs/web/server-functions";
-import { configureServerFunctionsServer as configureServerFunctionsServer$1 } from "@solidjs/web/server-functions/server";
+import { all, and, or } from "@prisma/orm-postgres/orm-client";
 import { createAPIHandler } from "filesystem-routing/api";
+import { configureServerFunctionsServer as configureServerFunctionsServer$1 } from "@solidjs/web/server-functions/server";
 //#region \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
@@ -20,147 +20,223 @@ var __exportAll = (all, no_symbols) => {
 };
 //#endregion
 //#region \0virtual:solid-manifest
-var _virtual_solid_manifest_default = {
-	"_ConfirmProvider-zFwTcgJm.js": {
-		"file": "assets/ConfirmProvider-zFwTcgJm.js",
+var manifest = {
+	"src/entry-client.tsx": {
+		"file": "assets/entry-client-CBAu5ePn.js",
+		"name": "entry-client",
+		"src": "src/entry-client.tsx",
+		"isEntry": true,
+		"imports": [
+			"_web-BKygQrWf.js",
+			"_deprecated-BDxpwAIp.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_lib-6mWAshO1.js",
+			"_ConfirmProvider-BlwOjNNq.js",
+			"_settings-glx11ALA.js",
+			"_children-C2hfXS_f.js",
+			"_families-CfL57Lzf.js",
+			"_expenses-CLggGova.js",
+			"_family-members-pODcpPXR.js",
+			"_care-schedules-BjInE-iz.js",
+			"_services-BCgYP1ia.js",
+			"_schedule-lXN7DVcu.js",
+			"_session-reports-Du-Zbdyh.js",
+			"_stats-DWZ5sjJL.js",
+			"_payments-CtY-SDDN.js",
+			"_portal-vo4p5-_0.js",
+			"_reports-EzbcnG3H.js",
+			"_unavailability-DqYLb6ic.js"
+		],
+		"dynamicImports": [
+			"node_modules/.pnpm/workbox-window@7.4.1/node_modules/workbox-window/build/workbox-window.prod.es5.mjs",
+			"src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/children/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/children/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/children/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/login.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/services/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
+			"src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx"
+		],
+		"css": ["assets/entry-client-BUHI12L4.css"]
+	},
+	"_ConfirmProvider-BlwOjNNq.js": {
+		"file": "assets/ConfirmProvider-BlwOjNNq.js",
 		"name": "ConfirmProvider",
-		"imports": ["_web-CMLhSh0a.js", "_Dialog-DrnXjeXV.js"]
+		"imports": ["_web-BKygQrWf.js", "_Dialog-oZsXujHO.js"]
 	},
-	"_Dialog-DrnXjeXV.js": {
-		"file": "assets/Dialog-DrnXjeXV.js",
+	"_Dialog-oZsXujHO.js": {
+		"file": "assets/Dialog-oZsXujHO.js",
 		"name": "Dialog",
-		"imports": ["_web-CMLhSh0a.js"]
+		"imports": ["_web-BKygQrWf.js"]
 	},
-	"_PageContent-C-m9Y8ww.js": {
-		"file": "assets/PageContent-C-m9Y8ww.js",
+	"_PageContent-BFsyzYLL.js": {
+		"file": "assets/PageContent-BFsyzYLL.js",
 		"name": "PageContent",
-		"imports": ["_web-CMLhSh0a.js"]
+		"imports": ["_web-BKygQrWf.js"]
 	},
-	"_StatusBadge-eNkUiP_k.js": {
-		"file": "assets/StatusBadge-eNkUiP_k.js",
+	"_StatusBadge-DGmnfIb2.js": {
+		"file": "assets/StatusBadge-DGmnfIb2.js",
 		"name": "StatusBadge",
-		"imports": ["_web-CMLhSh0a.js", "_display-CG6VlPyO.js"]
+		"imports": ["_web-BKygQrWf.js", "_display-BhQtk1-J.js"]
 	},
-	"_action-eWyNAy9N.js": {
-		"file": "assets/action-eWyNAy9N.js",
-		"name": "action",
-		"imports": ["_web-CMLhSh0a.js", "_query-BvfhWW-6.js"],
-		"dynamicImports": ["node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/data/serverForms.js", "node_modules/.pnpm/@solidjs+web@2.0.0-rc.0_solid-js@2.0.0-rc.1/node_modules/@solidjs/web/serialization/dist/decode.js"]
-	},
-	"_care-schedules-DY_OnFI3.js": {
-		"file": "assets/care-schedules-DY_OnFI3.js",
+	"_care-schedules-BjInE-iz.js": {
+		"file": "assets/care-schedules-BjInE-iz.js",
 		"name": "care-schedules",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_children-4Ru_GZvV.js": {
-		"file": "assets/children-4Ru_GZvV.js",
+	"_children-C2hfXS_f.js": {
+		"file": "assets/children-C2hfXS_f.js",
 		"name": "children",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
 	"_datetime-BmoZ_SHX.js": {
 		"file": "assets/datetime-BmoZ_SHX.js",
 		"name": "datetime"
 	},
-	"_display-CG6VlPyO.js": {
-		"file": "assets/display-CG6VlPyO.js",
+	"_deprecated-BDxpwAIp.js": {
+		"file": "assets/deprecated-BDxpwAIp.js",
+		"name": "deprecated",
+		"imports": ["_web-BKygQrWf.js", "_query-BJBvU92u.js"],
+		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/server-functions/dist/server.js"]
+	},
+	"_display-BhQtk1-J.js": {
+		"file": "assets/display-BhQtk1-J.js",
 		"name": "display"
 	},
-	"_expenses-B8oH1s2g.js": {
-		"file": "assets/expenses-B8oH1s2g.js",
+	"_expenses-CLggGova.js": {
+		"file": "assets/expenses-CLggGova.js",
 		"name": "expenses",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_families-CHTVi49i.js": {
-		"file": "assets/families-CHTVi49i.js",
+	"_families-CfL57Lzf.js": {
+		"file": "assets/families-CfL57Lzf.js",
 		"name": "families",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_family-members-DkRs0eFI.js": {
-		"file": "assets/family-members-DkRs0eFI.js",
+	"_family-members-pODcpPXR.js": {
+		"file": "assets/family-members-pODcpPXR.js",
 		"name": "family-members",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_lib-uFBzvv0q.js": {
-		"file": "assets/lib-uFBzvv0q.js",
+	"_lib-6mWAshO1.js": {
+		"file": "assets/lib-6mWAshO1.js",
 		"name": "lib",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
 	"_money-display-BdSv_jQN.js": {
 		"file": "assets/money-display-BdSv_jQN.js",
 		"name": "money-display"
 	},
-	"_payments-i7ZRkNmf.js": {
-		"file": "assets/payments-i7ZRkNmf.js",
+	"_payments-CtY-SDDN.js": {
+		"file": "assets/payments-CtY-SDDN.js",
 		"name": "payments",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_portal-DHKXolF_.js": {
-		"file": "assets/portal-DHKXolF_.js",
+	"_portal-vo4p5-_0.js": {
+		"file": "assets/portal-vo4p5-_0.js",
 		"name": "portal",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_query-BvfhWW-6.js": {
-		"file": "assets/query-BvfhWW-6.js",
+	"_query-BJBvU92u.js": {
+		"file": "assets/query-BJBvU92u.js",
 		"name": "query",
-		"imports": ["_web-CMLhSh0a.js"],
-		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.0-rc.0_solid-js@2.0.0-rc.1/node_modules/@solidjs/web/serialization/dist/decode.js"]
+		"imports": ["_web-BKygQrWf.js"],
+		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js"]
 	},
-	"_reports-Dd8FUBOO.js": {
-		"file": "assets/reports-Dd8FUBOO.js",
+	"_reports-EzbcnG3H.js": {
+		"file": "assets/reports-EzbcnG3H.js",
 		"name": "reports",
-		"imports": ["_query-BvfhWW-6.js"]
+		"imports": ["_query-BJBvU92u.js"]
 	},
-	"_schedule-Dhyei76O.js": {
-		"file": "assets/schedule-Dhyei76O.js",
+	"_schedule-lXN7DVcu.js": {
+		"file": "assets/schedule-lXN7DVcu.js",
 		"name": "schedule",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_services-BSnCMKXf.js": {
-		"file": "assets/services-BSnCMKXf.js",
+	"_services-BCgYP1ia.js": {
+		"file": "assets/services-BCgYP1ia.js",
 		"name": "services",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_session-reports-Bxhk6SX5.js": {
-		"file": "assets/session-reports-Bxhk6SX5.js",
+	"_session-reports-Du-Zbdyh.js": {
+		"file": "assets/session-reports-Du-Zbdyh.js",
 		"name": "session-reports",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_settings-paraeZBC.js": {
-		"file": "assets/settings-paraeZBC.js",
+	"_settings-glx11ALA.js": {
+		"file": "assets/settings-glx11ALA.js",
 		"name": "settings",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_stats-CmPZ3Nvx.js": {
-		"file": "assets/stats-CmPZ3Nvx.js",
+	"_stats-DWZ5sjJL.js": {
+		"file": "assets/stats-DWZ5sjJL.js",
 		"name": "stats",
-		"imports": ["_query-BvfhWW-6.js"]
+		"imports": ["_query-BJBvU92u.js"]
 	},
-	"_unavailability-CHyq6y8Y.js": {
-		"file": "assets/unavailability-CHyq6y8Y.js",
+	"_unavailability-DqYLb6ic.js": {
+		"file": "assets/unavailability-DqYLb6ic.js",
 		"name": "unavailability",
-		"imports": ["_query-BvfhWW-6.js", "_action-eWyNAy9N.js"]
+		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
 	},
-	"_use-submission-RPgA_r8c.js": {
-		"file": "assets/use-submission-RPgA_r8c.js",
+	"_use-list-query-BWGQj6Ha.js": {
+		"file": "assets/use-list-query-BWGQj6Ha.js",
+		"name": "use-list-query",
+		"imports": [
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_display-BhQtk1-J.js",
+			"_money-display-BdSv_jQN.js"
+		]
+	},
+	"_use-submission-BtqZRnZh.js": {
+		"file": "assets/use-submission-BtqZRnZh.js",
 		"name": "use-submission",
-		"imports": ["_web-CMLhSh0a.js", "_action-eWyNAy9N.js"]
+		"imports": ["_web-BKygQrWf.js", "_deprecated-BDxpwAIp.js"]
 	},
-	"_web-CMLhSh0a.js": {
-		"file": "assets/web-CMLhSh0a.js",
+	"_web-BKygQrWf.js": {
+		"file": "assets/web-BKygQrWf.js",
 		"name": "web"
 	},
-	"node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/data/serverForms.js": {
-		"file": "assets/serverForms-D524XtaS.js",
-		"name": "serverForms",
-		"src": "node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/data/serverForms.js",
-		"isDynamicEntry": true,
-		"imports": ["_action-eWyNAy9N.js"]
-	},
-	"node_modules/.pnpm/@solidjs+web@2.0.0-rc.0_solid-js@2.0.0-rc.1/node_modules/@solidjs/web/serialization/dist/decode.js": {
-		"file": "assets/decode-3X5v8ClT.js",
+	"node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js": {
+		"file": "assets/decode-CnGaW7Yj.js",
 		"name": "decode",
-		"src": "node_modules/.pnpm/@solidjs+web@2.0.0-rc.0_solid-js@2.0.0-rc.1/node_modules/@solidjs/web/serialization/dist/decode.js",
+		"src": "node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js",
 		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/server-functions/dist/server.js": {
+		"file": "assets/server-pbVCT9E_.js",
+		"name": "server",
+		"src": "node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/server-functions/dist/server.js",
+		"isDynamicEntry": true,
+		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js"]
 	},
 	"node_modules/.pnpm/workbox-window@7.4.1/node_modules/workbox-window/build/workbox-window.prod.es5.mjs": {
 		"file": "assets/workbox-window.prod.es5-Bd17z0YL.js",
@@ -168,486 +244,475 @@ var _virtual_solid_manifest_default = {
 		"src": "node_modules/.pnpm/workbox-window@7.4.1/node_modules/workbox-window/build/workbox-window.prod.es5.mjs",
 		"isDynamicEntry": true
 	},
-	"src/entry-client.tsx": {
-		"file": "assets/entry-client-FnGrxwiN.js",
-		"name": "entry-client",
-		"src": "src/entry-client.tsx",
-		"isEntry": true,
-		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_action-eWyNAy9N.js",
-			"_use-submission-RPgA_r8c.js",
-			"_lib-uFBzvv0q.js",
-			"_ConfirmProvider-zFwTcgJm.js",
-			"_settings-paraeZBC.js",
-			"_schedule-Dhyei76O.js",
-			"_session-reports-Bxhk6SX5.js",
-			"_families-CHTVi49i.js",
-			"_stats-CmPZ3Nvx.js",
-			"_expenses-B8oH1s2g.js",
-			"_children-4Ru_GZvV.js",
-			"_payments-i7ZRkNmf.js",
-			"_portal-DHKXolF_.js",
-			"_services-BSnCMKXf.js",
-			"_reports-Dd8FUBOO.js",
-			"_family-members-DkRs0eFI.js",
-			"_care-schedules-DY_OnFI3.js",
-			"_unavailability-CHyq6y8Y.js"
-		],
-		"dynamicImports": [
-			"node_modules/.pnpm/workbox-window@7.4.1/node_modules/workbox-window/build/workbox-window.prod.es5.mjs",
-			"src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/login.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/children/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/services/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/children/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/children/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
-			"src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx"
-		],
-		"css": ["assets/entry-client-Dwp0WZM4.css"]
-	},
 	"src/lib/schedule.ts": {
-		"file": "assets/schedule-CfrHci8Q.js",
+		"file": "assets/schedule-CAFW5nra.js",
 		"name": "schedule",
 		"src": "src/lib/schedule.ts",
-		"imports": ["_schedule-Dhyei76O.js"]
+		"imports": ["_schedule-lXN7DVcu.js"],
+		"isDynamicEntry": true
 	},
 	"src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/_...404_-BW8Ye71p.js",
-		"name": "_...404_",
+		"file": "assets/_.404_-DLymROUt.js",
+		"name": "_.404_",
 		"src": "src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
-		"imports": ["_web-CMLhSh0a.js", "_PageContent-C-m9Y8ww.js"]
+		"imports": ["_web-BKygQrWf.js", "_PageContent-BFsyzYLL.js"],
+		"isDynamicEntry": true
 	},
 	"src/routes/account.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/account-DGb5CX1q.js",
+		"file": "assets/account-H3UQFgyf.js",
 		"name": "account",
 		"src": "src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_lib-uFBzvv0q.js",
-			"_settings-paraeZBC.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_lib-6mWAshO1.js",
+			"_settings-glx11ALA.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/children/[id]/edit.tsx?pick=default&pick=$css&lang.tsx": {
 		"file": "assets/edit-KQpjWcgW.js",
 		"name": "edit",
-		"src": "src/routes/children/[id]/edit.tsx?pick=default&pick=$css&lang.tsx"
+		"src": "src/routes/children/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
+		"isDynamicEntry": true
 	},
 	"src/routes/children/[id]/index.tsx?pick=default&pick=$css&lang.tsx": {
 		"file": "assets/index-KQpjWcgW.js",
 		"name": "index",
-		"src": "src/routes/children/[id]/index.tsx?pick=default&pick=$css&lang.tsx"
+		"src": "src/routes/children/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
+		"isDynamicEntry": true
 	},
 	"src/routes/children/index.tsx?pick=default&pick=$css&lang.tsx": {
 		"file": "assets/index-BLGiGTkn.js",
 		"name": "index",
-		"src": "src/routes/children/index.tsx?pick=default&pick=$css&lang.tsx"
+		"src": "src/routes/children/index.tsx?pick=default&pick=$css&lang.tsx",
+		"isDynamicEntry": true
 	},
 	"src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-Dz4dksaK.js",
+		"file": "assets/index-jG2yIcZT.js",
 		"name": "index",
 		"src": "src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_ConfirmProvider-zFwTcgJm.js",
-			"_families-CHTVi49i.js",
-			"_expenses-B8oH1s2g.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_ConfirmProvider-BlwOjNNq.js",
+			"_families-CfL57Lzf.js",
+			"_expenses-CLggGova.js",
+			"_PageContent-BFsyzYLL.js",
+			"_use-list-query-BWGQj6Ha.js",
 			"_datetime-BmoZ_SHX.js"
-		]
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-CE2Zwrqr.js",
+		"file": "assets/edit-B2hDKVCc.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_children-4Ru_GZvV.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_children-C2hfXS_f.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-n4L2ebQJ.js",
+		"file": "assets/index-7Jnf-OGo.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_children-4Ru_GZvV.js",
-			"_PageContent-C-m9Y8ww.js",
-			"_StatusBadge-eNkUiP_k.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_children-C2hfXS_f.js",
+			"_PageContent-BFsyzYLL.js",
+			"_StatusBadge-DGmnfIb2.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-CoEIqG5T.js",
+		"file": "assets/new-DixROnb6.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_children-4Ru_GZvV.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_children-C2hfXS_f.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-D6gqVMev.js",
+		"file": "assets/edit-B0Kn5Ivw.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_families-CHTVi49i.js",
-			"_services-BSnCMKXf.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_families-CfL57Lzf.js",
+			"_services-BCgYP1ia.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-wJ88ZxcR.js",
+		"file": "assets/index-C8xllep-.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_lib-uFBzvv0q.js",
-			"_Dialog-DrnXjeXV.js",
-			"_ConfirmProvider-zFwTcgJm.js",
-			"_families-CHTVi49i.js",
-			"_children-4Ru_GZvV.js",
-			"_services-BSnCMKXf.js",
-			"_family-members-DkRs0eFI.js",
-			"_care-schedules-DY_OnFI3.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_lib-6mWAshO1.js",
+			"_Dialog-oZsXujHO.js",
+			"_ConfirmProvider-BlwOjNNq.js",
+			"_children-C2hfXS_f.js",
+			"_families-CfL57Lzf.js",
+			"_family-members-pODcpPXR.js",
+			"_care-schedules-BjInE-iz.js",
+			"_services-BCgYP1ia.js",
+			"_PageContent-BFsyzYLL.js",
+			"_use-list-query-BWGQj6Ha.js",
 			"_datetime-BmoZ_SHX.js",
-			"_display-CG6VlPyO.js",
-			"_StatusBadge-eNkUiP_k.js",
-			"_money-display-BdSv_jQN.js"
+			"_display-BhQtk1-J.js",
+			"_money-display-BdSv_jQN.js",
+			"_StatusBadge-DGmnfIb2.js"
 		],
-		"dynamicImports": ["src/lib/schedule.ts"]
+		"dynamicImports": ["src/lib/schedule.ts"],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-DTB7y6UL.js",
+		"file": "assets/edit-BJeG0W1r.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_family-members-DkRs0eFI.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_family-members-pODcpPXR.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-StP_ABG2.js",
+		"file": "assets/new-9BK-Edx4.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_family-members-DkRs0eFI.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_family-members-pODcpPXR.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-6qXHcO2I.js",
+		"file": "assets/new-DqQ7A4jP.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_families-CHTVi49i.js",
-			"_services-BSnCMKXf.js",
-			"_care-schedules-DY_OnFI3.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_families-CfL57Lzf.js",
+			"_care-schedules-BjInE-iz.js",
+			"_services-BCgYP1ia.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-Bf7Zdz52.js",
+		"file": "assets/edit-DS1x1XSP.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_schedule-Dhyei76O.js",
-			"_children-4Ru_GZvV.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_children-C2hfXS_f.js",
+			"_schedule-lXN7DVcu.js",
+			"_PageContent-BFsyzYLL.js",
 			"_datetime-BmoZ_SHX.js"
-		]
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-CEsYG6Qx.js",
+		"file": "assets/index-Gr3GH7BX.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_ConfirmProvider-zFwTcgJm.js",
-			"_schedule-Dhyei76O.js",
-			"_session-reports-Bxhk6SX5.js",
-			"_expenses-B8oH1s2g.js",
-			"_family-members-DkRs0eFI.js",
-			"_care-schedules-DY_OnFI3.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_ConfirmProvider-BlwOjNNq.js",
+			"_expenses-CLggGova.js",
+			"_family-members-pODcpPXR.js",
+			"_care-schedules-BjInE-iz.js",
+			"_schedule-lXN7DVcu.js",
+			"_session-reports-Du-Zbdyh.js",
+			"_PageContent-BFsyzYLL.js",
 			"_datetime-BmoZ_SHX.js",
-			"_StatusBadge-eNkUiP_k.js",
-			"_money-display-BdSv_jQN.js"
+			"_money-display-BdSv_jQN.js",
+			"_StatusBadge-DGmnfIb2.js"
 		],
-		"dynamicImports": ["src/lib/schedule.ts"]
+		"dynamicImports": ["src/lib/schedule.ts"],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-BsYW-lhk.js",
+		"file": "assets/new-DBksCKfF.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_session-reports-Bxhk6SX5.js",
-			"_families-CHTVi49i.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_families-CfL57Lzf.js",
+			"_session-reports-Du-Zbdyh.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-CYjqSrBd.js",
+		"file": "assets/index-Cu5qDmmB.js",
 		"name": "index",
 		"src": "src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_ConfirmProvider-zFwTcgJm.js",
-			"_families-CHTVi49i.js",
-			"_children-4Ru_GZvV.js",
-			"_PageContent-C-m9Y8ww.js",
-			"_display-CG6VlPyO.js",
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_ConfirmProvider-BlwOjNNq.js",
+			"_children-C2hfXS_f.js",
+			"_families-CfL57Lzf.js",
+			"_PageContent-BFsyzYLL.js",
+			"_use-list-query-BWGQj6Ha.js",
+			"_display-BhQtk1-J.js",
 			"_money-display-BdSv_jQN.js"
-		]
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-DlLyIfb3.js",
+		"file": "assets/new-C6xj5jWX.js",
 		"name": "new",
 		"src": "src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_families-CHTVi49i.js",
-			"_services-BSnCMKXf.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_families-CfL57Lzf.js",
+			"_services-BCgYP1ia.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-DlaH55kM.js",
+		"file": "assets/index-D-QRvus8.js",
 		"name": "index",
 		"src": "src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_lib-uFBzvv0q.js",
-			"_Dialog-DrnXjeXV.js",
-			"_schedule-Dhyei76O.js",
-			"_session-reports-Bxhk6SX5.js",
-			"_families-CHTVi49i.js",
-			"_stats-CmPZ3Nvx.js",
-			"_services-BSnCMKXf.js",
-			"_care-schedules-DY_OnFI3.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_lib-6mWAshO1.js",
+			"_Dialog-oZsXujHO.js",
+			"_families-CfL57Lzf.js",
+			"_care-schedules-BjInE-iz.js",
+			"_services-BCgYP1ia.js",
+			"_schedule-lXN7DVcu.js",
+			"_session-reports-Du-Zbdyh.js",
+			"_stats-DWZ5sjJL.js",
+			"_PageContent-BFsyzYLL.js",
 			"_datetime-BmoZ_SHX.js",
-			"_StatusBadge-eNkUiP_k.js",
-			"_money-display-BdSv_jQN.js"
-		]
+			"_money-display-BdSv_jQN.js",
+			"_StatusBadge-DGmnfIb2.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/login.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/login-DdCRHEy2.js",
+		"file": "assets/login-CBDOZtn5.js",
 		"name": "login",
 		"src": "src/routes/login.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_lib-uFBzvv0q.js"
-		]
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_lib-6mWAshO1.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-DE4aiRHb.js",
+		"file": "assets/index-DP4-ogQh.js",
 		"name": "index",
 		"src": "src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_Dialog-DrnXjeXV.js",
-			"_families-CHTVi49i.js",
-			"_payments-i7ZRkNmf.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_Dialog-oZsXujHO.js",
+			"_families-CfL57Lzf.js",
+			"_payments-CtY-SDDN.js",
+			"_PageContent-BFsyzYLL.js",
+			"_use-list-query-BWGQj6Ha.js",
 			"_datetime-BmoZ_SHX.js",
-			"_StatusBadge-eNkUiP_k.js",
-			"_money-display-BdSv_jQN.js"
-		]
+			"_money-display-BdSv_jQN.js",
+			"_StatusBadge-DGmnfIb2.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-BBpCpnnZ.js",
+		"file": "assets/index-CRul_JPY.js",
 		"name": "index",
 		"src": "src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_action-eWyNAy9N.js",
-			"_lib-uFBzvv0q.js",
-			"_portal-DHKXolF_.js",
+			"_web-BKygQrWf.js",
+			"_deprecated-BDxpwAIp.js",
+			"_query-BJBvU92u.js",
+			"_lib-6mWAshO1.js",
+			"_portal-vo4p5-_0.js",
 			"_datetime-BmoZ_SHX.js"
-		]
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/today-Bu_0AaNm.js",
+		"file": "assets/today-BuefUkwt.js",
 		"name": "today",
 		"src": "src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_lib-uFBzvv0q.js",
-			"_portal-DHKXolF_.js",
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_lib-6mWAshO1.js",
+			"_portal-vo4p5-_0.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
-		]
+		],
+		"isDynamicEntry": true
+	},
+	"src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx": {
+		"file": "assets/activity-DAjiXVgV.js",
+		"name": "activity",
+		"src": "src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx",
+		"imports": [
+			"_web-BKygQrWf.js",
+			"_session-reports-Du-Zbdyh.js",
+			"_PageContent-BFsyzYLL.js",
+			"_use-list-query-BWGQj6Ha.js",
+			"_StatusBadge-DGmnfIb2.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/calendar-Y55kSCmP.js",
+		"file": "assets/calendar-BB7bo4IP.js",
 		"name": "calendar",
 		"src": "src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_schedule-Dhyei76O.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_schedule-lXN7DVcu.js",
+			"_PageContent-BFsyzYLL.js",
 			"_datetime-BmoZ_SHX.js"
-		]
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-CTzrk5vY.js",
+		"file": "assets/index-B-8vMWiX.js",
 		"name": "index",
 		"src": "src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_services-BSnCMKXf.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_services-BCgYP1ia.js",
+			"_PageContent-BFsyzYLL.js",
 			"_money-display-BdSv_jQN.js"
-		]
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/tax-summary-C01ZZuBV.js",
+		"file": "assets/tax-summary-DlmSrsat.js",
 		"name": "tax-summary",
 		"src": "src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
-		"imports": ["_web-CMLhSh0a.js", "_reports-Dd8FUBOO.js"]
+		"imports": ["_web-BKygQrWf.js", "_reports-EzbcnG3H.js"],
+		"isDynamicEntry": true
 	},
 	"src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/year-end-BlUxZsr9.js",
+		"file": "assets/year-end-BTIk_Y_6.js",
 		"name": "year-end",
 		"src": "src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_families-CHTVi49i.js",
-			"_reports-Dd8FUBOO.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_families-CfL57Lzf.js",
+			"_reports-EzbcnG3H.js",
+			"_PageContent-BFsyzYLL.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
-		]
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-B5_Qw3oS.js",
+		"file": "assets/index-Cdh_g__O.js",
 		"name": "index",
 		"src": "src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_Dialog-DrnXjeXV.js",
-			"_ConfirmProvider-zFwTcgJm.js",
-			"_schedule-Dhyei76O.js",
-			"_families-CHTVi49i.js",
-			"_services-BSnCMKXf.js",
-			"_care-schedules-DY_OnFI3.js",
-			"_unavailability-CHyq6y8Y.js",
-			"_PageContent-C-m9Y8ww.js",
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_Dialog-oZsXujHO.js",
+			"_ConfirmProvider-BlwOjNNq.js",
+			"_families-CfL57Lzf.js",
+			"_care-schedules-BjInE-iz.js",
+			"_services-BCgYP1ia.js",
+			"_schedule-lXN7DVcu.js",
+			"_unavailability-DqYLb6ic.js",
+			"_PageContent-BFsyzYLL.js",
+			"_use-list-query-BWGQj6Ha.js",
 			"_datetime-BmoZ_SHX.js",
-			"_StatusBadge-eNkUiP_k.js"
-		]
+			"_StatusBadge-DGmnfIb2.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/services/index.tsx?pick=default&pick=$css&lang.tsx": {
 		"file": "assets/index-CZ3MHgbK.js",
 		"name": "index",
-		"src": "src/routes/services/index.tsx?pick=default&pick=$css&lang.tsx"
+		"src": "src/routes/services/index.tsx?pick=default&pick=$css&lang.tsx",
+		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-DuNWq1AV.js",
+		"file": "assets/edit-CYUAUGpO.js",
 		"name": "edit",
 		"src": "src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_query-BvfhWW-6.js",
-			"_use-submission-RPgA_r8c.js",
-			"_unavailability-CHyq6y8Y.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_query-BJBvU92u.js",
+			"_use-submission-BtqZRnZh.js",
+			"_unavailability-DqYLb6ic.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-D7iQ9j9D.js",
+		"file": "assets/index-CZPF1hFU.js",
 		"name": "index",
 		"src": "src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_ConfirmProvider-zFwTcgJm.js",
-			"_unavailability-CHyq6y8Y.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_ConfirmProvider-BlwOjNNq.js",
+			"_unavailability-DqYLb6ic.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-FJWn5ebn.js",
+		"file": "assets/new-BDVbyjhm.js",
 		"name": "new",
 		"src": "src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-CMLhSh0a.js",
-			"_use-submission-RPgA_r8c.js",
-			"_unavailability-CHyq6y8Y.js",
-			"_PageContent-C-m9Y8ww.js"
-		]
+			"_web-BKygQrWf.js",
+			"_use-submission-BtqZRnZh.js",
+			"_unavailability-DqYLb6ic.js",
+			"_PageContent-BFsyzYLL.js"
+		],
+		"isDynamicEntry": true
 	},
-	"_base": "/"
+	"_base": "/",
+	"_entry": "src/entry-client.tsx"
 };
+for (const key of Object.keys(manifest)) if (key[0] !== "/" && typeof manifest[key] === "object") Object.defineProperty(manifest, "/" + key, { value: manifest[key] });
 //#endregion
 //#region src/lib/theme.ts
 var STORAGE_KEY$1 = "lilsprouts-theme";
@@ -677,11 +742,11 @@ function initTheme() {
 var themeInitScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY$1}")||"system";var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.classList.toggle("wa-dark",d);r.classList.toggle("wa-light",!d);}catch(e){}})();`;
 //#endregion
 //#region src/Document.tsx
-var _tmpl$$5 = [
+var _tmpl$$28 = [
 	"<html",
-	" lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes\"><!--$-->",
+	" lang=\"en\" class=\"wa-theme-matter wa-palette-mild wa-brand-green\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossOrigin=\"anonymous\"><link href=\"https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap\" rel=\"stylesheet\"><!--$-->",
 	"<!--/--><!--$-->",
-	"<!--/--><meta name=\"theme-color\" content=\"var(--color-text)\"><meta name=\"description\" content=\"Childcare management system for families and caregivers\"><meta name=\"mobile-web-app-capable\" content=\"yes\"><meta name=\"apple-mobile-web-app-capable\" content=\"yes\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\"><meta name=\"apple-mobile-web-app-title\" content=\"Lil Sprouts\"><link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/icons/icon-96x96.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icons/icon-192x192.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"512x512\" href=\"/icons/icon-512x512.png\"><link rel=\"apple-touch-icon\" href=\"/icons/icon-192x192.png\"><link rel=\"shortcut icon\" href=\"/favicon.ico\"><link rel=\"icon\" href=\"/favicon.ico\"><link rel=\"manifest\" href=\"/manifest.json\"><script type=\"module\" async src=\"/src/entry-client.tsx\"><\/script></head><body>",
+	"<!--/--><meta name=\"theme-color\" content=\"#fffbfe\"><meta name=\"description\" content=\"Childcare management system for families and caregivers\"><meta name=\"mobile-web-app-capable\" content=\"yes\"><meta name=\"apple-mobile-web-app-capable\" content=\"yes\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\"><meta name=\"apple-mobile-web-app-title\" content=\"Lil Sprouts\"><link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/icons/icon-96x96.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icons/icon-192x192.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"512x512\" href=\"/icons/icon-512x512.png\"><link rel=\"apple-touch-icon\" href=\"/icons/icon-192x192.png\"><link rel=\"shortcut icon\" href=\"/favicon.ico\"><link rel=\"icon\" href=\"/favicon.ico\"><link rel=\"manifest\" href=\"/manifest.json\"><script type=\"module\" async src=\"/src/entry-client.tsx\"><\/script></head><body>",
 	"</body></html>"
 ];
 var themeBootScript = ssr(`<script>${themeInitScript}<\/script>`);
@@ -689,122 +754,64 @@ function Document(props) {
 	var _v$ = ssrHydrationKey(), _v$2 = escape(themeBootScript), _v$3 = escape(HydrationScript({})), _v$4 = scope(() => {
 		return escape(props.children);
 	});
-	return ssr(_tmpl$$5, _v$, _v$2, _v$3, _v$4);
+	return ssr(_tmpl$$28, _v$, _v$2, _v$3, _v$4);
 }
 //#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/claims.js
-/**
-* The compiler claims every `a[href]` (and `form[action]`, which this handler
-* ignores) at creation, and the runtime re-claims on `href` writes. This
-* consumer gives each router-managed anchor the link-state vocabulary without
-* a wrapper component:
-*
-* - `aria-current="page"` — the location matches the link exactly
-* - `data-active` — exact or prefix match
-* - `data-pending` — the link is the target of an in-flight navigation
-*
-* Elements are claimed at creation, so late mounts (`<Show>`, `<For>`,
-* portals) are correct immediately. One render effect (owned by the router)
-* subscribes to the location and sweeps a registry of claimed anchors —
-* anchors themselves carry no reactive machinery, just a registry entry
-* removed by their creating owner's cleanup. State is applied once at claim
-* so it is correct before the next navigation; re-claims (an `href` write)
-* are the same one-shot untracked refresh, reading the element's current
-* `href` from the DOM.
-*/
-function setupLinkClaims(router, explicitLinks) {
-	const basePath = router.base.path();
-	const claimed = /* @__PURE__ */ new WeakMap();
-	const registry = /* @__PURE__ */ new Set();
-	function isSvg(el) {
-		return el.namespaceURI === "http://www.w3.org/2000/svg";
-	}
-	/** The comparable pathname when the router manages this anchor, else `undefined`. */
-	function managedPath(a) {
-		if (explicitLinks && !a.hasAttribute("link")) return;
-		const svg = isSvg(a);
-		const href = svg ? a.href.baseVal : a.getAttribute("href");
-		if ((svg ? a.target.baseVal : a.target) || !href) return;
-		const rel = (a.getAttribute("rel") || "").split(/\s+/);
-		if (a.hasAttribute("download") || rel.includes("external")) return;
-		let url;
-		try {
-			url = new URL(href, document.baseURI);
-		} catch {
-			return;
-		}
-		if (url.origin !== window.location.origin || basePath && url.pathname && !url.pathname.toLowerCase().startsWith(basePath.toLowerCase())) return;
-		return comparablePath(url.pathname);
-	}
-	function linkState(a) {
-		const loc = decodeURI(comparablePath(router.location.pathname));
-		const routing = router.isRouting();
-		const path = managedPath(a);
-		const matches = (target) => path !== void 0 && (target === path || path !== "" && target.startsWith(path + "/"));
-		const pending = routing && !!router.pendingTarget && matches(decodeURI(comparablePath(router.pendingTarget.value)));
-		return {
-			active: matches(loc),
-			pending,
-			exact: path !== void 0 && loc === path
-		};
-	}
-	function apply(a, rec, { active, pending, exact }) {
-		active ? a.setAttribute("data-active", "") : a.removeAttribute("data-active");
-		pending ? a.setAttribute("data-pending", "") : a.removeAttribute("data-pending");
-		if (exact !== rec.current) {
-			exact ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-			rec.current = exact;
-		}
-	}
-	const refresh = (a, rec) => untrack(() => apply(a, rec, linkState(a)));
-	createRenderEffect(() => (router.location.pathname, router.isRouting()), () => registry.forEach((a) => refresh(a, claimed.get(a))), { transparent: true });
-	onCleanup(registerElementClaim((node) => {
-		if (node.nodeName.toUpperCase() !== "A") return;
-		const a = node;
-		const existing = claimed.get(a);
-		if (existing) return refresh(a, existing);
-		const rec = { current: false };
-		claimed.set(a, rec);
-		if (getOwner()) {
-			registry.add(a);
-			onCleanup(() => registry.delete(a));
-		}
-		refresh(a, rec);
-	}));
+//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/components.jsx
+var _m$$27 = Symbol();
+var _m$2$19 = Symbol();
+var _d$$28 = {
+	get() {
+		const data = this[_m$$27];
+		return data();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$26 = {
+	get() {
+		return this[_m$2$19].children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$28(_p, _p2, _p3, _p4) {
+	this[_m$$27] = _p;
+	this[_m$2$19] = _p2;
+	this.params = _p3;
+	this.location = _p4;
+	Object.defineProperty(this, "data", _d$$28);
+	Object.defineProperty(this, "children", _d$2$26);
 }
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/paths.js
-var encodeParam = (value) => String(value).split("/").map(encodeURIComponent).join("/");
-/**
-* Creates the runtime path proxy. It is instance-scoped: `renderPath` comes
-* from the router's history adapter (eg. hash routing prefixes `#`), and
-* `base` is baked into every produced path.
-*/
-function createPathsProxy(renderPath = (p) => p, base = "") {
-	const toHref = (pathname, suffix = "") => renderPath(pathname || "/") + suffix;
-	function node(pathname) {
-		const build = (...args) => {
-			let path = pathname;
-			for (let i = 0; i < args.length; i++) {
-				const arg = args[i];
-				if (typeof arg === "object" && arg !== null) {
-					const hash = typeof args[i + 1] === "string" ? `#${args[i + 1]}` : "";
-					return toHref(path, mergeSearchString("", arg) + hash);
-				}
-				path += `/${encodeParam(arg)}`;
-			}
-			return args.length ? node(path) : toHref(path);
-		};
-		return new Proxy(build, { get(_, prop) {
-			if (prop === "toString") return () => toHref(pathname);
-			if (typeof prop === "symbol") return prop === Symbol.toPrimitive ? () => toHref(pathname) : void 0;
-			return node(`${pathname}/${prop}`);
-		} });
-	}
-	return node(normalizePath(base));
+_P$$28.prototype = Object.prototype;
+var _d$3$22 = {
+	get() {
+		return this[_m$$27].outlet();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$25(_p5, _p6) {
+	this[_m$$27] = _p5;
+	this.value = _p6;
+	Object.defineProperty(this, "children", _d$3$22);
 }
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/routers/components.jsx
+_P$2$25.prototype = Object.prototype;
+var _d$4$17 = {
+	get() {
+		const child = this[_m$$27];
+		return child();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$17(_p7, _p8, _p9) {
+	this[_m$$27] = _p7;
+	Object.defineProperty(this, "when", _d$4$17);
+	this.keyed = _p8;
+	this.children = _p9;
+}
+_P$3$17.prototype = Object.prototype;
 function Root(props) {
 	const location = props.routerState.location;
 	const params = props.routerState.params;
@@ -821,16 +828,7 @@ function Root(props) {
 		}
 	}));
 	const RootComp = props.root;
-	if (RootComp) return RootComp({
-		params,
-		location,
-		get data() {
-			return data();
-		},
-		get children() {
-			return props.children;
-		}
-	});
+	if (RootComp) return RootComp(new _P$$28(data, props, params, location));
 	return props.children;
 }
 function Routes(props) {
@@ -856,7 +854,7 @@ function Routes(props) {
 	let root;
 	let prevMatches;
 	onCleanup(() => disposers.forEach((dispose) => dispose()));
-	const owner = getOwner();
+	const owner = createOwner();
 	const routeStates = createMemo((prev) => {
 		const nextMatches = props.routerState.matches();
 		const previousMatches = prevMatches;
@@ -868,7 +866,7 @@ function Routes(props) {
 			if (prev && prevMatch && nextMatch.route.key === prevMatch.route.key) next[i] = prev[i];
 			else {
 				equal = false;
-				if (disposers[i]) disposers[i]();
+				disposers[i]?.();
 				runWithOwner(owner, () => createRoot((dispose) => {
 					disposers[i] = dispose;
 					const routeKey = nextMatch.route.key;
@@ -891,20 +889,10 @@ function Routes(props) {
 		return next;
 	});
 	const outlet = createOutlet(() => routeStates() && root);
-	return memo(() => {
-		return escape(outlet());
-	});
+	return memo(outlet);
 }
 var createOutlet = (child) => {
-	return () => {
-		const c = child();
-		if (c) return RouteContextObj({
-			value: c,
-			get children() {
-				return c.outlet();
-			}
-		});
-	};
+	return () => Show(new _P$3$17(child, true, (c) => RouteContextObj(new _P$2$25(c, c))));
 };
 function dataOnly(event, routerState, branches) {
 	const url = new URL(event.request.url);
@@ -914,6 +902,8 @@ function dataOnly(event, routerState, branches) {
 	for (let match = 0; match < matches.length; match++) {
 		if (!prevMatches[match] || matches[match].route !== prevMatches[match].route) event.router.dataOnly = true;
 		const { route, params } = matches[match];
+		const server = serverRouteOf(route.component);
+		server && server.call(serverRouteArgs(route, params, routerState.location.query));
 		route.preload && route.preload({
 			params,
 			location: routerState.location,
@@ -922,18 +912,19 @@ function dataOnly(event, routerState, branches) {
 	}
 }
 //#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/routers/history.js
+//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/history.js
 function bindEvent(target, type, handler) {
 	target.addEventListener(type, handler);
 	return () => target.removeEventListener(type, handler);
 }
 var depth;
 function saveCurrentDepth() {
-	if (!window.history.state || window.history.state._depth == null) window.history.replaceState({
-		...window.history.state,
-		_depth: window.history.length - 1
+	const h = window.history;
+	if (!h.state || h.state._depth == null) h.replaceState({
+		...h.state,
+		_depth: h.length - 1
 	}, "");
-	depth = window.history.state._depth;
+	depth = h.state?._depth ?? h.length - 1;
 }
 function keepDepth(state) {
 	return {
@@ -964,11 +955,10 @@ function scrollToHash(hash, fallbackTop) {
 }
 function browserHistory() {
 	const getSource = () => {
-		const url = window.location.pathname + window.location.search;
-		const state = window.history.state && window.history.state._depth && Object.keys(window.history.state).length === 1 ? void 0 : window.history.state;
+		const s = window.history.state;
 		return {
-			value: url + window.location.hash,
-			state
+			value: window.location.pathname + window.location.search + window.location.hash,
+			state: s && s._depth && Object.keys(s).length === 1 ? void 0 : s
 		};
 	};
 	const beforeLeave = {};
@@ -997,8 +987,9 @@ function browserHistory() {
 	};
 }
 //#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/routers/scrollRestoration.js
+//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/scrollRestoration.js
 var STORAGE_KEY = "solid-router:scroll";
+var AUTO_KEY = "solid-router:scroll-auto";
 /**
 * Explicit scroll restoration for back/forward navigation. The browser's
 * native same-document heuristic is unreliable for suspense-driven rendering:
@@ -1012,7 +1003,7 @@ var STORAGE_KEY = "solid-router:scroll";
 * so restoration survives reloads, which `scrollRestoration = "manual"`
 * otherwise disables.
 *
-* Restoration is a single scroll once routing settles — the same strategy
+* Restoration is a single scroll once the traversal settles — the same strategy
 * SvelteKit, TanStack Router and React Router use. Settling after the
 * transition commits is what makes the offset reachable; chasing a still-
 * growing document afterwards (a ResizeObserver re-asserting the offset as
@@ -1022,26 +1013,70 @@ var STORAGE_KEY = "solid-router:scroll";
 * layout changes can feed it back into itself. Content that commits after the
 * transition settles — an image without reserved space, a boundary below the
 * fold — keeps whatever offset the document can hold.
+*
+* A server-rendered document load is the exception: the browser restores it
+* natively once the document — streamed boundaries included — has loaded,
+* which a restore at the first client flush cannot match. So an entry is
+* handed back to the browser (`auto`) whenever its document may unload
+* (pagehide), and a hydrating router arriving on a handed-back entry leaves
+* the restore to the browser: it does not scroll, and it takes the entry back
+* (`manual`) only after load or at the first client navigation, whichever
+* comes first. A programmatic scroll during the load cancels the native
+* restore in Firefox and WebKit, and WebKit restores just after the load
+* event, so a `manual` write before then — inside a load listener included —
+* suppresses it; the write waits a task. Handed-back depths are tracked here
+* rather than read from `history.scrollRestoration`, which Firefox reports as
+* the mode before pagehide after a reload. An entry this router pushed and
+* never handed back stays `manual` and gets no native restore, so the router
+* restores it as on a client-rendered load.
 */
-function createScrollRestoration() {
-	window.history.scrollRestoration = "manual";
+function createScrollRestoration(hydrating) {
+	const h = window.history;
 	saveCurrentDepth();
+	const depth = () => window.history.state && window.history.state._depth;
 	let positions = {};
+	let handedBack = {};
 	try {
 		positions = JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || {};
+		handedBack = JSON.parse(sessionStorage.getItem(AUTO_KEY)) || {};
 	} catch {}
-	const depth = () => window.history.state && window.history.state._depth;
+	const manual = () => {
+		h.scrollRestoration = "manual";
+		const d = depth();
+		if (d != null) delete handedBack[d];
+	};
+	const d = depth();
+	let deferred = !!hydrating && (h.scrollRestoration === "auto" || d != null && !!handedBack[d]);
+	if (!deferred) manual();
+	const claim = () => {
+		if (!deferred) return;
+		deferred = false;
+		manual();
+	};
+	let timer;
 	let programmatic = false;
 	let pending;
-	const unbind = [bindEvent(window, "scroll", () => {
-		const d = depth();
-		if (d != null) positions[d] = window.scrollY;
-		if (!programmatic) pending = void 0;
-	}), bindEvent(window, "pagehide", () => {
-		try {
-			sessionStorage.setItem(STORAGE_KEY, JSON.stringify(positions));
-		} catch {}
-	})];
+	const unbind = [
+		bindEvent(window, "scroll", () => {
+			const d = depth();
+			if (d != null) positions[d] = window.scrollY;
+			if (!programmatic) pending = void 0;
+		}),
+		bindEvent(window, "pagehide", () => {
+			h.scrollRestoration = "auto";
+			const d = depth();
+			if (d != null) handedBack[d] = 1;
+			try {
+				sessionStorage.setItem(STORAGE_KEY, JSON.stringify(positions));
+				sessionStorage.setItem(AUTO_KEY, JSON.stringify(handedBack));
+			} catch {}
+		}),
+		bindEvent(window, "pageshow", (e) => {
+			if (e.persisted) manual();
+		}),
+		bindEvent(window, "load", () => deferred && (timer = setTimeout(claim))),
+		() => clearTimeout(timer)
+	];
 	const restore = () => {
 		if (pending == null) return;
 		const y = positions[pending];
@@ -1052,24 +1087,36 @@ function createScrollRestoration() {
 		programmatic = false;
 	};
 	return {
-		/** When the adapter notifies a traversal: mark the target for restoration. */
+		/**
+		* When the adapter notifies a traversal: mark the target and restore once
+		* the transition carrying it settles. The adapter notifies right before
+		* the location write, in the same tick, so the settle is that write's —
+		* a same-URL traversal included, which no location key would see.
+		*/
 		onPop() {
+			claim();
 			pending = depth();
+			runWithOwner(null, () => onSettled(restore));
 		},
+		/** The initial page settled: restore a reload/back_forward arrival. */
+		settled: () => restore(),
+		/** Before a client navigation writes history: the entry it creates copies the current mode. */
+		beforeWrite: claim,
 		/** After a push: forward entries died, and this depth may be reused. */
 		onPush() {
 			const d = depth();
-			if (d != null) for (const k in positions) +k >= d && delete positions[k];
+			if (d != null) {
+				for (const k in positions) +k >= d && delete positions[k];
+				for (const k in handedBack) +k >= d && delete handedBack[k];
+			}
 		},
-		create(router) {
-			createEffect(() => ({
-				url: router.location.pathname + router.location.search + router.location.hash,
-				routing: router.isRouting()
-			}), (current) => {
-				if (!current.routing) restore();
-			}, { transparent: true });
+		create() {
 			onCleanup(() => unbind.forEach((u) => u()));
-			const [nav] = performance.getEntriesByType && performance.getEntriesByType("navigation");
+			if (deferred) {
+				document.readyState === "complete" && claim();
+				return;
+			}
+			const [nav] = performance.getEntriesByType?.("navigation");
 			if (nav && nav.type !== "navigate") pending = depth();
 		}
 	};
@@ -1084,6 +1131,7 @@ function withScrollRestoration(history, restoration) {
 	return {
 		...history,
 		set(next) {
+			restoration.beforeWrite();
 			history.set(next);
 			next.replace || restoration.onPush();
 		},
@@ -1094,53 +1142,158 @@ function withScrollRestoration(history, restoration) {
 	};
 }
 //#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/routers/factory.jsx
+//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/factory.jsx
+/**
+* What one location write is, for solid's observe tier: the parametrized
+* route it heads to, the params, where it came from, and — when the write is
+* the router chasing a redirect while the previous target is still pending —
+* which hop of that navigation it is. The engine times the navigation from
+* this declaration (or from the user event enclosing it) until its writes
+* are through, and names holds and re-runs after it.
+*
+* `name` and `params` are getters: the engine reads them when the navigation
+* settles, not when it starts, so a lazy route subtree that loaded during the
+* hold names the exact route it resolved to rather than its placeholder.
+* Redirect depth comes from `_navigation` (1 = a navigation, n = its
+* (n - 1)th redirect hop, -1 = the browser moved: back/forward, hash).
+*/
+function describeNavigation(match, next, written, from) {
+	const to = () => {
+		const w = written();
+		return w ? w.value : typeof next.value === "string" ? next.value : void 0;
+	};
+	const pathname = () => {
+		const t = to();
+		return t === void 0 ? void 0 : new URL(t, mockBase).pathname;
+	};
+	const ref = {
+		kind: "navigation",
+		get to() {
+			return to();
+		},
+		from,
+		get name() {
+			return routeName(match, pathname());
+		},
+		get params() {
+			return routeParams(match, pathname());
+		}
+	};
+	if (next._navigation !== void 0 && next._navigation > 1) ref.redirect = next._navigation - 1;
+	return ref;
+}
+/** The parametrized route `pathname` matches — the last match's pattern, `/` for the root; the pathname itself when nothing matched. */
+function routeName(match, pathname) {
+	if (pathname === void 0) return void 0;
+	const m = untrack(() => match(pathname));
+	return m.length ? m[m.length - 1].route.pattern || "/" : pathname;
+}
+/** The params the matched chain bound, merged; `undefined` when nothing matched. */
+function routeParams(match, pathname) {
+	if (pathname === void 0) return void 0;
+	const m = untrack(() => match(pathname));
+	return m.length ? mergeParams(m) : void 0;
+}
+/**
+* The route the document arrived on, for solid's observe tier: the same
+* declaration as a navigation's, around the work that establishes the
+* router's initial match — building its context — since a fresh document has
+* no location write to wrap. On the client the engine opens it at the time
+* origin and settles it as the context is built (the first `"navigation"`
+* record, `initial: true`); on the server the same call names the request's
+* `"render"` record (`RenderEvent.route`). Every field is a getter read at
+* settle, as for a navigation: `to` is the location as the router then holds
+* it — the arrival normalized onto the base path when it came in empty, a
+* write the frame itself took (see the setter) — and `name`/`params` match
+* it then, so a lazy subtree that resolved while the server rendered names
+* the exact route.
+*/
+function describeInitial(match, location) {
+	const to = () => untrack(location).value;
+	const pathname = () => new URL(to(), mockBase).pathname;
+	return {
+		kind: "navigation",
+		initial: true,
+		get to() {
+			return to();
+		},
+		get name() {
+			return routeName(match, pathname());
+		},
+		get params() {
+			return routeParams(match, pathname());
+		}
+	};
+}
 /** Wraps a history adapter in the integration signal the router core consumes. Must run under a reactive owner. */
-function createIntegration(history) {
-	let ignore = false;
+function createIntegration(history, match) {
+	let committing = false;
+	const settled = /* @__PURE__ */ new WeakSet();
 	const wrap = (value) => typeof value === "string" ? { value } : value;
 	const [read, write] = createSignal(wrap(history.get()), {
-		equals: (a, b) => a.value === b.value && a.state === b.state,
-		ownedWrite: true
+		equals: (a, b) => a.value === b.value && a.state === b.state && a._navigation === b._navigation,
+		ownedWrite: true,
+		...DEV && { name: "router.location" }
 	});
 	const signal = [read, (next) => {
-		!ignore && history.set(next);
-		if (sharedConfig.registry && !sharedConfig.done) sharedConfig.done = true;
-		write(next);
+		let written;
+		const commit = () => {
+			write((headed) => (written = resolveLocationWrite(headed, next)) || headed);
+			if (written && written._navigation) {
+				const next = written;
+				runWithOwner(null, () => onSettled(() => {
+					settled.add(next);
+					if (next._navigation < 0 || read() !== next) return;
+					committing = true;
+					try {
+						history.set(next);
+					} finally {
+						committing = false;
+					}
+				}));
+			}
+		};
+		const from = untrack(read).value;
+		OBSERVE && from ? OBSERVE.attribution.withOrigin(describeNavigation(match, next, () => written, from), commit) : commit();
 	}];
 	history.init && onCleanup(history.init((value = history.get()) => {
-		ignore = true;
-		signal[1](wrap(value));
-		ignore = false;
+		if (committing) return;
+		signal[1]({
+			...wrap(value),
+			_navigation: -1
+		});
 	}));
 	return {
 		signal,
+		settled: (write) => settled.has(write),
 		utils: history.utils
 	};
 }
 /**
-* Server default: a static view of the request URL — no signal machinery, a
-* server render never navigates. The request event (when the harness scopes
+* The URL a server render is for. The request event (when the harness scopes
 * one) wins; the provider's `url` prop is the fallback for renders outside a
 * request scope (SSG scripts, server-side tests, runtimes without
 * `node:async_hooks`). History adapters are a client navigation concern and
 * play no part in locating a server render.
 */
-function staticIntegration(url, utils) {
+function serverPage(url) {
 	const e = getRequestEvent();
 	const source = e ? e.request.url : url;
-	let value = "";
-	if (source) {
-		const u = new URL(source, mockBase);
-		value = u.pathname + u.search;
-	}
-	const obj = { value };
+	return source ? new URL(source, mockBase) : void 0;
+}
+/** Server default: a static view of the page URL — a server render never navigates. */
+function staticIntegration(page, utils) {
+	const obj = { value: page ? page.pathname + page.search : "" };
 	return {
-		signal: [() => obj, (next) => Object.assign(obj, next)],
+		signal: [() => obj, (next) => {
+			const written = resolveLocationWrite(obj, next);
+			written && Object.assign(obj, written);
+		}],
 		utils
 	};
 }
 function createRouter(config) {
+	if (DEV && typeof config.preloadLinks === "boolean") console.warn("`preloadLinks` takes preload strategies, not a boolean, and preloads nothing by default. Use `preloadLinks: intentPreload()` for hover/focus preloading.");
 	const basePath = config.base || "";
 	let compiled;
 	let compiledVersion = -1;
@@ -1153,33 +1306,37 @@ function createRouter(config) {
 		return compiled;
 	};
 	const renderPath = config.history && config.history.utils && config.history.utils.renderPath || void 0;
+	const matchPath = (pathname) => getRouteMatches(branches(), config.transformUrl ? config.transformUrl(pathname) : pathname);
+	const pathnameOf = (url) => typeof url === "string" ? new URL(url, mockBase).pathname : url[HREF];
 	function RouterComponent(props) {
 		if (DEV && useOptionalContext(RouterContextObj)) console.warn("Mounting a router inside another router is not supported. Compose route trees in one createRouter config instead.");
 		const root = untrack(() => props.children);
 		let restoration;
 		let history = config.history;
 		if (!isServer && (config.scrollRestoration ?? !history)) {
-			restoration = createScrollRestoration();
+			restoration = createScrollRestoration(isHydrating());
 			history = withScrollRestoration(history || browserHistory(), restoration);
 		}
-		const integration = isServer ? staticIntegration(props.url, config.history && config.history.utils) : createIntegration(history || browserHistory());
+		const page = isServer ? serverPage(props.url) : void 0;
+		const integration = isServer ? staticIntegration(page, config.history && config.history.utils) : createIntegration(history || browserHistory(), matchPath);
 		let context;
-		const routerState = createRouterContext(integration, branches, () => context, {
+		const buildContext = () => createRouterContext(integration, branches, () => context, {
 			base: basePath,
 			singleFlight: config.singleFlight,
 			transformUrl: config.transformUrl
 		});
+		const routerState = OBSERVE ? OBSERVE.attribution.withOrigin(describeInitial(matchPath, integration.signal[0]), buildContext) : buildContext();
 		if (!isServer) {
 			setupNativeEvents({
 				preload: config.preloadLinks,
 				explicitLinks: config.explicitLinks,
-				actionBase: config.actionBase,
-				transformUrl: config.transformUrl
+				actionBase: config.actionBase
 			})(routerState);
-			setupLinkClaims(routerState, config.explicitLinks);
-			if (routerState.singleFlight) onCleanup(registerFlightRouter(routerState));
-			restoration && restoration.create(routerState);
-		}
+			setupLinkClaims(routerState, config.explicitLinks, config.links);
+			if (routerState.singleFlight) onCleanup(setupFlightDataConsumer(routerState));
+			restoration && restoration.create();
+		} else if (!renderPath) setupServerLinkClaims(routerState, config.explicitLinks, page || new URL("http://sr"));
+		onSettled(() => restoration && restoration.settled());
 		return RouterContextObj({
 			value: routerState,
 			get children() {
@@ -1191,7 +1348,7 @@ function createRouter(config) {
 					},
 					get children() {
 						return [memo(() => {
-							return escape((context = getOwner()) && null);
+							return (context = getOwner()) && null;
 						}), Routes({
 							routerState,
 							branches
@@ -1205,15 +1362,21 @@ function createRouter(config) {
 		routes: config.routes,
 		config,
 		match(url) {
-			const u = new URL(url, mockBase);
-			const pathname = config.transformUrl ? config.transformUrl(u.pathname) : u.pathname;
-			return getRouteMatches(branches(), pathname).map(({ route, path, params }) => ({
+			return matchPath(pathnameOf(url)).map(({ route, path, params }) => ({
 				path: route.originalPath,
 				pattern: route.pattern,
 				match: path,
 				params,
 				info: route.info
 			}));
+		},
+		keysFor(url) {
+			const keys = [];
+			for (const { route } of matchPath(pathnameOf(url))) {
+				const key = serverRouteOf(route.component)?.call?.key;
+				typeof key === "string" && key && !keys.includes(key) && keys.push(key);
+			}
+			return keys;
 		}
 	});
 	let paths;
@@ -1292,13 +1455,10 @@ function authenticatedHomePath(isOwner, familyId) {
 }
 //#endregion
 //#region src/lib/index.ts
-var serverFunction_1$16 = registerServerReference("734af9b4-0", async () => {
+var serverFunction_1$16 = registerServerReference("getUser-734af9b4", async () => {
 	const userId = (await getSession()).data?.userId;
 	if (userId === void 0) return null;
-	const user = await db.user.findUnique({
-		where: { id: userId },
-		include: { familyMember: { select: { familyId: true } } }
-	});
+	const user = await db.user.where({ id: userId }).include("familyMember", (member) => member.select("familyId")).first();
 	if (!user) return null;
 	return {
 		id: user.id,
@@ -1313,7 +1473,7 @@ var serverFunction_1$16 = registerServerReference("734af9b4-0", async () => {
 	};
 });
 var getUser = query(createServerReference(serverFunction_1$16), "user");
-var serverFunction_2$16 = registerServerReference("734af9b4-1", async (formData) => {
+var serverFunction_2$16 = registerServerReference("updateUser-734af9b4", async (formData) => {
 	const userId = (await requireUser()).id;
 	try {
 		const firstName = String(formData.get("firstName") || "");
@@ -1321,16 +1481,13 @@ var serverFunction_2$16 = registerServerReference("734af9b4-1", async (formData)
 		const email = String(formData.get("email") || "");
 		const phone = String(formData.get("phone") || "");
 		if (!email) return /* @__PURE__ */ new Error("Email is required");
-		const existingUser = await db.user.findUnique({ where: { email } });
+		const existingUser = await db.user.where({ email }).first();
 		if (existingUser && existingUser.id !== userId) return /* @__PURE__ */ new Error("Email is already in use");
-		await db.user.update({
-			where: { id: userId },
-			data: {
-				firstName: firstName || null,
-				lastName: lastName || null,
-				email,
-				phone: phone || null
-			}
+		await db.user.where({ id: userId }).updateFirst({
+			firstName: firstName || null,
+			lastName: lastName || null,
+			email,
+			phone: phone || null
 		});
 		return serverRedirect("/account");
 	} catch (err) {
@@ -1339,7 +1496,7 @@ var serverFunction_2$16 = registerServerReference("734af9b4-1", async (formData)
 	}
 });
 var updateUser = action$1(createServerReference(serverFunction_2$16), "update-user");
-var serverFunction_3$16 = registerServerReference("734af9b4-2", async (formData) => {
+var serverFunction_3$16 = registerServerReference("updatePassword-734af9b4", async (formData) => {
 	const userId = (await requireUser()).id;
 	try {
 		const currentPassword = String(formData.get("currentPassword"));
@@ -1349,12 +1506,9 @@ var serverFunction_3$16 = registerServerReference("734af9b4-2", async (formData)
 		if (newPassword !== confirmPassword) return /* @__PURE__ */ new Error("New passwords do not match");
 		const passwordError = validatePassword(newPassword);
 		if (passwordError) return new Error(passwordError);
-		const user = await db.user.findUnique({ where: { id: userId } });
+		const user = await db.user.where({ id: userId }).first();
 		if (!user || !verifyPassword(currentPassword, user.password)) return /* @__PURE__ */ new Error("Current password is incorrect");
-		await db.user.update({
-			where: { id: userId },
-			data: { password: hashPassword(newPassword) }
-		});
+		await db.user.where({ id: userId }).updateFirst({ password: hashPassword(newPassword) });
 		return serverRedirect("/account");
 	} catch (err) {
 		console.error("Error updating password:", err);
@@ -1362,7 +1516,7 @@ var serverFunction_3$16 = registerServerReference("734af9b4-2", async (formData)
 	}
 });
 var updatePassword = action$1(createServerReference(serverFunction_3$16), "update-password");
-var serverFunction_4$13 = registerServerReference("734af9b4-3", async (formData) => {
+var serverFunction_4$14 = registerServerReference("loginOrRegister-734af9b4", async (formData) => {
 	const username = String(formData.get("username")).trim();
 	const email = String(formData.get("email") || "").trim();
 	const password = String(formData.get("password"));
@@ -1372,7 +1526,7 @@ var serverFunction_4$13 = registerServerReference("734af9b4-3", async (formData)
 	if (loginType !== "login") {
 		const emailError = validateEmail(email);
 		if (emailError) return new Error(emailError);
-		if (await db.user.count() > 0) return /* @__PURE__ */ new Error("Registration is closed. Ask the owner for a parent account.");
+		if (await countRows(db.user) > 0) return /* @__PURE__ */ new Error("Registration is closed. Ask the owner for a parent account.");
 	}
 	try {
 		const user = await (loginType !== "login" ? register(username, email, password) : login(username, password));
@@ -1382,10 +1536,7 @@ var serverFunction_4$13 = registerServerReference("734af9b4-3", async (formData)
 		await setRoleCookie(roleCookieValue(user.isOwner));
 		revalidate(getUser.key);
 		if (!user.isOwner) {
-			const member = await db.familyMember.findUnique({
-				where: { userId: user.id },
-				select: { familyId: true }
-			});
+			const member = await live(db.familyMember).where({ userId: user.id }).select("familyId").first();
 			return serverRedirect(authenticatedHomePath(false, member?.familyId ?? null));
 		}
 	} catch (err) {
@@ -1393,8 +1544,8 @@ var serverFunction_4$13 = registerServerReference("734af9b4-3", async (formData)
 	}
 	return serverRedirect("/");
 });
-var loginOrRegister = action$1(createServerReference(serverFunction_4$13), "login-or-register");
-var serverFunction_5$12 = registerServerReference("734af9b4-4", async () => {
+var loginOrRegister = action$1(createServerReference(serverFunction_4$14), "login-or-register");
+var serverFunction_5$12 = registerServerReference("logout-734af9b4", async () => {
 	await logout$1();
 	revalidate(getUser.key);
 	return serverRedirect("/login");
@@ -1405,88 +1556,55 @@ var logout = action$1(createServerReference(serverFunction_5$12), "logout");
 var currentUserId = async function currentUserId() {
 	return (await getSession()).data?.userId ?? null;
 };
-var serverFunction_1$15 = registerServerReference("ce7c325e-0", async (limit = 20) => {
+var serverFunction_1$15 = registerServerReference("getMyNotifications-ce7c325e", async (limit = 20) => {
 	const userId = await currentUserId();
 	if (!userId) return [];
-	return db.notification.findMany({
-		where: { userId },
-		orderBy: { createdAt: "desc" },
-		take: limit
-	});
+	return db.notification.where({ userId }).orderBy((notification) => notification.createdAt.desc()).limit(limit).all();
 });
 var getMyNotifications = query(createServerReference(serverFunction_1$15), "my-notifications");
-var serverFunction_2$15 = registerServerReference("ce7c325e-1", async () => {
+var serverFunction_2$15 = registerServerReference("getUnreadCount-ce7c325e", async () => {
 	const userId = await currentUserId();
 	if (!userId) return 0;
-	return db.notification.count({ where: {
+	return countRows(db.notification.where({
 		userId,
 		read: false
-	} });
+	}));
 });
 var getUnreadCount = query(createServerReference(serverFunction_2$15), "unread-notification-count");
-var serverFunction_3$15 = registerServerReference("ce7c325e-2", async (id) => {
+var serverFunction_3$15 = registerServerReference("markNotificationRead-ce7c325e", async (id) => {
 	const user = await requireUser();
-	await db.notification.updateMany({
-		where: {
-			id,
-			userId: user.id
-		},
-		data: { read: true }
-	});
+	await db.notification.where({
+		id,
+		userId: user.id
+	}).updateAndCount({ read: true });
 	return reload();
 });
 action$1(createServerReference(serverFunction_3$15));
-var serverFunction_4$12 = registerServerReference("ce7c325e-3", async () => {
+var serverFunction_4$13 = registerServerReference("markAllNotificationsRead-ce7c325e", async () => {
 	const user = await requireUser();
-	await db.notification.updateMany({
-		where: {
-			userId: user.id,
-			read: false
-		},
-		data: { read: true }
-	});
+	await db.notification.where({
+		userId: user.id,
+		read: false
+	}).updateAndCount({ read: true });
 	return reload();
 });
-action$1(createServerReference(serverFunction_4$12));
+action$1(createServerReference(serverFunction_4$13));
 //#endregion
 //#region src/components/AppShell.tsx
-var _tmpl$$4 = [
+var _tmpl$$27 = [
 	"<a",
+	"",
+	"",
+	"",
 	"",
 	"><wa-button appearance=\"plain\" class=\"nav-link\">",
 	"</wa-button></a>"
 ];
-var _tmpl$2$2 = [
-	"<a",
-	"",
-	" class=\"brand-link wa-cluster wa-gap-s wa-align-items-center\"><img src=\"/icons/icon-96x96.png\" alt=\"Lil Sprouts\" width=\"32\" height=\"32\"><span class=\"wa-heading-m\">Lil Sprouts</span></a>"
-];
-var _tmpl$3 = [
-	"<nav",
-	" class=\"desktop-nav wa-cluster wa-gap-xs\">",
-	"</nav>"
-];
-var _tmpl$4 = [
-	"<wa-badge",
-	" variant=\"danger\" pill style=\"",
-	"\">",
-	"</wa-badge>"
-];
-var _tmpl$5 = [
-	"<div",
-	" class=\"notif-dropdown wa-stack wa-gap-xs\">",
-	"</div>"
-];
-var _tmpl$6 = [
-	"<a",
-	" href=\"/account\"><wa-button appearance=\"plain\">",
-	"</wa-button></a>"
-];
-var _tmpl$7 = [
+var _tmpl$2$25 = [
 	"<wa-page",
-	" class=\"app-shell no-print\"><header slot=\"header\" class=\"app-header wa-split wa-align-items-center\"><div class=\"wa-cluster wa-gap-m wa-align-items-center\"><!--$-->",
+	" class=\"app-shell no-print\"><header slot=\"header\" class=\"app-header\"><div class=\"app-header-start\"><!--$-->",
 	"<!--/--><!--$-->",
-	"<!--/--></div><div class=\"desktop-nav wa-cluster wa-gap-s wa-align-items-center\"><wa-button appearance=\"plain\"",
+	"<!--/--></div><div class=\"app-header-end desktop-nav\"><wa-button appearance=\"plain\"",
 	"",
 	"><wa-icon",
 	"></wa-icon></wa-button><div class=\"notif-menu\" style=\"",
@@ -1494,27 +1612,153 @@ var _tmpl$7 = [
 	"<!--/--></wa-button><!--$-->",
 	"<!--/--></div><!--$-->",
 	"<!--/--><form",
-	" method=\"post\"><wa-button type=\"submit\" variant=\"danger\" appearance=\"filled\"",
+	" method=\"post\"><wa-button type=\"submit\" variant=\"neutral\" appearance=\"plain\"",
 	">",
 	"</wa-button></form></div></header><nav slot=\"navigation\" class=\"mobile-nav wa-stack wa-gap-xs\"><!--$-->",
 	"<!--/--><wa-button appearance=\"outlined\">",
 	"</wa-button><!--$-->",
 	"<!--/--><form",
-	" method=\"post\"><wa-button type=\"submit\" variant=\"danger\" appearance=\"filled\"",
+	" method=\"post\"><wa-button type=\"submit\" variant=\"neutral\" appearance=\"plain\"",
 	" style=\"",
 	"\">",
 	"</wa-button></form></nav><!--$-->",
 	"<!--/--></wa-page>"
 ];
-var _tmpl$8 = ["<span", " class=\"brand-link wa-cluster wa-gap-s wa-align-items-center\"><img src=\"/icons/icon-96x96.png\" alt=\"Lil Sprouts\" width=\"32\" height=\"32\"><span class=\"wa-heading-m\">Lil Sprouts</span></span>"];
-var _tmpl$9 = ["<p", " class=\"wa-caption\">No notifications</p>"];
-var _tmpl$10 = [
+var _tmpl$3$22 = [
+	"<a",
+	"",
+	" class=\"brand-link wa-cluster wa-gap-s wa-align-items-center\"",
+	"><img src=\"/icons/icon-96x96.png\" alt=\"Lil Sprouts\" width=\"32\" height=\"32\"><span class=\"wa-heading-m\">Lil Sprouts</span></a>"
+];
+var _tmpl$4$19 = ["<span", " class=\"brand-link wa-cluster wa-gap-s wa-align-items-center\"><img src=\"/icons/icon-96x96.png\" alt=\"Lil Sprouts\" width=\"32\" height=\"32\"><span class=\"wa-heading-m\">Lil Sprouts</span></span>"];
+var _tmpl$5$16 = [
+	"<nav",
+	" class=\"desktop-nav wa-cluster wa-gap-xs\">",
+	"</nav>"
+];
+var _tmpl$6$15 = [
+	"<wa-badge",
+	" variant=\"danger\" pill style=\"",
+	"\">",
+	"</wa-badge>"
+];
+var _tmpl$7$14 = [
+	"<div",
+	" class=\"notif-dropdown wa-stack wa-gap-xs\">",
+	"</div>"
+];
+var _tmpl$8$12 = ["<p", " class=\"wa-caption\">No notifications</p>"];
+var _tmpl$9$12 = [
 	"<button",
-	" type=\"button\" class=\"",
-	"\"><strong>",
+	" type=\"button\"",
+	"><strong>",
 	"</strong><span>",
 	"</span></button>"
 ];
+var _tmpl$10$12 = [
+	"<a",
+	" href=\"/account\"",
+	"><wa-button appearance=\"plain\">",
+	"</wa-button></a>"
+];
+var _lk$$6 = { href: "/account" };
+var _m$$26 = Symbol();
+var _d$$27 = {
+	get() {
+		return this[_m$$26].href;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$25 = {
+	get() {
+		return this[_m$$26].label;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$27(_p) {
+	this[_m$$26] = _p;
+	Object.defineProperty(this, "href", _d$$27);
+	Object.defineProperty(this, "children", _d$2$25);
+}
+_P$$27.prototype = Object.prototype;
+var _d$3$21 = {
+	get() {
+		const navLinks = this[_m$$26];
+		return navLinks();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$24(_p2, _p3) {
+	this[_m$$26] = _p2;
+	Object.defineProperty(this, "each", _d$3$21);
+	this.children = _p3;
+}
+_P$2$24.prototype = Object.prototype;
+var _d$4$16 = {
+	get() {
+		const notifications = this[_m$$26];
+		return notifications() ?? [];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$16(_p4, _p5) {
+	this[_m$$26] = _p4;
+	Object.defineProperty(this, "each", _d$4$16);
+	this.children = _p5;
+}
+_P$3$16.prototype = Object.prototype;
+var _d$5$15 = {
+	get() {
+		return this[_m$$26].href;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$6$12 = {
+	get() {
+		return this[_m$$26].label;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$13(_p6) {
+	this[_m$$26] = _p6;
+	Object.defineProperty(this, "href", _d$5$15);
+	Object.defineProperty(this, "children", _d$6$12);
+}
+_P$4$13.prototype = Object.prototype;
+var _d$7$12 = {
+	get() {
+		const navLinks = this[_m$$26];
+		return navLinks();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$12(_p7, _p8) {
+	this[_m$$26] = _p7;
+	Object.defineProperty(this, "each", _d$7$12);
+	this.children = _p8;
+}
+_P$5$12.prototype = Object.prototype;
+var _d$8$11 = {
+	get() {
+		const user = this[_m$$26];
+		return user()?.firstName || user()?.username;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$11(_p9, _p0) {
+	this[_m$$26] = _p9;
+	this.href = _p0;
+	Object.defineProperty(this, "children", _d$8$11);
+}
+_P$6$11.prototype = Object.prototype;
 var OWNER_NAV_LINKS = [
 	{
 		href: "/",
@@ -1548,16 +1792,30 @@ var PARENT_NAV_LINKS = [{
 	href: "/portal/today",
 	label: "Today"
 }];
+function pathActive(href, path) {
+	if (href === "/" || href === "/portal") return path === href;
+	return path === href || path.startsWith(`${href}/`);
+}
 function NavLink(props) {
-	var _v$ = ssrHydrationKey(), _v$2 = () => {
-		return ssrAttribute("href", escape(props.href, true));
-	}, _v$3 = scope(() => {
+	var _lv$, _lv$2;
+	const location = useLocation();
+	const active = () => pathActive(props.href, location.pathname);
+	var _v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
+		return [
+			ssrAttribute("href", escape(_lv$ = props.href, true)),
+			((_v$3) => _v$3 == null ? "" : ssrAttribute("class", ssrClassName(_v$3)))(["nav-anchor", { "is-active": active() }]),
+			ssrAttribute("aria-current", escape(_lv$2 = active() ? "page" : void 0, true)),
+			ssrLinkClaim({
+				href: _lv$,
+				"aria-current": _lv$2
+			})
+		];
+	}, 4), _v$7 = scope(() => {
 		return escape(props.children);
 	});
-	return ssr(_tmpl$$4, _v$, _v$2, _v$3);
+	return ssr(_tmpl$$27, _v$, _g$, _g$, _g$, _g$, _v$7);
 }
 function AppShell(props) {
-	var _v$5, _v$6, _v$8, _v$9, _v$14, _v$15, _v$17, _v$18, _v$20, _v$21;
 	const user = createMemo(() => getUser());
 	const logoutSubmission = useSubmission(logout);
 	const notifications = createMemo(async () => {
@@ -1598,168 +1856,138 @@ function AppShell(props) {
 		document.addEventListener("click", onDocClick);
 		return () => document.removeEventListener("click", onDocClick);
 	});
-	var _v$4 = ssrHydrationKey(), _v$7 = escape(Show({
-		get when() {
-			return navReady();
-		},
-		get fallback() {
-			var _v$31 = ssrHydrationKey();
-			return ssr(_tmpl$8, _v$31);
-		},
-		get children() {
-			return _v$5 = ssrHydrationKey(), _v$6 = () => {
-				return ssrAttribute("href", escape(homeHref(), true));
-			}, ssr(_tmpl$2$2, _v$5, _v$6);
-		}
-	})), _v$10 = escape(Show({
-		get when() {
-			return navReady();
-		},
-		get children() {
-			return _v$8 = ssrHydrationKey(), _v$9 = escape(For({
-				get each() {
-					return navLinks();
-				},
-				children: (link) => NavLink({
-					get href() {
-						return link.href;
-					},
-					get children() {
-						return link.label;
-					}
-				})
-			})), ssr(_tmpl$3, _v$8, _v$9);
-		}
-	})), _g$ = ssrGroup(() => {
+	var _v$8 = ssrHydrationKey(), _v$9 = scope((() => {
+		var _c$ = memo(() => {
+			return !!navReady();
+		});
+		return () => {
+			var _lv$3, _v$25, _g$3, _v$28;
+			return _c$() ? (_v$25 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+				return [ssrAttribute("href", escape(_lv$3 = homeHref(), true)), ssrLinkClaim({ href: _lv$3 })];
+			}, 2), ssr(_tmpl$3$22, _v$25, _g$3, _g$3)) : (_v$28 = ssrHydrationKey(), ssr(_tmpl$4$19, _v$28));
+		};
+	})()), _v$10 = scope((() => {
+		var _c$2 = memo(() => {
+			return !!navReady();
+		});
+		return () => {
+			var _v$29, _v$30;
+			return _c$2() ? (_v$29 = ssrHydrationKey(), _v$30 = escape(For(new _P$2$24(navLinks, (link) => NavLink(new _P$$27(link))))), ssr(_tmpl$5$16, _v$29, _v$30)) : void 0;
+		};
+	})()), _g$2 = ssrGroup(() => {
 		return [
 			ssrAttribute("title", escape(themeLabel(), true)),
 			ssrAttribute("aria-label", escape(themeLabel(), true)),
 			ssrAttribute("name", resolveTheme(theme()) === "dark" ? "moon" : "sun")
 		];
-	}, 3), _v$16 = escape(Show({
-		get when() {
+	}, 3), _v$14 = scope((() => {
+		var _c$3 = memo(() => {
 			return (unreadCount() ?? 0) > 0;
-		},
-		get children() {
-			return _v$14 = ssrHydrationKey(), _v$15 = scope(() => {
+		});
+		return () => {
+			var _v$31, _v$32;
+			return _c$3() ? (_v$31 = ssrHydrationKey(), _v$32 = scope(() => {
 				return escape(unreadCount());
-			}), ssr(_tmpl$4, _v$14, ssrStyleProperty("margin-left:", "0.25rem"), _v$15);
-		}
-	})), _v$19 = escape(Show({
-		get when() {
-			return notifOpen();
-		},
-		get children() {
-			return _v$17 = ssrHydrationKey(), _v$18 = escape(Show({
-				get when() {
+			}), ssr(_tmpl$6$15, _v$31, ssrStyleProperty("margin-left:", "0.25rem"), _v$32)) : void 0;
+		};
+	})()), _v$15 = scope((() => {
+		var _c$4 = memo(() => {
+			return !!notifOpen();
+		});
+		return () => {
+			var _v$33, _v$34;
+			return _c$4() ? (_v$33 = ssrHydrationKey(), _v$34 = scope((() => {
+				var _c$8 = memo(() => {
 					return (notifications() ?? []).length > 0;
-				},
-				get fallback() {
-					var _v$32 = ssrHydrationKey();
-					return ssr(_tmpl$9, _v$32);
-				},
-				get children() {
-					return For({
-						get each() {
-							return notifications() ?? [];
-						},
-						children: (n) => {
-							var _v$33, _v$34, _v$35, _v$36;
-							return _v$33 = ssrHydrationKey(), _v$34 = () => {
-								return ssrClassName(["notif-item", { unread: !n.read }]);
-							}, _v$35 = () => {
-								return escape(n.title);
-							}, _v$36 = () => {
-								return escape(n.body);
-							}, ssr(_tmpl$10, _v$33, _v$34, _v$35, _v$36);
-						}
-					});
-				}
-			})), ssr(_tmpl$5, _v$17, _v$18);
-		}
-	})), _v$22 = escape(Show({
-		get when() {
-			return user();
-		},
-		get children() {
-			return _v$20 = ssrHydrationKey(), _v$21 = () => {
+				});
+				return () => {
+					var _v$35;
+					return _c$8() ? escape(For(new _P$3$16(notifications, (n) => {
+						var _v$36, _v$38, _v$39, _v$40;
+						return _v$36 = ssrHydrationKey(), _v$38 = () => {
+							return ((_v$37) => _v$37 == null ? "" : ssrAttribute("class", ssrClassName(_v$37)))(["notif-item", { unread: !n.read }]);
+						}, _v$39 = scope(() => {
+							return escape(n.title);
+						}), _v$40 = scope(() => {
+							return escape(n.body);
+						}), ssr(_tmpl$9$12, _v$36, _v$38, _v$39, _v$40);
+					}))) : (_v$35 = ssrHydrationKey(), ssr(_tmpl$8$12, _v$35));
+				};
+			})()), ssr(_tmpl$7$14, _v$33, _v$34)) : void 0;
+		};
+	})()), _v$16 = scope((() => {
+		var _c$5 = memo(() => {
+			return !!user();
+		});
+		return () => {
+			var _v$41, _v$42;
+			return _c$5() ? (_v$41 = ssrHydrationKey(), _v$42 = scope(() => {
 				return escape(user()?.firstName || user()?.username);
-			}, ssr(_tmpl$6, _v$20, _v$21);
-		}
-	})), _v$23 = () => {
+			}), ssr(_tmpl$10$12, _v$41, ssrLinkClaim(_lk$$6), _v$42)) : void 0;
+		};
+	})()), _v$17 = () => {
 		return ssrAttribute("disabled", escape(logoutSubmission.pending || void 0, true));
-	}, _v$24 = () => {
+	}, _v$18 = () => {
 		return logoutSubmission.pending ? "Logging out..." : "Logout";
-	}, _v$25 = escape(Show({
-		get when() {
-			return navReady();
-		},
-		get children() {
-			return For({
-				get each() {
-					return navLinks();
-				},
-				children: (link) => NavLink({
-					get href() {
-						return link.href;
-					},
-					get children() {
-						return link.label;
-					}
-				})
-			});
-		}
-	})), _v$26 = scope(() => {
+	}, _v$19 = scope((() => {
+		var _c$6 = memo(() => {
+			return !!navReady();
+		});
+		return () => {
+			return _c$6() ? escape(For(new _P$5$12(navLinks, (link) => NavLink(new _P$4$13(link))))) : void 0;
+		};
+	})()), _v$20 = scope(() => {
 		return escape(themeLabel());
-	}), _v$27 = escape(Show({
-		get when() {
-			return user();
-		},
-		get children() {
-			return NavLink({
-				href: "/account",
-				get children() {
-					return user()?.firstName || user()?.username;
-				}
-			});
-		}
-	})), _v$28 = () => {
+	}), _v$21 = scope((() => {
+		var _c$7 = memo(() => {
+			return !!user();
+		});
+		return () => {
+			return _c$7() ? escape(NavLink(new _P$6$11(user, "/account"))) : void 0;
+		};
+	})()), _v$22 = () => {
 		return ssrAttribute("disabled", escape(logoutSubmission.pending || void 0, true));
-	}, _v$29 = () => {
+	}, _v$23 = () => {
 		return logoutSubmission.pending ? "Logging out..." : "Logout";
-	}, _v$30 = scope(() => {
+	}, _v$24 = scope(() => {
 		return escape(props.children);
 	});
-	return ssr(_tmpl$7, _v$4, _v$7, _v$10, _g$, _g$, _g$, ssrStyleProperty("position:", "relative"), _v$16, _v$19, _v$22, ssrAttribute("action", escape(logout, true)), _v$23, _v$24, _v$25, _v$26, _v$27, ssrAttribute("action", escape(logout, true)), _v$28, ssrStyleProperty("width:", "100%"), _v$29, _v$30);
+	return ssr(_tmpl$2$25, _v$8, _v$9, _v$10, _g$2, _g$2, _g$2, ssrStyleProperty("position:", "relative"), _v$14, _v$15, _v$16, ssrAttribute("action", escape(logout, true)), _v$17, _v$18, _v$19, _v$20, _v$21, ssrAttribute("action", escape(logout, true)), _v$22, ssrStyleProperty("width:", "100%"), _v$23, _v$24);
 }
 //#endregion
 //#region src/components/ErrorBoundary.tsx
-var _tmpl$$3 = [
+var _tmpl$$26 = [
 	"<div",
 	" class=\"error-boundary\"><h1>Something went wrong</h1><p>",
-	"</p><a href=\"/\">Return home</a></div>"
+	"</p><a href=\"/\"",
+	">Return home</a></div>"
 ];
+var _lk$$5 = { href: "/" };
+var _m$$25 = Symbol();
+var _d$$26 = {
+	get() {
+		return this[_m$$25].children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$26(_p, _p2) {
+	this[_m$$25] = _p;
+	this.fallback = _p2;
+	Object.defineProperty(this, "children", _d$$26);
+}
+_P$$26.prototype = Object.prototype;
 function AppErrorBoundary(props) {
-	return Errored({
-		fallback: (error) => {
-			var _v$, _v$2;
-			return _v$ = ssrHydrationKey(), _v$2 = () => {
-				return escape(error()?.message ?? "An unexpected error occurred.");
-			}, ssr(_tmpl$$3, _v$, _v$2);
-		},
-		get children() {
-			return props.children;
-		}
-	});
+	return Errored(new _P$$26(props, (error) => {
+		var _v$, _v$2;
+		return _v$ = ssrHydrationKey(), _v$2 = scope(() => {
+			return escape(error()?.message ?? "An unexpected error occurred.");
+		}), ssr(_tmpl$$26, _v$, _v$2, ssrLinkClaim(_lk$$5));
+	}));
 }
 //#endregion
 //#region src/components/wa/Dialog.tsx
-var _tmpl$$2 = [
-	"<div",
-	" slot=\"footer\">",
-	"</div>"
-];
-var _tmpl$2$1 = [
+var _tmpl$$25 = [
 	"<wa-dialog",
 	" open",
 	" light-dismiss style=\"",
@@ -1767,8 +1995,12 @@ var _tmpl$2$1 = [
 	"<!--/--><!--$-->",
 	"<!--/--></wa-dialog>"
 ];
+var _tmpl$2$24 = [
+	"<div",
+	" slot=\"footer\">",
+	"</div>"
+];
 function Dialog(props) {
-	var _v$5, _v$6, _v$, _g$, _v$4, _v$7;
 	createEffect(() => props.open, (open) => {});
 	createEffect(() => props.open, (open) => {
 		if (open) {
@@ -1779,74 +2011,191 @@ function Dialog(props) {
 		}
 		document.body.style.overflow = "";
 	});
-	return Show({
-		get when() {
-			return props.open;
-		},
-		get children() {
-			return _v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
-				return [ssrAttribute("label", escape(props.title, true)), ssrStyleProperty("--width:", escape(props.maxWidth ?? "500px", true))];
-			}, 2), _v$4 = scope(() => {
-				return escape(props.children);
-			}), _v$7 = escape(Show({
-				get when() {
-					return props.footer;
-				},
-				get children() {
-					return _v$5 = ssrHydrationKey(), _v$6 = () => {
-						return escape(props.footer);
-					}, ssr(_tmpl$$2, _v$5, _v$6);
-				}
-			})), ssr(_tmpl$2$1, _v$, _g$, _g$, _v$4, _v$7);
-		}
+	return memo(() => {
+		var _v$, _g$, _v$4, _v$5;
+		return memo(() => {
+			return !!props.open;
+		})() ? (_v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
+			return [ssrAttribute("label", escape(props.title, true)), ssrStyleProperty("--width:", escape(props.maxWidth ?? "500px", true))];
+		}, 2), _v$4 = scope(() => {
+			return escape(props.children);
+		}), _v$5 = scope((() => {
+			var _c$ = memo(() => {
+				return !!props.footer;
+			});
+			return () => {
+				var _v$6, _v$7;
+				return _c$() ? (_v$6 = ssrHydrationKey(), _v$7 = scope(() => {
+					return escape(props.footer);
+				}), ssr(_tmpl$2$24, _v$6, _v$7)) : void 0;
+			};
+		})()), ssr(_tmpl$$25, _v$, _g$, _g$, _v$4, _v$5)) : void 0;
 	});
 }
 //#endregion
 //#region src/components/wa/ConfirmDialog.tsx
-var _tmpl$$1 = [
+var _tmpl$$24 = [
 	"<p",
 	">",
 	"</p>"
 ];
-var _tmpl$2 = [
+var _tmpl$2$23 = [
 	"<div",
 	" class=\"wa-cluster wa-gap-s\"><wa-button appearance=\"outlined\">",
 	"</wa-button><wa-button",
 	">",
 	"</wa-button></div>"
 ];
+var _m$$24 = Symbol();
+var _d$$25 = {
+	get() {
+		return this[_m$$24].open;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$24 = {
+	get() {
+		return this[_m$$24].title;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$3$20 = {
+	get() {
+		return this[_m$$24].onCancel;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$15 = {
+	get() {
+		const props = this[_m$$24];
+		var _v$3 = ssrHydrationKey(), _v$4 = scope(() => {
+			return escape(props.cancelLabel ?? "Cancel");
+		}), _v$5 = () => {
+			return ssrAttribute("variant", escape(props.variant ?? "danger", true));
+		}, _v$6 = scope(() => {
+			return escape(props.confirmLabel ?? "Confirm");
+		});
+		return ssr(_tmpl$2$23, _v$3, _v$4, _v$5, _v$6);
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$5$14 = {
+	get() {
+		const props = this[_m$$24];
+		var _v$, _v$2;
+		return _v$ = ssrHydrationKey(), _v$2 = scope(() => {
+			return escape(props.message);
+		}), ssr(_tmpl$$24, _v$, _v$2);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$25(_p, _p2) {
+	this[_m$$24] = _p;
+	Object.defineProperty(this, "open", _d$$25);
+	Object.defineProperty(this, "title", _d$2$24);
+	this.maxWidth = _p2;
+	Object.defineProperty(this, "onClose", _d$3$20);
+	Object.defineProperty(this, "footer", _d$4$15);
+	Object.defineProperty(this, "children", _d$5$14);
+}
+_P$$25.prototype = Object.prototype;
 function ConfirmDialog(props) {
-	var _v$, _v$2;
-	return Dialog({
-		get open() {
-			return props.open;
-		},
-		get title() {
-			return props.title;
-		},
-		maxWidth: "420px",
-		get onClose() {
-			return props.onCancel;
-		},
-		get footer() {
-			var _v$3 = ssrHydrationKey(), _v$4 = () => {
-				return escape(props.cancelLabel ?? "Cancel");
-			}, _v$5 = () => {
-				return ssrAttribute("variant", escape(props.variant ?? "danger", true));
-			}, _v$6 = () => {
-				return escape(props.confirmLabel ?? "Confirm");
-			};
-			return ssr(_tmpl$2, _v$3, _v$4, _v$5, _v$6);
-		},
-		get children() {
-			return _v$ = ssrHydrationKey(), _v$2 = () => {
-				return escape(props.message);
-			}, ssr(_tmpl$$1, _v$, _v$2);
-		}
-	});
+	return Dialog(new _P$$25(props, "420px"));
 }
 //#endregion
 //#region src/components/wa/ConfirmProvider.tsx
+var _m$$23 = Symbol();
+var _m$2$18 = Symbol();
+var _m$3$18 = Symbol();
+var _m$4$16 = Symbol();
+var _d$$24 = {
+	get() {
+		const open = this[_m$$23];
+		return open();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$23 = {
+	get() {
+		const options = this[_m$2$18];
+		return options().title ?? "Confirm";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$3$19 = {
+	get() {
+		const options = this[_m$2$18];
+		return options().message;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$14 = {
+	get() {
+		const options = this[_m$2$18];
+		return options().confirmLabel;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$5$13 = {
+	get() {
+		const options = this[_m$2$18];
+		return options().cancelLabel;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$6$11 = {
+	get() {
+		const options = this[_m$2$18];
+		return options().variant;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$24(_p, _p2, _p3, _p4) {
+	this[_m$$23] = _p;
+	this[_m$2$18] = _p2;
+	Object.defineProperty(this, "open", _d$$24);
+	Object.defineProperty(this, "title", _d$2$23);
+	Object.defineProperty(this, "message", _d$3$19);
+	Object.defineProperty(this, "confirmLabel", _d$4$14);
+	Object.defineProperty(this, "cancelLabel", _d$5$13);
+	Object.defineProperty(this, "variant", _d$6$11);
+	this.onConfirm = _p3;
+	this.onCancel = _p4;
+}
+_P$$24.prototype = Object.prototype;
+var _d$7$11 = {
+	get() {
+		const props = this[_m$$23];
+		const open = this[_m$2$18];
+		const options = this[_m$3$18];
+		const close = this[_m$4$16];
+		return [memo(() => {
+			return props.children;
+		}), ConfirmDialog(new _P$$24(open, options, () => close(true), () => close(false)))];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$23(_p5, _p6, _p7, _p8, _p9) {
+	this[_m$$23] = _p5;
+	this[_m$2$18] = _p6;
+	this[_m$3$18] = _p7;
+	this[_m$4$16] = _p8;
+	this.value = _p9;
+	Object.defineProperty(this, "children", _d$7$11);
+}
+_P$2$23.prototype = Object.prototype;
 var ConfirmContext = createContext();
 function useConfirm() {
 	const ctx = useContext(ConfirmContext);
@@ -1869,35 +2218,66 @@ function ConfirmProvider(props) {
 		resolvePromise?.(result);
 		resolvePromise = null;
 	};
-	return ConfirmContext({
-		value: { confirm },
-		get children() {
-			return [memo(() => {
-				return escape(props.children);
-			}), ConfirmDialog({
-				get open() {
-					return open();
-				},
-				get title() {
-					return options().title ?? "Confirm";
-				},
-				get message() {
-					return options().message;
-				},
-				get confirmLabel() {
-					return options().confirmLabel;
-				},
-				get cancelLabel() {
-					return options().cancelLabel;
-				},
-				get variant() {
-					return options().variant;
-				},
-				onConfirm: () => close(true),
-				onCancel: () => close(false)
-			})];
-		}
+	return ConfirmContext(new _P$2$23(props, open, options, close, { confirm }));
+}
+//#endregion
+//#region src/components/wa/PageContent.tsx
+var _tmpl$$23 = [
+	"<main",
+	"",
+	">",
+	"</main>"
+];
+var _tmpl$2$22 = [
+	"<header",
+	" class=\"wa-flank wa-gap-m\"><div class=\"wa-stack wa-gap-xs\"><h1 class=\"wa-heading-xl\">",
+	"</h1><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></header>"
+];
+var _tmpl$3$21 = [
+	"<p",
+	" class=\"wa-body-m wa-color-text-quiet\">",
+	"</p>"
+];
+var _tmpl$4$18 = [
+	"<div",
+	" class=\"wa-cluster wa-gap-s\">",
+	"</div>"
+];
+function PageContent(props) {
+	var _v$ = ssrHydrationKey(), _v$3 = () => {
+		return ((_v$2) => _v$2 == null ? "" : ssrAttribute("class", ssrClassName(_v$2)))(["page-content wa-stack wa-gap-l", { "page-content--narrow": !!props.narrow }]);
+	}, _v$4 = scope(() => {
+		return escape(props.children);
 	});
+	return ssr(_tmpl$$23, _v$, _v$3, _v$4);
+}
+function PageHeader(props) {
+	var _v$5 = ssrHydrationKey(), _v$6 = scope(() => {
+		return escape(props.title);
+	}), _v$7 = scope((() => {
+		var _c$ = memo(() => {
+			return !!props.description;
+		});
+		return () => {
+			var _v$9, _v$10;
+			return _c$() ? (_v$9 = ssrHydrationKey(), _v$10 = scope(() => {
+				return escape(props.description);
+			}), ssr(_tmpl$3$21, _v$9, _v$10)) : escape(props.description);
+		};
+	})()), _v$8 = scope((() => {
+		var _c$2 = memo(() => {
+			return !!props.actions;
+		});
+		return () => {
+			var _v$11, _v$12;
+			return _c$2() ? (_v$11 = ssrHydrationKey(), _v$12 = scope(() => {
+				return escape(props.actions);
+			}), ssr(_tmpl$4$18, _v$11, _v$12)) : escape(props.actions);
+		};
+	})());
+	return ssr(_tmpl$2$22, _v$5, _v$6, _v$7, _v$8);
 }
 //#endregion
 //#region src/lib/settings.ts
@@ -1907,31 +2287,31 @@ var upsertNumberSetting = async function upsertNumberSetting(key, rawValue) {
 	const parsed = Number(value);
 	if (Number.isNaN(parsed) || parsed < 0) throw new Error(`${key} must be a valid non-negative number`);
 	await db.setting.upsert({
-		where: { key },
-		update: {
-			value,
-			type: "number"
-		},
 		create: {
 			key,
 			value,
 			type: "number"
-		}
+		},
+		update: {
+			value,
+			type: "number"
+		},
+		conflictOn: ["key"]
 	});
 };
-var serverFunction_1$14 = registerServerReference("af6506e8-0", async (key) => {
+var serverFunction_1$14 = registerServerReference("getSetting-af6506e8", async (key) => {
 	await requireOwner();
-	return await db.setting.findUnique({ where: { key } });
+	return await db.setting.where({ key }).first();
 });
 query(createServerReference(serverFunction_1$14), "setting");
-var serverFunction_2$14 = registerServerReference("af6506e8-1", async () => {
+var serverFunction_2$14 = registerServerReference("getAllSettings-af6506e8", async () => {
 	await requireOwner();
-	return await db.setting.findMany({ orderBy: { key: "asc" } });
+	return await db.setting.orderBy((setting) => setting.key.asc()).all();
 });
 query(createServerReference(serverFunction_2$14), "settings");
-var serverFunction_3$14 = registerServerReference("af6506e8-2", async (key, defaultValue) => {
+var serverFunction_3$14 = registerServerReference("getSettingValue-af6506e8", async (key, defaultValue) => {
 	await requireOwner();
-	const setting = await db.setting.findUnique({ where: { key } });
+	const setting = await db.setting.where({ key }).first();
 	if (!setting) return defaultValue;
 	switch (setting.type) {
 		case "number": return parseFloat(setting.value) || defaultValue;
@@ -1945,7 +2325,7 @@ var serverFunction_3$14 = registerServerReference("af6506e8-2", async (key, defa
 	}
 });
 var getSettingValue = createServerReference(serverFunction_3$14);
-var serverFunction_4$11 = registerServerReference("af6506e8-3", async (formData) => {
+var serverFunction_4$12 = registerServerReference("setSetting-af6506e8", async (formData) => {
 	await requireOwner();
 	try {
 		const key = String(formData.get("key"));
@@ -1954,16 +2334,16 @@ var serverFunction_4$11 = registerServerReference("af6506e8-3", async (formData)
 		if (!key) return /* @__PURE__ */ new Error("Setting key is required");
 		if (type === "number") await upsertNumberSetting(key, value);
 		else await db.setting.upsert({
-			where: { key },
-			update: {
-				value,
-				type
-			},
 			create: {
 				key,
 				value,
 				type
-			}
+			},
+			update: {
+				value,
+				type
+			},
+			conflictOn: ["key"]
 		});
 		revalidate(getDefaultHourlyRate.key);
 		revalidate(getDefaultPianoLessonRate.key);
@@ -1973,8 +2353,8 @@ var serverFunction_4$11 = registerServerReference("af6506e8-3", async (formData)
 		return new Error(err instanceof Error ? err.message : "Failed to set setting");
 	}
 });
-var setSetting = action$1(createServerReference(serverFunction_4$11));
-var serverFunction_5$11 = registerServerReference("af6506e8-4", async (formData) => {
+var setSetting = action$1(createServerReference(serverFunction_4$12));
+var serverFunction_5$11 = registerServerReference("saveBusinessSettings-af6506e8", async (formData) => {
 	await requireOwner();
 	try {
 		const hourlyRate = String(formData.get("defaultHourlyRate") ?? "").trim();
@@ -1990,26 +2370,830 @@ var serverFunction_5$11 = registerServerReference("af6506e8-4", async (formData)
 	}
 });
 action$1(createServerReference(serverFunction_5$11));
-var serverFunction_6$10 = registerServerReference("af6506e8-5", async () => {
+var serverFunction_6$10 = registerServerReference("getDefaultHourlyRate-af6506e8", async () => {
 	await requireOwner();
 	return getSettingValue("defaultHourlyRate", null);
 });
 var getDefaultHourlyRate = query(createServerReference(serverFunction_6$10), "defaultHourlyRate");
-var serverFunction_7$8 = registerServerReference("af6506e8-6", async () => {
+var serverFunction_7$8 = registerServerReference("getDefaultPianoLessonRate-af6506e8", async () => {
 	await requireOwner();
 	return getSettingValue("defaultPianoLessonRate", null);
 });
 var getDefaultPianoLessonRate = query(createServerReference(serverFunction_7$8), "defaultPianoLessonRate");
 //#endregion
 //#region src/routes/account.tsx?pick=route&lang.tsx
-var route$23 = { preload() {
+var _tmpl$$22 = [
+	"<div",
+	" style=\"",
+	"\" class=\"wa-color-text-quiet\">Loading account information...</div>"
+];
+var _tmpl$2$21 = [
+	"<div",
+	" class=\"wa-stack wa-gap-l\"><wa-card><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">Profile Information</h2><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"First Name\" name=\"firstName\"",
+	" placeholder=\"John\"></wa-input><wa-input label=\"Last Name\" name=\"lastName\"",
+	" placeholder=\"Doe\"></wa-input></div><wa-input label=\"Email *\" name=\"email\" type=\"email\" required",
+	" placeholder=\"john@example.com\"></wa-input><wa-input label=\"Phone\" name=\"phone\" type=\"tel\"",
+	" placeholder=\"(555) 123-4567\"></wa-input><!--$-->",
+	"<!--/--><wa-input label=\"Username\"",
+	" disabled hint=\"Username cannot be changed\"></wa-input><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form></div></wa-card><wa-card><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">Change Password</h2><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><wa-input label=\"Current Password *\" name=\"currentPassword\" type=\"password\" required placeholder=\"Enter current password\" password-toggle></wa-input><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"New Password *\" name=\"newPassword\" type=\"password\" required placeholder=\"Enter new password\" password-toggle hint=\"Must be at least 6 characters\"></wa-input><wa-input label=\"Confirm New Password *\" name=\"confirmPassword\" type=\"password\" required placeholder=\"Confirm new password\" password-toggle></wa-input></div><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button type=\"submit\" variant=\"success\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form></div></wa-card></div>"
+];
+var _tmpl$3$20 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">Business Settings</h2><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"key\" value=\"defaultHourlyRate\"><input type=\"hidden\" name=\"type\" value=\"number\"><wa-input label=\"Default Hourly Rate (per child)\" name=\"value\" type=\"number\" step=\"0.01\" min=\"0\"",
+	" placeholder=\"0.00\" hint=\"This default rate will be used when creating sessions if no specific rate is provided. The rate is per child per hour.\"></wa-input><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\">Save Settings</wa-button></form><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"key\" value=\"defaultPianoLessonRate\"><input type=\"hidden\" name=\"type\" value=\"number\"><input type=\"hidden\" name=\"value\"",
+	"><wa-input label=\"Default Piano Lesson Rate\" type=\"number\" step=\"0.01\" min=\"0\"",
+	" placeholder=\"0.00\"></wa-input><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\">Save Piano Lesson Rate</wa-button></form><!--$-->",
+	"<!--/--></div></wa-card>"
+];
+var _tmpl$4$17 = [
+	"<wa-callout",
+	"",
+	">",
+	"</wa-callout>"
+];
+var _m$$22 = Symbol();
+var _m$2$17 = Symbol();
+var _m$3$17 = Symbol();
+var _m$4$15 = Symbol();
+var _m$5$12 = Symbol();
+var _m$6$10 = Symbol();
+var _d$$23 = {
+	get() {
+		const user = this[_m$$22];
+		return user();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$22 = {
+	get() {
+		var _v$ = ssrHydrationKey();
+		return ssr(_tmpl$$22, _v$, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-2xl)"));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$23(_p, _p2) {
+	this[_m$$22] = _p;
+	Object.defineProperty(this, "when", _d$$23);
+	Object.defineProperty(this, "fallback", _d$2$22);
+	this.children = _p2;
+}
+_P$$23.prototype = Object.prototype;
+var _d$3$18 = {
+	get() {
+		const user = this[_m$$22];
+		const hourlyRateValue = this[_m$2$17];
+		const pianoLessonRateValue = this[_m$3$17];
+		const settingSubmission = this[_m$4$15];
+		const updateSubmission = this[_m$5$12];
+		const passwordSubmission = this[_m$6$10];
+		return [PageHeader({
+			title: "Account Settings",
+			description: "Manage your account information and password"
+		}), Show(new _P$$23(user, (userData) => {
+			var _v$2, _g$, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$13, _v$14;
+			return _v$2 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+				return [
+					ssrAttribute("value", escape(userData().firstName || "", true)),
+					ssrAttribute("value", escape(userData().lastName || "", true)),
+					ssrAttribute("value", escape(userData().email, true)),
+					ssrAttribute("value", escape(userData().phone || "", true))
+				];
+			}, 4), _v$7 = scope((() => {
+				var _c$ = memo(() => {
+					return !!userData().isOwner;
+				});
+				return () => {
+					var _v$15, _v$16, _v$18, _v$19, _v$17;
+					return _c$() ? (_v$15 = ssrHydrationKey(), _v$16 = () => {
+						return ssrAttribute("value", escape(hourlyRateValue(), true));
+					}, _v$18 = () => {
+						return ssrAttribute("value", escape(pianoLessonRateValue(), true));
+					}, _v$19 = scope((() => {
+						var _c$4 = memo(() => {
+							return !!settingSubmission.result;
+						});
+						return () => {
+							var _v$20, _v$21, _v$22;
+							return _c$4() ? (_v$20 = ssrHydrationKey(), _v$21 = () => {
+								return ssrAttribute("variant", settingSubmission.result instanceof Error ? "danger" : "success");
+							}, _v$22 = scope((() => {
+								var _c$5 = memo(() => {
+									return settingSubmission.result instanceof Error;
+								});
+								return () => {
+									return _c$5() ? escape(settingSubmission.result.message) : "Settings saved successfully";
+								};
+							})()), ssr(_tmpl$4$17, _v$20, _v$21, _v$22)) : void 0;
+						};
+					})()), _v$17 = () => {
+						return ssrAttribute("value", escape(pianoLessonRateValue(), true));
+					}, ssr(_tmpl$3$20, _v$15, ssrAttribute("action", escape(setSetting, true)), _v$16, ssrAttribute("action", escape(setSetting, true)), _v$17, _v$18, _v$19)) : void 0;
+				};
+			})()), _v$8 = () => {
+				return ssrAttribute("value", escape(userData().username, true));
+			}, _v$9 = scope((() => {
+				var _c$2 = memo(() => {
+					return !!updateSubmission.result;
+				});
+				return () => {
+					var _v$23, _v$24, _v$25;
+					return _c$2() ? (_v$23 = ssrHydrationKey(), _v$24 = () => {
+						return ssrAttribute("variant", updateSubmission.result instanceof Error ? "danger" : "success");
+					}, _v$25 = scope((() => {
+						var _c$6 = memo(() => {
+							return updateSubmission.result instanceof Error;
+						});
+						return () => {
+							return _c$6() ? escape(updateSubmission.result.message) : "Profile updated successfully!";
+						};
+					})()), ssr(_tmpl$4$17, _v$23, _v$24, _v$25)) : void 0;
+				};
+			})()), _v$10 = () => {
+				return ssrAttribute("disabled", escape(updateSubmission.pending || void 0, true));
+			}, _v$11 = () => {
+				return updateSubmission.pending ? "Saving..." : "Save Changes";
+			}, _v$12 = scope((() => {
+				var _c$3 = memo(() => {
+					return !!passwordSubmission.result;
+				});
+				return () => {
+					var _v$26, _v$27, _v$28;
+					return _c$3() ? (_v$26 = ssrHydrationKey(), _v$27 = () => {
+						return ssrAttribute("variant", passwordSubmission.result instanceof Error ? "danger" : "success");
+					}, _v$28 = scope((() => {
+						var _c$7 = memo(() => {
+							return passwordSubmission.result instanceof Error;
+						});
+						return () => {
+							return _c$7() ? escape(passwordSubmission.result.message) : "Password updated successfully!";
+						};
+					})()), ssr(_tmpl$4$17, _v$26, _v$27, _v$28)) : void 0;
+				};
+			})()), _v$13 = () => {
+				return ssrAttribute("disabled", escape(passwordSubmission.pending || void 0, true));
+			}, _v$14 = () => {
+				return passwordSubmission.pending ? "Updating..." : "Update Password";
+			}, ssr(_tmpl$2$21, _v$2, ssrAttribute("action", escape(updateUser, true)), ssrStyleProperty("--min-column-size:", "200px"), _g$, _g$, _g$, _g$, _v$7, _v$8, _v$9, ssrStyleProperty("justify-content:", "flex-end"), _v$10, _v$11, ssrAttribute("action", escape(updatePassword, true)), ssrStyleProperty("--min-column-size:", "200px"), _v$12, ssrStyleProperty("justify-content:", "flex-end"), _v$13, _v$14);
+		}))];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$22(_p3, _p4, _p5, _p6, _p7, _p8) {
+	this[_m$$22] = _p3;
+	this[_m$2$17] = _p4;
+	this[_m$3$17] = _p5;
+	this[_m$4$15] = _p6;
+	this[_m$5$12] = _p7;
+	this[_m$6$10] = _p8;
+	Object.defineProperty(this, "children", _d$3$18);
+}
+_P$2$22.prototype = Object.prototype;
+var route$24 = { preload() {
 	getUser();
 	getDefaultHourlyRate();
 	getDefaultPianoLessonRate();
 } };
 //#endregion
+//#region src/lib/children.ts
+var serverFunction_1$13 = registerServerReference("getChildren-b12af1cb", async (familyId) => {
+	await requireOwner();
+	await assertFamilyExists(familyId);
+	return await live(db.child).where({ familyId }).orderBy((child) => child.firstName.asc()).all();
+});
+var getChildren = query(createServerReference(serverFunction_1$13), "children");
+var serverFunction_2$13 = registerServerReference("getChild-b12af1cb", async (id) => {
+	await requireOwner();
+	await requireChildAccess(id);
+	const child = await live(db.child).where({ id }).include("family").include("careSessions", (sessions) => sessions.orderBy((session) => session.scheduledStart.desc()).limit(10)).first();
+	if (!child) throw new Error("Child not found");
+	return child;
+});
+var getChild = query(createServerReference(serverFunction_2$13), "child");
+var serverFunction_3$13 = registerServerReference("getAllChildren-b12af1cb", async () => {
+	await requireOwner();
+	return await live(db.child).include("family", (family) => family.select("id", "familyName")).orderBy((child) => child.firstName.asc()).all();
+});
+var getAllChildren = query(createServerReference(serverFunction_3$13), "all-children");
+var serverFunction_4$11 = registerServerReference("createChild-b12af1cb", async (formData) => {
+	await requireOwner();
+	try {
+		const familyId = String(formData.get("familyId"));
+		const firstName = String(formData.get("firstName"));
+		const lastName = String(formData.get("lastName"));
+		const dateOfBirth = String(formData.get("dateOfBirth"));
+		const gender = String(formData.get("gender") || "");
+		const allergies = String(formData.get("allergies") || "");
+		const medications = String(formData.get("medications") || "");
+		const specialNeeds = String(formData.get("specialNeeds") || "");
+		const schoolName = String(formData.get("schoolName") || "");
+		const schoolGrade = String(formData.get("schoolGrade") || "");
+		const schoolTeacher = String(formData.get("schoolTeacher") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
+		if (!dateOfBirth) return /* @__PURE__ */ new Error("Date of birth is required");
+		await assertFamilyExists(familyId);
+		await db.child.create({
+			familyId,
+			firstName,
+			lastName,
+			dateOfBirth: new Date(dateOfBirth),
+			gender: gender || null,
+			allergies: allergies || null,
+			medications: medications || null,
+			specialNeeds: specialNeeds || null,
+			schoolName: schoolName || null,
+			schoolGrade: schoolGrade || null,
+			schoolTeacher: schoolTeacher || null,
+			notes: notes || null
+		});
+		return serverRedirect(`/families/${familyId}`);
+	} catch (err) {
+		console.error("Error creating child:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to create child");
+	}
+});
+var createChild = action$1(createServerReference(serverFunction_4$11));
+var serverFunction_5$10 = registerServerReference("updateChild-b12af1cb", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const familyId = String(formData.get("familyId"));
+		const firstName = String(formData.get("firstName"));
+		const lastName = String(formData.get("lastName"));
+		const dateOfBirth = String(formData.get("dateOfBirth"));
+		const gender = String(formData.get("gender") || "");
+		const allergies = String(formData.get("allergies") || "");
+		const medications = String(formData.get("medications") || "");
+		const specialNeeds = String(formData.get("specialNeeds") || "");
+		const schoolName = String(formData.get("schoolName") || "");
+		const schoolGrade = String(formData.get("schoolGrade") || "");
+		const schoolTeacher = String(formData.get("schoolTeacher") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
+		if (!dateOfBirth) return /* @__PURE__ */ new Error("Date of birth is required");
+		await assertChildInFamily(id, familyId);
+		await db.child.where({ id }).updateFirst({
+			firstName,
+			lastName,
+			dateOfBirth: new Date(dateOfBirth),
+			gender: gender || null,
+			allergies: allergies || null,
+			medications: medications || null,
+			specialNeeds: specialNeeds || null,
+			schoolName: schoolName || null,
+			schoolGrade: schoolGrade || null,
+			schoolTeacher: schoolTeacher || null,
+			notes: notes || null
+		});
+		return serverRedirect(`/families/${familyId}`);
+	} catch (err) {
+		console.error("Error updating child:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to update child");
+	}
+});
+var updateChild = action$1(createServerReference(serverFunction_5$10));
+var serverFunction_6$9 = registerServerReference("deleteChild-b12af1cb", async (id) => {
+	await requireOwner();
+	try {
+		await requireChildAccess(id);
+		await softDelete(db.child, id);
+		return reload();
+	} catch (err) {
+		console.error("Error deleting child:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to delete child");
+	}
+});
+action$1(createServerReference(serverFunction_6$9));
+//#endregion
+//#region src/routes/children/[id]/edit.tsx?pick=route&lang.tsx
+var route$23 = { preload({ params }) {
+	return getChild(params.id).then((child) => {
+		throw serverRedirect(`/families/${child.familyId}/children/${params.id}/edit`);
+	});
+} };
+//#endregion
+//#region src/routes/children/[id]/index.tsx?pick=route&lang.tsx
+var route$22 = { preload({ params }) {
+	return getChild(params.id).then((child) => {
+		throw serverRedirect(`/families/${child.familyId}/children/${params.id}`);
+	});
+} };
+//#endregion
+//#region src/routes/children/index.tsx?pick=route&lang.tsx
+var route$21 = { preload() {
+	throw serverRedirect("/families");
+} };
+//#endregion
+//#region src/components/EmptyState.tsx
+var _tmpl$$21 = [
+	"<div",
+	" class=\"wa-stack wa-gap-s\" style=\"",
+	"\"><p class=\"wa-body-m wa-color-text-quiet\" style=\"",
+	"\">",
+	"</p><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$2$20 = [
+	"<div",
+	"><wa-button appearance=\"outlined\">",
+	"</wa-button></div>"
+];
+var _tmpl$3$19 = [
+	"<div",
+	"><a",
+	"",
+	"><wa-button appearance=\"outlined\">",
+	"</wa-button></a></div>"
+];
+function EmptyState(props) {
+	var _v$ = ssrHydrationKey(), _v$2 = scope(() => {
+		return escape(props.message);
+	}), _v$3 = scope((() => {
+		var _c$ = memo(() => {
+			return !!(props.actionLabel && props.onAction);
+		});
+		return () => {
+			var _v$5, _v$6;
+			return _c$() ? (_v$5 = ssrHydrationKey(), _v$6 = scope(() => {
+				return escape(props.actionLabel);
+			}), ssr(_tmpl$2$20, _v$5, _v$6)) : void 0;
+		};
+	})()), _v$4 = scope((() => {
+		var _c$2 = memo(() => {
+			return !!(props.actionLabel && props.actionHref && !props.onAction);
+		});
+		return () => {
+			var _lv$, _v$7, _g$, _v$10;
+			return _c$2() ? (_v$7 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+				return [ssrAttribute("href", escape(_lv$ = props.actionHref, true)), ssrLinkClaim({ href: _lv$ })];
+			}, 2), _v$10 = scope(() => {
+				return escape(props.actionLabel);
+			}), ssr(_tmpl$3$19, _v$7, _g$, _g$, _v$10)) : void 0;
+		};
+	})());
+	return ssr(_tmpl$$21, _v$, ssrStyleProperties("text-align:", "center", "padding:", "2rem"), ssrStyleProperty("margin:", 0), _v$2, _v$3, _v$4);
+}
+//#endregion
+//#region src/components/ListToolbar.tsx
+var _tmpl$$20 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-m\"><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Search\" type=\"search\"",
+	"",
+	"></wa-input><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s wa-align-items-center\"><p class=\"wa-body-s wa-color-text-quiet\" style=\"",
+	"\">Showing <!--$-->",
+	"<!--/--> of <!--$-->",
+	"<!--/--></p><!--$-->",
+	"<!--/--></div></div></wa-card>"
+];
+var _tmpl$2$19 = [
+	"<wa-select",
+	" label=\"Family\"",
+	"><wa-option value>All families</wa-option><!--$-->",
+	"<!--/--></wa-select>"
+];
+var _tmpl$3$18 = [
+	"<wa-option",
+	"",
+	">",
+	"</wa-option>"
+];
+var _tmpl$4$16 = [
+	"<wa-select",
+	" label=\"Service\"",
+	"><wa-option value>All services</wa-option><!--$-->",
+	"<!--/--></wa-select>"
+];
+var _tmpl$5$15 = [
+	"<wa-input",
+	" label=\"From\" type=\"date\"",
+	"></wa-input>"
+];
+var _tmpl$6$14 = [
+	"<wa-input",
+	" label=\"To\" type=\"date\"",
+	"></wa-input>"
+];
+var _tmpl$7$13 = [
+	"<wa-select",
+	" label=\"Sort\"",
+	">",
+	"</wa-select>"
+];
+var _tmpl$8$11 = [
+	"<div",
+	" class=\"wa-stack wa-gap-xs\" style=\"",
+	"\"><span class=\"wa-body-s wa-color-text-quiet\">Direction</span><wa-button appearance=\"outlined\" size=\"small\">",
+	"</wa-button></div>"
+];
+var _tmpl$9$11 = [
+	"<div",
+	" class=\"wa-cluster wa-gap-xs wa-align-items-center\"><span class=\"wa-body-s wa-color-text-quiet\">",
+	"</span><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$10$11 = [
+	"<wa-button",
+	" size=\"small\"",
+	"",
+	">",
+	"</wa-button>"
+];
+var _tmpl$11$11 = ["<wa-button", " appearance=\"plain\" size=\"small\">Clear filters</wa-button>"];
+var _m$$21 = Symbol();
+var _d$$22 = {
+	get() {
+		return this[_m$$21].families;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$22(_p, _p2) {
+	this[_m$$21] = _p;
+	Object.defineProperty(this, "each", _d$$22);
+	this.children = _p2;
+}
+_P$$22.prototype = Object.prototype;
+var _d$2$21 = {
+	get() {
+		return this[_m$$21].services;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$21(_p3, _p4) {
+	this[_m$$21] = _p3;
+	Object.defineProperty(this, "each", _d$2$21);
+	this.children = _p4;
+}
+_P$2$21.prototype = Object.prototype;
+var _d$3$17 = {
+	get() {
+		return this[_m$$21].sortOptions;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$15(_p5, _p6) {
+	this[_m$$21] = _p5;
+	Object.defineProperty(this, "each", _d$3$17);
+	this.children = _p6;
+}
+_P$3$15.prototype = Object.prototype;
+var _d$4$13 = {
+	get() {
+		return this[_m$$21].options;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$12(_p7, _p8) {
+	this[_m$$21] = _p7;
+	Object.defineProperty(this, "each", _d$4$13);
+	this.children = _p8;
+}
+_P$4$12.prototype = Object.prototype;
+var _d$5$12 = {
+	get() {
+		return this[_m$$21].chipGroups ?? [];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$11(_p9, _p0) {
+	this[_m$$21] = _p9;
+	Object.defineProperty(this, "each", _d$5$12);
+	this.children = _p0;
+}
+_P$5$11.prototype = Object.prototype;
+function ListToolbar(props) {
+	var _v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
+		return [ssrAttribute("placeholder", escape(props.searchPlaceholder ?? "Search", true)), ssrAttribute("value", escape(props.query.q(), true))];
+	}, 2), _v$4 = scope((() => {
+		var _c$ = memo(() => {
+			return !!props.families;
+		});
+		return () => {
+			var _v$14, _v$15, _v$16;
+			return _c$() ? (_v$14 = ssrHydrationKey(), _v$15 = () => {
+				return ssrAttribute("value", escape(props.query.family(), true));
+			}, _v$16 = escape(For(new _P$$22(props, (family) => {
+				var _v$17, _v$18, _v$19;
+				return _v$17 = ssrHydrationKey(), _v$18 = () => {
+					return ssrAttribute("value", escape(family.id, true));
+				}, _v$19 = scope(() => {
+					return escape(family.familyName);
+				}), ssr(_tmpl$3$18, _v$17, _v$18, _v$19);
+			}))), ssr(_tmpl$2$19, _v$14, _v$15, _v$16)) : void 0;
+		};
+	})()), _v$5 = scope((() => {
+		var _c$2 = memo(() => {
+			return !!props.services;
+		});
+		return () => {
+			var _v$20, _v$21, _v$22;
+			return _c$2() ? (_v$20 = ssrHydrationKey(), _v$21 = () => {
+				return ssrAttribute("value", escape(props.query.service(), true));
+			}, _v$22 = escape(For(new _P$2$21(props, (service) => {
+				var _v$23, _v$24, _v$25;
+				return _v$23 = ssrHydrationKey(), _v$24 = () => {
+					return ssrAttribute("value", escape(service.id, true));
+				}, _v$25 = scope(() => {
+					return escape(service.name);
+				}), ssr(_tmpl$3$18, _v$23, _v$24, _v$25);
+			}))), ssr(_tmpl$4$16, _v$20, _v$21, _v$22)) : void 0;
+		};
+	})()), _v$6 = scope((() => {
+		var _c$3 = memo(() => {
+			return !!props.dateRange;
+		});
+		return () => {
+			var _v$26, _v$27, _v$28, _v$29;
+			return _c$3() ? escape([(_v$26 = ssrHydrationKey(), _v$27 = () => {
+				return ssrAttribute("value", escape(props.query.from(), true));
+			}, ssr(_tmpl$5$15, _v$26, _v$27)), (_v$28 = ssrHydrationKey(), _v$29 = () => {
+				return ssrAttribute("value", escape(props.query.to(), true));
+			}, ssr(_tmpl$6$14, _v$28, _v$29))]) : void 0;
+		};
+	})()), _v$7 = scope((() => {
+		var _c$4 = memo(() => {
+			return !!props.sortOptions?.length;
+		});
+		return () => {
+			var _v$30, _v$31, _v$32;
+			return _c$4() ? (_v$30 = ssrHydrationKey(), _v$31 = () => {
+				return ssrAttribute("value", escape(props.sortValue ?? props.query.sort(), true));
+			}, _v$32 = escape(For(new _P$3$15(props, (option) => {
+				var _v$33, _v$34, _v$35;
+				return _v$33 = ssrHydrationKey(), _v$34 = () => {
+					return ssrAttribute("value", escape(option.value, true));
+				}, _v$35 = scope(() => {
+					return escape(option.label);
+				}), ssr(_tmpl$3$18, _v$33, _v$34, _v$35);
+			}))), ssr(_tmpl$7$13, _v$30, _v$31, _v$32)) : void 0;
+		};
+	})()), _v$8 = scope((() => {
+		var _c$5 = memo(() => {
+			return !!props.sortOptions?.length;
+		});
+		return () => {
+			var _v$36, _v$37;
+			return _c$5() ? (_v$36 = ssrHydrationKey(), _v$37 = () => {
+				return props.query.dir() === "asc" ? "Ascending" : "Descending";
+			}, ssr(_tmpl$8$11, _v$36, ssrStyleProperty("justify-content:", "flex-end"), _v$37)) : void 0;
+		};
+	})()), _v$9 = scope(() => {
+		return escape(props.children);
+	}), _v$10 = escape(For(new _P$5$11(props, (group) => {
+		var _v$38, _v$39, _v$40;
+		return _v$38 = ssrHydrationKey(), _v$39 = scope(() => {
+			return escape(group.label);
+		}), _v$40 = escape(For(new _P$4$12(group, (option) => {
+			var _v$41, _g$2, _v$44;
+			return _v$41 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+				return [ssrAttribute("appearance", props.query.param(group.param) === option.value ? "filled" : "outlined"), ssrAttribute("variant", props.query.param(group.param) === option.value ? "brand" : "neutral")];
+			}, 2), _v$44 = scope(() => {
+				return escape(option.label);
+			}), ssr(_tmpl$10$11, _v$41, _g$2, _g$2, _v$44);
+		}))), ssr(_tmpl$9$11, _v$38, _v$39, _v$40);
+	}))), _v$11 = scope(() => {
+		return escape(props.visible);
+	}), _v$12 = scope(() => {
+		return escape(props.total);
+	}), _v$13 = scope((() => {
+		var _c$6 = memo(() => {
+			return !!props.query.hasFilters();
+		});
+		return () => {
+			var _v$45;
+			return _c$6() ? (_v$45 = ssrHydrationKey(), ssr(_tmpl$11$11, _v$45)) : void 0;
+		};
+	})());
+	return ssr(_tmpl$$20, _v$, ssrStyleProperty("--min-column-size:", "14rem"), _g$, _g$, _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, ssrStyleProperty("margin:", 0), _v$11, _v$12, _v$13);
+}
+//#endregion
+//#region src/lib/soft-delete.ts
+/** Soft-delete a family and all related records (preserves payment history). */
+async function cascadeSoftDeleteFamily(familyId) {
+	const now = /* @__PURE__ */ new Date();
+	await dbIncludingDeleted.transaction(async (tx) => {
+		const sessionIds = (await tx.orm.public.CareSession.where({ familyId }).select("id").all()).map((session) => session.id);
+		if (sessionIds.length > 0) {
+			await tx.orm.public.SessionExpense.where((row) => row.sessionId.in(sessionIds)).updateAndCount({ deletedAt: now });
+			await tx.orm.public.SessionReport.where((row) => row.careSessionId.in(sessionIds)).updateAndCount({ deletedAt: now });
+			await tx.orm.public.Payment.where((row) => row.careSessionId.in(sessionIds)).updateAndCount({ deletedAt: now });
+		}
+		await tx.orm.public.CareSession.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.CareSchedule.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.Child.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.FamilyMember.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.Document.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.Expense.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.FamilyService.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.Payment.where({ familyId }).updateAndCount({ deletedAt: now });
+		await tx.orm.public.Family.where({ id: familyId }).updateFirst({ deletedAt: now });
+	});
+}
+//#endregion
+//#region src/lib/families.ts
+var formatParentNames = function formatParentNames(parentFirstName, parentLastName, familyMembers) {
+	const spouse = familyMembers?.find((member) => member.relationship === "PARENT");
+	if (spouse && spouse.lastName === parentLastName) return `${parentFirstName} & ${spouse.firstName} ${parentLastName}`;
+	else if (spouse) return `${parentFirstName} ${parentLastName} & ${spouse.firstName} ${spouse.lastName}`;
+	return `${parentFirstName} ${parentLastName}`;
+};
+var serverFunction_1$12 = registerServerReference("getFamilies-943a915d", async () => {
+	await requireOwner();
+	const families = await live(db.family).include("children", (children) => children.orderBy((child) => child.firstName.asc())).include("familyMembers", (members) => members.where({ relationship: "PARENT" }).select("firstName", "lastName", "relationship")).orderBy((family) => family.familyName.asc()).all();
+	const unpaidSessions = await live(db.careSession).where({ isConfirmed: true }).where((session) => session.status.in(["SCHEDULED", "COMPLETED"])).where((session) => session.payments.none({ status: "PAID" })).select("familyId", "scheduledStart", "scheduledEnd", "hourlyRate").all();
+	const owedByFamily = /* @__PURE__ */ new Map();
+	for (const session of unpaidSessions) {
+		const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
+		const sessionCost = calculateSessionCost(hours, session.hourlyRate);
+		const existing = owedByFamily.get(session.familyId) ?? {
+			total: sumMoney([]),
+			count: 0
+		};
+		owedByFamily.set(session.familyId, {
+			total: existing.total.plus(sessionCost),
+			count: existing.count + 1
+		});
+	}
+	const familiesWithAmountOwed = families.map((family) => ({
+		...family,
+		amountOwed: roundMoney(owedByFamily.get(family.id)?.total ?? 0),
+		unpaidSessionCount: owedByFamily.get(family.id)?.count ?? 0
+	}));
+	return serializeMoneyDeep(familiesWithAmountOwed);
+});
+var getFamilies = query(createServerReference(serverFunction_1$12), "families");
+var serverFunction_2$12 = registerServerReference("getFamily-943a915d", async (id) => {
+	await requireFamilyAccess(id);
+	const family = await live(db.family).where({ id }).include("children", (children) => children.orderBy((child) => child.firstName.asc())).include("familyMembers", (members) => members.where({ relationship: "PARENT" }).select("firstName", "lastName", "relationship")).include("careSchedules", (schedules) => schedules.include("children", (children) => children.select("id", "firstName", "lastName")).include("service", (service) => service.select("id", "name", "code")).include("careSessions", (sessions) => sessions.count()).orderBy((schedule) => schedule.startDate.desc())).include("careSessions", (sessions) => sessions.include("children").include("service", (service) => service.select("id", "name", "code")).orderBy((session) => session.scheduledStart.desc())).include("payments", (payments) => payments.orderBy((payment) => payment.createdAt.desc())).include("services", (services) => services.include("service", (service) => service.select("id", "name", "code", "defaultHourlyRate", "pricingType", "requiresChildren"))).first();
+	if (!family) throw new Error("Family not found");
+	return serializeMoneyDeep(family);
+});
+var getFamily = query(createServerReference(serverFunction_2$12), "family");
+var serverFunction_3$12 = registerServerReference("createFamily-943a915d", async (formData) => {
+	await requireOwner();
+	try {
+		const familyName = String(formData.get("familyName"));
+		const parentFirstName = String(formData.get("parentFirstName"));
+		const parentLastName = String(formData.get("parentLastName"));
+		const email = String(formData.get("email"));
+		const phone = String(formData.get("phone") || "");
+		const address = String(formData.get("address") || "");
+		const city = String(formData.get("city") || "");
+		const state = String(formData.get("state") || "");
+		const zipCode = String(formData.get("zipCode") || "");
+		const emergencyContact = String(formData.get("emergencyContact") || "");
+		const emergencyPhone = String(formData.get("emergencyPhone") || "");
+		const notes = String(formData.get("notes") || "");
+		const spouseFirstName = String(formData.get("spouseFirstName") || "");
+		const spouseLastName = String(formData.get("spouseLastName") || "");
+		const spouseEmail = String(formData.get("spouseEmail") || "");
+		const spousePhone = String(formData.get("spousePhone") || "");
+		const children = [];
+		let childIndex = 0;
+		while (true) {
+			const firstName = String(formData.get(`childFirstName_${childIndex}`) || "");
+			const lastName = String(formData.get(`childLastName_${childIndex}`) || "");
+			const dateOfBirth = String(formData.get(`childDateOfBirth_${childIndex}`) || "");
+			const gender = String(formData.get(`childGender_${childIndex}`) || "");
+			if (!firstName && !lastName && !dateOfBirth) break;
+			if (firstName && lastName && dateOfBirth) children.push({
+				firstName,
+				lastName,
+				dateOfBirth,
+				gender
+			});
+			childIndex++;
+		}
+		const selectedServiceIds = formData.getAll("serviceIds");
+		if (!familyName) return /* @__PURE__ */ new Error("Family name is required");
+		if (!parentFirstName || !parentLastName) return /* @__PURE__ */ new Error("Parent first and last name are required");
+		if (!email) return /* @__PURE__ */ new Error("Email is required");
+		const family = await db.family.create({
+			familyName,
+			parentFirstName,
+			parentLastName,
+			email,
+			phone: phone || null,
+			address: address || null,
+			city: city || null,
+			state: state || null,
+			zipCode: zipCode || null,
+			emergencyContact: emergencyContact || null,
+			emergencyPhone: emergencyPhone || null,
+			notes: notes || null,
+			services: (services) => services.create(selectedServiceIds.map((serviceId) => ({ serviceId })))
+		});
+		if (spouseFirstName && spouseLastName) await db.familyMember.create({
+			familyId: family.id,
+			firstName: spouseFirstName,
+			lastName: spouseLastName,
+			relationship: "PARENT",
+			email: spouseEmail || null,
+			phone: spousePhone || null,
+			canPickup: true
+		});
+		for (const child of children) await db.child.create({
+			familyId: family.id,
+			firstName: child.firstName,
+			lastName: child.lastName,
+			dateOfBirth: new Date(child.dateOfBirth),
+			gender: child.gender || null
+		});
+		return serverRedirect(`/families/${family.id}`);
+	} catch (err) {
+		console.error("Error creating family:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to create family");
+	}
+});
+var createFamily = action$1(createServerReference(serverFunction_3$12));
+var serverFunction_4$10 = registerServerReference("updateFamily-943a915d", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const familyName = String(formData.get("familyName"));
+		const parentFirstName = String(formData.get("parentFirstName"));
+		const parentLastName = String(formData.get("parentLastName"));
+		const email = String(formData.get("email"));
+		const phone = String(formData.get("phone") || "");
+		const address = String(formData.get("address") || "");
+		const city = String(formData.get("city") || "");
+		const state = String(formData.get("state") || "");
+		const zipCode = String(formData.get("zipCode") || "");
+		const emergencyContact = String(formData.get("emergencyContact") || "");
+		const emergencyPhone = String(formData.get("emergencyPhone") || "");
+		const notes = String(formData.get("notes") || "");
+		const selectedServiceIds = formData.getAll("serviceIds");
+		if (!familyName) return /* @__PURE__ */ new Error("Family name is required");
+		if (!parentFirstName || !parentLastName) return /* @__PURE__ */ new Error("Parent first and last name are required");
+		if (!email) return /* @__PURE__ */ new Error("Email is required");
+		await db.family.where({ id }).updateFirst({
+			familyName,
+			parentFirstName,
+			parentLastName,
+			email,
+			phone: phone || null,
+			address: address || null,
+			city: city || null,
+			state: state || null,
+			zipCode: zipCode || null,
+			emergencyContact: emergencyContact || null,
+			emergencyPhone: emergencyPhone || null,
+			notes: notes || null,
+			services: (services) => services.where(all()).deleteAll()
+		});
+		if (selectedServiceIds.length > 0) await db.family.where({ id }).updateFirst({ services: (services) => services.create(selectedServiceIds.map((serviceId) => ({ serviceId }))) });
+		return serverRedirect(`/families/${id}`);
+	} catch (err) {
+		console.error("Error updating family:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to update family");
+	}
+});
+var updateFamily = action$1(createServerReference(serverFunction_4$10));
+var serverFunction_5$9 = registerServerReference("deleteFamily-943a915d", async (id) => {
+	await requireOwner();
+	try {
+		await cascadeSoftDeleteFamily(id);
+		return reload();
+	} catch (err) {
+		console.error("Error deleting family:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to delete family");
+	}
+});
+action$1(createServerReference(serverFunction_5$9));
+//#endregion
 //#region src/lib/datetime.ts
 var datetime_exports = /* @__PURE__ */ __exportAll({
+	$$moduleUrl: () => $$moduleUrl,
 	datetimeLocalToUTC: () => datetimeLocalToUTC,
 	endOfDayUTC: () => endOfDayUTC,
 	ensureDate: () => ensureDate,
@@ -2017,7 +3201,7 @@ var datetime_exports = /* @__PURE__ */ __exportAll({
 	formatDateTimeLocal: () => formatDateTimeLocal,
 	formatTimeLocal: () => formatTimeLocal,
 	isSameDay: () => isSameDay,
-	parseFormDate: () => parseFormDate$1,
+	parseFormDate: () => parseFormDate,
 	startOfDayUTC: () => startOfDayUTC,
 	utcToDatetimeLocal: () => utcToDatetimeLocal
 });
@@ -2125,7 +3309,7 @@ function formatTimeLocal(date) {
 * Converts a date string (from form) to UTC Date
 * Handles both date-only and datetime-local formats
 */
-function parseFormDate$1(dateString) {
+function parseFormDate(dateString) {
 	if (!dateString) throw new Error("dateString is required");
 	if (dateString.includes("T")) return datetimeLocalToUTC(dateString);
 	const [year, month, day] = dateString.split("-").map(Number);
@@ -2163,32 +3347,4183 @@ function isSameDay(date1, date2) {
 	return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
 }
 //#endregion
-//#region src/lib/schedule.ts
-var serverFunction_1$13 = registerServerReference("a4324201-0", async (startDate, endDate) => {
+//#region src/lib/expenses.ts
+var serverFunction_1$11 = registerServerReference("getSessionExpenses-7a48fd69", async (sessionId) => {
 	await requireOwner();
-	const sessions = await db.careSession.findMany({
-		where: { scheduledStart: {
-			gte: startDate,
-			lte: endDate
-		} },
-		include: {
-			family: { select: {
-				id: true,
-				familyName: true
-			} },
-			service: { select: {
-				id: true,
-				name: true,
-				code: true
-			} },
-			children: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { scheduledStart: "asc" }
+	await requireSessionFamilyAccess(sessionId);
+	const expenses = await live(db.sessionExpense).where({ sessionId }).orderBy((expense) => expense.createdAt.desc()).all();
+	return serializeMoneyDeep(expenses);
+});
+var getSessionExpenses = query(createServerReference(serverFunction_1$11), "session-expenses");
+var serverFunction_2$11 = registerServerReference("createExpense-7a48fd69", async (formData) => {
+	await requireOwner();
+	try {
+		const sessionId = String(formData.get("sessionId"));
+		const description = String(formData.get("description"));
+		const amount = String(formData.get("amount"));
+		const category = String(formData.get("category") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!sessionId || !description || !amount) return /* @__PURE__ */ new Error("Session ID, description, and amount are required");
+		await requireSessionFamilyAccess(sessionId);
+		return {
+			success: true,
+			expense: await db.sessionExpense.create({
+				sessionId,
+				description,
+				amount: parseMoney(amount),
+				category: category || null,
+				notes: notes || null
+			})
+		};
+	} catch (err) {
+		console.error("Error creating expense:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to create expense");
+	}
+});
+var createExpense = action$1(createServerReference(serverFunction_2$11));
+var serverFunction_3$11 = registerServerReference("updateExpense-7a48fd69", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const description = String(formData.get("description"));
+		const amount = String(formData.get("amount"));
+		const category = String(formData.get("category") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!description || !amount) return /* @__PURE__ */ new Error("Description and amount are required");
+		const existing = await live(db.sessionExpense).where({ id }).select("sessionId").first();
+		if (!existing) return /* @__PURE__ */ new Error("Expense not found");
+		await requireSessionFamilyAccess(existing.sessionId);
+		await db.sessionExpense.where({ id }).updateFirst({
+			description,
+			amount: parseMoney(amount),
+			category: category || null,
+			notes: notes || null
+		});
+		return { success: true };
+	} catch (err) {
+		console.error("Error updating expense:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to update expense");
+	}
+});
+var updateExpense = action$1(createServerReference(serverFunction_3$11));
+var serverFunction_4$9 = registerServerReference("deleteExpense-7a48fd69", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const existing = await live(db.sessionExpense).where({ id }).select("sessionId").first();
+		if (!existing) return /* @__PURE__ */ new Error("Expense not found");
+		await requireSessionFamilyAccess(existing.sessionId);
+		await softDelete(db.sessionExpense, id);
+		return { success: true };
+	} catch (err) {
+		console.error("Error deleting expense:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to delete expense");
+	}
+});
+var deleteExpense = action$1(createServerReference(serverFunction_4$9));
+var serverFunction_5$8 = registerServerReference("getSessionExpenseTotal-7a48fd69", async (sessionId) => {
+	await requireOwner();
+	await requireSessionFamilyAccess(sessionId);
+	const expenses = await live(db.sessionExpense).where({ sessionId }).select("amount").all();
+	return roundMoney(sumMoney(expenses.map((expense) => expense.amount)));
+});
+var getSessionExpenseTotal = query(createServerReference(serverFunction_5$8), "session-expense-total");
+var serverFunction_6$8 = registerServerReference("getExpenses-7a48fd69", async (familyId) => {
+	await requireOwner();
+	if (familyId) await assertFamilyExists(familyId);
+	let queryBuilder = live(db.expense);
+	if (familyId) queryBuilder = queryBuilder.where({ familyId });
+	const expenses = await queryBuilder.include("family", (family) => family.select("id", "familyName")).orderBy((expense) => expense.expenseDate.desc()).all();
+	return serializeMoneyDeep(expenses);
+});
+var getExpenses = query(createServerReference(serverFunction_6$8), "expenses");
+var serverFunction_7$7 = registerServerReference("getExpensesByDateRange-7a48fd69", async (startDate, endDate, familyId) => {
+	await requireOwner();
+	if (familyId) await assertFamilyExists(familyId);
+	let queryBuilder = live(db.expense).where((expense) => expense.expenseDate.gte(startDate)).where((expense) => expense.expenseDate.lte(endDate));
+	if (familyId) queryBuilder = queryBuilder.where({ familyId });
+	const expenses = await queryBuilder.include("family", (family) => family.select("id", "familyName")).orderBy((expense) => expense.expenseDate.desc()).all();
+	return serializeMoneyDeep(expenses);
+});
+query(createServerReference(serverFunction_7$7), "expenses-by-date-range");
+var serverFunction_8$3 = registerServerReference("createStandaloneExpense-7a48fd69", async (formData) => {
+	await requireOwner();
+	try {
+		const description = String(formData.get("description"));
+		const amount = String(formData.get("amount"));
+		const category = String(formData.get("category") || "");
+		const expenseDate = String(formData.get("expenseDate") || "");
+		const familyId = String(formData.get("familyId") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!description || !amount) return /* @__PURE__ */ new Error("Description and amount are required");
+		if (familyId) await assertFamilyExists(familyId);
+		await db.expense.create({
+			description,
+			amount: parseMoney(amount),
+			category: category || null,
+			expenseDate: expenseDate ? parseFormDate(expenseDate) : /* @__PURE__ */ new Date(),
+			familyId: familyId || null,
+			notes: notes || null
+		});
+		return reload();
+	} catch (err) {
+		console.error("Error creating expense:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to create expense");
+	}
+});
+var createStandaloneExpense = action$1(createServerReference(serverFunction_8$3));
+var serverFunction_9$1 = registerServerReference("updateStandaloneExpense-7a48fd69", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const description = String(formData.get("description"));
+		const amount = String(formData.get("amount"));
+		const category = String(formData.get("category") || "");
+		const expenseDate = String(formData.get("expenseDate") || "");
+		const familyId = String(formData.get("familyId") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!id || !description || !amount) return /* @__PURE__ */ new Error("ID, description, and amount are required");
+		await db.expense.where({ id }).updateFirst({
+			description,
+			amount: parseMoney(amount),
+			category: category || null,
+			expenseDate: expenseDate ? parseFormDate(expenseDate) : /* @__PURE__ */ new Date(),
+			familyId: familyId || null,
+			notes: notes || null
+		});
+		return reload();
+	} catch (err) {
+		console.error("Error updating expense:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to update expense");
+	}
+});
+var updateStandaloneExpense = action$1(createServerReference(serverFunction_9$1));
+var serverFunction_10$1 = registerServerReference("deleteStandaloneExpense-7a48fd69", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		if (!id) return /* @__PURE__ */ new Error("Expense ID is required");
+		await softDelete(db.expense, id);
+		return reload();
+	} catch (err) {
+		console.error("Error deleting expense:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to delete expense");
+	}
+});
+action$1(createServerReference(serverFunction_10$1));
+//#endregion
+//#region src/lib/display.ts
+function formatSessionStatus(status) {
+	switch (status) {
+		case "SCHEDULED": return "Scheduled";
+		case "IN_PROGRESS": return "In Progress";
+		case "COMPLETED": return "Completed";
+		case "CANCELLED": return "Cancelled";
+		default: return status;
+	}
+}
+function formatPaymentStatus(status) {
+	switch (status) {
+		case "PAID": return "Paid";
+		case "PENDING": return "Pending";
+		case "OVERDUE": return "Overdue";
+		case "CANCELLED": return "Cancelled";
+		default: return status;
+	}
+}
+function formatReportType(type) {
+	switch (type) {
+		case "INCIDENT": return "Incident";
+		case "ACCIDENT": return "Accident";
+		case "BEHAVIOR": return "Behavior";
+		case "MEAL": return "Meal";
+		case "NAP": return "Nap";
+		case "ACTIVITY": return "Activity";
+		case "MEDICATION": return "Medication";
+		case "MILESTONE": return "Milestone";
+		case "GENERAL": return "General";
+		default: return type;
+	}
+}
+function formatReportSeverity(severity) {
+	switch (severity) {
+		case "INFO": return "Info";
+		case "MINOR": return "Minor";
+		case "MODERATE": return "Moderate";
+		case "SEVERE": return "Severe";
+		default: return severity;
+	}
+}
+function formatCaregiverName(user) {
+	return [user.firstName, user.lastName].filter(Boolean).join(" ").trim() || user.username || "Caregiver";
+}
+function allergyLabel(allergies) {
+	if (!allergies) return "";
+	return `Allergy: ${allergies}`;
+}
+//#endregion
+//#region src/lib/money-display.ts
+function toNumber(value) {
+	if (value == null) return 0;
+	if (typeof value === "number") return isNaN(value) || !isFinite(value) ? 0 : value;
+	const cleaned = String(value).replace(/[$,\s]/g, "");
+	if (!cleaned) return 0;
+	const parsed = Number(cleaned);
+	return isNaN(parsed) ? 0 : parsed;
+}
+/** Format hours that may arrive as number or string over the wire. */
+function hoursDisplay(value, decimalPlaces = 1) {
+	return toNumber(value).toFixed(decimalPlaces);
+}
+/** Format serialized money strings or numbers for UI display. */
+function moneyDisplay(value, decimalPlaces = 2) {
+	return toNumber(value).toFixed(decimalPlaces);
+}
+function formatMoneyDisplay(amount, options = {}) {
+	const { includeCurrencySymbol = true, decimalPlaces = 2 } = options;
+	const formatted = moneyDisplay(amount, decimalPlaces);
+	return includeCurrencySymbol ? `$${formatted}` : formatted;
+}
+//#endregion
+//#region src/lib/list-query.ts
+var SESSION_STATUS_OPTIONS = [
+	{
+		value: "SCHEDULED",
+		label: "Scheduled"
+	},
+	{
+		value: "IN_PROGRESS",
+		label: "In Progress"
+	},
+	{
+		value: "COMPLETED",
+		label: "Completed"
+	},
+	{
+		value: "CANCELLED",
+		label: "Cancelled"
+	}
+];
+var SESSION_STATUS_ORDER = SESSION_STATUS_OPTIONS.map((option) => option.value);
+var EXPENSE_CATEGORY_OPTIONS = [
+	{
+		value: "FOOD",
+		label: "Food"
+	},
+	{
+		value: "ACTIVITY",
+		label: "Activity"
+	},
+	{
+		value: "SUPPLIES",
+		label: "Supplies"
+	},
+	{
+		value: "TRANSPORTATION",
+		label: "Transportation"
+	},
+	{
+		value: "BUSINESS",
+		label: "Business"
+	},
+	{
+		value: "OTHER",
+		label: "Other"
+	}
+];
+var REPORT_TYPE_OPTIONS = [
+	{
+		value: "INCIDENT",
+		label: "Incident"
+	},
+	{
+		value: "ACCIDENT",
+		label: "Accident"
+	},
+	{
+		value: "BEHAVIOR",
+		label: "Behavior"
+	},
+	{
+		value: "MEAL",
+		label: "Meal"
+	},
+	{
+		value: "NAP",
+		label: "Nap"
+	},
+	{
+		value: "ACTIVITY",
+		label: "Activity"
+	},
+	{
+		value: "MEDICATION",
+		label: "Medication"
+	},
+	{
+		value: "MILESTONE",
+		label: "Milestone"
+	},
+	{
+		value: "GENERAL",
+		label: "General"
+	}
+];
+var REPORT_SEVERITY_OPTIONS = [
+	{
+		value: "INFO",
+		label: "Info"
+	},
+	{
+		value: "MINOR",
+		label: "Minor"
+	},
+	{
+		value: "MODERATE",
+		label: "Moderate"
+	},
+	{
+		value: "SEVERE",
+		label: "Severe"
+	}
+];
+function optionLabel(options, value) {
+	if (!value) return "";
+	return options.find((option) => option.value === value)?.label ?? value;
+}
+function moneyNumber(value) {
+	return Number(moneyDisplay(value));
+}
+/** Match a search box against raw values and human labels ("in progress", "In Progress"). */
+function matchesQuery(query, parts) {
+	const q = query.trim().toLowerCase();
+	if (!q) return true;
+	return parts.some((part) => {
+		if (!part) return false;
+		const raw = part.toLowerCase();
+		const spaced = raw.replace(/_/g, " ");
+		return raw.includes(q) || spaced.includes(q);
 	});
+}
+function compareSort(a, b, dir) {
+	if (a < b) return dir === "asc" ? -1 : 1;
+	if (a > b) return dir === "asc" ? 1 : -1;
+	return 0;
+}
+function compareStatus(a, b, dir, order) {
+	const ai = order.indexOf(a);
+	const bi = order.indexOf(b);
+	return compareSort(ai < 0 ? order.length : ai, bi < 0 ? order.length : bi, dir);
+}
+function inDateRange(value, from, to) {
+	if (!from && !to) return true;
+	if (!value) return false;
+	const time = new Date(value).getTime();
+	if (Number.isNaN(time)) return false;
+	if (from) {
+		if (time < (/* @__PURE__ */ new Date(`${from}T00:00:00`)).getTime()) return false;
+	}
+	if (to) {
+		if (time > (/* @__PURE__ */ new Date(`${to}T23:59:59.999`)).getTime()) return false;
+	}
+	return true;
+}
+function formatDateInput(date) {
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function parseDateParam(value) {
+	const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+	if (!match) return null;
+	const year = Number(match[1]);
+	const month = Number(match[2]);
+	const day = Number(match[3]);
+	const date = new Date(year, month - 1, day);
+	if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+	return date;
+}
+function sessionSearchParts(session) {
+	const childParts = (session.children ?? []).flatMap((child) => [
+		child.firstName,
+		child.lastName,
+		`${child.firstName ?? ""} ${child.lastName ?? ""}`.trim()
+	]);
+	const when = session.scheduledStart ? new Date(session.scheduledStart).toLocaleDateString("en-US") : "";
+	return [
+		session.family?.familyName,
+		session.service?.name,
+		session.service?.code,
+		session.status,
+		session.status ? formatSessionStatus(session.status) : "",
+		session.notes,
+		when,
+		...childParts
+	].filter((part) => !!part);
+}
+function paymentSearchParts(payment) {
+	return [
+		payment.family?.familyName,
+		payment.invoiceNumber,
+		payment.method,
+		payment.notes,
+		payment.status,
+		payment.status ? formatPaymentStatus(payment.status) : ""
+	].filter((part) => !!part);
+}
+function reportSearchParts(report) {
+	return [
+		report.title,
+		report.description,
+		report.type,
+		report.type ? formatReportType(report.type) : "",
+		report.severity,
+		report.severity ? formatReportSeverity(report.severity) : "",
+		report.child?.firstName,
+		report.child?.lastName,
+		report.careSession?.family?.familyName
+	].filter((part) => !!part);
+}
+//#endregion
+//#region src/routes/expenses/index.tsx?pick=route&lang.tsx
+var _tmpl$$19 = [
+	"<wa-card",
+	"><div class=\"wa-cluster wa-gap-xl\"><div class=\"wa-stack wa-gap-xs\"><div class=\"wa-body-s wa-color-text-quiet\">Total Expenses</div><div class=\"wa-heading-xl\">",
+	"</div></div><div class=\"wa-stack wa-gap-xs\"><div class=\"wa-body-s wa-color-text-quiet\">Number of Expenses</div><div class=\"wa-heading-xl\">",
+	"</div></div></div></wa-card>"
+];
+var _tmpl$2$18 = [
+	"<wa-card",
+	" style=\"",
+	"\"><div style=\"",
+	"\" class=\"table-responsive\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Date <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Description <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Category <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Family <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Amount <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Actions</th></tr></thead><tbody>",
+	"</tbody></table></div></wa-card>"
+];
+var _tmpl$3$17 = [
+	"<div",
+	" style=\"",
+	"\"><wa-card style=\"",
+	"\"><h2 class=\"wa-heading-l\" style=\"",
+	"\">Add New Expense</h2><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><wa-input label=\"Description *\" name=\"description\" required></wa-input><wa-input label=\"Amount *\" name=\"amount\" type=\"number\" step=\"0.01\" min=\"0\" required></wa-input><wa-select label=\"Category\" name=\"category\"><wa-option value>Select a category</wa-option><!--$-->",
+	"<!--/--></wa-select><wa-input label=\"Expense Date\" name=\"expenseDate\" type=\"date\"",
+	"></wa-input><wa-select label=\"Family (Optional)\" name=\"familyId\"><wa-option value>General (No specific family)</wa-option><!--$-->",
+	"<!--/--></wa-select><wa-textarea label=\"Notes\" name=\"notes\" rows=\"3\"></wa-textarea><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button type=\"button\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\"",
+	">Add Expense</wa-button></div></form></wa-card></div>"
+];
+var _tmpl$4$15 = ["<wa-button", " variant=\"brand\" appearance=\"filled\">+ Add Expense</wa-button>"];
+var _tmpl$5$14 = [
+	"<tr",
+	"><td colSpan=\"6\" style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _tmpl$6$13 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><div class=\"wa-heading-s\">",
+	"</div><!--$-->",
+	"<!--/--></td><td style=\"",
+	"\"><wa-badge variant=\"success\" appearance=\"filled-outlined\" pill>",
+	"</wa-badge></td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button appearance=\"outlined\" size=\"small\">Edit</wa-button><wa-button variant=\"danger\" appearance=\"outlined\" size=\"small\">Delete</wa-button></div></td></tr>"
+];
+var _tmpl$7$12 = [
+	"<div",
+	" class=\"wa-body-s wa-color-text-quiet\" style=\"",
+	"\">",
+	"</div>"
+];
+var _tmpl$8$10 = [
+	"<a",
+	" href=\"",
+	"\"",
+	">",
+	"</a>"
+];
+var _tmpl$9$10 = ["<span", " class=\"wa-color-text-quiet\">General</span>"];
+var _tmpl$10$10 = [
+	"<wa-option",
+	"",
+	">",
+	"</wa-option>"
+];
+var _tmpl$11$10 = [
+	"<div",
+	" style=\"",
+	"\"><wa-card style=\"",
+	"\"><h2 class=\"wa-heading-l\" style=\"",
+	"\">Edit Expense</h2><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"id\"",
+	"><wa-input label=\"Description *\" name=\"description\"",
+	" required></wa-input><wa-input label=\"Amount *\" name=\"amount\" type=\"number\" step=\"0.01\" min=\"0\"",
+	" required></wa-input><wa-select label=\"Category\" name=\"category\"",
+	"><wa-option value>Select a category</wa-option><!--$-->",
+	"<!--/--></wa-select><wa-input label=\"Expense Date\" name=\"expenseDate\" type=\"date\"",
+	"></wa-input><wa-select label=\"Family (Optional)\" name=\"familyId\"",
+	"><wa-option value>General (No specific family)</wa-option><!--$-->",
+	"<!--/--></wa-select><wa-textarea label=\"Notes\" name=\"notes\" rows=\"3\"",
+	"></wa-textarea><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button type=\"button\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\"",
+	">Update Expense</wa-button></div></form></wa-card></div>"
+];
+var _m$$20 = Symbol();
+var _m$2$16 = Symbol();
+var _m$3$16 = Symbol();
+var _m$4$14 = Symbol();
+var _m$5$11 = Symbol();
+var _m$6$9 = Symbol();
+var _m$7$8 = Symbol();
+var _m$8$8 = Symbol();
+var _m$9$8 = Symbol();
+var _m$10$8 = Symbol();
+var _m$11$6 = Symbol();
+var _m$12$6 = Symbol();
+var _d$$21 = {
+	get() {
+		var _v$16 = ssrHydrationKey();
+		return ssr(_tmpl$4$15, _v$16);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$21(_p, _p2) {
+	this.title = _p;
+	this.description = _p2;
+	Object.defineProperty(this, "actions", _d$$21);
+}
+_P$$21.prototype = Object.prototype;
+var _d$2$20 = {
+	get() {
+		const families = this[_m$$20];
+		return families() ?? [];
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$3$16 = {
+	get() {
+		const expenses = this[_m$2$16];
+		return expenses()?.length ?? 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$12 = {
+	get() {
+		const filteredExpenses = this[_m$3$16];
+		return filteredExpenses().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$20(_p3, _p4, _p5, _p6, _p7, _p8, _p9, _p0) {
+	this[_m$$20] = _p3;
+	this[_m$2$16] = _p4;
+	this[_m$3$16] = _p5;
+	this.query = _p6;
+	this.searchPlaceholder = _p7;
+	Object.defineProperty(this, "families", _d$2$20);
+	this.chipGroups = _p8;
+	this.sortOptions = _p9;
+	this.dateRange = _p0;
+	Object.defineProperty(this, "total", _d$3$16);
+	Object.defineProperty(this, "visible", _d$4$12);
+}
+_P$2$20.prototype = Object.prototype;
+var _d$5$11 = {
+	get() {
+		const filteredExpenses = this[_m$$20];
+		return filteredExpenses();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$14(_p1, _p10) {
+	this[_m$$20] = _p1;
+	Object.defineProperty(this, "each", _d$5$11);
+	this.children = _p10;
+}
+_P$3$14.prototype = Object.prototype;
+var _d$6$10 = {
+	get() {
+		const expenses = this[_m$$20];
+		return (expenses()?.length ?? 0) === 0 ? "No standalone expenses yet." : "No expenses match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$7$10 = {
+	get() {
+		const expenses = this[_m$$20];
+		const list = this[_m$2$16];
+		return (expenses()?.length ?? 0) > 0 && list.hasFilters() ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$11(_p11, _p12, _p13) {
+	this[_m$$20] = _p11;
+	this[_m$2$16] = _p12;
+	Object.defineProperty(this, "message", _d$6$10);
+	Object.defineProperty(this, "actionLabel", _d$7$10);
+	this.onAction = _p13;
+}
+_P$4$11.prototype = Object.prototype;
+var _d$8$10 = {
+	get() {
+		const families = this[_m$$20];
+		return families();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$10(_p14, _p15) {
+	this[_m$$20] = _p14;
+	Object.defineProperty(this, "each", _d$8$10);
+	this.children = _p15;
+}
+_P$5$10.prototype = Object.prototype;
+var _d$9$9 = {
+	get() {
+		const showNewExpense = this[_m$$20];
+		return showNewExpense();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$10$9 = {
+	get() {
+		const families = this[_m$2$16];
+		const createSubmission = this[_m$3$16];
+		var _v$11, _v$12, _v$13, _v$14, _v$15;
+		return _v$11 = ssrHydrationKey(), _v$12 = escape(For({
+			each: EXPENSE_CATEGORY_OPTIONS,
+			children: (cat) => {
+				var _v$33, _v$34, _v$35;
+				return _v$33 = ssrHydrationKey(), _v$34 = () => {
+					return ssrAttribute("value", escape(cat.value, true));
+				}, _v$35 = scope(() => {
+					return escape(cat.label);
+				}), ssr(_tmpl$10$10, _v$33, _v$34, _v$35);
+			}
+		})), _v$13 = () => {
+			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).toISOString().split("T")[0], true));
+		}, _v$14 = escape(For(new _P$5$10(families, (family) => {
+			var _v$36, _v$37, _v$38;
+			return _v$36 = ssrHydrationKey(), _v$37 = () => {
+				return ssrAttribute("value", escape(family.id, true));
+			}, _v$38 = scope(() => {
+				return escape(family.familyName);
+			}), ssr(_tmpl$10$10, _v$36, _v$37, _v$38);
+		}))), _v$15 = () => {
+			return ssrAttribute("disabled", escape(createSubmission.pending || void 0, true));
+		}, ssr(_tmpl$3$17, _v$11, ssrStyleProperties("position:", "fixed", "inset:", 0, "background-color:", "rgba(0, 0, 0, 0.5)", "display:", "flex", "align-items:", "center", "justify-content:", "center", "z-index:", 1e3, "padding:", "1.5rem"), ssrStyleProperties("max-width:", "500px", "width:", "90%", "max-height:", "90vh", "overflow:", "auto"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), ssrAttribute("action", escape(createStandaloneExpense, true)), _v$12, _v$13, _v$14, ssrStyleProperty("justify-content:", "flex-end"), _v$15);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$10(_p16, _p17, _p18) {
+	this[_m$$20] = _p16;
+	this[_m$2$16] = _p17;
+	this[_m$3$16] = _p18;
+	Object.defineProperty(this, "when", _d$9$9);
+	Object.defineProperty(this, "children", _d$10$9);
+}
+_P$6$10.prototype = Object.prototype;
+var _d$11$8 = {
+	get() {
+		const families = this[_m$$20];
+		return families();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$10(_p19, _p20) {
+	this[_m$$20] = _p19;
+	Object.defineProperty(this, "each", _d$11$8);
+	this.children = _p20;
+}
+_P$7$10.prototype = Object.prototype;
+var _d$12$7 = {
+	get() {
+		const editingExpense = this[_m$$20];
+		return editingExpense();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$8(_p21, _p22) {
+	this[_m$$20] = _p21;
+	Object.defineProperty(this, "when", _d$12$7);
+	this.children = _p22;
+}
+_P$8$8.prototype = Object.prototype;
+var _d$13$6 = {
+	get() {
+		const families = this[_m$$20];
+		const expenses = this[_m$2$16];
+		const filteredExpenses = this[_m$3$16];
+		const list = this[_m$4$14];
+		const formatCurrency = this[_m$5$11];
+		const totalExpenses = this[_m$6$9];
+		const sortMark = this[_m$7$8];
+		const formatDate = this[_m$8$8];
+		const showNewExpense = this[_m$9$8];
+		const createSubmission = this[_m$10$8];
+		const editingExpense = this[_m$11$6];
+		const updateSubmission = this[_m$12$6];
+		var _v$, _v$2, _v$3, _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10;
+		return [
+			PageHeader(new _P$$21("Expenses", "Standalone business expenses. Costs logged during a care session stay on that session.")),
+			ListToolbar(new _P$2$20(families, expenses, filteredExpenses, list, "Search description, category, family, or notes", [{
+				param: "category",
+				label: "Category",
+				options: EXPENSE_CATEGORY_OPTIONS
+			}], [
+				{
+					value: "date",
+					label: "Date"
+				},
+				{
+					value: "description",
+					label: "Description"
+				},
+				{
+					value: "category",
+					label: "Category"
+				},
+				{
+					value: "family",
+					label: "Family"
+				},
+				{
+					value: "amount",
+					label: "Amount"
+				}
+			], true)),
+			(_v$ = ssrHydrationKey(), _v$2 = scope(() => {
+				return escape(formatCurrency(totalExpenses()));
+			}), _v$3 = scope(() => {
+				return escape(filteredExpenses().length);
+			}), ssr(_tmpl$$19, _v$, _v$2, _v$3)),
+			(_v$4 = ssrHydrationKey(), _v$5 = scope(() => {
+				return escape(sortMark("date"));
+			}), _v$6 = scope(() => {
+				return escape(sortMark("description"));
+			}), _v$7 = scope(() => {
+				return escape(sortMark("category"));
+			}), _v$8 = scope(() => {
+				return escape(sortMark("family"));
+			}), _v$9 = scope(() => {
+				return escape(sortMark("amount"));
+			}), _v$10 = scope((() => {
+				var _c$ = memo(() => {
+					return filteredExpenses().length > 0;
+				});
+				return () => {
+					var _v$17, _v$18;
+					return _c$() ? escape(For(new _P$3$14(filteredExpenses, (expense) => {
+						var _v$19, _v$20, _v$21, _v$22, _v$23, _v$24, _v$25;
+						return _v$19 = ssrHydrationKey(), _v$20 = scope(() => {
+							return escape(formatDate(expense.expenseDate));
+						}), _v$21 = scope(() => {
+							return escape(expense.description);
+						}), _v$22 = scope((() => {
+							var _c$2 = memo(() => {
+								return !!expense.notes;
+							});
+							return () => {
+								var _v$26, _v$27;
+								return _c$2() ? (_v$26 = ssrHydrationKey(), _v$27 = scope(() => {
+									return escape(expense.notes);
+								}), ssr(_tmpl$7$12, _v$26, ssrStyleProperty("margin-top:", "0.25rem"), _v$27)) : void 0;
+							};
+						})()), _v$23 = scope(() => {
+							return escape(optionLabel(EXPENSE_CATEGORY_OPTIONS, expense.category) || "Uncategorized");
+						}), _v$24 = scope((() => {
+							var _c$3 = memo(() => {
+								return !!expense.family;
+							});
+							return () => {
+								var _lv$, _v$28, _g$, _v$31, _v$32;
+								return _c$3() ? (_v$28 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+									return [escape(_lv$ = `/families/${expense.family.id}`, true), ssrLinkClaim({ href: _lv$ })];
+								}, 2), _v$31 = scope(() => {
+									return escape(expense.family.familyName);
+								}), ssr(_tmpl$8$10, _v$28, _g$, _g$, _v$31)) : (_v$32 = ssrHydrationKey(), ssr(_tmpl$9$10, _v$32));
+							};
+						})()), _v$25 = scope(() => {
+							return escape(formatCurrency(expense.amount));
+						}), ssr(_tmpl$6$13, _v$19, ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperty("padding:", "1rem"), _v$20, ssrStyleProperty("padding:", "1rem"), _v$21, _v$22, ssrStyleProperty("padding:", "1rem"), _v$23, ssrStyleProperty("padding:", "1rem"), _v$24, ssrStyleProperties("padding:", "1rem", "text-align:", "right", "font-weight:", "600"), _v$25, ssrStyleProperties("padding:", "1rem", "text-align:", "center"), ssrStyleProperty("justify-content:", "center"));
+					}))) : (_v$17 = ssrHydrationKey(), _v$18 = escape(EmptyState(new _P$4$11(expenses, list, () => list.clearFilters()))), ssr(_tmpl$5$14, _v$17, ssrStyleProperty("padding:", 0), _v$18));
+				};
+			})()), ssr(_tmpl$2$18, _v$4, ssrStyleProperties("overflow:", "hidden", "padding:", 0), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--wa-color-neutral-95)", "border-bottom:", "2px solid var(--wa-color-neutral-90)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$5, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$6, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$7, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$8, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "cursor:", "pointer"), _v$9, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), _v$10)),
+			Show(new _P$6$10(showNewExpense, families, createSubmission)),
+			Show(new _P$8$8(editingExpense, () => {
+				const expense = expenses()?.find((e) => e.id === editingExpense());
+				if (!expense) return null;
+				var _v$39 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(expense.description, true)),
+						ssrAttribute("value", escape(String(expense.amount), true)),
+						ssrAttribute("value", escape(expense.category || "", true))
+					];
+				}, 3), _v$44 = escape(For({
+					each: EXPENSE_CATEGORY_OPTIONS,
+					children: (cat) => {
+						var _v$50, _v$51, _v$52;
+						return _v$50 = ssrHydrationKey(), _v$51 = () => {
+							return ssrAttribute("value", escape(cat.value, true));
+						}, _v$52 = scope(() => {
+							return escape(cat.label);
+						}), ssr(_tmpl$10$10, _v$50, _v$51, _v$52);
+					}
+				})), _g$2 = ssrGroup(() => {
+					return [ssrAttribute("value", escape(new Date(expense.expenseDate).toISOString().split("T")[0], true)), ssrAttribute("value", escape(expense.familyId || "", true))];
+				}, 2), _v$47 = escape(For(new _P$7$10(families, (family) => {
+					var _v$53, _v$54, _v$55;
+					return _v$53 = ssrHydrationKey(), _v$54 = () => {
+						return ssrAttribute("value", escape(family.id, true));
+					}, _v$55 = scope(() => {
+						return escape(family.familyName);
+					}), ssr(_tmpl$10$10, _v$53, _v$54, _v$55);
+				}))), _v$48 = () => {
+					return ssrAttribute("value", escape(expense.notes || "", true));
+				}, _v$49 = () => {
+					return ssrAttribute("disabled", escape(updateSubmission.pending || void 0, true));
+				}, _v$40 = () => {
+					return ssrAttribute("value", escape(expense.id, true));
+				};
+				return ssr(_tmpl$11$10, _v$39, ssrStyleProperties("position:", "fixed", "inset:", 0, "background-color:", "rgba(0, 0, 0, 0.5)", "display:", "flex", "align-items:", "center", "justify-content:", "center", "z-index:", 1e3, "padding:", "1.5rem"), ssrStyleProperties("max-width:", "500px", "width:", "90%", "max-height:", "90vh", "overflow:", "auto"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), ssrAttribute("action", escape(updateStandaloneExpense, true)), _v$40, _g$3, _g$3, _g$3, _v$44, _g$2, _g$2, _v$47, _v$48, ssrStyleProperty("justify-content:", "flex-end"), _v$49);
+			}))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9$7(_p23, _p24, _p25, _p26, _p27, _p28, _p29, _p30, _p31, _p32, _p33, _p34) {
+	this[_m$$20] = _p23;
+	this[_m$2$16] = _p24;
+	this[_m$3$16] = _p25;
+	this[_m$4$14] = _p26;
+	this[_m$5$11] = _p27;
+	this[_m$6$9] = _p28;
+	this[_m$7$8] = _p29;
+	this[_m$8$8] = _p30;
+	this[_m$9$8] = _p31;
+	this[_m$10$8] = _p32;
+	this[_m$11$6] = _p33;
+	this[_m$12$6] = _p34;
+	Object.defineProperty(this, "children", _d$13$6);
+}
+_P$9$7.prototype = Object.prototype;
+var route$20 = { preload() {
+	getFamilies();
+	getExpenses();
+} };
+//#endregion
+//#region src/routes/families/[id]/children/[childId]/edit.tsx?pick=route&lang.tsx
+var _tmpl$$18 = [
+	"<wa-button",
+	" href=\"",
+	"\" appearance=\"plain\" size=\"small\">&#8592; Back to Child Details</wa-button>"
+];
+var _tmpl$2$17 = [
+	"<wa-card",
+	"><form",
+	" method=\"post\" class=\"wa-stack wa-gap-l\"><input type=\"hidden\" name=\"id\"",
+	"><input type=\"hidden\" name=\"familyId\"",
+	"><fieldset class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><legend class=\"wa-heading-s\">Basic Information</legend><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"First Name *\" name=\"firstName\" required",
+	" placeholder=\"Emma\"></wa-input><wa-input label=\"Last Name *\" name=\"lastName\" required",
+	" placeholder=\"Smith\"></wa-input></div><wa-input label=\"Date of Birth *\" name=\"dateOfBirth\" type=\"date\" required",
+	"></wa-input><wa-select label=\"Gender\" name=\"gender\"",
+	"><wa-option value>Select gender...</wa-option><wa-option value=\"MALE\">Male</wa-option><wa-option value=\"FEMALE\">Female</wa-option><wa-option value=\"OTHER\">Other</wa-option><wa-option value=\"PREFER_NOT_TO_SAY\">Prefer not to say</wa-option></wa-select></fieldset><fieldset class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><legend class=\"wa-heading-s\">School Information</legend><wa-input label=\"School Name\" name=\"schoolName\"",
+	" placeholder=\"Lincoln Elementary School\"></wa-input><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Grade\" name=\"schoolGrade\"",
+	" placeholder=\"3rd Grade\"></wa-input><wa-input label=\"Teacher Name\" name=\"schoolTeacher\"",
+	" placeholder=\"Ms. Johnson\"></wa-input></div></fieldset><fieldset class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><legend class=\"wa-heading-s\">Medical Information</legend><wa-textarea label=\"Allergies\" name=\"allergies\" rows=\"2\"",
+	" placeholder=\"Peanuts, tree nuts, dairy, etc.\" hint=\"List any known allergies\"></wa-textarea><wa-textarea label=\"Medications\" name=\"medications\" rows=\"2\"",
+	" placeholder=\"List any regular medications...\"></wa-textarea><wa-textarea label=\"Special Needs\" name=\"specialNeeds\" rows=\"2\"",
+	" placeholder=\"Any special needs or accommodations...\"></wa-textarea></fieldset><wa-textarea label=\"Additional Notes\" name=\"notes\" rows=\"4\"",
+	" placeholder=\"Any additional information about the child...\"></wa-textarea><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button href=\"",
+	"\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form></wa-card>"
+];
+var _tmpl$3$16 = [
+	"<wa-callout",
+	" variant=\"danger\">",
+	"</wa-callout>"
+];
+var _m$$19 = Symbol();
+var _m$2$15 = Symbol();
+var _m$3$15 = Symbol();
+var _m$4$13 = Symbol();
+var _d$$20 = {
+	get() {
+		const child = this[_m$$19];
+		return child();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$20(_p, _p2) {
+	this[_m$$19] = _p;
+	Object.defineProperty(this, "when", _d$$20);
+	this.children = _p2;
+}
+_P$$20.prototype = Object.prototype;
+var _d$2$19 = {
+	get() {
+		const params = this[_m$$19];
+		const child = this[_m$2$15];
+		const formatDateForInput = this[_m$3$15];
+		const submission = this[_m$4$13];
+		var _v$, _v$2;
+		return [
+			(_v$ = ssrHydrationKey(), _v$2 = () => {
+				return `/families/${escape(params.id, true)}/children/${escape(params.childId, true)}`;
+			}, ssr(_tmpl$$18, _v$, _v$2)),
+			PageHeader({ title: "Edit Child" }),
+			Show(new _P$$20(child, (childData) => {
+				var _v$3, _g$4, _v$10, _g$3, _g$2, _v$17, _g$, _v$20, _v$4, _v$5;
+				return _v$3 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(childData().firstName, true)),
+						ssrAttribute("value", escape(childData().lastName, true)),
+						ssrAttribute("value", escape(formatDateForInput(childData().dateOfBirth), true)),
+						ssrAttribute("value", escape(childData().gender || "", true))
+					];
+				}, 4), _v$10 = () => {
+					return ssrAttribute("value", escape(childData().schoolName || "", true));
+				}, _g$3 = ssrGroup(() => {
+					return [ssrAttribute("value", escape(childData().schoolGrade || "", true)), ssrAttribute("value", escape(childData().schoolTeacher || "", true))];
+				}, 2), _g$2 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(childData().allergies || "", true)),
+						ssrAttribute("value", escape(childData().medications || "", true)),
+						ssrAttribute("value", escape(childData().specialNeeds || "", true)),
+						ssrAttribute("value", escape(childData().notes || "", true))
+					];
+				}, 4), _v$17 = scope((() => {
+					var _c$ = memo(() => {
+						return !!submission.result;
+					});
+					return () => {
+						var _v$21, _v$22;
+						return _c$() ? (_v$21 = ssrHydrationKey(), _v$22 = scope(() => {
+							return escape(submission.result.message);
+						}), ssr(_tmpl$3$16, _v$21, _v$22)) : void 0;
+					};
+				})()), _g$ = ssrGroup(() => {
+					return [`/families/${escape(params.id, true)}/children/${escape(params.childId, true)}`, ssrAttribute("disabled", escape(submission.pending || void 0, true))];
+				}, 2), _v$20 = () => {
+					return submission.pending ? "Saving..." : "Save Changes";
+				}, _v$4 = () => {
+					return ssrAttribute("value", escape(childData().id, true));
+				}, _v$5 = () => {
+					return ssrAttribute("value", escape(childData().familyId, true));
+				}, ssr(_tmpl$2$17, _v$3, ssrAttribute("action", escape(updateChild, true)), _v$4, _v$5, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), ssrStyleProperty("--min-column-size:", "200px"), _g$4, _g$4, _g$4, _g$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$10, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _g$2, _g$2, _g$2, _g$2, _v$17, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$20);
+			}))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$19(_p3, _p4, _p5, _p6) {
+	this[_m$$19] = _p3;
+	this[_m$2$15] = _p4;
+	this[_m$3$15] = _p5;
+	this[_m$4$13] = _p6;
+	Object.defineProperty(this, "children", _d$2$19);
+}
+_P$2$19.prototype = Object.prototype;
+var route$19 = { preload({ params }) {
+	if (params.childId) getChild(params.childId);
+} };
+//#endregion
+//#region src/components/wa/StatusBadge.tsx
+var _tmpl$$17 = [
+	"<wa-badge",
+	"",
+	" appearance=\"filled-outlined\" pill>",
+	"</wa-badge>"
+];
+var _tmpl$2$16 = [
+	"<wa-badge",
+	" variant=\"neutral\" appearance=\"filled-outlined\" pill>",
+	"</wa-badge>"
+];
+function sessionVariant(status) {
+	switch (status) {
+		case "SCHEDULED": return "brand";
+		case "IN_PROGRESS": return "warning";
+		case "COMPLETED": return "success";
+		case "CANCELLED": return "danger";
+		default: return "neutral";
+	}
+}
+function paymentVariant(status) {
+	switch (status) {
+		case "PAID": return "success";
+		case "PENDING": return "warning";
+		case "OVERDUE": return "danger";
+		case "CANCELLED": return "neutral";
+		default: return "neutral";
+	}
+}
+function SessionStatusBadge(props) {
+	var _v$ = ssrHydrationKey(), _v$2 = () => {
+		return ssrAttribute("variant", escape(sessionVariant(props.status), true));
+	}, _v$3 = scope(() => {
+		return escape(formatSessionStatus(props.status));
+	});
+	return ssr(_tmpl$$17, _v$, _v$2, _v$3);
+}
+function PaymentStatusBadge(props) {
+	var _v$4 = ssrHydrationKey(), _v$5 = () => {
+		return ssrAttribute("variant", escape(paymentVariant(props.status), true));
+	}, _v$6 = scope(() => {
+		return escape(formatPaymentStatus(props.status));
+	});
+	return ssr(_tmpl$$17, _v$4, _v$5, _v$6);
+}
+function severityVariant(severity) {
+	switch (severity) {
+		case "SEVERE": return "danger";
+		case "MODERATE":
+		case "MINOR": return "warning";
+		default: return "neutral";
+	}
+}
+function ReportTypeBadge(props) {
+	var _v$7 = ssrHydrationKey(), _v$8 = scope(() => {
+		return escape(formatReportType(props.type));
+	});
+	return ssr(_tmpl$2$16, _v$7, _v$8);
+}
+function ReportSeverityBadge(props) {
+	var _v$9 = ssrHydrationKey(), _v$10 = () => {
+		return ssrAttribute("variant", escape(severityVariant(props.severity), true));
+	}, _v$11 = scope(() => {
+		return escape(formatReportSeverity(props.severity));
+	});
+	return ssr(_tmpl$$17, _v$9, _v$10, _v$11);
+}
+//#endregion
+//#region src/routes/families/[id]/children/[childId]/index.tsx?pick=route&lang.tsx
+var _tmpl$$16 = [
+	"<wa-button",
+	" href=\"",
+	"\" appearance=\"plain\" size=\"small\">&#8592; Back to Family</wa-button>"
+];
+var _tmpl$2$15 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">Basic Information</h2><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><div><strong class=\"wa-color-text-quiet\">Date of Birth:</strong><p>",
+	"</p></div><div><strong class=\"wa-color-text-quiet\">Age:</strong><p><!--$-->",
+	"<!--/--> years old</p></div><!--$-->",
+	"<!--/--></div></div></wa-card>"
+];
+var _tmpl$3$15 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">School Information</h2><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></div></wa-card>"
+];
+var _tmpl$4$14 = [
+	"<wa-callout",
+	" variant=\"danger\"><div class=\"wa-stack wa-gap-s\"><h2 class=\"wa-heading-m\">Medical Information</h2><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></wa-callout>"
+];
+var _tmpl$5$13 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-s\"><h2 class=\"wa-heading-l\">Additional Notes</h2><p>",
+	"</p></div></wa-card>"
+];
+var _tmpl$6$12 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">Recent Care Sessions (<!--$-->",
+	"<!--/-->)</h2><!--$-->",
+	"<!--/--></div></wa-card>"
+];
+var _tmpl$7$11 = [
+	"<div",
+	" style=\"",
+	"\" class=\"wa-color-text-quiet\">Loading child details...</div>"
+];
+var _tmpl$8$9 = [
+	"<wa-button",
+	" href=\"",
+	"\" variant=\"brand\" appearance=\"filled\">Edit Child</wa-button>"
+];
+var _tmpl$9$9 = [
+	"<div",
+	"><strong class=\"wa-color-text-quiet\">Gender:</strong><p>",
+	"</p></div>"
+];
+var _tmpl$10$9 = [
+	"<div",
+	"><strong class=\"wa-color-text-quiet\">School:</strong><p>",
+	"</p></div>"
+];
+var _tmpl$11$9 = [
+	"<div",
+	"><strong class=\"wa-color-text-quiet\">Grade:</strong><p>",
+	"</p></div>"
+];
+var _tmpl$12$9 = [
+	"<div",
+	"><strong class=\"wa-color-text-quiet\">Teacher:</strong><p>",
+	"</p></div>"
+];
+var _tmpl$13$9 = [
+	"<div",
+	"><strong>Allergies:</strong> <!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$14$8 = [
+	"<div",
+	"><strong>Medications:</strong> <!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$15$7 = [
+	"<div",
+	"><strong>Special Needs:</strong> <!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$16$7 = [
+	"<div",
+	" style=\"",
+	"\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Date/Time</th><th style=\"",
+	"\">Duration</th><th style=\"",
+	"\">Status</th></tr></thead><tbody>",
+	"</tbody></table></div>"
+];
+var _tmpl$17$6 = [
+	"<p",
+	" class=\"wa-color-text-quiet\" style=\"",
+	"\">No care sessions recorded yet.</p>"
+];
+var _tmpl$18$5 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _m$$18 = Symbol();
+var _m$2$14 = Symbol();
+var _m$3$14 = Symbol();
+var _m$4$12 = Symbol();
+var _m$5$10 = Symbol();
+var _d$$19 = {
+	get() {
+		const child = this[_m$$18];
+		return `${child()?.firstName} ${child()?.lastName}`;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$18 = {
+	get() {
+		const params = this[_m$2$14];
+		var _v$21 = ssrHydrationKey(), _v$22 = () => {
+			return `/families/${escape(params.id, true)}/children/${escape(params.childId, true)}/edit`;
+		};
+		return ssr(_tmpl$8$9, _v$21, _v$22);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$19(_p, _p2) {
+	this[_m$$18] = _p;
+	this[_m$2$14] = _p2;
+	Object.defineProperty(this, "title", _d$$19);
+	Object.defineProperty(this, "actions", _d$2$18);
+}
+_P$$19.prototype = Object.prototype;
+var _d$3$15 = {
+	get() {
+		const child = this[_m$$18];
+		return child()?.schoolName || child()?.schoolGrade || child()?.schoolTeacher;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$11 = {
+	get() {
+		const child = this[_m$$18];
+		var _v$7, _v$8, _v$9, _v$10;
+		return _v$7 = ssrHydrationKey(), _v$8 = scope((() => {
+			var _c$4 = memo(() => {
+				return !!child()?.schoolName;
+			});
+			return () => {
+				var _v$25, _v$26;
+				return _c$4() ? (_v$25 = ssrHydrationKey(), _v$26 = scope(() => {
+					return escape(child()?.schoolName);
+				}), ssr(_tmpl$10$9, _v$25, _v$26)) : void 0;
+			};
+		})()), _v$9 = scope((() => {
+			var _c$5 = memo(() => {
+				return !!child()?.schoolGrade;
+			});
+			return () => {
+				var _v$27, _v$28;
+				return _c$5() ? (_v$27 = ssrHydrationKey(), _v$28 = scope(() => {
+					return escape(child()?.schoolGrade);
+				}), ssr(_tmpl$11$9, _v$27, _v$28)) : void 0;
+			};
+		})()), _v$10 = scope((() => {
+			var _c$6 = memo(() => {
+				return !!child()?.schoolTeacher;
+			});
+			return () => {
+				var _v$29, _v$30;
+				return _c$6() ? (_v$29 = ssrHydrationKey(), _v$30 = scope(() => {
+					return escape(child()?.schoolTeacher);
+				}), ssr(_tmpl$12$9, _v$29, _v$30)) : void 0;
+			};
+		})()), ssr(_tmpl$3$15, _v$7, ssrStyleProperty("--min-column-size:", "200px"), _v$8, _v$9, _v$10);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$18(_p3) {
+	this[_m$$18] = _p3;
+	Object.defineProperty(this, "when", _d$3$15);
+	Object.defineProperty(this, "children", _d$4$11);
+}
+_P$2$18.prototype = Object.prototype;
+var _d$5$10 = {
+	get() {
+		const child = this[_m$$18];
+		return child()?.allergies || child()?.medications || child()?.specialNeeds;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$6$9 = {
+	get() {
+		const child = this[_m$$18];
+		var _v$11, _v$12, _v$13, _v$14;
+		return _v$11 = ssrHydrationKey(), _v$12 = scope((() => {
+			var _c$7 = memo(() => {
+				return !!child()?.allergies;
+			});
+			return () => {
+				var _v$31, _v$32;
+				return _c$7() ? (_v$31 = ssrHydrationKey(), _v$32 = scope(() => {
+					return escape(child()?.allergies);
+				}), ssr(_tmpl$13$9, _v$31, _v$32)) : void 0;
+			};
+		})()), _v$13 = scope((() => {
+			var _c$8 = memo(() => {
+				return !!child()?.medications;
+			});
+			return () => {
+				var _v$33, _v$34;
+				return _c$8() ? (_v$33 = ssrHydrationKey(), _v$34 = scope(() => {
+					return escape(child()?.medications);
+				}), ssr(_tmpl$14$8, _v$33, _v$34)) : void 0;
+			};
+		})()), _v$14 = scope((() => {
+			var _c$9 = memo(() => {
+				return !!child()?.specialNeeds;
+			});
+			return () => {
+				var _v$35, _v$36;
+				return _c$9() ? (_v$35 = ssrHydrationKey(), _v$36 = scope(() => {
+					return escape(child()?.specialNeeds);
+				}), ssr(_tmpl$15$7, _v$35, _v$36)) : void 0;
+			};
+		})()), ssr(_tmpl$4$14, _v$11, _v$12, _v$13, _v$14);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$13(_p4) {
+	this[_m$$18] = _p4;
+	Object.defineProperty(this, "when", _d$5$10);
+	Object.defineProperty(this, "children", _d$6$9);
+}
+_P$3$13.prototype = Object.prototype;
+var _d$7$9 = {
+	get() {
+		const child = this[_m$$18];
+		return child()?.notes;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$8$9 = {
+	get() {
+		const child = this[_m$$18];
+		var _v$15, _v$16;
+		return _v$15 = ssrHydrationKey(), _v$16 = scope(() => {
+			return escape(child()?.notes);
+		}), ssr(_tmpl$5$13, _v$15, _v$16);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$10(_p5) {
+	this[_m$$18] = _p5;
+	Object.defineProperty(this, "when", _d$7$9);
+	Object.defineProperty(this, "children", _d$8$9);
+}
+_P$4$10.prototype = Object.prototype;
+var _d$9$8 = {
+	get() {
+		return this[_m$$18].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$9(_p6) {
+	this[_m$$18] = _p6;
+	Object.defineProperty(this, "status", _d$9$8);
+}
+_P$5$9.prototype = Object.prototype;
+var _d$10$8 = {
+	get() {
+		const child = this[_m$$18];
+		return child()?.careSessions;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$9(_p7, _p8) {
+	this[_m$$18] = _p7;
+	Object.defineProperty(this, "each", _d$10$8);
+	this.children = _p8;
+}
+_P$6$9.prototype = Object.prototype;
+var _d$11$7 = {
+	get() {
+		const child = this[_m$$18];
+		const params = this[_m$2$14];
+		const formatDate = this[_m$3$14];
+		const calculateAge = this[_m$4$12];
+		const formatDateTime = this[_m$5$10];
+		return memo(() => {
+			var _v$, _v$2, _v$3, _v$4, _v$5, _v$6, _v$17, _v$18, _v$19, _v$20;
+			return memo(() => {
+				return !!child();
+			})() ? [
+				(_v$ = ssrHydrationKey(), _v$2 = () => {
+					return `/families/${escape(params.id, true)}`;
+				}, ssr(_tmpl$$16, _v$, _v$2)),
+				PageHeader(new _P$$19(child, params)),
+				(_v$3 = ssrHydrationKey(), _v$4 = scope((() => {
+					var _c$ = memo(() => {
+						return !!child()?.dateOfBirth;
+					});
+					return () => {
+						return _c$() ? escape(formatDate(child().dateOfBirth)) : escape(child()?.dateOfBirth);
+					};
+				})()), _v$5 = scope((() => {
+					var _c$2 = memo(() => {
+						return !!child()?.dateOfBirth;
+					});
+					return () => {
+						return _c$2() ? escape(calculateAge(child().dateOfBirth)) : escape(child()?.dateOfBirth);
+					};
+				})()), _v$6 = scope((() => {
+					var _c$3 = memo(() => {
+						return !!child()?.gender;
+					});
+					return () => {
+						var _v$23, _v$24;
+						return _c$3() ? (_v$23 = ssrHydrationKey(), _v$24 = scope(() => {
+							return escape(child()?.gender?.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (l) => l.toUpperCase()));
+						}), ssr(_tmpl$9$9, _v$23, _v$24)) : void 0;
+					};
+				})()), ssr(_tmpl$2$15, _v$3, ssrStyleProperty("--min-column-size:", "200px"), _v$4, _v$5, _v$6)),
+				Show(new _P$2$18(child)),
+				Show(new _P$3$13(child)),
+				Show(new _P$4$10(child)),
+				(_v$17 = ssrHydrationKey(), _v$18 = scope(() => {
+					return escape(child()?.careSessions?.length || 0);
+				}), _v$19 = scope((() => {
+					var _c$10 = memo(() => {
+						return !!child()?.careSessions?.length;
+					});
+					return () => {
+						var _v$37, _v$38, _v$39;
+						return _c$10() ? (_v$37 = ssrHydrationKey(), _v$38 = escape(For(new _P$6$9(child, (session) => {
+							var _v$40, _v$41, _v$42, _v$43;
+							return _v$40 = ssrHydrationKey(), _v$41 = scope(() => {
+								return escape(formatDateTime(session.scheduledStart));
+							}), _v$42 = (() => {
+								var _c$11 = memo(() => {
+									return !!session.scheduledEnd;
+								});
+								return () => {
+									return _c$11() ? `${escape(Math.round((new Date(session.scheduledEnd).getTime() - new Date(session.scheduledStart).getTime()) / 36e5))} hours` : "N/A";
+								};
+							})(), _v$43 = escape(SessionStatusBadge(new _P$5$9(session))), ssr(_tmpl$18$5, _v$40, ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$41, ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$42, ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$43);
+						}))), ssr(_tmpl$16$7, _v$37, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperties("padding:", "var(--wa-space-s)", "text-align:", "left"), ssrStyleProperties("padding:", "var(--wa-space-s)", "text-align:", "left"), ssrStyleProperties("padding:", "var(--wa-space-s)", "text-align:", "left"), _v$38)) : (_v$39 = ssrHydrationKey(), ssr(_tmpl$17$6, _v$39, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-xl)")));
+					};
+				})()), ssr(_tmpl$6$12, _v$17, _v$18, _v$19))
+			] : (_v$20 = ssrHydrationKey(), ssr(_tmpl$7$11, _v$20, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-2xl)")));
+		});
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$9(_p9, _p0, _p1, _p10, _p11) {
+	this[_m$$18] = _p9;
+	this[_m$2$14] = _p0;
+	this[_m$3$14] = _p1;
+	this[_m$4$12] = _p10;
+	this[_m$5$10] = _p11;
+	Object.defineProperty(this, "children", _d$11$7);
+}
+_P$7$9.prototype = Object.prototype;
+var route$18 = { preload({ params }) {
+	if (params.childId) getChild(params.childId);
+} };
+//#endregion
+//#region src/routes/families/[id]/edit.tsx?pick=route&lang.tsx
+var _tmpl$$15 = [
+	"<wa-button",
+	" href=\"",
+	"\" appearance=\"plain\" size=\"small\">&#8592; Back to Family Details</wa-button>"
+];
+var _tmpl$2$14 = [
+	"<wa-card",
+	"><form",
+	" method=\"post\" class=\"wa-stack wa-gap-l\"><input type=\"hidden\" name=\"id\"",
+	"><wa-input label=\"Family Name *\" id=\"familyName\" name=\"familyName\" required",
+	" placeholder=\"Smith Family\"></wa-input><fieldset class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><legend class=\"wa-heading-s\">Parent/Guardian Information</legend><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"First Name *\" id=\"parentFirstName\" name=\"parentFirstName\" required",
+	" placeholder=\"John\"></wa-input><wa-input label=\"Last Name *\" id=\"parentLastName\" name=\"parentLastName\" required",
+	" placeholder=\"Smith\"></wa-input></div><wa-input label=\"Email *\" id=\"email\" name=\"email\" type=\"email\" required",
+	" placeholder=\"john.smith@example.com\"></wa-input><wa-input label=\"Phone\" id=\"phone\" name=\"phone\" type=\"tel\"",
+	" placeholder=\"(555) 123-4567\"></wa-input></fieldset><fieldset class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><legend class=\"wa-heading-s\">Address Information</legend><wa-input label=\"Street Address\" id=\"address\" name=\"address\"",
+	" placeholder=\"123 Main St\"></wa-input><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"City\" id=\"city\" name=\"city\"",
+	" placeholder=\"City\"></wa-input><wa-input label=\"State\" id=\"state\" name=\"state\"",
+	" placeholder=\"State\"></wa-input><wa-input label=\"ZIP Code\" id=\"zipCode\" name=\"zipCode\"",
+	" placeholder=\"12345\"></wa-input></div></fieldset><fieldset class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><legend class=\"wa-heading-s\">Emergency Contact</legend><wa-input label=\"Emergency Contact Name\" id=\"emergencyContact\" name=\"emergencyContact\"",
+	" placeholder=\"Jane Doe\"></wa-input><wa-input label=\"Emergency Phone\" id=\"emergencyPhone\" name=\"emergencyPhone\" type=\"tel\"",
+	" placeholder=\"(555) 123-4567\"></wa-input></fieldset><fieldset style=\"",
+	"\"><legend style=\"",
+	"\">Services</legend><p style=\"",
+	"\">Select which services this family uses. This will default when creating new schedules.</p><!--$-->",
+	"<!--/--></fieldset><wa-textarea label=\"Notes\" id=\"notes\" name=\"notes\" rows=\"4\"",
+	" placeholder=\"Any additional information about the family...\"></wa-textarea><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button href=\"",
+	"\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form></wa-card>"
+];
+var _tmpl$3$14 = [
+	"<div",
+	" style=\"",
+	"\">",
+	"</div>"
+];
+var _tmpl$4$13 = [
+	"<div",
+	" style=\"",
+	"\">Loading services...</div>"
+];
+var _tmpl$5$12 = [
+	"<label",
+	" style=\"",
+	"\"><input type=\"checkbox\" name=\"serviceIds\"",
+	"",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><span style=\"",
+	"\">",
+	"</span><!--$-->",
+	"<!--/--></div></label>"
+];
+var _tmpl$6$11 = [
+	"<span",
+	" style=\"",
+	"\">($<!--$-->",
+	"<!--/-->/hr<!--$-->",
+	"<!--/-->)</span>"
+];
+var _tmpl$7$10 = [
+	"<wa-callout",
+	" variant=\"danger\">",
+	"</wa-callout>"
+];
+var _m$$17 = Symbol();
+var _m$2$13 = Symbol();
+var _m$3$13 = Symbol();
+var _m$4$11 = Symbol();
+var _d$$18 = {
+	get() {
+		const services = this[_m$$17];
+		return services();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$18(_p, _p2) {
+	this[_m$$17] = _p;
+	Object.defineProperty(this, "each", _d$$18);
+	this.children = _p2;
+}
+_P$$18.prototype = Object.prototype;
+var _d$2$17 = {
+	get() {
+		const family = this[_m$$17];
+		return family();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$17(_p3, _p4) {
+	this[_m$$17] = _p3;
+	Object.defineProperty(this, "when", _d$2$17);
+	this.children = _p4;
+}
+_P$2$17.prototype = Object.prototype;
+var _d$3$14 = {
+	get() {
+		const params = this[_m$$17];
+		const family = this[_m$2$13];
+		const services = this[_m$3$13];
+		const submission = this[_m$4$11];
+		var _v$, _v$2;
+		return [
+			(_v$ = ssrHydrationKey(), _v$2 = () => {
+				return `/families/${escape(params.id, true)}`;
+			}, ssr(_tmpl$$15, _v$, _v$2)),
+			PageHeader({ title: "Edit Family" }),
+			Show(new _P$2$17(family, (familyData) => {
+				var _v$3, _v$5, _g$4, _v$10, _g$3, _g$2, _v$16, _v$17, _v$18, _g$, _v$21, _v$4;
+				return _v$3 = ssrHydrationKey(), _v$5 = () => {
+					return ssrAttribute("value", escape(familyData().familyName, true));
+				}, _g$4 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(familyData().parentFirstName, true)),
+						ssrAttribute("value", escape(familyData().parentLastName, true)),
+						ssrAttribute("value", escape(familyData().email, true)),
+						ssrAttribute("value", escape(familyData().phone || "", true))
+					];
+				}, 4), _v$10 = () => {
+					return ssrAttribute("value", escape(familyData().address || "", true));
+				}, _g$3 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(familyData().city || "", true)),
+						ssrAttribute("value", escape(familyData().state || "", true)),
+						ssrAttribute("value", escape(familyData().zipCode || "", true))
+					];
+				}, 3), _g$2 = ssrGroup(() => {
+					return [ssrAttribute("value", escape(familyData().emergencyContact || "", true)), ssrAttribute("value", escape(familyData().emergencyPhone || "", true))];
+				}, 2), _v$16 = scope((() => {
+					var _c$ = memo(() => {
+						return !!services();
+					});
+					return () => {
+						var _v$22, _v$23, _v$24;
+						return _c$() ? (_v$22 = ssrHydrationKey(), _v$23 = escape(For(new _P$$18(services, (service) => {
+							const isAssigned = familyData().services?.some((fs) => fs.service.id === service.id);
+							var _v$25 = ssrHydrationKey(), _v$27 = scope(() => {
+								return escape(service.name);
+							}), _v$28 = scope((() => {
+								var _c$3 = memo(() => {
+									return !!service.defaultHourlyRate;
+								});
+								return () => {
+									var _v$29, _v$30, _v$31;
+									return _c$3() ? (_v$29 = ssrHydrationKey(), _v$30 = scope(() => {
+										return escape(service.defaultHourlyRate);
+									}), _v$31 = () => {
+										return service.pricingType === "PER_CHILD" ? " per child" : "";
+									}, ssr(_tmpl$6$11, _v$29, ssrStyleProperties("margin-left:", "0.5rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$30, _v$31)) : escape(service.defaultHourlyRate);
+								};
+							})()), _v$26 = () => {
+								return ssrAttribute("value", escape(service.id, true));
+							};
+							return ssr(_tmpl$5$12, _v$25, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$26, ssrAttribute("checked", escape(isAssigned, true)), ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("font-weight:", "500", "color:", "var(--color-text)"), _v$27, _v$28);
+						}))), ssr(_tmpl$3$14, _v$22, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.75rem"), _v$23)) : (_v$24 = ssrHydrationKey(), ssr(_tmpl$4$13, _v$24, ssrStyleProperties("padding:", "1rem", "color:", "var(--color-text-muted)")));
+					};
+				})()), _v$17 = () => {
+					return ssrAttribute("value", escape(familyData().notes || "", true));
+				}, _v$18 = scope((() => {
+					var _c$2 = memo(() => {
+						return !!submission.result;
+					});
+					return () => {
+						var _v$32, _v$33;
+						return _c$2() ? (_v$32 = ssrHydrationKey(), _v$33 = scope(() => {
+							return escape(submission.result.message);
+						}), ssr(_tmpl$7$10, _v$32, _v$33)) : void 0;
+					};
+				})()), _g$ = ssrGroup(() => {
+					return [`/families/${escape(params.id, true)}`, ssrAttribute("disabled", escape(submission.pending || void 0, true))];
+				}, 2), _v$21 = () => {
+					return submission.pending ? "Saving..." : "Save Changes";
+				}, _v$4 = () => {
+					return ssrAttribute("value", escape(familyData().id, true));
+				}, ssr(_tmpl$2$14, _v$3, ssrAttribute("action", escape(updateFamily, true)), _v$4, _v$5, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), ssrStyleProperty("--min-column-size:", "200px"), _g$4, _g$4, _g$4, _g$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$10, ssrStyleProperty("--min-column-size:", "140px"), _g$3, _g$3, _g$3, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _g$2, _g$2, ssrStyleProperties("border:", "1px solid var(--color-border)", "border-radius:", "4px", "padding:", "1.5rem", "margin-bottom:", "1.5rem"), ssrStyleProperties("padding:", "0 0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("margin-bottom:", "1rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$16, _v$17, _v$18, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$21);
+			}))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$12(_p5, _p6, _p7, _p8) {
+	this[_m$$17] = _p5;
+	this[_m$2$13] = _p6;
+	this[_m$3$13] = _p7;
+	this[_m$4$11] = _p8;
+	Object.defineProperty(this, "children", _d$3$14);
+}
+_P$3$12.prototype = Object.prototype;
+var route$17 = { preload({ params }) {
+	if (params.id) getFamily(params.id);
+} };
+//#endregion
+//#region src/lib/family-members.ts
+var serverFunction_1$10 = registerServerReference("getFamilyMembers-d2bd027d", async (familyId) => {
+	await requireOwner();
+	await assertFamilyExists(familyId);
+	return await live(db.familyMember).where({ familyId }).include("user", (user) => user.select("id", "email", "username")).orderBy((member) => member.lastName.asc()).all();
+});
+var getFamilyMembers = query(createServerReference(serverFunction_1$10), "family-members");
+var serverFunction_2$10 = registerServerReference("getFamilyMember-d2bd027d", async (id) => {
+	await requireOwner();
+	await requireFamilyMemberAccess(id);
+	const member = await live(db.familyMember).where({ id }).include("family").include("user", (user) => user.select("id", "email", "username")).first();
+	if (!member) throw new Error("Family member not found");
+	return member;
+});
+var getFamilyMember = query(createServerReference(serverFunction_2$10), "family-member");
+var serverFunction_3$10 = registerServerReference("createFamilyMember-d2bd027d", async (formData) => {
+	await requireOwner();
+	try {
+		const familyId = String(formData.get("familyId"));
+		const firstName = String(formData.get("firstName"));
+		const lastName = String(formData.get("lastName"));
+		const relationship = String(formData.get("relationship"));
+		const email = String(formData.get("email") || "");
+		const phone = String(formData.get("phone") || "");
+		const canPickup = formData.get("canPickup") === "true";
+		const allergies = String(formData.get("allergies") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
+		if (!relationship) return /* @__PURE__ */ new Error("Relationship is required");
+		await assertFamilyExists(familyId);
+		await db.familyMember.create({
+			familyId,
+			firstName,
+			lastName,
+			relationship,
+			email: email || null,
+			phone: phone || null,
+			canPickup,
+			allergies: allergies || null,
+			notes: notes || null
+		});
+		return serverRedirect(`/families/${familyId}`);
+	} catch (err) {
+		console.error("Error creating family member:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to create family member");
+	}
+});
+var createFamilyMember = action$1(createServerReference(serverFunction_3$10));
+var serverFunction_4$8 = registerServerReference("updateFamilyMember-d2bd027d", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const familyId = String(formData.get("familyId"));
+		const firstName = String(formData.get("firstName"));
+		const lastName = String(formData.get("lastName"));
+		const relationship = String(formData.get("relationship"));
+		const email = String(formData.get("email") || "");
+		const phone = String(formData.get("phone") || "");
+		const canPickup = formData.get("canPickup") === "true";
+		const allergies = String(formData.get("allergies") || "");
+		const notes = String(formData.get("notes") || "");
+		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
+		if (!relationship) return /* @__PURE__ */ new Error("Relationship is required");
+		await assertFamilyMemberInFamily(id, familyId);
+		await db.familyMember.where({ id }).updateFirst({
+			firstName,
+			lastName,
+			relationship,
+			email: email || null,
+			phone: phone || null,
+			canPickup,
+			allergies: allergies || null,
+			notes: notes || null
+		});
+		return serverRedirect(`/families/${familyId}`);
+	} catch (err) {
+		console.error("Error updating family member:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to update family member");
+	}
+});
+var updateFamilyMember = action$1(createServerReference(serverFunction_4$8));
+var serverFunction_5$7 = registerServerReference("deleteFamilyMember-d2bd027d", async (id) => {
+	await requireOwner();
+	try {
+		await requireFamilyMemberAccess(id);
+		await softDelete(db.familyMember, id);
+		return reload();
+	} catch (err) {
+		console.error("Error deleting family member:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to delete family member");
+	}
+});
+action$1(createServerReference(serverFunction_5$7));
+var serverFunction_6$7 = registerServerReference("inviteFamilyMember-d2bd027d", async (formData) => {
+	await requireOwner();
+	try {
+		const memberId = String(formData.get("memberId"));
+		const username = String(formData.get("username"));
+		const password = String(formData.get("password"));
+		const member = await live(db.familyMember).where({ id: memberId }).first();
+		if (!member) return /* @__PURE__ */ new Error("Family member not found");
+		if (!member.email) return /* @__PURE__ */ new Error("Family member must have an email address to receive an invite");
+		if (member.userId) return /* @__PURE__ */ new Error("This family member already has app access");
+		if (await db.user.where({ username }).first()) return /* @__PURE__ */ new Error("Username already exists");
+		if (await db.user.where({ email: member.email }).first()) return /* @__PURE__ */ new Error("Email already registered");
+		const user = await db.user.create({
+			email: member.email,
+			username,
+			password: hashPassword(password),
+			firstName: member.firstName,
+			lastName: member.lastName,
+			phone: member.phone,
+			isOwner: false
+		});
+		await db.familyMember.where({ id: memberId }).updateFirst({ userId: user.id });
+		return {
+			success: true,
+			message: "Family member invited successfully"
+		};
+	} catch (err) {
+		console.error("Error inviting family member:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to invite family member");
+	}
+});
+action$1(createServerReference(serverFunction_6$7));
+var serverFunction_7$6 = registerServerReference("revokeAccess-d2bd027d", async (memberId) => {
+	await requireOwner();
+	try {
+		const member = await live(db.familyMember).where({ id: memberId }).include("user").first();
+		if (!member || !member.userId) return /* @__PURE__ */ new Error("Family member does not have app access");
+		await db.familyMember.where({ id: memberId }).updateFirst({ userId: null });
+		if (member.user && !member.user.isOwner) await db.user.where({ id: member.userId }).deleteFirst();
+		return reload();
+	} catch (err) {
+		console.error("Error revoking access:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to revoke access");
+	}
+});
+action$1(createServerReference(serverFunction_7$6));
+//#endregion
+//#region src/lib/services.ts
+var serverFunction_1$9 = registerServerReference("getServices-b7fcc162", async () => {
+	await requireOwner();
+	const services = await live(db.service).where({ isActive: true }).orderBy((service) => service.name.asc()).all();
+	return serializeMoneyDeep(services);
+});
+var getServices = query(createServerReference(serverFunction_1$9), "services");
+var serverFunction_2$9 = registerServerReference("getAllServices-b7fcc162", async () => {
+	await requireOwner();
+	const services = await live(db.service).orderBy((service) => service.name.asc()).all();
+	return serializeMoneyDeep(services);
+});
+var getAllServices = query(createServerReference(serverFunction_2$9), "all-services");
+var serverFunction_3$9 = registerServerReference("getService-b7fcc162", async (id) => {
+	await requireOwner();
+	const service = await live(db.service).where({ id }).first();
+	if (!service) throw new Error("Service not found");
+	return serializeMoneyDeep(service);
+});
+var getService = query(createServerReference(serverFunction_3$9), "service");
+var serverFunction_4$7 = registerServerReference("getServiceByCode-b7fcc162", async (code) => {
+	await requireOwner();
+	const service = await live(db.service).where({ code }).first();
+	return service ? serializeMoneyDeep(service) : null;
+});
+query(createServerReference(serverFunction_4$7), "service-by-code");
+var serverFunction_5$6 = registerServerReference("createService-b7fcc162", async (formData) => {
+	await requireOwner();
+	try {
+		const name = String(formData.get("name"));
+		const code = String(formData.get("code"));
+		const description = String(formData.get("description") || "");
+		const defaultHourlyRate = String(formData.get("defaultHourlyRate") || "");
+		const pricingType = String(formData.get("pricingType") || "FLAT");
+		const requiresChildren = formData.get("requiresChildren") === "true";
+		if (!name || !code) return /* @__PURE__ */ new Error("Name and code are required");
+		if (await live(db.service).where({ code }).first()) return /* @__PURE__ */ new Error("Service with this code already exists");
+		return {
+			success: true,
+			service: await db.service.create({
+				name,
+				code: code.toUpperCase(),
+				description: description || null,
+				defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
+				pricingType,
+				requiresChildren
+			})
+		};
+	} catch (err) {
+		console.error("Error creating service:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to create service");
+	}
+});
+var createService = action$1(createServerReference(serverFunction_5$6));
+var serverFunction_6$6 = registerServerReference("updateService-b7fcc162", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const name = String(formData.get("name"));
+		const description = String(formData.get("description") || "");
+		const defaultHourlyRate = String(formData.get("defaultHourlyRate") || "");
+		const pricingType = String(formData.get("pricingType") || "FLAT");
+		const requiresChildren = formData.get("requiresChildren") === "true";
+		const isActive = formData.get("isActive") === "true";
+		if (!name) return /* @__PURE__ */ new Error("Name is required");
+		await db.service.where({ id }).updateFirst({
+			name,
+			description: description || null,
+			defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
+			pricingType,
+			requiresChildren,
+			isActive
+		});
+		return { success: true };
+	} catch (err) {
+		console.error("Error updating service:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to update service");
+	}
+});
+var updateService = action$1(createServerReference(serverFunction_6$6));
+var serverFunction_7$5 = registerServerReference("calculateServiceRate-b7fcc162", async (serviceId, childCount = 0) => {
+	await requireOwner();
+	const service = await live(db.service).where({ id: serviceId }).first();
+	if (!service || !service.defaultHourlyRate) return null;
+	if (service.pricingType === "PER_CHILD") return multiplyMoney(service.defaultHourlyRate, childCount);
+	return service.defaultHourlyRate;
+});
+var calculateServiceRate = createServerReference(serverFunction_7$5);
+//#endregion
+//#region src/lib/care-schedules.ts
+var serverFunction_1$8 = registerServerReference("getCareSchedules-f6ec08ad", async (familyId) => {
+	await requireOwner();
+	await assertFamilyExists(familyId);
+	return await live(db.careSchedule).where({ familyId }).include("children", (children) => children.select("id", "firstName", "lastName")).include("service", (service) => service.select("id", "name", "code")).include("careSessions", (sessions) => sessions.count()).orderBy((schedule) => schedule.startDate.desc()).all();
+});
+var getCareSchedules = query(createServerReference(serverFunction_1$8), "care-schedules");
+var serverFunction_2$8 = registerServerReference("getCareSchedule-f6ec08ad", async (id) => {
+	await requireOwner();
+	await requireCareScheduleAccess(id);
+	const schedule = await live(db.careSchedule).where({ id }).include("family").include("children").include("careSessions", (sessions) => sessions.orderBy((session) => session.scheduledStart.desc()).limit(20)).first();
+	if (!schedule) throw new Error("Care schedule not found");
+	return schedule;
+});
+query(createServerReference(serverFunction_2$8), "care-schedule");
+var serverFunction_3$8 = registerServerReference("createCareSchedule-f6ec08ad", async (formData) => {
+	await requireOwner();
+	try {
+		const familyId = String(formData.get("familyId"));
+		const name = String(formData.get("name"));
+		const serviceId = String(formData.get("serviceId"));
+		const recurrence = String(formData.get("recurrence"));
+		const startTime = String(formData.get("startTime"));
+		const endTime = String(formData.get("endTime"));
+		const hourlyRate = String(formData.get("hourlyRate") || "");
+		const startDate = String(formData.get("startDate"));
+		const endDate = String(formData.get("endDate") || "");
+		const notes = String(formData.get("notes") || "");
+		const daysOfWeek = [];
+		for (const day of [
+			"SUNDAY",
+			"MONDAY",
+			"TUESDAY",
+			"WEDNESDAY",
+			"THURSDAY",
+			"FRIDAY",
+			"SATURDAY"
+		]) if (formData.get(`day_${day}`) === "true") daysOfWeek.push(day);
+		const childIds = [];
+		const childIdData = formData.getAll("childIds");
+		for (const id of childIdData) if (id) childIds.push(String(id));
+		const scheduleName = name || (recurrence === "ONCE" ? `Session on ${new Date(startDate).toLocaleDateString()}` : "");
+		if (!scheduleName && recurrence !== "ONCE") return /* @__PURE__ */ new Error("Schedule name is required");
+		await assertFamilyExists(familyId);
+		if (!startTime || !endTime) return /* @__PURE__ */ new Error("Start and end times are required");
+		if (!startDate) return /* @__PURE__ */ new Error("Start date is required");
+		if (recurrence !== "ONCE" && daysOfWeek.length === 0) return /* @__PURE__ */ new Error("Please select at least one day of the week");
+		if (!serviceId || serviceId === "") return /* @__PURE__ */ new Error("Please select a service");
+		const service = await live(db.service).where({ id: serviceId }).first();
+		if (!service) return /* @__PURE__ */ new Error("Service not found");
+		if (service.requiresChildren && childIds.length === 0) return /* @__PURE__ */ new Error(`Please select at least one child for ${service.name}`);
+		let finalHourlyRate = null;
+		if (hourlyRate) finalHourlyRate = parseMoney(hourlyRate);
+		else finalHourlyRate = await calculateServiceRate(serviceId, childIds.length);
+		const finalDaysOfWeek = recurrence === "ONCE" ? [] : daysOfWeek;
+		const schedule = await db.careSchedule.create({
+			familyId,
+			name: scheduleName,
+			serviceId,
+			recurrence,
+			daysOfWeek: finalDaysOfWeek,
+			startTime,
+			endTime,
+			hourlyRate: finalHourlyRate,
+			startDate: parseFormDate(startDate),
+			endDate: endDate ? parseFormDate(endDate) : null,
+			notes: notes || null,
+			children: (children) => children.connect(childIds.map((id) => ({ id })))
+		});
+		const timezoneOffsetMinutes = formData.get("timezoneOffset") ? parseInt(String(formData.get("timezoneOffset"))) : void 0;
+		const timezoneOffsetHours = timezoneOffsetMinutes !== void 0 ? timezoneOffsetMinutes / 60 : void 0;
+		if (recurrence === "ONCE") {
+			const sessionStart = datetimeLocalToUTC(`${startDate}T${startTime}`, timezoneOffsetHours);
+			const sessionEnd = datetimeLocalToUTC(`${startDate}T${endTime}`, timezoneOffsetHours);
+			await db.careSession.create({
+				familyId,
+				scheduleId: schedule.id,
+				serviceId,
+				scheduledStart: sessionStart,
+				scheduledEnd: sessionEnd,
+				hourlyRate: finalHourlyRate,
+				status: "SCHEDULED",
+				isConfirmed: true,
+				notes: notes || null,
+				children: (children) => children.connect(childIds.map((id) => ({ id })))
+			});
+			return serverRedirect(`/families/${familyId}`);
+		}
+		return serverRedirect(`/families/${familyId}/schedules/${schedule.id}`);
+	} catch (err) {
+		console.error("Error creating care schedule:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to create care schedule");
+	}
+});
+var createCareSchedule = action$1(createServerReference(serverFunction_3$8));
+var serverFunction_4$6 = registerServerReference("updateCareSchedule-f6ec08ad", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		const familyId = String(formData.get("familyId"));
+		const name = String(formData.get("name"));
+		const serviceId = String(formData.get("serviceId"));
+		const recurrence = String(formData.get("recurrence"));
+		const startTime = String(formData.get("startTime"));
+		const endTime = String(formData.get("endTime"));
+		const hourlyRate = String(formData.get("hourlyRate") || "");
+		const startDate = String(formData.get("startDate"));
+		const endDate = String(formData.get("endDate") || "");
+		const notes = String(formData.get("notes") || "");
+		const isActive = formData.get("isActive") === "true";
+		const daysOfWeek = [];
+		for (const day of [
+			"SUNDAY",
+			"MONDAY",
+			"TUESDAY",
+			"WEDNESDAY",
+			"THURSDAY",
+			"FRIDAY",
+			"SATURDAY"
+		]) if (formData.get(`day_${day}`) === "true") daysOfWeek.push(day);
+		const childIds = [];
+		const childIdData = formData.getAll("childIds");
+		for (const childId of childIdData) if (childId) childIds.push(String(childId));
+		if (!name) return /* @__PURE__ */ new Error("Schedule name is required");
+		await assertScheduleInFamily(id, familyId);
+		if (!startTime || !endTime) return /* @__PURE__ */ new Error("Start and end times are required");
+		if (!startDate) return /* @__PURE__ */ new Error("Start date is required");
+		if (recurrence === "WEEKLY" && daysOfWeek.length === 0) return /* @__PURE__ */ new Error("Please select at least one day of the week");
+		const service = await live(db.service).where({ id: serviceId }).first();
+		if (!service) return /* @__PURE__ */ new Error("Service not found");
+		if (service.requiresChildren && childIds.length === 0) return /* @__PURE__ */ new Error(`Please select at least one child for ${service.name}`);
+		const current = await live(db.careSchedule).where({ id }).include("children").first();
+		await db.careSchedule.where({ id }).updateFirst({
+			name,
+			serviceId,
+			recurrence,
+			daysOfWeek,
+			startTime,
+			endTime,
+			hourlyRate: hourlyRate ? parseMoney(hourlyRate) : null,
+			startDate: parseFormDate(startDate),
+			endDate: endDate ? parseFormDate(endDate) : null,
+			notes: notes || null,
+			isActive
+		});
+		if (current?.children?.length) await db.careSchedule.where({ id }).updateFirst({ children: (children) => children.disconnect(current.children.map((child) => ({ id: child.id }))) });
+		if (childIds.length) await db.careSchedule.where({ id }).updateFirst({ children: (children) => children.connect(childIds.map((childId) => ({ id: childId }))) });
+		return serverRedirect(`/families/${familyId}/schedules/${id}`);
+	} catch (err) {
+		console.error("Error updating care schedule:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to update care schedule");
+	}
+});
+var updateCareSchedule = action$1(createServerReference(serverFunction_4$6));
+var serverFunction_5$5 = registerServerReference("deleteCareSchedule-f6ec08ad", async (formData) => {
+	await requireOwner();
+	try {
+		const id = String(formData.get("id"));
+		if (!id) return /* @__PURE__ */ new Error("Schedule ID is required");
+		await requireCareScheduleAccess(id);
+		await softDelete(db.careSchedule, id);
+		return reload();
+	} catch (err) {
+		console.error("Error deleting care schedule:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to delete care schedule");
+	}
+});
+var deleteCareSchedule = action$1(createServerReference(serverFunction_5$5));
+var serverFunction_6$5 = registerServerReference("generateSessionsFromSchedule-f6ec08ad", async (formData) => {
+	await requireOwner();
+	try {
+		const scheduleId = String(formData.get("scheduleId"));
+		const startDate = parseFormDate(String(formData.get("startDate")));
+		const endDate = parseFormDate(String(formData.get("endDate")));
+		await requireCareScheduleAccess(scheduleId);
+		const schedule = await live(db.careSchedule).where({ id: scheduleId }).include("children").include("service").first();
+		if (!schedule) return /* @__PURE__ */ new Error("Schedule not found");
+		if (!schedule.isActive) return /* @__PURE__ */ new Error("Cannot generate sessions from inactive schedule");
+		const sessions = [];
+		const currentDate = new Date(startDate);
+		while (currentDate <= endDate) {
+			const dayOfWeek = [
+				"SUNDAY",
+				"MONDAY",
+				"TUESDAY",
+				"WEDNESDAY",
+				"THURSDAY",
+				"FRIDAY",
+				"SATURDAY"
+			][currentDate.getDay()];
+			if ((schedule.daysOfWeek ?? []).includes(dayOfWeek)) {
+				const dateString = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, "0")}-${String(currentDate.getDate()).padStart(2, "0")}`;
+				const timezoneOffsetMinutes = formData.get("timezoneOffset") ? parseInt(String(formData.get("timezoneOffset"))) : void 0;
+				const timezoneOffsetHours = timezoneOffsetMinutes !== void 0 ? timezoneOffsetMinutes / 60 : void 0;
+				const scheduledStart = datetimeLocalToUTC(`${dateString}T${schedule.startTime}`, timezoneOffsetHours);
+				const scheduledEnd = datetimeLocalToUTC(`${dateString}T${schedule.endTime}`, timezoneOffsetHours);
+				if (!await live(db.careSession).where({
+					scheduleId,
+					scheduledStart
+				}).first()) {
+					let sessionHourlyRate = schedule.hourlyRate;
+					if (!sessionHourlyRate && schedule.service) sessionHourlyRate = await calculateServiceRate(schedule.service.id, schedule.children.length);
+					sessions.push({
+						familyId: schedule.familyId,
+						scheduleId: schedule.id,
+						serviceId: schedule.serviceId,
+						scheduledStart,
+						scheduledEnd,
+						hourlyRate: sessionHourlyRate,
+						status: "SCHEDULED",
+						isConfirmed: false,
+						childIds: schedule.children.map((child) => child.id)
+					});
+				}
+			}
+			currentDate.setDate(currentDate.getDate() + 1);
+		}
+		for (const sessionData of sessions) await db.careSession.create({
+			familyId: sessionData.familyId,
+			scheduleId: sessionData.scheduleId,
+			serviceId: sessionData.serviceId,
+			scheduledStart: sessionData.scheduledStart,
+			scheduledEnd: sessionData.scheduledEnd,
+			hourlyRate: sessionData.hourlyRate,
+			status: sessionData.status,
+			isConfirmed: sessionData.isConfirmed,
+			children: (children) => children.connect(sessionData.childIds.map((id) => ({ id })))
+		});
+		return {
+			success: true,
+			count: sessions.length,
+			message: `Generated ${sessions.length} care session(s)`
+		};
+	} catch (err) {
+		console.error("Error generating sessions:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to generate sessions");
+	}
+});
+var generateSessionsFromSchedule = action$1(createServerReference(serverFunction_6$5));
+var serverFunction_7$4 = registerServerReference("recordDropOff-f6ec08ad", async (formData) => {
+	await requireOwner();
+	try {
+		const sessionId = String(formData.get("sessionId"));
+		const dropOffBy = String(formData.get("dropOffBy"));
+		const dropOffById = String(formData.get("dropOffById") || "");
+		const dropOffTime = String(formData.get("dropOffTime") || "");
+		if (!sessionId) return /* @__PURE__ */ new Error("Session ID is required");
+		if (!dropOffBy) return /* @__PURE__ */ new Error("Drop-off person is required");
+		await requireSessionFamilyAccess(sessionId);
+		await db.careSession.where({ id: sessionId }).updateFirst({
+			dropOffBy,
+			dropOffById: dropOffById || null,
+			dropOffTime: dropOffTime ? datetimeLocalToUTC(dropOffTime) : /* @__PURE__ */ new Date(),
+			status: "IN_PROGRESS",
+			isConfirmed: true
+		});
+		return reload();
+	} catch (err) {
+		console.error("Error recording drop-off:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to record drop-off");
+	}
+});
+var recordDropOff = action$1(createServerReference(serverFunction_7$4));
+var serverFunction_8$2 = registerServerReference("recordPickUp-f6ec08ad", async (formData) => {
+	await requireOwner();
+	try {
+		const sessionId = String(formData.get("sessionId"));
+		const pickUpBy = String(formData.get("pickUpBy"));
+		const pickUpById = String(formData.get("pickUpById") || "");
+		const pickUpTime = String(formData.get("pickUpTime") || "");
+		if (!sessionId) return /* @__PURE__ */ new Error("Session ID is required");
+		if (!pickUpBy) return /* @__PURE__ */ new Error("Pick-up person is required");
+		await requireSessionFamilyAccess(sessionId);
+		await db.careSession.where({ id: sessionId }).updateFirst({
+			pickUpBy,
+			pickUpById: pickUpById || null,
+			pickUpTime: pickUpTime ? datetimeLocalToUTC(pickUpTime) : /* @__PURE__ */ new Date(),
+			status: "COMPLETED",
+			isConfirmed: true
+		});
+		return reload();
+	} catch (err) {
+		console.error("Error recording pick-up:", err);
+		return new Error(err instanceof Error ? err.message : "Failed to record pick-up");
+	}
+});
+var recordPickUp = action$1(createServerReference(serverFunction_8$2));
+//#endregion
+//#region src/routes/families/[id]/index.tsx?pick=route&lang.tsx
+var _tmpl$$14 = [
+	"<div",
+	" class=\"wa-stack wa-gap-l\"><a href=\"/families\" class=\"wa-body-s wa-color-text-quiet\"",
+	">&#8592; Back to Families</a><!--$-->",
+	"<!--/--><div style=\"",
+	"\"><h2 style=\"",
+	"\">Family Information</h2><div style=\"",
+	"\"><div><strong style=\"",
+	"\">Parents:</strong><p style=\"",
+	"\">",
+	"</p></div><div><strong style=\"",
+	"\">Email:</strong><p style=\"",
+	"\">",
+	"</p></div><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Children (<!--$-->",
+	"<!--/-->)</h2><a href=\"",
+	"\" style=\"",
+	"\"",
+	">+ Add Child</a></div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Upcoming sessions (<!--$-->",
+	"<!--/-->)</h2><div class=\"wa-cluster wa-gap-s\"><a href=\"#all-sessions\" class=\"wa-body-s\"",
+	">View all</a><a href=\"",
+	"\" class=\"wa-body-s\"",
+	">Open in schedule</a><button style=\"",
+	"\">+ New Schedule</button></div></div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Recurring Schedules (<!--$-->",
+	"<!--/-->)</h2><button style=\"",
+	"\">+ New Schedule</button></div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Family Members & Contacts (<!--$-->",
+	"<!--/-->)</h2><a href=\"",
+	"\" style=\"",
+	"\"",
+	">+ Add Member</a></div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Children (<!--$-->",
+	"<!--/-->)</h2><a href=\"",
+	"\" style=\"",
+	"\"",
+	">+ Add Child</a></div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><h2 id=\"all-sessions\" style=\"",
+	"\">All care sessions (<!--$-->",
+	"<!--/-->)</h2><a href=\"",
+	"\" style=\"",
+	"\"",
+	">+ Schedule Session</a></div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><h2 id=\"family-payments\" style=\"",
+	"\">Payments (<!--$-->",
+	"<!--/-->)</h2><a href=\"",
+	"\" style=\"",
+	"\"",
+	">+ Add Payment</a></div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></div>"
+];
+var _tmpl$2$13 = [
+	"<p",
+	" style=\"",
+	"\">Create login credentials for this family member. No email is sent &#8212; you will need to share the username and password with them directly.</p>"
+];
+var _tmpl$3$13 = [
+	"<form",
+	"><input type=\"hidden\" name=\"memberId\"",
+	"><div style=\"",
+	"\"><label for=\"username\" style=\"",
+	"\">Username *</label><input id=\"username\" name=\"username\" type=\"text\" required placeholder=\"username\" style=\"",
+	"\"></div><div style=\"",
+	"\"><label for=\"password\" style=\"",
+	"\">Temporary Password *</label><input id=\"password\" name=\"password\" type=\"text\" required placeholder=\"Create a temporary password\" style=\"",
+	"\"><p style=\"",
+	"\">Share this password with the family member in person, by text, or email. They should change it after first login.</p></div><div style=\"",
+	"\"><button type=\"button\" style=\"",
+	"\">Cancel</button><button type=\"submit\" style=\"",
+	"\">Create Access</button></div></form>"
+];
+var _tmpl$4$12 = [
+	"<div",
+	"><div style=\"",
+	"\"><div><strong style=\"",
+	"\">Service:</strong><p style=\"",
+	"\">",
+	"</p></div><div><strong style=\"",
+	"\">Pattern:</strong><p style=\"",
+	"\">",
+	"</p></div><div><strong style=\"",
+	"\">Days of Week:</strong><p style=\"",
+	"\">",
+	"</p></div><div><strong style=\"",
+	"\">Time:</strong><p style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></p></div><div><strong style=\"",
+	"\">Hourly Rate:</strong><p style=\"",
+	"\">",
+	"</p></div><div><strong style=\"",
+	"\">Children:</strong><p style=\"",
+	"\">",
+	"</p></div><div><strong style=\"",
+	"\">Start Date:</strong><p style=\"",
+	"\">",
+	"</p></div><!--$-->",
+	"<!--/--><div><strong style=\"",
+	"\">Status:</strong><p style=\"",
+	"\">",
+	"</p></div><div><strong style=\"",
+	"\">Sessions Generated:</strong><p style=\"",
+	"\">",
+	"</p></div><!--$-->",
+	"<!--/--></div><div class=\"wa-split wa-gap-m wa-align-items-center\"><wa-button variant=\"danger\" appearance=\"filled\">Delete Schedule</wa-button><div class=\"wa-cluster wa-gap-m\"><button style=\"",
+	"\">Edit Schedule</button><button style=\"",
+	"\">Close</button></div></div></div>"
+];
+var _tmpl$5$11 = [
+	"<div",
+	"><form",
+	" method=\"post\"><input type=\"hidden\" name=\"familyId\"",
+	"><input type=\"hidden\" name=\"timezoneOffset\"",
+	"><!--$-->",
+	"<!--/--><div style=\"",
+	"\"><div><label style=\"",
+	"\">Schedule Name *</label><input type=\"text\" name=\"name\"",
+	" required placeholder=\"e.g., Regular Mon/Wed Care\" style=\"",
+	"\"></div><div><label style=\"",
+	"\">Service *</label><select name=\"serviceId\" required style=\"",
+	"\"><option value",
+	">Select a service</option><!--$-->",
+	"<!--/--></select></div><div><label style=\"",
+	"\">Recurrence Pattern *</label><select name=\"recurrence\" required style=\"",
+	"\"><option value=\"ONCE\"",
+	">One-time</option><option value=\"WEEKLY\"",
+	">Weekly</option><option value=\"BIWEEKLY\"",
+	">Bi-weekly</option><option value=\"MONTHLY\"",
+	">Monthly</option></select></div><div><label style=\"",
+	"\">Days of Week *</label><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div><label style=\"",
+	"\">Start Time *</label><input type=\"time\" name=\"startTime\"",
+	" required style=\"",
+	"\"></div><div><label style=\"",
+	"\">End Time *</label><input type=\"time\" name=\"endTime\"",
+	" required style=\"",
+	"\"></div></div><div><label style=\"",
+	"\">Hourly Rate (optional)</label><input type=\"number\" name=\"hourlyRate\"",
+	" step=\"0.01\" min=\"0\" placeholder=\"Leave empty for service default\" style=\"",
+	"\"></div><div><label style=\"",
+	"\">Children</label><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div><label style=\"",
+	"\">Start Date *</label><input type=\"date\" name=\"startDate\"",
+	" required style=\"",
+	"\"></div><div><label style=\"",
+	"\">End Date (optional)</label><input type=\"date\" name=\"endDate\"",
+	" style=\"",
+	"\"></div></div><div><label style=\"",
+	"\"><input type=\"checkbox\" name=\"isActive\" value=\"true\"",
+	"><span style=\"",
+	"\">Active</span></label></div><div><label style=\"",
+	"\">Notes</label><textarea name=\"notes\" rows=\"3\" placeholder=\"Any additional notes...\" style=\"",
+	"\">",
+	"</textarea></div></div><div style=\"",
+	"\"><button type=\"button\" style=\"",
+	"\">Cancel</button><button type=\"submit\"",
+	" style=\"",
+	"\">",
+	"</button></div></form></div>"
+];
+var _tmpl$6$10 = [
+	"<p",
+	" style=\"",
+	"\">Generate care sessions from this schedule for a specific date range.</p>"
+];
+var _tmpl$7$9 = [
+	"<form",
+	"",
+	" method=\"post\"><input type=\"hidden\" name=\"scheduleId\"",
+	"><div style=\"",
+	"\"><div><label style=\"",
+	"\">Start Date *</label><input type=\"date\" name=\"startDate\" required style=\"",
+	"\"></div><div><label style=\"",
+	"\">End Date *</label><input type=\"date\" name=\"endDate\" required style=\"",
+	"\"></div></div><div style=\"",
+	"\"><button type=\"button\" style=\"",
+	"\">Cancel</button><button type=\"submit\"",
+	" style=\"",
+	"\">",
+	"</button></div></form>"
+];
+var _tmpl$8$8 = [
+	"<div",
+	" style=\"",
+	"\">Loading family details...</div>"
+];
+var _tmpl$9$8 = [
+	"<a",
+	" href=\"",
+	"\"",
+	"><wa-button variant=\"brand\" appearance=\"filled\">Edit Family</wa-button></a>"
+];
+var _tmpl$10$8 = [
+	"<div",
+	"><strong style=\"",
+	"\">Phone:</strong><p style=\"",
+	"\">",
+	"</p></div>"
+];
+var _tmpl$11$8 = [
+	"<div",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Address:</strong><p style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></p></div>"
+];
+var _tmpl$12$8 = [
+	"<div",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Emergency Contact:</strong><p style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></p></div>"
+];
+var _tmpl$13$8 = [
+	"<div",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Notes:</strong><p style=\"",
+	"\">",
+	"</p></div>"
+];
+var _tmpl$14$7 = [
+	"<div",
+	" style=\"",
+	"\">",
+	"</div>"
+];
+var _tmpl$15$6 = [
+	"<p",
+	" style=\"",
+	"\">No children added yet. Add children to track their care sessions and information.</p>"
+];
+var _tmpl$16$6 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><h3 style=\"",
+	"\"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></h3><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div><strong style=\"",
+	"\">Age:</strong><span style=\"",
+	"\"> <!--$-->",
+	"<!--/--> years</span></div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><a href=\"",
+	"\" style=\"",
+	"\"",
+	">View Details</a><a href=\"",
+	"\" style=\"",
+	"\"",
+	">Edit</a></div></div></div>"
+];
+var _tmpl$17$5 = [
+	"<span",
+	" style=\"",
+	"\">&#9888;&#65039; Allergies</span>"
+];
+var _tmpl$18$4 = [
+	"<div",
+	"><strong style=\"",
+	"\">Gender:</strong><span style=\"",
+	"\"> <!--$-->",
+	"<!--/--></span></div>"
+];
+var _tmpl$19$4 = [
+	"<div",
+	"><strong style=\"",
+	"\">School:</strong><span style=\"",
+	"\"> <!--$-->",
+	"<!--/--></span></div>"
+];
+var _tmpl$20$4 = [
+	"<div",
+	"><strong style=\"",
+	"\">Grade:</strong><span style=\"",
+	"\"> <!--$-->",
+	"<!--/--></span></div>"
+];
+var _tmpl$21$3 = [
+	"<div",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Allergies:</strong><span style=\"",
+	"\"> <!--$-->",
+	"<!--/--></span></div>"
+];
+var _tmpl$22$3 = [
+	"<div",
+	" style=\"",
+	"\"><table style=\"",
+	"\"><thead style=\"",
+	"\"><tr><th style=\"",
+	"\">Date/Time</th><th style=\"",
+	"\">Children</th><th style=\"",
+	"\">Status</th><th style=\"",
+	"\">Confirmed</th><th style=\"",
+	"\">Actions</th></tr></thead><tbody>",
+	"</tbody></table></div>"
+];
+var _tmpl$23$3 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><div style=\"",
+	"\"><a href=\"",
+	"\" style=\"",
+	"\"",
+	">View</a><a href=\"",
+	"\" style=\"",
+	"\"",
+	">Edit</a><wa-button variant=\"danger\" appearance=\"filled\" size=\"small\">Delete</wa-button></div></td></tr>"
+];
+var _tmpl$24$3 = [
+	"<span",
+	" style=\"",
+	"\">&#10003; Confirmed</span>"
+];
+var _tmpl$25$3 = [
+	"<span",
+	" style=\"",
+	"\">&#9888;&#65039; Not Confirmed</span>"
+];
+var _tmpl$26$3 = [
+	"<p",
+	" style=\"",
+	"\">No recurring schedules created yet. Create schedules to automatically generate sessions.</p>"
+];
+var _tmpl$27$3 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><h3 style=\"",
+	"\">",
+	"</h3><span style=\"",
+	"\">",
+	"</span></div><div style=\"",
+	"\"><div><strong>Service:</strong> <!--$-->",
+	"<!--/--></div><div><strong>Pattern:</strong> <!--$-->",
+	"<!--/--></div><div><strong>Days:</strong> <!--$-->",
+	"<!--/--></div><div><strong>Time:</strong> <!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></div><div><strong>Children:</strong> <!--$-->",
+	"<!--/--></div><div><strong>Sessions Generated:</strong> <!--$-->",
+	"<!--/--></div></div></div><div style=\"",
+	"\"><div style=\"",
+	"\"><button style=\"",
+	"\">View</button><button style=\"",
+	"\">Edit</button></div><button style=\"",
+	"\">Generate Sessions</button><form method=\"post\" style=\"",
+	"\"><input type=\"hidden\" name=\"id\"",
+	"><wa-button type=\"submit\" variant=\"danger\" appearance=\"filled\" size=\"small\">Delete</wa-button></form></div></div></div>"
+];
+var _tmpl$28$3 = [
+	"<p",
+	" style=\"",
+	"\">No additional family members added yet. Add grandparents, babysitters, or other authorized contacts.</p>"
+];
+var _tmpl$29$3 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><h3 style=\"",
+	"\"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></h3><span style=\"",
+	"\">",
+	"</span><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><a href=\"",
+	"\" style=\"",
+	"\"",
+	">Edit</a><!--$-->",
+	"<!--/--><wa-button variant=\"danger\" appearance=\"outlined\">Remove</wa-button></div></div></div>"
+];
+var _tmpl$30$3 = [
+	"<span",
+	" style=\"",
+	"\">&#10003; Pickup Authorized</span>"
+];
+var _tmpl$31$3 = [
+	"<span",
+	" style=\"",
+	"\">&#128241; App Access</span>"
+];
+var _tmpl$32$3 = [
+	"<div",
+	"><strong style=\"",
+	"\">Email:</strong> <!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$33$3 = [
+	"<div",
+	"><strong style=\"",
+	"\">Phone:</strong> <!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$34$3 = [
+	"<p",
+	" style=\"",
+	"\">",
+	"</p>"
+];
+var _tmpl$35$3 = [
+	"<button",
+	" style=\"",
+	"\">Invite to App</button>"
+];
+var _tmpl$36$2 = [
+	"<button",
+	" style=\"",
+	"\">Revoke Access</button>"
+];
+var _tmpl$37$1 = [
+	"<p",
+	" style=\"",
+	"\">No children added yet. Click \"Add Child\" to get started.</p>"
+];
+var _tmpl$38 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div><h3 style=\"",
+	"\"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></h3><p style=\"",
+	"\">Born: <!--$-->",
+	"<!--/--></p><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><a href=\"",
+	"\" style=\"",
+	"\"",
+	">Edit</a></div></div>"
+];
+var _tmpl$39 = [
+	"<p",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Allergies:</strong> <!--$-->",
+	"<!--/--></p>"
+];
+var _tmpl$40 = [
+	"<p",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Medications:</strong> <!--$-->",
+	"<!--/--></p>"
+];
+var _tmpl$41 = [
+	"<p",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Special Needs:</strong> <!--$-->",
+	"<!--/--></p>"
+];
+var _tmpl$42 = [
+	"<div",
+	" style=\"",
+	"\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Date & Time</th><th style=\"",
+	"\">Caregiver</th><th style=\"",
+	"\">Children</th><th style=\"",
+	"\">Status</th></tr></thead><tbody>",
+	"</tbody></table></div>"
+];
+var _tmpl$43 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><!--$-->",
+	"<!--/--> child(ren)</td><td style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _tmpl$44 = [
+	"<div",
+	" style=\"",
+	"\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Date</th><th style=\"",
+	"\">Amount</th><th style=\"",
+	"\">Type</th><th style=\"",
+	"\">Status</th><th style=\"",
+	"\">Invoice #</th></tr></thead><tbody>",
+	"</tbody></table></div>"
+];
+var _tmpl$45 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _tmpl$46 = [
+	"<div",
+	"><strong style=\"",
+	"\">End Date:</strong><p style=\"",
+	"\">",
+	"</p></div>"
+];
+var _tmpl$47 = [
+	"<div",
+	"><strong style=\"",
+	"\">Notes:</strong><p style=\"",
+	"\">",
+	"</p></div>"
+];
+var _tmpl$48 = [
+	"<input",
+	" type=\"hidden\" name=\"id\"",
+	">"
+];
+var _tmpl$49 = [
+	"<option",
+	"",
+	"",
+	">",
+	"</option>"
+];
+var _tmpl$50 = [
+	"<label",
+	" style=\"",
+	"\"><input type=\"checkbox\" name=\"daysOfWeek\"",
+	"",
+	"><span style=\"",
+	"\">",
+	"</span></label>"
+];
+var _tmpl$51 = [
+	"<label",
+	" style=\"",
+	"\"><input type=\"checkbox\" name=\"childIds\"",
+	"",
+	"><span><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></span></label>"
+];
+var _lk$$4 = { href: "/families" };
+var _lk$2$3 = { href: "#all-sessions" };
+var _m$$16 = Symbol();
+var _m$2$12 = Symbol();
+var _m$3$12 = Symbol();
+var _m$4$10 = Symbol();
+var _m$5$9 = Symbol();
+var _m$6$8 = Symbol();
+var _m$7$7 = Symbol();
+var _m$8$7 = Symbol();
+var _m$9$7 = Symbol();
+var _m$10$7 = Symbol();
+var _m$11$5 = Symbol();
+var _m$12$5 = Symbol();
+var _m$13$4 = Symbol();
+var _m$14$4 = Symbol();
+var _m$15$4 = Symbol();
+var _m$16$4 = Symbol();
+var _m$17$4 = Symbol();
+var _m$18$4 = Symbol();
+var _m$19$4 = Symbol();
+var _m$20$4 = Symbol();
+var _m$21$4 = Symbol();
+var _m$22$4 = Symbol();
+var _m$23$4 = Symbol();
+var _m$24$2 = Symbol();
+var _m$25$2 = Symbol();
+var _m$26$1 = Symbol();
+var _m$27 = Symbol();
+var _m$28 = Symbol();
+var _m$29 = Symbol();
+var _m$30 = Symbol();
+var _d$$17 = {
+	get() {
+		const family = this[_m$$16];
+		return family().familyName;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$16 = {
+	get() {
+		const params = this[_m$2$12];
+		var _lv$7;
+		var _v$79 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+			return [escape(_lv$7 = `/families/${params.id}/edit`, true), ssrLinkClaim({ href: _lv$7 })];
+		}, 2);
+		return ssr(_tmpl$9$8, _v$79, _g$4, _g$4);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$17(_p, _p2) {
+	this[_m$$16] = _p;
+	this[_m$2$12] = _p2;
+	Object.defineProperty(this, "title", _d$$17);
+	Object.defineProperty(this, "actions", _d$2$16);
+}
+_P$$17.prototype = Object.prototype;
+var _d$3$13 = {
+	get() {
+		const family = this[_m$$16];
+		return family()?.children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$16(_p3, _p4) {
+	this[_m$$16] = _p3;
+	Object.defineProperty(this, "each", _d$3$13);
+	this.children = _p4;
+}
+_P$2$16.prototype = Object.prototype;
+var _d$4$10 = {
+	get() {
+		return this[_m$$16].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$11(_p5) {
+	this[_m$$16] = _p5;
+	Object.defineProperty(this, "status", _d$4$10);
+}
+_P$3$11.prototype = Object.prototype;
+var _d$5$9 = {
+	get() {
+		const upcomingSessions = this[_m$$16];
+		return upcomingSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$9(_p6, _p7) {
+	this[_m$$16] = _p6;
+	Object.defineProperty(this, "each", _d$5$9);
+	this.children = _p7;
+}
+_P$4$9.prototype = Object.prototype;
+var _d$6$8 = {
+	get() {
+		const allSessions = this[_m$$16];
+		return allSessions().length ? "No upcoming sessions. Earlier sessions are in the full list below." : "No care sessions scheduled yet. Create one-time or recurring sessions.";
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$8(_p8) {
+	this[_m$$16] = _p8;
+	Object.defineProperty(this, "message", _d$6$8);
+}
+_P$5$8.prototype = Object.prototype;
+var _d$7$8 = {
+	get() {
+		const schedules = this[_m$$16];
+		return schedules();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$8(_p9, _p0) {
+	this[_m$$16] = _p9;
+	Object.defineProperty(this, "each", _d$7$8);
+	this.children = _p0;
+}
+_P$6$8.prototype = Object.prototype;
+var _d$8$8 = {
+	get() {
+		return this[_m$$16].user;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$9$7 = {
+	get() {
+		var _v$171;
+		return _v$171 = ssrHydrationKey(), ssr(_tmpl$36$2, _v$171, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#feebc8", "color:", "#7c2d12", "border:", "1px solid #f6ad55", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$8(_p1) {
+	this[_m$$16] = _p1;
+	Object.defineProperty(this, "when", _d$8$8);
+	Object.defineProperty(this, "children", _d$9$7);
+}
+_P$7$8.prototype = Object.prototype;
+var _d$10$7 = {
+	get() {
+		const familyMembers = this[_m$$16];
+		return familyMembers();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$7(_p10, _p11) {
+	this[_m$$16] = _p10;
+	Object.defineProperty(this, "each", _d$10$7);
+	this.children = _p11;
+}
+_P$8$7.prototype = Object.prototype;
+var _d$11$6 = {
+	get() {
+		const family = this[_m$$16];
+		return family()?.children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9$6(_p12, _p13) {
+	this[_m$$16] = _p12;
+	Object.defineProperty(this, "each", _d$11$6);
+	this.children = _p13;
+}
+_P$9$6.prototype = Object.prototype;
+var _d$12$6 = {
+	get() {
+		const allSessions = this[_m$$16];
+		return allSessions().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$13$5 = {
+	get() {
+		const filteredSessions = this[_m$2$12];
+		return filteredSessions().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$10$4(_p14, _p15, _p16, _p17, _p18, _p19) {
+	this[_m$$16] = _p14;
+	this[_m$2$12] = _p15;
+	this.query = _p16;
+	this.searchPlaceholder = _p17;
+	this.chipGroups = _p18;
+	this.sortOptions = _p19;
+	Object.defineProperty(this, "total", _d$12$6);
+	Object.defineProperty(this, "visible", _d$13$5);
+}
+_P$10$4.prototype = Object.prototype;
+var _d$14$5 = {
+	get() {
+		return this[_m$$16].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$11$4(_p20) {
+	this[_m$$16] = _p20;
+	Object.defineProperty(this, "status", _d$14$5);
+}
+_P$11$4.prototype = Object.prototype;
+var _d$15$4 = {
+	get() {
+		const filteredSessions = this[_m$$16];
+		return filteredSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$12$4(_p21, _p22) {
+	this[_m$$16] = _p21;
+	Object.defineProperty(this, "each", _d$15$4);
+	this.children = _p22;
+}
+_P$12$4.prototype = Object.prototype;
+var _d$16$4 = {
+	get() {
+		const allSessions = this[_m$$16];
+		return allSessions().length === 0 ? "No care sessions scheduled yet." : "No sessions match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$17$4 = {
+	get() {
+		const allSessions = this[_m$$16];
+		return allSessions().length > 0 ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$13$4(_p23, _p24) {
+	this[_m$$16] = _p23;
+	Object.defineProperty(this, "message", _d$16$4);
+	Object.defineProperty(this, "actionLabel", _d$17$4);
+	this.onAction = _p24;
+}
+_P$13$4.prototype = Object.prototype;
+var _d$18$4 = {
+	get() {
+		const allPayments = this[_m$$16];
+		return allPayments().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$19$4 = {
+	get() {
+		const filteredPayments = this[_m$2$12];
+		return filteredPayments().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$14$2(_p25, _p26, _p27, _p28, _p29) {
+	this[_m$$16] = _p25;
+	this[_m$2$12] = _p26;
+	this.query = _p27;
+	this.searchPlaceholder = _p28;
+	this.sortOptions = _p29;
+	Object.defineProperty(this, "total", _d$18$4);
+	Object.defineProperty(this, "visible", _d$19$4);
+}
+_P$14$2.prototype = Object.prototype;
+var _d$20$4 = {
+	get() {
+		return this[_m$$16].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$15$2(_p30) {
+	this[_m$$16] = _p30;
+	Object.defineProperty(this, "status", _d$20$4);
+}
+_P$15$2.prototype = Object.prototype;
+var _d$21$4 = {
+	get() {
+		const filteredPayments = this[_m$$16];
+		return filteredPayments();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$16$2(_p31, _p32) {
+	this[_m$$16] = _p31;
+	Object.defineProperty(this, "each", _d$21$4);
+	this.children = _p32;
+}
+_P$16$2.prototype = Object.prototype;
+var _d$22$4 = {
+	get() {
+		const allPayments = this[_m$$16];
+		return allPayments().length === 0 ? "No payment records yet." : "No payments match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$23$4 = {
+	get() {
+		const allPayments = this[_m$$16];
+		return allPayments().length > 0 ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$17$2(_p33, _p34) {
+	this[_m$$16] = _p33;
+	Object.defineProperty(this, "message", _d$22$4);
+	Object.defineProperty(this, "actionLabel", _d$23$4);
+	this.onAction = _p34;
+}
+_P$17$2.prototype = Object.prototype;
+var _d$24$3 = {
+	get() {
+		const family = this[_m$$16];
+		return family();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$25$3 = {
+	get() {
+		var _v$78 = ssrHydrationKey();
+		return ssr(_tmpl$8$8, _v$78, ssrStyleProperties("text-align:", "center", "padding:", "3rem"));
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$26$2 = {
+	get() {
+		const family = this[_m$$16];
+		const params = this[_m$2$12];
+		const upcomingSessions = this[_m$3$12];
+		const formatDateTime = this[_m$4$10];
+		const allSessions = this[_m$5$9];
+		const schedules = this[_m$6$8];
+		const familyMembers = this[_m$7$7];
+		const getRelationshipLabel = this[_m$8$7];
+		const formatDate = this[_m$9$7];
+		const filteredSessions = this[_m$10$7];
+		const sessionList = this[_m$11$5];
+		const caregiver = this[_m$12$5];
+		const filteredPayments = this[_m$13$4];
+		const allPayments = this[_m$14$4];
+		const paymentList = this[_m$15$4];
+		var _v$, _v$2, _v$3, _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _lv$, _v$11, _v$12, _v$13, _g$, _lv$2, _v$16, _v$17, _v$18, _v$19, _v$20, _lv$3, _v$21, _v$22, _v$23, _v$24, _lv$4, _v$25, _v$26, _v$27, _v$28, _lv$5, _v$29, _v$30, _v$31, _v$32, _v$33, _lv$6, _v$34, _v$35, _v$36;
+		return _v$ = ssrHydrationKey(), _v$2 = escape(PageHeader(new _P$$17(family, params))), _v$3 = scope((() => {
+			var _c$ = memo(() => {
+				return !!family();
+			});
+			return () => {
+				return _c$() ? escape(formatParentNames(family().parentFirstName, family().parentLastName, family().familyMembers)) : escape(family());
+			};
+		})()), _v$4 = scope(() => {
+			return escape(family()?.email);
+		}), _v$5 = scope((() => {
+			var _c$2 = memo(() => {
+				return !!family()?.phone;
+			});
+			return () => {
+				var _v$82, _v$83;
+				return _c$2() ? (_v$82 = ssrHydrationKey(), _v$83 = scope(() => {
+					return escape(family()?.phone);
+				}), ssr(_tmpl$10$8, _v$82, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$83)) : void 0;
+			};
+		})()), _v$6 = scope((() => {
+			var _c$3 = memo(() => {
+				return !!family()?.address;
+			});
+			return () => {
+				var _v$84, _v$85, _v$86, _v$87, _v$88;
+				return _c$3() ? (_v$84 = ssrHydrationKey(), _v$85 = scope(() => {
+					return escape(family()?.address);
+				}), _v$86 = scope((() => {
+					var _c$19 = memo(() => {
+						return !!family()?.city;
+					});
+					return () => {
+						return _c$19() ? `, ${escape(family()?.city)}` : escape(family()?.city);
+					};
+				})()), _v$87 = scope((() => {
+					var _c$20 = memo(() => {
+						return !!family()?.state;
+					});
+					return () => {
+						return _c$20() ? `, ${escape(family()?.state)}` : escape(family()?.state);
+					};
+				})()), _v$88 = scope((() => {
+					var _c$21 = memo(() => {
+						return !!family()?.zipCode;
+					});
+					return () => {
+						return _c$21() ? ` ${escape(family()?.zipCode)}` : escape(family()?.zipCode);
+					};
+				})()), ssr(_tmpl$11$8, _v$84, ssrStyleProperty("margin-top:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$85, _v$86, _v$87, _v$88)) : void 0;
+			};
+		})()), _v$7 = scope((() => {
+			var _c$4 = memo(() => {
+				return !!(family()?.emergencyContact || family()?.emergencyPhone);
+			});
+			return () => {
+				var _v$89, _v$90, _v$91;
+				return _c$4() ? (_v$89 = ssrHydrationKey(), _v$90 = scope(() => {
+					return escape(family()?.emergencyContact);
+				}), _v$91 = scope((() => {
+					var _c$22 = memo(() => {
+						return !!family()?.emergencyPhone;
+					});
+					return () => {
+						return _c$22() ? ` - ${escape(family()?.emergencyPhone)}` : escape(family()?.emergencyPhone);
+					};
+				})()), ssr(_tmpl$12$8, _v$89, ssrStyleProperty("margin-top:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$90, _v$91)) : void 0;
+			};
+		})()), _v$8 = scope((() => {
+			var _c$5 = memo(() => {
+				return !!family()?.notes;
+			});
+			return () => {
+				var _v$92, _v$93;
+				return _c$5() ? (_v$92 = ssrHydrationKey(), _v$93 = scope(() => {
+					return escape(family()?.notes);
+				}), ssr(_tmpl$13$8, _v$92, ssrStyleProperty("margin-top:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperties("margin:", "0.25rem 0 0 0", "color:", "var(--color-text-muted)"), _v$93)) : void 0;
+			};
+		})()), _v$9 = scope(() => {
+			return escape(family()?.children?.length || 0);
+		}), _v$10 = () => {
+			return escape(_lv$ = `/families/${params.id}/children/new`, true);
+		}, _v$11 = () => {
+			return ssrLinkClaim({ href: _lv$ });
+		}, _v$12 = scope((() => {
+			var _c$6 = memo(() => {
+				return !!family()?.children?.length;
+			});
+			return () => {
+				var _v$94, _v$95, _v$96;
+				return _c$6() ? (_v$94 = ssrHydrationKey(), _v$95 = escape(For(new _P$2$16(family, (child) => {
+					var _lv$8, _lv$9, _v$97, _v$98, _v$99, _v$100, _v$101, _v$102, _v$103, _v$104, _v$105, _v$106, _g$5, _v$109;
+					return _v$97 = ssrHydrationKey(), _v$98 = scope(() => {
+						return escape(child.firstName);
+					}), _v$99 = scope(() => {
+						return escape(child.lastName);
+					}), _v$100 = scope((() => {
+						var _c$23 = memo(() => {
+							return !!child.allergies;
+						});
+						return () => {
+							var _v$110;
+							return _c$23() ? (_v$110 = ssrHydrationKey(), ssr(_tmpl$17$5, _v$110, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "font-size:", "0.75rem", "font-weight:", "600"))) : void 0;
+						};
+					})()), _v$101 = () => {
+						return escape((/* @__PURE__ */ new Date()).getFullYear()) - escape(new Date(child.dateOfBirth).getFullYear());
+					}, _v$102 = scope((() => {
+						var _c$24 = memo(() => {
+							return !!child.gender;
+						});
+						return () => {
+							var _v$111, _v$112;
+							return _c$24() ? (_v$111 = ssrHydrationKey(), _v$112 = scope(() => {
+								return escape(child.gender?.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (l) => l.toUpperCase()));
+							}), ssr(_tmpl$18$4, _v$111, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$112)) : void 0;
+						};
+					})()), _v$103 = scope((() => {
+						var _c$25 = memo(() => {
+							return !!child.schoolName;
+						});
+						return () => {
+							var _v$113, _v$114;
+							return _c$25() ? (_v$113 = ssrHydrationKey(), _v$114 = scope(() => {
+								return escape(child.schoolName);
+							}), ssr(_tmpl$19$4, _v$113, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$114)) : void 0;
+						};
+					})()), _v$104 = scope((() => {
+						var _c$26 = memo(() => {
+							return !!child.schoolGrade;
+						});
+						return () => {
+							var _v$115, _v$116;
+							return _c$26() ? (_v$115 = ssrHydrationKey(), _v$116 = scope(() => {
+								return escape(child.schoolGrade);
+							}), ssr(_tmpl$20$4, _v$115, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$116)) : void 0;
+						};
+					})()), _v$105 = scope((() => {
+						var _c$27 = memo(() => {
+							return !!child.allergies;
+						});
+						return () => {
+							var _v$117, _v$118;
+							return _c$27() ? (_v$117 = ssrHydrationKey(), _v$118 = scope(() => {
+								return escape(child.allergies);
+							}), ssr(_tmpl$21$3, _v$117, ssrStyleProperties("margin-top:", "0.5rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "#c53030"), ssrStyleProperty("color:", "#c53030"), _v$118)) : void 0;
+						};
+					})()), _v$106 = () => {
+						return escape(_lv$8 = `/families/${params.id}/children/${child.id}`, true);
+					}, _g$5 = ssrGroup(() => {
+						return [ssrLinkClaim({ href: _lv$8 }), escape(_lv$9 = `/families/${params.id}/children/${child.id}/edit`, true)];
+					}, 2), _v$109 = () => {
+						return ssrLinkClaim({ href: _lv$9 });
+					}, ssr(_tmpl$16$6, _v$97, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", "0"), _v$98, _v$99, _v$100, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "0.5rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$101, _v$102, _v$103, _v$104, _v$105, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem", "margin-left:", "1rem"), _v$106, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _g$5, _g$5, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _v$109);
+				}))), ssr(_tmpl$14$7, _v$94, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$95)) : (_v$96 = ssrHydrationKey(), ssr(_tmpl$15$6, _v$96, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
+			};
+		})()), _v$13 = scope(() => {
+			return escape(upcomingSessions().length);
+		}), _g$ = ssrGroup(() => {
+			return [escape(_lv$2 = `/schedule?view=list&family=${params.id}`, true), ssrLinkClaim({ href: _lv$2 })];
+		}, 2), _v$16 = scope((() => {
+			var _c$7 = memo(() => {
+				return !!upcomingSessions().length;
+			});
+			return () => {
+				var _v$119, _v$120;
+				return _c$7() ? (_v$119 = ssrHydrationKey(), _v$120 = escape(For(new _P$4$9(upcomingSessions, (session) => {
+					var _lv$10, _lv$11, _v$121, _v$122, _v$123, _v$124, _v$125, _v$126, _g$6, _v$129;
+					return _v$121 = ssrHydrationKey(), _v$122 = scope(() => {
+						return escape(formatDateTime(session.scheduledStart));
+					}), _v$123 = scope(() => {
+						return escape(session.children?.map((c) => c.firstName).join(", ") || "N/A");
+					}), _v$124 = escape(SessionStatusBadge(new _P$3$11(session))), _v$125 = scope((() => {
+						var _c$28 = memo(() => {
+							return !!session.isConfirmed;
+						});
+						return () => {
+							var _v$130, _v$131;
+							return _c$28() ? (_v$130 = ssrHydrationKey(), ssr(_tmpl$24$3, _v$130, ssrStyleProperty("color:", "#48bb78"))) : (_v$131 = ssrHydrationKey(), ssr(_tmpl$25$3, _v$131, ssrStyleProperty("color:", "#ed8936")));
+						};
+					})()), _v$126 = () => {
+						return escape(_lv$10 = `/families/${params.id}/sessions/${session.id}`, true);
+					}, _g$6 = ssrGroup(() => {
+						return [ssrLinkClaim({ href: _lv$10 }), escape(_lv$11 = `/families/${params.id}/sessions/${session.id}/edit`, true)];
+					}, 2), _v$129 = () => {
+						return ssrLinkClaim({ href: _lv$11 });
+					}, ssr(_tmpl$23$3, _v$121, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$122, ssrStyleProperty("padding:", "0.75rem"), _v$123, ssrStyleProperty("padding:", "0.75rem"), _v$124, ssrStyleProperty("padding:", "0.75rem"), _v$125, ssrStyleProperty("padding:", "0.75rem"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _v$126, ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "var(--color-primary)", "color:", "#fff", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _g$6, _g$6, ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#805ad5", "color:", "#fff", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$129);
+				}))), ssr(_tmpl$22$3, _v$119, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), _v$120)) : escape(EmptyState(new _P$5$8(allSessions)));
+			};
+		})()), _v$17 = scope(() => {
+			return escape(schedules()?.length || 0);
+		}), _v$18 = scope((() => {
+			var _c$8 = memo(() => {
+				return !!schedules()?.length;
+			});
+			return () => {
+				var _v$132, _v$133, _v$134;
+				return _c$8() ? (_v$132 = ssrHydrationKey(), _v$133 = escape(For(new _P$6$8(schedules, (schedule) => {
+					var _v$135, _v$136, _v$137, _v$138, _v$139, _v$140, _v$141, _v$142, _v$143, _v$144, _v$145, _v$146;
+					return _v$135 = ssrHydrationKey(), _v$136 = scope(() => {
+						return escape(schedule.name);
+					}), _v$137 = () => {
+						return ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", schedule.isActive ? "#c6f6d5" : "var(--wa-color-danger-fill-normal)", "color:", schedule.isActive ? "#276749" : "#c53030", "font-size:", "0.75rem", "font-weight:", "600");
+					}, _v$138 = () => {
+						return schedule.isActive ? "Active" : "Inactive";
+					}, _v$139 = scope(() => {
+						return escape(schedule.service.name);
+					}), _v$140 = scope(() => {
+						return escape(schedule.recurrence);
+					}), _v$141 = scope(() => {
+						return escape((schedule.daysOfWeek ?? []).join(", "));
+					}), _v$142 = scope(() => {
+						return escape(schedule.startTime);
+					}), _v$143 = scope(() => {
+						return escape(schedule.endTime);
+					}), _v$144 = scope(() => {
+						return escape(schedule.children.map((c) => c.firstName).join(", ") || "None");
+					}), _v$145 = scope(() => {
+						return escape(schedule.careSessions);
+					}), _v$146 = () => {
+						return ssrAttribute("value", escape(schedule.id, true));
+					}, ssr(_tmpl$27$3, _v$135, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0), _v$136, _v$137, _v$138, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$139, _v$140, _v$141, _v$142, _v$143, _v$144, _v$145, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "var(--color-primary)", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#805ad5", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#48bb78", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), ssrStyleProperty("display:", "inline"), _v$146);
+				}))), ssr(_tmpl$14$7, _v$132, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$133)) : (_v$134 = ssrHydrationKey(), ssr(_tmpl$26$3, _v$134, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
+			};
+		})()), _v$19 = scope(() => {
+			return escape(familyMembers()?.length || 0);
+		}), _v$20 = () => {
+			return escape(_lv$3 = `/families/${params.id}/members/new`, true);
+		}, _v$21 = () => {
+			return ssrLinkClaim({ href: _lv$3 });
+		}, _v$22 = scope((() => {
+			var _c$9 = memo(() => {
+				return !!familyMembers()?.length;
+			});
+			return () => {
+				var _v$147, _v$148, _v$149;
+				return _c$9() ? (_v$147 = ssrHydrationKey(), _v$148 = escape(For(new _P$8$7(familyMembers, (member) => {
+					var _lv$12, _v$150, _v$151, _v$152, _v$153, _v$154, _v$155, _v$156, _v$157, _v$158, _v$159, _v$160, _v$161;
+					return _v$150 = ssrHydrationKey(), _v$151 = scope(() => {
+						return escape(member.firstName);
+					}), _v$152 = scope(() => {
+						return escape(member.lastName);
+					}), _v$153 = scope(() => {
+						return escape(getRelationshipLabel(member.relationship));
+					}), _v$154 = scope((() => {
+						var _c$29 = memo(() => {
+							return !!member.canPickup;
+						});
+						return () => {
+							var _v$162;
+							return _c$29() ? (_v$162 = ssrHydrationKey(), ssr(_tmpl$30$3, _v$162, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", "#c6f6d5", "color:", "#276749", "font-size:", "0.75rem", "font-weight:", "600"))) : void 0;
+						};
+					})()), _v$155 = scope((() => {
+						var _c$30 = memo(() => {
+							return !!member.user;
+						});
+						return () => {
+							var _v$163;
+							return _c$30() ? (_v$163 = ssrHydrationKey(), ssr(_tmpl$31$3, _v$163, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", "var(--wa-color-brand-fill-normal)", "color:", "#2c5282", "font-size:", "0.75rem", "font-weight:", "600"))) : void 0;
+						};
+					})()), _v$156 = scope((() => {
+						var _c$31 = memo(() => {
+							return !!member.email;
+						});
+						return () => {
+							var _v$164, _v$165;
+							return _c$31() ? (_v$164 = ssrHydrationKey(), _v$165 = scope(() => {
+								return escape(member.email);
+							}), ssr(_tmpl$32$3, _v$164, ssrStyleProperty("color:", "var(--color-text)"), _v$165)) : void 0;
+						};
+					})()), _v$157 = scope((() => {
+						var _c$32 = memo(() => {
+							return !!member.phone;
+						});
+						return () => {
+							var _v$166, _v$167;
+							return _c$32() ? (_v$166 = ssrHydrationKey(), _v$167 = scope(() => {
+								return escape(member.phone);
+							}), ssr(_tmpl$33$3, _v$166, ssrStyleProperty("color:", "var(--color-text)"), _v$167)) : void 0;
+						};
+					})()), _v$158 = scope((() => {
+						var _c$33 = memo(() => {
+							return !!member.notes;
+						});
+						return () => {
+							var _v$168, _v$169;
+							return _c$33() ? (_v$168 = ssrHydrationKey(), _v$169 = scope(() => {
+								return escape(member.notes);
+							}), ssr(_tmpl$34$3, _v$168, ssrStyleProperties("margin-top:", "0.5rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$169)) : void 0;
+						};
+					})()), _v$159 = () => {
+						return escape(_lv$12 = `/families/${params.id}/members/${member.id}/edit`, true);
+					}, _v$160 = () => {
+						return ssrLinkClaim({ href: _lv$12 });
+					}, _v$161 = scope((() => {
+						var _c$34 = memo(() => {
+							return !!(!member.user && member.email);
+						});
+						return () => {
+							var _v$170;
+							return _c$34() ? (_v$170 = ssrHydrationKey(), ssr(_tmpl$35$3, _v$170, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#c6f6d5", "color:", "#276749", "border:", "1px solid #9ae6b4", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"))) : escape(Show(new _P$7$8(member)));
+						};
+					})()), ssr(_tmpl$29$3, _v$150, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0), _v$151, _v$152, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", "#e6fffa", "color:", "#234e52", "font-size:", "0.75rem", "font-weight:", "600"), _v$153, _v$154, _v$155, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "0.5rem", "font-size:", "0.875rem"), _v$156, _v$157, _v$158, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem", "margin-left:", "1rem"), _v$159, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _v$160, _v$161);
+				}))), ssr(_tmpl$14$7, _v$147, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$148)) : (_v$149 = ssrHydrationKey(), ssr(_tmpl$28$3, _v$149, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
+			};
+		})()), _v$23 = scope(() => {
+			return escape(family()?.children?.length || 0);
+		}), _v$24 = () => {
+			return escape(_lv$4 = `/families/${params.id}/children/new`, true);
+		}, _v$25 = () => {
+			return ssrLinkClaim({ href: _lv$4 });
+		}, _v$26 = scope((() => {
+			var _c$10 = memo(() => {
+				return !!family()?.children?.length;
+			});
+			return () => {
+				var _v$172, _v$173, _v$174;
+				return _c$10() ? (_v$172 = ssrHydrationKey(), _v$173 = escape(For(new _P$9$6(family, (child) => {
+					var _lv$13, _v$175, _v$176, _v$177, _v$178, _v$179, _v$180, _v$181, _v$182, _v$183;
+					return _v$175 = ssrHydrationKey(), _v$176 = scope(() => {
+						return escape(child.firstName);
+					}), _v$177 = scope(() => {
+						return escape(child.lastName);
+					}), _v$178 = scope(() => {
+						return escape(formatDate(child.dateOfBirth));
+					}), _v$179 = scope((() => {
+						var _c$35 = memo(() => {
+							return !!child.allergies;
+						});
+						return () => {
+							var _v$184, _v$185;
+							return _c$35() ? (_v$184 = ssrHydrationKey(), _v$185 = scope(() => {
+								return escape(child.allergies);
+							}), ssr(_tmpl$39, _v$184, ssrStyleProperties("margin-top:", "0.5rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "#c53030"), _v$185)) : void 0;
+						};
+					})()), _v$180 = scope((() => {
+						var _c$36 = memo(() => {
+							return !!child.medications;
+						});
+						return () => {
+							var _v$186, _v$187;
+							return _c$36() ? (_v$186 = ssrHydrationKey(), _v$187 = scope(() => {
+								return escape(child.medications);
+							}), ssr(_tmpl$40, _v$186, ssrStyleProperties("margin-top:", "0.25rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text)"), _v$187)) : void 0;
+						};
+					})()), _v$181 = scope((() => {
+						var _c$37 = memo(() => {
+							return !!child.specialNeeds;
+						});
+						return () => {
+							var _v$188, _v$189;
+							return _c$37() ? (_v$188 = ssrHydrationKey(), _v$189 = scope(() => {
+								return escape(child.specialNeeds);
+							}), ssr(_tmpl$41, _v$188, ssrStyleProperties("margin-top:", "0.25rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text)"), _v$189)) : void 0;
+						};
+					})()), _v$182 = () => {
+						return escape(_lv$13 = `/families/${params.id}/children/${child.id}/edit`, true);
+					}, _v$183 = () => {
+						return ssrLinkClaim({ href: _lv$13 });
+					}, ssr(_tmpl$38, _v$175, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between"), ssrStyleProperties("margin-bottom:", "0.5rem", "color:", "var(--color-text)"), _v$176, _v$177, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$178, _v$179, _v$180, _v$181, _v$182, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "height:", "fit-content"), _v$183);
+				}))), ssr(_tmpl$14$7, _v$172, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$173)) : (_v$174 = ssrHydrationKey(), ssr(_tmpl$37$1, _v$174, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
+			};
+		})()), _v$27 = scope(() => {
+			return escape(filteredSessions().length);
+		}), _v$28 = () => {
+			return escape(_lv$5 = `/families/${params.id}/schedules/new`, true);
+		}, _v$29 = () => {
+			return ssrLinkClaim({ href: _lv$5 });
+		}, _v$30 = escape(ListToolbar(new _P$10$4(allSessions, filteredSessions, sessionList, "Search child, service, or status", [{
+			param: "status",
+			label: "Status",
+			options: SESSION_STATUS_OPTIONS
+		}], [{
+			value: "date",
+			label: "Date"
+		}, {
+			value: "status",
+			label: "Status"
+		}]))), _v$31 = scope((() => {
+			var _c$11 = memo(() => {
+				return !!filteredSessions().length;
+			});
+			return () => {
+				var _v$190, _v$191;
+				return _c$11() ? (_v$190 = ssrHydrationKey(), _v$191 = escape(For(new _P$12$4(filteredSessions, (session) => {
+					var _v$192, _v$193, _v$194, _v$195, _v$196;
+					return _v$192 = ssrHydrationKey(), _v$193 = scope(() => {
+						return escape(formatDateTime(session.scheduledStart));
+					}), _v$194 = scope((() => {
+						var _c$38 = memo(() => {
+							return !!caregiver();
+						});
+						return () => {
+							return _c$38() ? escape(formatCaregiverName(caregiver())) : "—";
+						};
+					})()), _v$195 = scope(() => {
+						return escape(session.children.length);
+					}), _v$196 = escape(SessionStatusBadge(new _P$11$4(session))), ssr(_tmpl$43, _v$192, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$193, ssrStyleProperty("padding:", "0.75rem"), _v$194, ssrStyleProperty("padding:", "0.75rem"), _v$195, ssrStyleProperty("padding:", "0.75rem"), _v$196);
+				}))), ssr(_tmpl$42, _v$190, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), _v$191)) : escape(EmptyState(new _P$13$4(allSessions, () => sessionList.clearFilters())));
+			};
+		})()), _v$32 = scope(() => {
+			return escape(filteredPayments().length);
+		}), _v$33 = () => {
+			return escape(_lv$6 = `/payments?family=${params.id}&record=1`, true);
+		}, _v$34 = () => {
+			return ssrLinkClaim({ href: _lv$6 });
+		}, _v$35 = escape(ListToolbar(new _P$14$2(allPayments, filteredPayments, paymentList, "Search invoice, method, notes, or status", [{
+			value: "date",
+			label: "Date"
+		}, {
+			value: "amount",
+			label: "Amount"
+		}]))), _v$36 = scope((() => {
+			var _c$12 = memo(() => {
+				return !!filteredPayments().length;
+			});
+			return () => {
+				var _v$197, _v$198;
+				return _c$12() ? (_v$197 = ssrHydrationKey(), _v$198 = escape(For(new _P$16$2(filteredPayments, (payment) => {
+					var _v$199, _v$200, _v$201, _v$202, _v$203, _v$204;
+					return _v$199 = ssrHydrationKey(), _v$200 = scope(() => {
+						return escape(formatDate(payment.createdAt));
+					}), _v$201 = scope(() => {
+						return escape(formatMoneyDisplay(payment.amount));
+					}), _v$202 = scope(() => {
+						return escape(payment.method || "N/A");
+					}), _v$203 = escape(PaymentStatusBadge(new _P$15$2(payment))), _v$204 = scope(() => {
+						return escape(payment.invoiceNumber || "-");
+					}), ssr(_tmpl$45, _v$199, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$200, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600"), _v$201, ssrStyleProperty("padding:", "0.75rem"), _v$202, ssrStyleProperty("padding:", "0.75rem"), _v$203, ssrStyleProperties("padding:", "0.75rem", "font-size:", "0.875rem"), _v$204);
+				}))), ssr(_tmpl$44, _v$197, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), _v$198)) : escape(EmptyState(new _P$17$2(allPayments, () => paymentList.clearFilters())));
+			};
+		})()), ssr(_tmpl$$14, _v$, ssrLinkClaim(_lk$$4), _v$2, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "margin-bottom:", "1rem", "color:", "var(--color-text)"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(250px, 1fr))", "gap:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$3, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$4, _v$5, _v$6, _v$7, _v$8, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$9, _v$10, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$11, _v$12, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$13, ssrLinkClaim(_lk$2$3), _g$, _g$, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), _v$16, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$17, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), _v$18, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$19, _v$20, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$21, _v$22, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$23, _v$24, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$25, _v$26, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$27, _v$28, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$29, _v$30, _v$31, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$32, _v$33, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$34, _v$35, _v$36);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$18$2(_p35, _p36, _p37, _p38, _p39, _p40, _p41, _p42, _p43, _p44, _p45, _p46, _p47, _p48, _p49) {
+	this[_m$$16] = _p35;
+	this[_m$2$12] = _p36;
+	this[_m$3$12] = _p37;
+	this[_m$4$10] = _p38;
+	this[_m$5$9] = _p39;
+	this[_m$6$8] = _p40;
+	this[_m$7$7] = _p41;
+	this[_m$8$7] = _p42;
+	this[_m$9$7] = _p43;
+	this[_m$10$7] = _p44;
+	this[_m$11$5] = _p45;
+	this[_m$12$5] = _p46;
+	this[_m$13$4] = _p47;
+	this[_m$14$4] = _p48;
+	this[_m$15$4] = _p49;
+	Object.defineProperty(this, "when", _d$24$3);
+	Object.defineProperty(this, "fallback", _d$25$3);
+	Object.defineProperty(this, "children", _d$26$2);
+}
+_P$18$2.prototype = Object.prototype;
+var _d$27$2 = {
+	get() {
+		const showInviteModal = this[_m$$16];
+		return !!showInviteModal();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$28$2 = {
+	get() {
+		const showInviteModal = this[_m$$16];
+		var _v$37, _v$38, _v$39;
+		return [(_v$37 = ssrHydrationKey(), ssr(_tmpl$2$13, _v$37, ssrStyleProperties("margin-bottom:", "1.5rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"))), (_v$38 = ssrHydrationKey(), _v$39 = () => {
+			return ssrAttribute("value", escape(showInviteModal(), true));
+		}, ssr(_tmpl$3$13, _v$38, _v$39, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrStyleProperty("margin-bottom:", "1.5rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrStyleProperties("margin-top:", "0.5rem", "font-size:", "0.75rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("display:", "flex", "gap:", "1rem", "justify-content:", "flex-end"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600")))];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$19$2(_p50, _p51, _p52) {
+	this[_m$$16] = _p50;
+	Object.defineProperty(this, "open", _d$27$2);
+	this.title = _p51;
+	this.onClose = _p52;
+	Object.defineProperty(this, "children", _d$28$2);
+}
+_P$19$2.prototype = Object.prototype;
+var _d$29$2 = {
+	get() {
+		const showScheduleDialog = this[_m$$16];
+		const selectedSchedule = this[_m$2$12];
+		return memo(() => {
+			return showScheduleDialog() === "view";
+		})() && selectedSchedule();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$30$2 = {
+	get() {
+		const selectedSchedule = this[_m$2$12];
+		var _v$40, _v$41, _v$42, _v$43, _v$44, _v$45, _v$46, _v$47, _v$48, _v$49, _v$50, _v$51, _v$52;
+		return _v$40 = ssrHydrationKey(), _v$41 = scope(() => {
+			return escape(selectedSchedule()?.service.name);
+		}), _v$42 = scope(() => {
+			return escape(selectedSchedule()?.recurrence);
+		}), _v$43 = scope(() => {
+			return escape((selectedSchedule()?.daysOfWeek ?? []).join(", "));
+		}), _v$44 = scope(() => {
+			return escape(selectedSchedule()?.startTime);
+		}), _v$45 = scope(() => {
+			return escape(selectedSchedule()?.endTime);
+		}), _v$46 = (() => {
+			var _c$13 = memo(() => {
+				return !!selectedSchedule()?.hourlyRate;
+			});
+			return () => {
+				return _c$13() ? `$${escape(selectedSchedule()?.hourlyRate)}` : "Service default";
+			};
+		})(), _v$47 = scope(() => {
+			return escape(selectedSchedule()?.children.map((c) => `${c.firstName} ${c.lastName}`).join(", ") || "None");
+		}), _v$48 = scope((() => {
+			var _c$14 = memo(() => {
+				return !!selectedSchedule()?.startDate;
+			});
+			return () => {
+				return _c$14() ? escape(formatDateLocal(selectedSchedule().startDate)) : escape(selectedSchedule()?.startDate);
+			};
+		})()), _v$49 = scope((() => {
+			var _c$15 = memo(() => {
+				return !!selectedSchedule()?.endDate;
+			});
+			return () => {
+				var _v$205, _v$206;
+				return _c$15() ? (_v$205 = ssrHydrationKey(), _v$206 = scope((() => {
+					var _c$39 = memo(() => {
+						return !!selectedSchedule()?.endDate;
+					});
+					return () => {
+						return _c$39() ? escape(formatDateLocal(selectedSchedule().endDate)) : escape(selectedSchedule()?.endDate);
+					};
+				})()), ssr(_tmpl$46, _v$205, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$206)) : void 0;
+			};
+		})()), _v$50 = () => {
+			return selectedSchedule()?.isActive ? "Active" : "Inactive";
+		}, _v$51 = scope(() => {
+			return escape(selectedSchedule()?.careSessions);
+		}), _v$52 = scope((() => {
+			var _c$16 = memo(() => {
+				return !!selectedSchedule()?.notes;
+			});
+			return () => {
+				var _v$207, _v$208;
+				return _c$16() ? (_v$207 = ssrHydrationKey(), _v$208 = scope(() => {
+					return escape(selectedSchedule()?.notes);
+				}), ssr(_tmpl$47, _v$207, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperties("margin:", "0.25rem 0 0 0", "color:", "var(--color-text-muted)"), _v$208)) : void 0;
+			};
+		})()), ssr(_tmpl$4$12, _v$40, ssrStyleProperties("display:", "grid", "gap:", "1rem", "margin-bottom:", "1.5rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$41, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$42, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$43, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$44, _v$45, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$46, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$47, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$48, _v$49, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$50, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$51, _v$52, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600"), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-border)", "color:", "var(--color-text)", "border:", "none", "border-radius:", "4px", "cursor:", "pointer"));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$20$2(_p53, _p54) {
+	this[_m$$16] = _p53;
+	this[_m$2$12] = _p54;
+	Object.defineProperty(this, "when", _d$29$2);
+	Object.defineProperty(this, "children", _d$30$2);
+}
+_P$20$2.prototype = Object.prototype;
+var _d$31$1 = {
+	get() {
+		const services = this[_m$$16];
+		return services();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$21$2(_p55, _p56) {
+	this[_m$$16] = _p55;
+	Object.defineProperty(this, "each", _d$31$1);
+	this.children = _p56;
+}
+_P$21$2.prototype = Object.prototype;
+var _d$32$1 = {
+	get() {
+		const children = this[_m$$16];
+		return children();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$22$1(_p57, _p58) {
+	this[_m$$16] = _p57;
+	Object.defineProperty(this, "each", _d$32$1);
+	this.children = _p58;
+}
+_P$22$1.prototype = Object.prototype;
+var _d$33$1 = {
+	get() {
+		const showScheduleDialog = this[_m$$16];
+		return showScheduleDialog() === "create" || showScheduleDialog() === "edit";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$34$1 = {
+	get() {
+		const showScheduleDialog = this[_m$$16];
+		const selectedScheduleId = this[_m$2$12];
+		const selectedSchedule = this[_m$3$12];
+		const services = this[_m$4$10];
+		const children = this[_m$5$9];
+		const createScheduleSubmission = this[_m$6$8];
+		const updateScheduleSubmission = this[_m$7$7];
+		const params = this[_m$8$7];
+		var _v$53, _v$54, _v$57, _s$, _v$59, _s$2, _v$60, _v$64, _v$68, _g$2, _v$71, _v$55, _v$56, _v$58, _v$61, _v$62, _v$63, _v$65, _v$66, _v$67;
+		return _v$53 = ssrHydrationKey(), _v$54 = () => {
+			return ssrAttribute("action", showScheduleDialog() === "create" ? escape(createCareSchedule, true) : escape(updateCareSchedule, true));
+		}, _v$57 = scope((() => {
+			var _c$17 = memo(() => {
+				return showScheduleDialog() === "edit";
+			});
+			return () => {
+				var _v$209, _v$210;
+				return _c$17() ? (_v$209 = ssrHydrationKey(), _v$210 = () => {
+					return ssrAttribute("value", escape(selectedScheduleId(), true));
+				}, ssr(_tmpl$48, _v$209, _v$210)) : void 0;
+			};
+		})()), _s$ = ssrSelect(selectedSchedule()?.serviceId || ""), _v$59 = ssrIn(_s$, () => {
+			return escape(For(new _P$21$2(services, (service) => {
+				var _v$211, _v$213, _v$214, _v$212;
+				return _v$211 = ssrHydrationKey(), _v$213 = () => {
+					return ssrOption(service.id);
+				}, _v$214 = scope(() => {
+					return escape(service.name);
+				}), _v$212 = () => {
+					return ssrAttribute("value", escape(service.id, true));
+				}, ssr(_tmpl$49, _v$211, _v$212, _v$213, _v$214);
+			})));
+		}), _s$2 = ssrSelect(selectedSchedule()?.recurrence || "WEEKLY"), _v$60 = escape(For({
+			each: [
+				"MONDAY",
+				"TUESDAY",
+				"WEDNESDAY",
+				"THURSDAY",
+				"FRIDAY",
+				"SATURDAY",
+				"SUNDAY"
+			],
+			children: (day) => {
+				var _v$215, _v$217, _v$216;
+				return _v$215 = ssrHydrationKey(), _v$217 = scope(() => {
+					return escape(day.slice(0, 3));
+				}), _v$216 = () => {
+					return ssrAttribute("checked", escape((selectedSchedule()?.daysOfWeek ?? []).includes(day), true));
+				}, ssr(_tmpl$50, _v$215, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrAttribute("value", escape(day, true)), _v$216, ssrStyleProperty("font-size:", "0.875rem"), _v$217);
+			}
+		})), _v$64 = escape(For(new _P$22$1(children, (child) => {
+			var _v$218, _v$221, _v$222, _v$219, _v$220;
+			return _v$218 = ssrHydrationKey(), _v$221 = scope(() => {
+				return escape(child.firstName);
+			}), _v$222 = scope(() => {
+				return escape(child.lastName);
+			}), _v$219 = () => {
+				return ssrAttribute("value", escape(child.id, true));
+			}, _v$220 = () => {
+				return ssrAttribute("checked", escape(selectedSchedule()?.children.some((c) => c.id === child.id), true));
+			}, ssr(_tmpl$51, _v$218, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem"), _v$219, _v$220, _v$221, _v$222);
+		}))), _v$68 = () => {
+			return escape(selectedSchedule()?.notes || "");
+		}, _g$2 = ssrGroup(() => {
+			return [ssrAttribute("disabled", escape(createScheduleSubmission.pending || updateScheduleSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", createScheduleSubmission.pending || updateScheduleSubmission.pending ? "not-allowed" : "pointer", "opacity:", createScheduleSubmission.pending || updateScheduleSubmission.pending ? "0.6" : "1", "font-weight:", "600")];
+		}, 2), _v$71 = (() => {
+			var _c$18 = memo(() => {
+				return !!(createScheduleSubmission.pending || updateScheduleSubmission.pending);
+			});
+			return () => {
+				return _c$18() ? "Saving..." : showScheduleDialog() === "create" ? "Create Schedule" : "Save Changes";
+			};
+		})(), _v$55 = () => {
+			return ssrAttribute("value", escape(params.id, true));
+		}, _v$56 = () => {
+			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).getTimezoneOffset(), true) * -1);
+		}, _v$58 = () => {
+			return ssrAttribute("value", escape(selectedSchedule()?.name || "", true));
+		}, _v$61 = () => {
+			return ssrAttribute("value", escape(selectedSchedule()?.startTime || "09:00", true));
+		}, _v$62 = () => {
+			return ssrAttribute("value", escape(selectedSchedule()?.endTime || "17:00", true));
+		}, _v$63 = () => {
+			return ssrAttribute("value", escape(selectedSchedule()?.hourlyRate || "", true));
+		}, _v$65 = () => {
+			return ssrAttribute("value", selectedSchedule()?.startDate ? escape(selectedSchedule().startDate.toString().split("T")[0], true) : "");
+		}, _v$66 = () => {
+			return ssrAttribute("value", selectedSchedule()?.endDate ? escape(selectedSchedule().endDate.toString().split("T")[0], true) : "");
+		}, _v$67 = () => {
+			return ssrAttribute("checked", escape(selectedSchedule()?.isActive ?? true, true));
+		}, ssr(_tmpl$5$11, _v$53, _v$54, _v$55, _v$56, _v$57, ssrStyleProperties("display:", "grid", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$58, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrOption("", _s$), _v$59, ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrOption("ONCE", _s$2), ssrOption("WEEKLY", _s$2), ssrOption("BIWEEKLY", _s$2), ssrOption("MONTHLY", _s$2), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(4, 1fr)", "gap:", "0.5rem"), _v$60, ssrStyleProperties("display:", "grid", "grid-template-columns:", "1fr 1fr", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$61, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$62, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$63, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$64, ssrStyleProperties("display:", "grid", "grid-template-columns:", "1fr 1fr", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$65, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$66, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem"), _v$67, ssrStyleProperties("font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-family:", "inherit"), _v$68, ssrStyleProperties("display:", "flex", "gap:", "1rem", "justify-content:", "flex-end", "margin-top:", "1.5rem"), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-border)", "color:", "var(--color-text)", "border:", "none", "border-radius:", "4px", "cursor:", "pointer"), _g$2, _g$2, _v$71);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$23$1(_p59, _p60, _p61, _p62, _p63, _p64, _p65, _p66) {
+	this[_m$$16] = _p59;
+	this[_m$2$12] = _p60;
+	this[_m$3$12] = _p61;
+	this[_m$4$10] = _p62;
+	this[_m$5$9] = _p63;
+	this[_m$6$8] = _p64;
+	this[_m$7$7] = _p65;
+	this[_m$8$7] = _p66;
+	Object.defineProperty(this, "when", _d$33$1);
+	Object.defineProperty(this, "children", _d$34$1);
+}
+_P$23$1.prototype = Object.prototype;
+var _d$35$1 = {
+	get() {
+		const showScheduleDialog = this[_m$$16];
+		return !!showScheduleDialog();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$36$1 = {
+	get() {
+		const scheduleDialogTitle = this[_m$2$12];
+		return scheduleDialogTitle();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$37$1 = {
+	get() {
+		const showScheduleDialog = this[_m$$16];
+		const selectedSchedule = this[_m$3$12];
+		const selectedScheduleId = this[_m$4$10];
+		const services = this[_m$5$9];
+		const children = this[_m$6$8];
+		const createScheduleSubmission = this[_m$7$7];
+		const updateScheduleSubmission = this[_m$8$7];
+		const params = this[_m$9$7];
+		return [Show(new _P$20$2(showScheduleDialog, selectedSchedule)), Show(new _P$23$1(showScheduleDialog, selectedScheduleId, selectedSchedule, services, children, createScheduleSubmission, updateScheduleSubmission, params))];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$24$1(_p67, _p68, _p69, _p70, _p71, _p72, _p73, _p74, _p75, _p76, _p77) {
+	this[_m$$16] = _p67;
+	this[_m$2$12] = _p68;
+	this[_m$3$12] = _p69;
+	this[_m$4$10] = _p70;
+	this[_m$5$9] = _p71;
+	this[_m$6$8] = _p72;
+	this[_m$7$7] = _p73;
+	this[_m$8$7] = _p74;
+	this[_m$9$7] = _p75;
+	Object.defineProperty(this, "open", _d$35$1);
+	Object.defineProperty(this, "title", _d$36$1);
+	this.maxWidth = _p76;
+	this.onClose = _p77;
+	Object.defineProperty(this, "children", _d$37$1);
+}
+_P$24$1.prototype = Object.prototype;
+var _d$38$1 = {
+	get() {
+		const showGenerateDialog = this[_m$$16];
+		return showGenerateDialog();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$39$1 = {
+	get() {
+		const generateSessionsSubmission = this[_m$2$12];
+		const generateScheduleId = this[_m$3$12];
+		var _v$72, _v$73, _g$3, _v$77, _v$74;
+		return [(_v$72 = ssrHydrationKey(), ssr(_tmpl$6$10, _v$72, ssrStyleProperties("color:", "var(--color-text-muted)", "margin-bottom:", "1.5rem"))), (_v$73 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+			return [ssrAttribute("disabled", escape(generateSessionsSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", generateSessionsSubmission.pending ? "not-allowed" : "pointer", "opacity:", generateSessionsSubmission.pending ? "0.6" : "1", "font-weight:", "600")];
+		}, 2), _v$77 = () => {
+			return generateSessionsSubmission.pending ? "Generating..." : "Generate Sessions";
+		}, _v$74 = () => {
+			return ssrAttribute("value", escape(generateScheduleId(), true));
+		}, ssr(_tmpl$7$9, _v$73, ssrAttribute("action", escape(generateSessionsFromSchedule, true)), _v$74, ssrStyleProperties("display:", "grid", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "1rem", "justify-content:", "flex-end", "margin-top:", "1.5rem"), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-border)", "color:", "var(--color-text)", "border:", "none", "border-radius:", "4px", "cursor:", "pointer"), _g$3, _g$3, _v$77))];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$25$1(_p78, _p79, _p80, _p81, _p82) {
+	this[_m$$16] = _p78;
+	this[_m$2$12] = _p79;
+	this[_m$3$12] = _p80;
+	Object.defineProperty(this, "open", _d$38$1);
+	this.title = _p81;
+	this.onClose = _p82;
+	Object.defineProperty(this, "children", _d$39$1);
+}
+_P$25$1.prototype = Object.prototype;
+var _d$40$1 = {
+	get() {
+		const family = this[_m$$16];
+		const params = this[_m$2$12];
+		const upcomingSessions = this[_m$3$12];
+		const formatDateTime = this[_m$4$10];
+		const allSessions = this[_m$5$9];
+		const schedules = this[_m$6$8];
+		const familyMembers = this[_m$7$7];
+		const getRelationshipLabel = this[_m$8$7];
+		const formatDate = this[_m$9$7];
+		const filteredSessions = this[_m$10$7];
+		const sessionList = this[_m$11$5];
+		const caregiver = this[_m$12$5];
+		const filteredPayments = this[_m$13$4];
+		const allPayments = this[_m$14$4];
+		const paymentList = this[_m$15$4];
+		const showInviteModal = this[_m$16$4];
+		const setShowInviteModal = this[_m$17$4];
+		const showScheduleDialog = this[_m$18$4];
+		const scheduleDialogTitle = this[_m$19$4];
+		const selectedSchedule = this[_m$20$4];
+		const selectedScheduleId = this[_m$21$4];
+		const services = this[_m$22$4];
+		const children = this[_m$23$4];
+		const createScheduleSubmission = this[_m$24$2];
+		const updateScheduleSubmission = this[_m$25$2];
+		const closeScheduleDialog = this[_m$26$1];
+		const showGenerateDialog = this[_m$27];
+		const generateSessionsSubmission = this[_m$28];
+		const generateScheduleId = this[_m$29];
+		const closeGenerateDialog = this[_m$30];
+		return [
+			Show(new _P$18$2(family, params, upcomingSessions, formatDateTime, allSessions, schedules, familyMembers, getRelationshipLabel, formatDate, filteredSessions, sessionList, caregiver, filteredPayments, allPayments, paymentList)),
+			Dialog(new _P$19$2(showInviteModal, "Create App Access", () => setShowInviteModal(null))),
+			Dialog(new _P$24$1(showScheduleDialog, scheduleDialogTitle, selectedSchedule, selectedScheduleId, services, children, createScheduleSubmission, updateScheduleSubmission, params, "800px", closeScheduleDialog)),
+			Dialog(new _P$25$1(showGenerateDialog, generateSessionsSubmission, generateScheduleId, "Generate Sessions", closeGenerateDialog))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$26$1(_p83, _p84, _p85, _p86, _p87, _p88, _p89, _p90, _p91, _p92, _p93, _p94, _p95, _p96, _p97, _p98, _p99, _p100, _p101, _p102, _p103, _p104, _p105, _p106, _p107, _p108, _p109, _p110, _p111, _p112) {
+	this[_m$$16] = _p83;
+	this[_m$2$12] = _p84;
+	this[_m$3$12] = _p85;
+	this[_m$4$10] = _p86;
+	this[_m$5$9] = _p87;
+	this[_m$6$8] = _p88;
+	this[_m$7$7] = _p89;
+	this[_m$8$7] = _p90;
+	this[_m$9$7] = _p91;
+	this[_m$10$7] = _p92;
+	this[_m$11$5] = _p93;
+	this[_m$12$5] = _p94;
+	this[_m$13$4] = _p95;
+	this[_m$14$4] = _p96;
+	this[_m$15$4] = _p97;
+	this[_m$16$4] = _p98;
+	this[_m$17$4] = _p99;
+	this[_m$18$4] = _p100;
+	this[_m$19$4] = _p101;
+	this[_m$20$4] = _p102;
+	this[_m$21$4] = _p103;
+	this[_m$22$4] = _p104;
+	this[_m$23$4] = _p105;
+	this[_m$24$2] = _p106;
+	this[_m$25$2] = _p107;
+	this[_m$26$1] = _p108;
+	this[_m$27] = _p109;
+	this[_m$28] = _p110;
+	this[_m$29] = _p111;
+	this[_m$30] = _p112;
+	Object.defineProperty(this, "children", _d$40$1);
+}
+_P$26$1.prototype = Object.prototype;
+var route$16 = {
+	preload({ params }) {
+		if (params.id) {
+			getFamily(params.id);
+			getFamilyMembers(params.id);
+			getCareSchedules(params.id);
+			getChildren(params.id);
+			getServices();
+		}
+	},
+	info: { ssr: false }
+};
+//#endregion
+//#region src/routes/families/[id]/members/[memberId]/edit.tsx?pick=route&lang.tsx
+var _tmpl$$13 = [
+	"<wa-button",
+	" href=\"",
+	"\" appearance=\"plain\" size=\"small\">&#8592; Back to Family</wa-button>"
+];
+var _tmpl$2$12 = ["<p", " class=\"wa-color-text-quiet\">Loading...</p>"];
+var _tmpl$3$12 = [
+	"<wa-card",
+	"><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"id\"",
+	"><input type=\"hidden\" name=\"familyId\"",
+	"><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"First Name *\" name=\"firstName\" required",
+	"></wa-input><wa-input label=\"Last Name *\" name=\"lastName\" required",
+	"></wa-input></div><wa-select label=\"Relationship *\" name=\"relationship\" required",
+	"><wa-option value=\"PARENT\">Parent</wa-option><wa-option value=\"GRANDPARENT\">Grandparent</wa-option><wa-option value=\"AUNT_UNCLE\">Aunt/Uncle</wa-option><wa-option value=\"SIBLING\">Sibling</wa-option><wa-option value=\"BABYSITTER\">Babysitter</wa-option><wa-option value=\"NANNY\">Nanny</wa-option><wa-option value=\"OTHER\">Other</wa-option></wa-select><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Email\" name=\"email\" type=\"email\"",
+	"></wa-input><wa-input label=\"Phone\" name=\"phone\" type=\"tel\"",
+	"></wa-input></div><wa-textarea label=\"Allergies\" name=\"allergies\" rows=\"2\"",
+	"></wa-textarea><wa-checkbox name=\"canPickup\" value=\"true\"",
+	">Authorized to pick up children</wa-checkbox><wa-textarea label=\"Notes\" name=\"notes\" rows=\"4\"",
+	"></wa-textarea><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button href=\"",
+	"\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form></wa-card>"
+];
+var _tmpl$4$11 = [
+	"<wa-callout",
+	" variant=\"danger\">",
+	"</wa-callout>"
+];
+var _m$$15 = Symbol();
+var _m$2$11 = Symbol();
+var _m$3$11 = Symbol();
+var _d$$16 = {
+	get() {
+		const member = this[_m$$15];
+		return member();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$15 = {
+	get() {
+		var _v$3 = ssrHydrationKey();
+		return ssr(_tmpl$2$12, _v$3);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$16(_p, _p2) {
+	this[_m$$15] = _p;
+	Object.defineProperty(this, "when", _d$$16);
+	Object.defineProperty(this, "fallback", _d$2$15);
+	this.children = _p2;
+}
+_P$$16.prototype = Object.prototype;
+var _d$3$12 = {
+	get() {
+		const params = this[_m$$15];
+		const member = this[_m$2$11];
+		const submission = this[_m$3$11];
+		var _v$, _v$2;
+		return [
+			(_v$ = ssrHydrationKey(), _v$2 = () => {
+				return `/families/${escape(params.id, true)}`;
+			}, ssr(_tmpl$$13, _v$, _v$2)),
+			PageHeader({ title: "Edit Family Member" }),
+			Show(new _P$$16(member, (m) => {
+				var _v$4, _g$3, _g$2, _v$15, _g$, _v$18, _v$5, _v$6;
+				return _v$4 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(m().firstName, true)),
+						ssrAttribute("value", escape(m().lastName, true)),
+						ssrAttribute("value", escape(m().relationship, true))
+					];
+				}, 3), _g$2 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(m().email || "", true)),
+						ssrAttribute("value", escape(m().phone || "", true)),
+						ssrAttribute("value", escape(m().allergies || "", true)),
+						ssrAttribute("checked", escape(m().canPickup || void 0, true)),
+						ssrAttribute("value", escape(m().notes || "", true))
+					];
+				}, 5), _v$15 = scope((() => {
+					var _c$ = memo(() => {
+						return submission.result instanceof Error;
+					});
+					return () => {
+						var _v$19, _v$20;
+						return _c$() ? (_v$19 = ssrHydrationKey(), _v$20 = scope(() => {
+							return escape(submission.result.message);
+						}), ssr(_tmpl$4$11, _v$19, _v$20)) : void 0;
+					};
+				})()), _g$ = ssrGroup(() => {
+					return [`/families/${escape(params.id, true)}`, ssrAttribute("disabled", escape(submission.pending || void 0, true))];
+				}, 2), _v$18 = () => {
+					return submission.pending ? "Saving..." : "Save Changes";
+				}, _v$5 = () => {
+					return ssrAttribute("value", escape(m().id, true));
+				}, _v$6 = () => {
+					return ssrAttribute("value", escape(params.id, true));
+				}, ssr(_tmpl$3$12, _v$4, ssrAttribute("action", escape(updateFamilyMember, true)), _v$5, _v$6, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, _g$3, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _g$2, _g$2, _g$2, _v$15, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$18);
+			}))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$15(_p3, _p4, _p5) {
+	this[_m$$15] = _p3;
+	this[_m$2$11] = _p4;
+	this[_m$3$11] = _p5;
+	Object.defineProperty(this, "children", _d$3$12);
+}
+_P$2$15.prototype = Object.prototype;
+var route$15 = { preload({ params }) {
+	return getFamilyMember(params.memberId);
+} };
+//#endregion
+//#region src/lib/schedule.ts
+var serverFunction_1$7 = registerServerReference("getCareSessionsForRange-a4324201", async (startDate, endDate) => {
+	await requireOwner();
+	const sessions = await live(db.careSession).where((session) => session.scheduledStart.gte(startDate)).where((session) => session.scheduledStart.lte(endDate)).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).all();
 	return serializeMoneyDeep(sessions.map((session) => ({
 		...session,
 		scheduledStart: session.scheduledStart instanceof Date ? session.scheduledStart.toISOString() : session.scheduledStart,
@@ -2201,127 +7536,38 @@ var serverFunction_1$13 = registerServerReference("a4324201-0", async (startDate
 		updatedAt: session.updatedAt instanceof Date ? session.updatedAt.toISOString() : session.updatedAt
 	})));
 });
-var getCareSessionsForRange = query(createServerReference(serverFunction_1$13), "care-sessions-range");
-var serverFunction_2$13 = registerServerReference("a4324201-1", async (date) => {
+var getCareSessionsForRange = query(createServerReference(serverFunction_1$7), "care-sessions-range");
+var serverFunction_2$7 = registerServerReference("getSessionsForDay-a4324201", async (date) => {
 	await requireOwner();
 	const startOfDay = startOfDayUTC(date);
 	const endOfDay = endOfDayUTC(date);
-	const sessions = await db.careSession.findMany({
-		where: {
-			scheduledStart: {
-				gte: startOfDay,
-				lte: endOfDay
-			},
-			status: { not: "CANCELLED" }
-		},
-		include: {
-			family: { select: {
-				id: true,
-				familyName: true
-			} },
-			service: { select: {
-				id: true,
-				name: true,
-				code: true
-			} },
-			children: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { scheduledStart: "asc" }
-	});
+	const sessions = await live(db.careSession).where((session) => session.scheduledStart.gte(startOfDay)).where((session) => session.scheduledStart.lte(endOfDay)).where((session) => session.status.neq("CANCELLED")).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).all();
 	return serializeMoneyDeep(sessions);
 });
-var getSessionsForDay = query(createServerReference(serverFunction_2$13), "sessions-for-day");
-var serverFunction_3$13 = registerServerReference("a4324201-2", async (limit = 10) => {
+var getSessionsForDay = query(createServerReference(serverFunction_2$7), "sessions-for-day");
+var serverFunction_3$7 = registerServerReference("getUpcomingSessions-a4324201", async (limit = 10) => {
 	await requireOwner();
 	const now = /* @__PURE__ */ new Date();
 	const futureDate = /* @__PURE__ */ new Date();
 	futureDate.setDate(futureDate.getDate() + 7);
-	const sessions = await db.careSession.findMany({
-		where: {
-			scheduledStart: {
-				gte: now,
-				lte: futureDate
-			},
-			status: { not: "CANCELLED" }
-		},
-		include: {
-			family: { select: {
-				id: true,
-				familyName: true
-			} },
-			service: { select: {
-				id: true,
-				name: true,
-				code: true
-			} },
-			children: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { scheduledStart: "asc" },
-		take: limit
-	});
+	const sessions = await live(db.careSession).where((session) => session.scheduledStart.gte(now)).where((session) => session.scheduledStart.lte(futureDate)).where((session) => session.status.neq("CANCELLED")).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).limit(limit).all();
 	return serializeMoneyDeep(sessions);
 });
-var getUpcomingSessions = query(createServerReference(serverFunction_3$13), "upcoming-sessions");
-var serverFunction_4$10 = registerServerReference("a4324201-3", async (id) => {
+var getUpcomingSessions = query(createServerReference(serverFunction_3$7), "upcoming-sessions");
+var serverFunction_4$5 = registerServerReference("getCareSession-a4324201", async (id) => {
 	await requireOwner();
 	await requireSessionFamilyAccess(id);
-	const session = await db.careSession.findUnique({
-		where: { id },
-		include: {
-			family: { select: {
-				id: true,
-				familyName: true,
-				parentFirstName: true,
-				parentLastName: true
-			} },
-			service: { select: {
-				id: true,
-				name: true,
-				code: true
-			} },
-			children: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			schedule: { select: {
-				id: true,
-				name: true,
-				recurrence: true
-			} }
-		}
-	});
+	const session = await live(db.careSession).where({ id }).include("family", (family) => family.select("id", "familyName", "parentFirstName", "parentLastName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).include("schedule", (schedule) => schedule.select("id", "name", "recurrence")).first();
 	if (!session) throw new Error("Care session not found");
 	return serializeMoneyDeep(session);
 });
-var getCareSession = query(createServerReference(serverFunction_4$10), "care-session");
-var serverFunction_5$10 = registerServerReference("a4324201-4", async (startDate, endDate) => {
+var getCareSession = query(createServerReference(serverFunction_4$5), "care-session");
+var serverFunction_5$4 = registerServerReference("getUnavailabilitiesForRange-a4324201", async (startDate, endDate) => {
 	await requireOwner();
-	return await db.unavailability.findMany({
-		where: { OR: [
-			{ startDate: {
-				gte: startDate,
-				lte: endDate
-			} },
-			{ endDate: {
-				gte: startDate,
-				lte: endDate
-			} },
-			{ AND: [{ startDate: { lte: startDate } }, { endDate: { gte: endDate } }] }
-		] },
-		orderBy: { startDate: "asc" }
-	});
+	return await live(db.unavailability).where((row) => or(and(row.startDate.gte(startDate), row.startDate.lte(endDate)), and(row.endDate.gte(startDate), row.endDate.lte(endDate)), and(row.startDate.lte(startDate), row.endDate.gte(endDate)))).orderBy((row) => row.startDate.asc()).all();
 });
-var getUnavailabilitiesForRange = query(createServerReference(serverFunction_5$10), "unavailabilities-range");
-var serverFunction_6$9 = registerServerReference("a4324201-5", async (formData) => {
+var getUnavailabilitiesForRange = query(createServerReference(serverFunction_5$4), "unavailabilities-range");
+var serverFunction_6$4 = registerServerReference("updateCareSession-a4324201", async (formData) => {
 	await requireOwner();
 	try {
 		const sessionId = String(formData.get("sessionId"));
@@ -2333,26 +7579,22 @@ var serverFunction_6$9 = registerServerReference("a4324201-5", async (formData) 
 		const notes = String(formData.get("notes") || "");
 		if (!sessionId) return /* @__PURE__ */ new Error("Session ID is required");
 		await requireSessionFamilyAccess(sessionId);
-		const updatedSession = await db.careSession.update({
-			where: { id: sessionId },
-			data: {
-				breakfastCount,
-				morningSnackCount,
-				lunchCount,
-				afternoonSnackCount,
-				dinnerCount,
-				notes: notes || null
-			},
-			select: { familyId: true }
+		const updatedSession = await db.careSession.where({ id: sessionId }).select("familyId").updateFirst({
+			breakfastCount,
+			morningSnackCount,
+			lunchCount,
+			afternoonSnackCount,
+			dinnerCount,
+			notes: notes || null
 		});
-		return serverRedirect(`/families/${updatedSession.familyId}/sessions/${sessionId}`);
+		return serverRedirect(`/families/${updatedSession?.familyId}/sessions/${sessionId}`);
 	} catch (err) {
 		console.error("Error updating care session:", err);
 		return new Error(err instanceof Error ? err.message : "Failed to update care session");
 	}
 });
-var updateCareSession = action$1(createServerReference(serverFunction_6$9));
-var serverFunction_7$7 = registerServerReference("a4324201-6", async (formData) => {
+var updateCareSession = action$1(createServerReference(serverFunction_6$4));
+var serverFunction_7$3 = registerServerReference("editCareSessionFull-a4324201", async (formData) => {
 	await requireOwner();
 	try {
 		const sessionId = String(formData.get("sessionId"));
@@ -2371,65 +7613,215 @@ var serverFunction_7$7 = registerServerReference("a4324201-6", async (formData) 
 		const { datetimeLocalToUTC } = await Promise.resolve().then(() => datetime_exports);
 		const timezoneOffsetMinutes = formData.get("timezoneOffset") ? parseInt(String(formData.get("timezoneOffset"))) : void 0;
 		const timezoneOffsetHours = timezoneOffsetMinutes !== void 0 ? timezoneOffsetMinutes / 60 : void 0;
-		const updatedSession = await db.careSession.update({
-			where: { id: sessionId },
-			data: {
-				scheduledStart: datetimeLocalToUTC(scheduledStart, timezoneOffsetHours),
-				scheduledEnd: datetimeLocalToUTC(scheduledEnd, timezoneOffsetHours),
-				hourlyRate,
-				notes: notes || null,
-				isConfirmed,
-				status,
-				children: { set: childIds.map((id) => ({ id })) }
-			},
-			select: { familyId: true }
+		const current = await live(db.careSession).where({ id: sessionId }).include("children").first();
+		const updatedSession = await db.careSession.where({ id: sessionId }).updateFirst({
+			scheduledStart: datetimeLocalToUTC(scheduledStart, timezoneOffsetHours),
+			scheduledEnd: datetimeLocalToUTC(scheduledEnd, timezoneOffsetHours),
+			hourlyRate,
+			notes: notes || null,
+			isConfirmed,
+			status
 		});
-		return serverRedirect(`/families/${updatedSession.familyId}/sessions/${sessionId}`);
+		if (current?.children?.length) await db.careSession.where({ id: sessionId }).updateFirst({ children: (children) => children.disconnect(current.children.map((child) => ({ id: child.id }))) });
+		if (childIds.length) await db.careSession.where({ id: sessionId }).updateFirst({ children: (children) => children.connect(childIds.map((id) => ({ id }))) });
+		const familyId = updatedSession?.familyId ?? current?.familyId;
+		return serverRedirect(`/families/${familyId}/sessions/${sessionId}`);
 	} catch (err) {
 		console.error("Error editing care session:", err);
 		return new Error(err instanceof Error ? err.message : "Failed to edit care session");
 	}
 });
-var editCareSessionFull = action$1(createServerReference(serverFunction_7$7));
-var serverFunction_8$3 = registerServerReference("a4324201-7", async (formData) => {
+var editCareSessionFull = action$1(createServerReference(serverFunction_7$3));
+var serverFunction_8$1 = registerServerReference("deleteCareSession-a4324201", async (formData) => {
 	await requireOwner();
 	try {
 		const id = String(formData.get("id"));
 		if (!id) return /* @__PURE__ */ new Error("Session ID is required");
 		await requireSessionFamilyAccess(id);
-		await db.careSession.delete({ where: { id } });
+		await softDelete(db.careSession, id);
 		return reload();
 	} catch (err) {
 		console.error("Error deleting care session:", err);
 		return new Error(err instanceof Error ? err.message : "Failed to delete care session");
 	}
 });
-action$1(createServerReference(serverFunction_8$3));
+action$1(createServerReference(serverFunction_8$1));
+//#endregion
+//#region src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=route&lang.tsx
+var _tmpl$$12 = [
+	"<wa-button",
+	" href=\"",
+	"\" appearance=\"plain\" size=\"small\">&#8592; Back to Session</wa-button>"
+];
+var _tmpl$2$11 = [
+	"<wa-card",
+	"><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"sessionId\"",
+	"><input type=\"hidden\" name=\"timezoneOffset\"",
+	"><wa-input label=\"Scheduled Start Time *\" name=\"scheduledStart\" type=\"datetime-local\" required",
+	"></wa-input><wa-input label=\"Scheduled End Time *\" name=\"scheduledEnd\" type=\"datetime-local\" required",
+	"></wa-input><wa-select label=\"Status *\" name=\"status\" required",
+	"><wa-option value=\"SCHEDULED\">Scheduled</wa-option><wa-option value=\"IN_PROGRESS\">In Progress</wa-option><wa-option value=\"COMPLETED\">Completed</wa-option><wa-option value=\"CANCELLED\">Cancelled</wa-option></wa-select><wa-input label=\"Hourly Rate (optional)\" name=\"hourlyRate\" type=\"number\" step=\"0.01\" min=\"0\"",
+	" placeholder=\"Leave empty to use service default\"></wa-input><wa-checkbox name=\"isConfirmed\" value=\"true\"",
+	">Session Confirmed</wa-checkbox><!--$-->",
+	"<!--/--><wa-textarea label=\"Notes\" name=\"notes\" rows=\"4\"",
+	" placeholder=\"Add any notes about this session...\"></wa-textarea><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button href=\"",
+	"\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"brand\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form></wa-card>"
+];
+var _tmpl$3$11 = [
+	"<div",
+	" style=\"",
+	"\" class=\"wa-color-text-quiet\">Loading...</div>"
+];
+var _tmpl$4$10 = [
+	"<div",
+	" class=\"wa-stack wa-gap-s\"><label class=\"wa-heading-s\">Children (select all that apply)</label><div class=\"wa-stack wa-gap-s\" style=\"",
+	"\">",
+	"</div></div>"
+];
+var _tmpl$5$10 = [
+	"<wa-checkbox",
+	" name=\"",
+	"\"",
+	"",
+	"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></wa-checkbox>"
+];
+var _tmpl$6$9 = [
+	"<wa-callout",
+	" variant=\"danger\">Error: <!--$-->",
+	"<!--/--></wa-callout>"
+];
+var _m$$14 = Symbol();
+var _m$2$10 = Symbol();
+var _m$3$10 = Symbol();
+var _m$4$9 = Symbol();
+var _m$5$8 = Symbol();
+var _d$$15 = {
+	get() {
+		const children = this[_m$$14];
+		return children();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$15(_p, _p2) {
+	this[_m$$14] = _p;
+	Object.defineProperty(this, "each", _d$$15);
+	this.children = _p2;
+}
+_P$$15.prototype = Object.prototype;
+var _d$2$14 = {
+	get() {
+		const session = this[_m$$14];
+		const children = this[_m$2$10];
+		const params = this[_m$3$10];
+		const isChildSelected = this[_m$4$9];
+		const editSubmission = this[_m$5$8];
+		return memo(() => {
+			var _v$, _v$2, _v$3, _g$2, _v$11, _v$12, _v$13, _g$, _v$16, _v$4, _v$5, _v$17;
+			return memo(() => {
+				return !!(session() && children());
+			})() ? [
+				(_v$ = ssrHydrationKey(), _v$2 = () => {
+					return `/families/${escape(params.id, true)}/sessions/${escape(params.sessionId, true)}`;
+				}, ssr(_tmpl$$12, _v$, _v$2)),
+				PageHeader({
+					title: "Edit Care Session",
+					description: "Update session details, times, and assigned children"
+				}),
+				(_v$3 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", session()?.scheduledStart ? escape(utcToDatetimeLocal(session().scheduledStart), true) : ""),
+						ssrAttribute("value", session()?.scheduledEnd ? escape(utcToDatetimeLocal(session().scheduledEnd), true) : ""),
+						ssrAttribute("value", escape(session()?.status || "SCHEDULED", true)),
+						ssrAttribute("value", escape(session()?.hourlyRate?.toString() || "", true)),
+						ssrAttribute("checked", escape(session()?.isConfirmed || void 0, true))
+					];
+				}, 5), _v$11 = scope((() => {
+					var _c$ = memo(() => {
+						return !!(children() && children().length > 0);
+					});
+					return () => {
+						var _v$18, _v$19;
+						return _c$() ? (_v$18 = ssrHydrationKey(), _v$19 = escape(For(new _P$$15(children, (child) => {
+							var _v$20, _g$3, _v$24, _v$25;
+							return _v$20 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+								return [
+									`child_${escape(child.id, true)}`,
+									ssrAttribute("value", escape(child.id, true)),
+									ssrAttribute("checked", escape(isChildSelected(child.id) || void 0, true))
+								];
+							}, 3), _v$24 = scope(() => {
+								return escape(child.firstName);
+							}), _v$25 = scope(() => {
+								return escape(child.lastName);
+							}), ssr(_tmpl$5$10, _v$20, _g$3, _g$3, _g$3, _v$24, _v$25);
+						}))), ssr(_tmpl$4$10, _v$18, ssrStyleProperties("padding:", "var(--wa-space-m)", "background-color:", "var(--wa-color-neutral-95)", "border-radius:", "var(--wa-border-radius-m)"), _v$19)) : void 0;
+					};
+				})()), _v$12 = () => {
+					return ssrAttribute("value", escape(session()?.notes || "", true));
+				}, _v$13 = scope((() => {
+					var _c$2 = memo(() => {
+						return editSubmission.result instanceof Error;
+					});
+					return () => {
+						var _v$26, _v$27;
+						return _c$2() ? (_v$26 = ssrHydrationKey(), _v$27 = scope(() => {
+							return escape(editSubmission.result.message);
+						}), ssr(_tmpl$6$9, _v$26, _v$27)) : void 0;
+					};
+				})()), _g$ = ssrGroup(() => {
+					return [`/families/${escape(params.id, true)}/sessions/${escape(params.sessionId, true)}`, ssrAttribute("disabled", escape(editSubmission.pending || void 0, true))];
+				}, 2), _v$16 = () => {
+					return editSubmission.pending ? "Saving..." : "Save Changes";
+				}, _v$4 = () => {
+					return ssrAttribute("value", escape(params.sessionId, true));
+				}, _v$5 = () => {
+					return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).getTimezoneOffset(), true) * -1);
+				}, ssr(_tmpl$2$11, _v$3, ssrAttribute("action", escape(editCareSessionFull, true)), _v$4, _v$5, _g$2, _g$2, _g$2, _g$2, _g$2, _v$11, _v$12, _v$13, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$16))
+			] : (_v$17 = ssrHydrationKey(), ssr(_tmpl$3$11, _v$17, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-2xl)")));
+		});
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$14(_p3, _p4, _p5, _p6, _p7) {
+	this[_m$$14] = _p3;
+	this[_m$2$10] = _p4;
+	this[_m$3$10] = _p5;
+	this[_m$4$9] = _p6;
+	this[_m$5$8] = _p7;
+	Object.defineProperty(this, "children", _d$2$14);
+}
+_P$2$14.prototype = Object.prototype;
+var route$14 = { preload({ params }) {
+	if (params.id && params.sessionId) {
+		getCareSession(params.sessionId);
+		getChildren(params.id);
+	}
+} };
 //#endregion
 //#region src/lib/notification-helpers.ts
 async function createNotification(input) {
-	return db.notification.create({ data: {
+	return db.notification.create({
 		userId: input.userId,
 		type: input.type,
 		title: input.title,
 		body: input.body,
 		familyId: input.familyId ?? null,
 		careSessionId: input.careSessionId ?? null
-	} });
+	});
 }
 async function notifyIncidentReport(params) {
 	const recipientIds = /* @__PURE__ */ new Set();
-	(await db.user.findMany({
-		where: { isOwner: true },
-		select: { id: true }
-	})).forEach((owner) => recipientIds.add(owner.id));
-	(await db.familyMember.findMany({
-		where: {
-			familyId: params.familyId,
-			userId: { not: null }
-		},
-		select: { userId: true }
-	})).forEach((member) => {
+	(await db.user.where({ isOwner: true }).select("id").all()).forEach((owner) => recipientIds.add(owner.id));
+	(await live(db.familyMember).where({ familyId: params.familyId }).where((member) => member.userId.isNotNull()).select("userId").all()).forEach((member) => {
 		if (member.userId) recipientIds.add(member.userId);
 	});
 	const type = params.severity === "SEVERE" ? "INCIDENT_SEVERE" : "INCIDENT_FOLLOWUP";
@@ -2446,96 +7838,36 @@ async function notifyIncidentReport(params) {
 async function sendDailySummary(_familyId, _date) {}
 //#endregion
 //#region src/lib/session-reports.ts
-var serverFunction_1$12 = registerServerReference("e3ee11d2-0", async (careSessionId) => {
+var serverFunction_1$6 = registerServerReference("getSessionReports-e3ee11d2", async (careSessionId) => {
 	await requireOwner();
 	await requireSessionFamilyAccess(careSessionId);
-	return await db.sessionReport.findMany({
-		where: { careSessionId },
-		include: {
-			child: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			reportedBy: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { timestamp: "desc" }
-	});
+	return await live(db.sessionReport).where({ careSessionId }).include("child", (child) => child.select("id", "firstName", "lastName")).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc()).all();
 });
-var getSessionReports = query(createServerReference(serverFunction_1$12), "session-reports");
-var serverFunction_2$12 = registerServerReference("e3ee11d2-1", async (childId, limit) => {
+var getSessionReports = query(createServerReference(serverFunction_1$6), "session-reports");
+var serverFunction_2$6 = registerServerReference("getChildReports-e3ee11d2", async (childId, limit) => {
 	await requireOwner();
 	await requireChildAccess(childId);
-	return await db.sessionReport.findMany({
-		where: { childId },
-		include: {
-			careSession: { select: {
-				id: true,
-				scheduledStart: true,
-				scheduledEnd: true
-			} },
-			reportedBy: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { timestamp: "desc" },
-		take: limit || void 0
-	});
+	let queryBuilder = live(db.sessionReport).where({ childId }).include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd")).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc());
+	if (limit) queryBuilder = queryBuilder.limit(limit);
+	return queryBuilder.all();
 });
-query(createServerReference(serverFunction_2$12), "child-reports");
-var serverFunction_3$12 = registerServerReference("e3ee11d2-2", async (familyId, limit) => {
+query(createServerReference(serverFunction_2$6), "child-reports");
+var serverFunction_3$6 = registerServerReference("getFamilyReports-e3ee11d2", async (familyId, limit) => {
 	await requireOwner();
 	await assertFamilyExists(familyId);
-	return await db.sessionReport.findMany({
-		where: { careSession: { familyId } },
-		include: {
-			child: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			careSession: { select: {
-				id: true,
-				scheduledStart: true,
-				scheduledEnd: true
-			} },
-			reportedBy: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { timestamp: "desc" },
-		take: limit || void 0
-	});
+	let queryBuilder = live(db.sessionReport).where((report) => report.careSession.some({ familyId })).include("child", (child) => child.select("id", "firstName", "lastName")).include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd")).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc());
+	if (limit) queryBuilder = queryBuilder.limit(limit);
+	return queryBuilder.all();
 });
-query(createServerReference(serverFunction_3$12), "family-reports");
-var serverFunction_4$9 = registerServerReference("e3ee11d2-3", async (id) => {
+query(createServerReference(serverFunction_3$6), "family-reports");
+var serverFunction_4$4 = registerServerReference("getSessionReport-e3ee11d2", async (id) => {
 	await requireOwner();
-	const report = await db.sessionReport.findUnique({
-		where: { id },
-		include: {
-			child: true,
-			careSession: { include: { family: true } },
-			reportedBy: { select: {
-				id: true,
-				firstName: true,
-				lastName: true,
-				email: true
-			} }
-		}
-	});
+	const report = await live(db.sessionReport).where({ id }).include("child").include("careSession", (session) => session.include("family")).include("reportedBy", (user) => user.select("id", "firstName", "lastName", "email")).first();
 	if (!report) throw new Error("Report not found");
 	return report;
 });
-query(createServerReference(serverFunction_4$9), "session-report");
-var serverFunction_5$9 = registerServerReference("e3ee11d2-4", async (formData) => {
+query(createServerReference(serverFunction_4$4), "session-report");
+var serverFunction_5$3 = registerServerReference("createSessionReport-e3ee11d2", async (formData) => {
 	await requireOwner();
 	try {
 		const careSessionId = String(formData.get("careSessionId"));
@@ -2554,7 +7886,7 @@ var serverFunction_5$9 = registerServerReference("e3ee11d2-4", async (formData) 
 		if (!childId) return /* @__PURE__ */ new Error("Child is required");
 		await requireSessionFamilyAccess(careSessionId);
 		await requireChildAccess(childId);
-		await db.sessionReport.create({ data: {
+		await db.sessionReport.create({
 			careSessionId,
 			childId,
 			type,
@@ -2565,11 +7897,8 @@ var serverFunction_5$9 = registerServerReference("e3ee11d2-4", async (formData) 
 			actionTaken: actionTaken || null,
 			followUpNeeded,
 			reportedById: reportedById || null
-		} });
-		const session = await db.careSession.findUnique({
-			where: { id: careSessionId },
-			select: { familyId: true }
 		});
+		const session = await live(db.careSession).where({ id: careSessionId }).select("familyId").first();
 		if (session && (severity === "SEVERE" || followUpNeeded)) await notifyIncidentReport({
 			familyId: session.familyId,
 			careSessionId,
@@ -2584,8 +7913,8 @@ var serverFunction_5$9 = registerServerReference("e3ee11d2-4", async (formData) 
 		return new Error(err instanceof Error ? err.message : "Failed to create report");
 	}
 });
-var createSessionReport = action$1(createServerReference(serverFunction_5$9));
-var serverFunction_6$8 = registerServerReference("e3ee11d2-5", async (formData) => {
+var createSessionReport = action$1(createServerReference(serverFunction_5$3));
+var serverFunction_6$3 = registerServerReference("updateSessionReport-e3ee11d2", async (formData) => {
 	await requireOwner();
 	try {
 		const id = String(formData.get("id"));
@@ -2598,17 +7927,14 @@ var serverFunction_6$8 = registerServerReference("e3ee11d2-5", async (formData) 
 		const followUpNeeded = formData.get("followUpNeeded") === "true";
 		if (!title) return /* @__PURE__ */ new Error("Title is required");
 		if (!description) return /* @__PURE__ */ new Error("Description is required");
-		await db.sessionReport.update({
-			where: { id },
-			data: {
-				type,
-				severity,
-				title,
-				description,
-				timestamp: timestamp ? new Date(timestamp) : /* @__PURE__ */ new Date(),
-				actionTaken: actionTaken || null,
-				followUpNeeded
-			}
+		await db.sessionReport.where({ id }).updateFirst({
+			type,
+			severity,
+			title,
+			description,
+			timestamp: timestamp ? new Date(timestamp) : /* @__PURE__ */ new Date(),
+			actionTaken: actionTaken || null,
+			followUpNeeded
 		});
 		return reload();
 	} catch (err) {
@@ -2616,379 +7942,1772 @@ var serverFunction_6$8 = registerServerReference("e3ee11d2-5", async (formData) 
 		return new Error(err instanceof Error ? err.message : "Failed to update report");
 	}
 });
-action$1(createServerReference(serverFunction_6$8));
-var serverFunction_7$6 = registerServerReference("e3ee11d2-6", async (id) => {
+action$1(createServerReference(serverFunction_6$3));
+var serverFunction_7$2 = registerServerReference("deleteSessionReport-e3ee11d2", async (id) => {
 	await requireOwner();
 	try {
-		await db.sessionReport.delete({ where: { id } });
+		await softDelete(db.sessionReport, id);
 		return reload();
 	} catch (err) {
 		console.error("Error deleting session report:", err);
 		return new Error(err instanceof Error ? err.message : "Failed to delete report");
 	}
 });
-action$1(createServerReference(serverFunction_7$6));
-var serverFunction_8$2 = registerServerReference("e3ee11d2-7", async () => {
+action$1(createServerReference(serverFunction_7$2));
+var serverFunction_8 = registerServerReference("getFollowUpReports-e3ee11d2", async () => {
 	await requireOwner();
-	return await db.sessionReport.findMany({
-		where: { followUpNeeded: true },
-		include: {
-			child: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			careSession: { include: { family: { select: {
-				id: true,
-				familyName: true
-			} } } },
-			reportedBy: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { timestamp: "desc" }
-	});
+	return await live(db.sessionReport).where({ followUpNeeded: true }).include("child", (child) => child.select("id", "firstName", "lastName")).include("careSession", (session) => session.include("family", (family) => family.select("id", "familyName"))).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc()).all();
 });
-query(createServerReference(serverFunction_8$2), "follow-up-reports");
-var serverFunction_9$1 = registerServerReference("e3ee11d2-8", async (limit = 10) => {
+query(createServerReference(serverFunction_8), "follow-up-reports");
+var serverFunction_9 = registerServerReference("getRecentReports-e3ee11d2", async (limit = 10) => {
 	await requireOwner();
-	return await db.sessionReport.findMany({
-		include: {
-			child: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			careSession: { include: { family: { select: {
-				id: true,
-				familyName: true
-			} } } },
-			reportedBy: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { timestamp: "desc" },
-		take: limit
-	});
+	return await live(db.sessionReport).include("child", (child) => child.select("id", "firstName", "lastName")).include("careSession", (session) => session.include("family", (family) => family.select("id", "familyName"))).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc()).limit(limit).all();
 });
-var getRecentReports = query(createServerReference(serverFunction_9$1), "recent-reports");
+var getRecentReports = query(createServerReference(serverFunction_9), "recent-reports");
+var serverFunction_10 = registerServerReference("getReportLog-e3ee11d2", async () => {
+	await requireOwner();
+	return await live(db.sessionReport).include("child", (child) => child.select("id", "firstName", "lastName")).include("careSession", (session) => session.include("family", (family) => family.select("id", "familyName"))).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc()).all();
+});
+var getReportLog = query(createServerReference(serverFunction_10), "report-log");
 //#endregion
-//#region src/lib/soft-delete.ts
-/** Soft-delete a family and all related records (preserves payment history). */
-async function cascadeSoftDeleteFamily(familyId) {
-	const now = /* @__PURE__ */ new Date();
-	await dbIncludingDeleted.$transaction(async (tx) => {
-		const sessionIds = (await tx.careSession.findMany({
-			where: { familyId },
-			select: { id: true }
-		})).map((session) => session.id);
-		if (sessionIds.length > 0) {
-			await tx.sessionExpense.updateMany({
-				where: { sessionId: { in: sessionIds } },
-				data: { deletedAt: now }
-			});
-			await tx.sessionReport.updateMany({
-				where: { careSessionId: { in: sessionIds } },
-				data: { deletedAt: now }
-			});
-			await tx.payment.updateMany({
-				where: { careSessionId: { in: sessionIds } },
-				data: { deletedAt: now }
-			});
-		}
-		await tx.careSession.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.careSchedule.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.child.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.familyMember.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.document.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.expense.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.familyService.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.payment.updateMany({
-			where: { familyId },
-			data: { deletedAt: now }
-		});
-		await tx.family.update({
-			where: { id: familyId },
-			data: { deletedAt: now }
-		});
-	});
-}
-//#endregion
-//#region src/lib/families.ts
-var formatParentNames = function formatParentNames(parentFirstName, parentLastName, familyMembers) {
-	const spouse = familyMembers?.find((member) => member.relationship === "PARENT");
-	if (spouse && spouse.lastName === parentLastName) return `${parentFirstName} & ${spouse.firstName} ${parentLastName}`;
-	else if (spouse) return `${parentFirstName} ${parentLastName} & ${spouse.firstName} ${spouse.lastName}`;
-	return `${parentFirstName} ${parentLastName}`;
+//#region src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=route&lang.tsx
+var _tmpl$$11 = [
+	"<wa-button",
+	" href=\"",
+	"\" appearance=\"plain\" size=\"small\">&#8592; Back to Family</wa-button>"
+];
+var _tmpl$2$10 = [
+	"<div",
+	" style=\"",
+	"\"><h2 style=\"",
+	"\">Session Information</h2><div style=\"",
+	"\"><div><strong style=\"",
+	"\">Scheduled Time:</strong><p style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></p></div><!--$-->",
+	"<!--/--><div><strong style=\"",
+	"\">Status:</strong><p style=\"",
+	"\">",
+	"</p></div></div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$3$10 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Drop-off</h2><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$4$9 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Pick-up</h2><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$5$9 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Meal Counts</h2><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$6$8 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\">Reports & Notes (<!--$-->",
+	"<!--/-->)</h2><wa-button href=\"",
+	"\" variant=\"brand\" appearance=\"filled\" size=\"small\">+ Add Report</wa-button></div><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$7$8 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div><h2 style=\"",
+	"\">Expenses (<!--$-->",
+	"<!--/-->)</h2><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$8$7 = [
+	"<div",
+	" style=\"",
+	"\" class=\"wa-color-text-quiet\">Loading session details...</div>"
+];
+var _tmpl$9$7 = [
+	"<wa-button",
+	" href=\"",
+	"\" variant=\"brand\" appearance=\"filled\">Edit Session</wa-button>"
+];
+var _tmpl$10$7 = ["<wa-button", " variant=\"danger\" appearance=\"filled\">Delete Session</wa-button>"];
+var _tmpl$11$7 = [
+	"<div",
+	"><strong style=\"",
+	"\">Rate:</strong><p style=\"",
+	"\">$<!--$-->",
+	"<!--/-->/hour</p></div>"
+];
+var _tmpl$12$7 = [
+	"<div",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Children:</strong><p style=\"",
+	"\">",
+	"</p></div>"
+];
+var _tmpl$13$7 = [
+	"<div",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Notes:</strong><p style=\"",
+	"\">",
+	"</p></div>"
+];
+var _tmpl$14$6 = [
+	"<button",
+	" style=\"",
+	"\">Record Drop-off</button>"
+];
+var _tmpl$15$5 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><strong style=\"",
+	"\">Time:</strong> <span style=\"",
+	"\">",
+	"</span></div><div><strong style=\"",
+	"\">Dropped off by:</strong> <span style=\"",
+	"\">",
+	"</span></div></div>"
+];
+var _tmpl$16$5 = [
+	"<form",
+	"",
+	" method=\"post\" style=\"",
+	"\"><input type=\"hidden\" name=\"sessionId\"",
+	"><div style=\"",
+	"\"><label for=\"dropOffBy\" style=\"",
+	"\">Dropped off by: *</label><select id=\"dropOffBy\" name=\"dropOffBy\" required style=\"",
+	"\"><option value>Select person...</option><!--$-->",
+	"<!--/--><option value=\"Other\">Other</option></select></div><div style=\"",
+	"\"><label for=\"dropOffTime\" style=\"",
+	"\">Time:</label><input id=\"dropOffTime\" name=\"dropOffTime\" type=\"datetime-local\"",
+	" style=\"",
+	"\"></div><div style=\"",
+	"\"><button type=\"submit\"",
+	" style=\"",
+	"\">",
+	"</button><button type=\"button\" style=\"",
+	"\">Cancel</button></div></form>"
+];
+var _tmpl$17$4 = [
+	"<p",
+	" style=\"",
+	"\">Not yet recorded</p>"
+];
+var _tmpl$18$3 = [
+	"<option",
+	" value=\"",
+	"\"",
+	"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--> (<!--$-->",
+	"<!--/-->)</option>"
+];
+var _tmpl$19$3 = [
+	"<button",
+	" style=\"",
+	"\">Record Pick-up</button>"
+];
+var _tmpl$20$3 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><strong style=\"",
+	"\">Time:</strong> <span style=\"",
+	"\">",
+	"</span></div><div><strong style=\"",
+	"\">Picked up by:</strong> <span style=\"",
+	"\">",
+	"</span></div></div>"
+];
+var _tmpl$21$2 = [
+	"<form",
+	"",
+	" method=\"post\" style=\"",
+	"\"><input type=\"hidden\" name=\"sessionId\"",
+	"><div style=\"",
+	"\"><label for=\"pickUpBy\" style=\"",
+	"\">Picked up by: *</label><select id=\"pickUpBy\" name=\"pickUpBy\" required style=\"",
+	"\"><option value>Select person...</option><!--$-->",
+	"<!--/--><option value=\"Other\">Other</option></select></div><div style=\"",
+	"\"><label for=\"pickUpTime\" style=\"",
+	"\">Time:</label><input id=\"pickUpTime\" name=\"pickUpTime\" type=\"datetime-local\"",
+	" style=\"",
+	"\"></div><div style=\"",
+	"\"><button type=\"submit\"",
+	" style=\"",
+	"\">",
+	"</button><button type=\"button\" style=\"",
+	"\">Cancel</button></div></form>"
+];
+var _tmpl$22$2 = [
+	"<button",
+	" style=\"",
+	"\">Edit Meal Counts</button>"
+];
+var _tmpl$23$2 = [
+	"<form",
+	"",
+	" method=\"post\" style=\"",
+	"\"><input type=\"hidden\" name=\"sessionId\"",
+	"><input type=\"hidden\" name=\"notes\"",
+	"><div style=\"",
+	"\"><div><label style=\"",
+	"\">Breakfast</label><input type=\"number\" name=\"breakfastCount\" min=\"0\"",
+	" style=\"",
+	"\"></div><div><label style=\"",
+	"\">Morning Snack</label><input type=\"number\" name=\"morningSnackCount\" min=\"0\"",
+	" style=\"",
+	"\"></div><div><label style=\"",
+	"\">Lunch</label><input type=\"number\" name=\"lunchCount\" min=\"0\"",
+	" style=\"",
+	"\"></div><div><label style=\"",
+	"\">Afternoon Snack</label><input type=\"number\" name=\"afternoonSnackCount\" min=\"0\"",
+	" style=\"",
+	"\"></div><div><label style=\"",
+	"\">Dinner</label><input type=\"number\" name=\"dinnerCount\" min=\"0\"",
+	" style=\"",
+	"\"></div></div><div style=\"",
+	"\"><button type=\"submit\"",
+	" style=\"",
+	"\">",
+	"</button><button type=\"button\" style=\"",
+	"\">Cancel</button></div></form>"
+];
+var _tmpl$24$2 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\">Breakfast</div><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div style=\"",
+	"\">Morning Snack</div><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div style=\"",
+	"\">Lunch</div><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div style=\"",
+	"\">Afternoon Snack</div><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div style=\"",
+	"\">Dinner</div><div style=\"",
+	"\">",
+	"</div></div></div>"
+];
+var _tmpl$25$2 = [
+	"<div",
+	" style=\"",
+	"\">",
+	"</div>"
+];
+var _tmpl$26$2 = [
+	"<p",
+	" style=\"",
+	"\">No reports yet. Add incidents, meals, naps, or activities.</p>"
+];
+var _tmpl$27$2 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><h3 style=\"",
+	"\">",
+	"</h3><span style=\"",
+	"\">",
+	"</span><!--$-->",
+	"<!--/--></div><span style=\"",
+	"\">",
+	"</span></div><p style=\"",
+	"\">",
+	"</p><div style=\"",
+	"\">Child: <!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$28$2 = [
+	"<span",
+	" style=\"",
+	"\">Follow-up Needed</span>"
+];
+var _tmpl$29$2 = [
+	"<div",
+	" style=\"",
+	"\"><strong style=\"",
+	"\">Action Taken:</strong><p style=\"",
+	"\">",
+	"</p></div>"
+];
+var _tmpl$30$2 = [
+	"<p",
+	" style=\"",
+	"\">Total: <strong style=\"",
+	"\">",
+	"</strong></p>"
+];
+var _tmpl$31$2 = [
+	"<button",
+	" style=\"",
+	"\">+ Add Expense</button>"
+];
+var _tmpl$32$2 = [
+	"<form",
+	"",
+	" method=\"post\" style=\"",
+	"\"><input type=\"hidden\" name=\"sessionId\"",
+	"><!--$-->",
+	"<!--/--><div style=\"",
+	"\"><div><label for=\"description\" style=\"",
+	"\">Description *</label><input id=\"description\" name=\"description\" type=\"text\" required placeholder=\"e.g., Lunch at McDonald's\" style=\"",
+	"\"></div><div><label for=\"amount\" style=\"",
+	"\">Amount ($) *</label><input id=\"amount\" name=\"amount\" type=\"number\" step=\"0.01\" min=\"0\" required placeholder=\"0.00\" style=\"",
+	"\"></div><div><label for=\"category\" style=\"",
+	"\">Category</label><select id=\"category\" name=\"category\" style=\"",
+	"\"><option value>Select...</option><option value=\"FOOD\">Food</option><option value=\"ACTIVITY\">Activity</option><option value=\"SUPPLIES\">Supplies</option><option value=\"TRANSPORTATION\">Transportation</option><option value=\"OTHER\">Other</option></select></div></div><div style=\"",
+	"\"><label for=\"notes\" style=\"",
+	"\">Notes (optional)</label><textarea id=\"notes\" name=\"notes\" rows=\"2\" placeholder=\"Additional details...\" style=\"",
+	"\"></textarea></div><div style=\"",
+	"\"><button type=\"submit\"",
+	" style=\"",
+	"\">",
+	"</button><button type=\"button\" style=\"",
+	"\">Cancel</button></div></form>"
+];
+var _tmpl$33$2 = [
+	"<input",
+	" type=\"hidden\" name=\"id\"",
+	">"
+];
+var _tmpl$34$2 = [
+	"<p",
+	" style=\"",
+	"\">No expenses recorded yet. Add lunch, trips, supplies, or other expenses.</p>"
+];
+var _tmpl$35$2 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><strong style=\"",
+	"\">",
+	"</strong><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">",
+	"</div><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><button style=\"",
+	"\">Edit</button><form",
+	" method=\"post\" style=\"",
+	"\"><input type=\"hidden\" name=\"id\"",
+	"><wa-button type=\"submit\" variant=\"danger\" appearance=\"outlined\" size=\"small\"",
+	">Delete</wa-button></form></div></div></div>"
+];
+var _tmpl$36$1 = [
+	"<span",
+	" style=\"",
+	"\">",
+	"</span>"
+];
+var _tmpl$37 = [
+	"<p",
+	" style=\"",
+	"\">",
+	"</p>"
+];
+var _m$$13 = Symbol();
+var _m$2$9 = Symbol();
+var _m$3$9 = Symbol();
+var _m$4$8 = Symbol();
+var _m$5$7 = Symbol();
+var _m$6$7 = Symbol();
+var _m$7$6 = Symbol();
+var _m$8$6 = Symbol();
+var _m$9$6 = Symbol();
+var _m$10$6 = Symbol();
+var _m$11$4 = Symbol();
+var _m$12$4 = Symbol();
+var _m$13$3 = Symbol();
+var _m$14$3 = Symbol();
+var _m$15$3 = Symbol();
+var _m$16$3 = Symbol();
+var _m$17$3 = Symbol();
+var _m$18$3 = Symbol();
+var _m$19$3 = Symbol();
+var _m$20$3 = Symbol();
+var _m$21$3 = Symbol();
+var _m$22$3 = Symbol();
+var _m$23$3 = Symbol();
+var _m$24$1 = Symbol();
+var _m$25$1 = Symbol();
+var _d$$14 = {
+	get() {
+		const session = this[_m$$13];
+		return session()?.status || "";
+	},
+	enumerable: true,
+	configurable: true
 };
-var serverFunction_1$11 = registerServerReference("943a915d-0", async () => {
-	await requireOwner();
-	const families = await db.family.findMany({
-		include: {
-			children: { orderBy: { firstName: "asc" } },
-			familyMembers: {
-				where: { relationship: "PARENT" },
-				select: {
-					firstName: true,
-					lastName: true,
-					relationship: true
-				}
-			},
-			_count: { select: { children: true } }
-		},
-		orderBy: { familyName: "asc" }
-	});
-	const unpaidSessions = await db.careSession.findMany({
-		where: {
-			isConfirmed: true,
-			status: { in: ["SCHEDULED", "COMPLETED"] },
-			payments: { none: { status: "PAID" } }
-		},
-		select: {
-			familyId: true,
-			scheduledStart: true,
-			scheduledEnd: true,
-			hourlyRate: true
-		}
-	});
-	const owedByFamily = /* @__PURE__ */ new Map();
-	for (const session of unpaidSessions) {
-		const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
-		const sessionCost = calculateSessionCost(hours, session.hourlyRate);
-		const existing = owedByFamily.get(session.familyId) ?? {
-			total: sumMoney([]),
-			count: 0
-		};
-		owedByFamily.set(session.familyId, {
-			total: existing.total.plus(sessionCost),
-			count: existing.count + 1
+function _P$$14(_p) {
+	this[_m$$13] = _p;
+	Object.defineProperty(this, "status", _d$$14);
+}
+_P$$14.prototype = Object.prototype;
+var _d$2$13 = {
+	get() {
+		const session = this[_m$$13];
+		const formatDateTime = this[_m$2$9];
+		return memo(() => {
+			return !!session()?.scheduledStart;
+		})() ? formatDateTime(session().scheduledStart) : session()?.scheduledStart;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$3$11 = {
+	get() {
+		const params = this[_m$3$9];
+		const session = this[_m$$13];
+		var _v$30, _v$31, _v$32;
+		return [
+			(_v$30 = ssrHydrationKey(), _v$31 = () => {
+				return `/families/${escape(params.id, true)}/sessions/${escape(params.sessionId, true)}/edit`;
+			}, ssr(_tmpl$9$7, _v$30, _v$31)),
+			(_v$32 = ssrHydrationKey(), ssr(_tmpl$10$7, _v$32)),
+			SessionStatusBadge(new _P$$14(session))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$13(_p2, _p3, _p4, _p5) {
+	this[_m$$13] = _p2;
+	this[_m$2$9] = _p3;
+	this[_m$3$9] = _p4;
+	this.title = _p5;
+	Object.defineProperty(this, "description", _d$2$13);
+	Object.defineProperty(this, "actions", _d$3$11);
+}
+_P$2$13.prototype = Object.prototype;
+var _d$4$9 = {
+	get() {
+		const allPeople = this[_m$$13];
+		return allPeople();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$10(_p6, _p7) {
+	this[_m$$13] = _p6;
+	Object.defineProperty(this, "each", _d$4$9);
+	this.children = _p7;
+}
+_P$3$10.prototype = Object.prototype;
+var _d$5$8 = {
+	get() {
+		const showDropOffForm = this[_m$$13];
+		return showDropOffForm();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$6$7 = {
+	get() {
+		var _v$50 = ssrHydrationKey();
+		return ssr(_tmpl$17$4, _v$50, ssrStyleProperties("color:", "var(--color-text-muted)", "margin:", 0));
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$7$7 = {
+	get() {
+		const allPeople = this[_m$2$9];
+		const dropOffSubmission = this[_m$3$9];
+		const params = this[_m$4$8];
+		var _v$43, _v$45, _g$, _v$49, _v$44, _v$46;
+		return _v$43 = ssrHydrationKey(), _v$45 = escape(For(new _P$3$10(allPeople, (member) => {
+			var _v$51, _g$2, _v$54, _v$55, _v$56;
+			return _v$51 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+				return [`${escape(member.firstName, true)} ${escape(member.lastName, true)}`, ssrOption(`${member.firstName} ${member.lastName}`)];
+			}, 2), _v$54 = scope(() => {
+				return escape(member.firstName);
+			}), _v$55 = scope(() => {
+				return escape(member.lastName);
+			}), _v$56 = scope(() => {
+				return escape(member.relationship);
+			}), ssr(_tmpl$18$3, _v$51, _g$2, _g$2, _v$54, _v$55, _v$56);
+		}))), _g$ = ssrGroup(() => {
+			return [ssrAttribute("disabled", escape(dropOffSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", dropOffSubmission.pending ? "not-allowed" : "pointer", "font-weight:", "600")];
+		}, 2), _v$49 = () => {
+			return dropOffSubmission.pending ? "Saving..." : "Save";
+		}, _v$44 = () => {
+			return ssrAttribute("value", escape(params.sessionId, true));
+		}, _v$46 = () => {
+			return ssrAttribute("value", escape(utcToDatetimeLocal(/* @__PURE__ */ new Date()), true));
+		}, ssr(_tmpl$16$5, _v$43, ssrAttribute("action", escape(recordDropOff, true)), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px"), _v$44, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), _v$45, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$46, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _g$, _g$, _v$49, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$8(_p8, _p9, _p0, _p1) {
+	this[_m$$13] = _p8;
+	this[_m$2$9] = _p9;
+	this[_m$3$9] = _p0;
+	this[_m$4$8] = _p1;
+	Object.defineProperty(this, "when", _d$5$8);
+	Object.defineProperty(this, "fallback", _d$6$7);
+	Object.defineProperty(this, "children", _d$7$7);
+}
+_P$4$8.prototype = Object.prototype;
+var _d$8$7 = {
+	get() {
+		const allPeople = this[_m$$13];
+		return allPeople();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$7(_p10, _p11) {
+	this[_m$$13] = _p10;
+	Object.defineProperty(this, "each", _d$8$7);
+	this.children = _p11;
+}
+_P$5$7.prototype = Object.prototype;
+var _d$9$6 = {
+	get() {
+		const showPickUpForm = this[_m$$13];
+		return showPickUpForm();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$10$6 = {
+	get() {
+		var _v$68 = ssrHydrationKey();
+		return ssr(_tmpl$17$4, _v$68, ssrStyleProperties("color:", "var(--color-text-muted)", "margin:", 0));
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$11$5 = {
+	get() {
+		const allPeople = this[_m$2$9];
+		const pickUpSubmission = this[_m$3$9];
+		const params = this[_m$4$8];
+		var _v$61, _v$63, _g$3, _v$67, _v$62, _v$64;
+		return _v$61 = ssrHydrationKey(), _v$63 = escape(For(new _P$5$7(allPeople, (member) => {
+			var _v$69, _g$4, _v$72, _v$73, _v$74;
+			return _v$69 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+				return [`${escape(member.firstName, true)} ${escape(member.lastName, true)}`, ssrOption(`${member.firstName} ${member.lastName}`)];
+			}, 2), _v$72 = scope(() => {
+				return escape(member.firstName);
+			}), _v$73 = scope(() => {
+				return escape(member.lastName);
+			}), _v$74 = scope(() => {
+				return escape(member.relationship);
+			}), ssr(_tmpl$18$3, _v$69, _g$4, _g$4, _v$72, _v$73, _v$74);
+		}))), _g$3 = ssrGroup(() => {
+			return [ssrAttribute("disabled", escape(pickUpSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", pickUpSubmission.pending ? "not-allowed" : "pointer", "font-weight:", "600")];
+		}, 2), _v$67 = () => {
+			return pickUpSubmission.pending ? "Saving..." : "Save";
+		}, _v$62 = () => {
+			return ssrAttribute("value", escape(params.sessionId, true));
+		}, _v$64 = () => {
+			return ssrAttribute("value", escape(utcToDatetimeLocal(/* @__PURE__ */ new Date()), true));
+		}, ssr(_tmpl$21$2, _v$61, ssrAttribute("action", escape(recordPickUp, true)), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px"), _v$62, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), _v$63, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$64, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _g$3, _g$3, _v$67, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$7(_p12, _p13, _p14, _p15) {
+	this[_m$$13] = _p12;
+	this[_m$2$9] = _p13;
+	this[_m$3$9] = _p14;
+	this[_m$4$8] = _p15;
+	Object.defineProperty(this, "when", _d$9$6);
+	Object.defineProperty(this, "fallback", _d$10$6);
+	Object.defineProperty(this, "children", _d$11$5);
+}
+_P$6$7.prototype = Object.prototype;
+var _d$12$5 = {
+	get() {
+		const reports = this[_m$$13];
+		return reports();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$7(_p16, _p17) {
+	this[_m$$13] = _p16;
+	Object.defineProperty(this, "each", _d$12$5);
+	this.children = _p17;
+}
+_P$7$7.prototype = Object.prototype;
+var _d$13$4 = {
+	get() {
+		const expenses = this[_m$$13];
+		return expenses();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$6(_p18, _p19) {
+	this[_m$$13] = _p18;
+	Object.defineProperty(this, "each", _d$13$4);
+	this.children = _p19;
+}
+_P$8$6.prototype = Object.prototype;
+var _d$14$4 = {
+	get() {
+		const session = this[_m$$13];
+		const params = this[_m$2$9];
+		const formatDateTime = this[_m$3$9];
+		const formatTime = this[_m$4$8];
+		const showDropOffForm = this[_m$5$7];
+		const allPeople = this[_m$6$7];
+		const dropOffSubmission = this[_m$7$6];
+		const showPickUpForm = this[_m$8$6];
+		const pickUpSubmission = this[_m$9$6];
+		const editingMeals = this[_m$10$6];
+		const updateSessionSubmission = this[_m$11$4];
+		const breakfastCount = this[_m$12$4];
+		const morningSnackCount = this[_m$13$3];
+		const lunchCount = this[_m$14$3];
+		const afternoonSnackCount = this[_m$15$3];
+		const dinnerCount = this[_m$16$3];
+		const reports = this[_m$17$3];
+		const getSeverityColor = this[_m$18$3];
+		const expenses = this[_m$19$3];
+		const expenseTotal = this[_m$20$3];
+		const showExpenseForm = this[_m$21$3];
+		const editingExpenseId = this[_m$22$3];
+		const expenseSubmission = this[_m$23$3];
+		const updateExpenseSubmission = this[_m$24$1];
+		const deleteExpenseSubmission = this[_m$25$1];
+		return memo(() => {
+			var _v$, _v$2, _v$3, _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$13, _v$14, _v$15, _v$16, _v$17, _v$18, _v$19, _v$20, _v$21, _v$22, _v$23, _v$24, _v$25, _v$26, _v$27, _v$28, _v$29;
+			return memo(() => {
+				return !!session();
+			})() ? [
+				(_v$ = ssrHydrationKey(), _v$2 = () => {
+					return `/families/${escape(params.id, true)}`;
+				}, ssr(_tmpl$$11, _v$, _v$2)),
+				PageHeader(new _P$2$13(session, formatDateTime, params, "Care Session")),
+				(_v$3 = ssrHydrationKey(), _v$4 = scope((() => {
+					var _c$ = memo(() => {
+						return !!session()?.scheduledStart;
+					});
+					return () => {
+						return _c$() ? escape(formatTime(session().scheduledStart)) : escape(session()?.scheduledStart);
+					};
+				})()), _v$5 = scope((() => {
+					var _c$2 = memo(() => {
+						return !!session()?.scheduledEnd;
+					});
+					return () => {
+						return _c$2() ? escape(formatTime(session().scheduledEnd)) : escape(session()?.scheduledEnd);
+					};
+				})()), _v$6 = scope((() => {
+					var _c$3 = memo(() => {
+						return !!session()?.hourlyRate;
+					});
+					return () => {
+						var _v$33, _v$34;
+						return _c$3() ? (_v$33 = ssrHydrationKey(), _v$34 = scope(() => {
+							return escape(session()?.hourlyRate);
+						}), ssr(_tmpl$11$7, _v$33, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$34)) : void 0;
+					};
+				})()), _v$7 = () => {
+					return session()?.isConfirmed ? "✓ Confirmed" : "⚠️ Not Confirmed";
+				}, _v$8 = scope((() => {
+					var _c$4 = memo(() => {
+						return !!session()?.children?.length;
+					});
+					return () => {
+						var _v$35, _v$36;
+						return _c$4() ? (_v$35 = ssrHydrationKey(), _v$36 = scope(() => {
+							return escape(session()?.children?.map((c) => `${c.firstName} ${c.lastName}`).join(", "));
+						}), ssr(_tmpl$12$7, _v$35, ssrStyleProperty("margin-top:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$36)) : void 0;
+					};
+				})()), _v$9 = scope((() => {
+					var _c$5 = memo(() => {
+						return !!session()?.notes;
+					});
+					return () => {
+						var _v$37, _v$38;
+						return _c$5() ? (_v$37 = ssrHydrationKey(), _v$38 = scope(() => {
+							return escape(session()?.notes);
+						}), ssr(_tmpl$13$7, _v$37, ssrStyleProperty("margin-top:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperties("margin:", "0.25rem 0 0 0", "color:", "var(--color-text-muted)"), _v$38)) : void 0;
+					};
+				})()), ssr(_tmpl$2$10, _v$3, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "margin-bottom:", "1rem", "color:", "var(--color-text)"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(250px, 1fr))", "gap:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$4, _v$5, _v$6, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$7, _v$8, _v$9)),
+				(_v$10 = ssrHydrationKey(), _v$11 = scope((() => {
+					var _c$6 = memo(() => {
+						return !!(!session()?.dropOffTime && !showDropOffForm());
+					});
+					return () => {
+						var _v$39;
+						return _c$6() ? (_v$39 = ssrHydrationKey(), ssr(_tmpl$14$6, _v$39, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "font-size:", "0.875rem"))) : void 0;
+					};
+				})()), _v$12 = scope((() => {
+					var _c$7 = memo(() => {
+						return !!session()?.dropOffTime;
+					});
+					return () => {
+						var _v$40, _v$41, _v$42;
+						return _c$7() ? (_v$40 = ssrHydrationKey(), _v$41 = scope((() => {
+							var _c$17 = memo(() => {
+								return !!session()?.dropOffTime;
+							});
+							return () => {
+								return _c$17() ? escape(formatDateTime(session().dropOffTime)) : "N/A";
+							};
+						})()), _v$42 = scope(() => {
+							return escape(session()?.dropOffBy);
+						}), ssr(_tmpl$15$5, _v$40, ssrStyleProperties("background-color:", "#f0fff4", "padding:", "1rem", "border-radius:", "4px", "border:", "1px solid #c6f6d5"), ssrStyleProperty("margin-bottom:", "0.5rem"), ssrStyleProperty("color:", "#276749"), ssrStyleProperty("color:", "var(--color-text)"), _v$41, ssrStyleProperty("color:", "#276749"), ssrStyleProperty("color:", "var(--color-text)"), _v$42)) : escape(Show(new _P$4$8(showDropOffForm, allPeople, dropOffSubmission, params)));
+					};
+				})()), ssr(_tmpl$3$10, _v$10, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)", "margin:", 0), _v$11, _v$12)),
+				(_v$13 = ssrHydrationKey(), _v$14 = scope((() => {
+					var _c$8 = memo(() => {
+						return !!(!session()?.pickUpTime && !showPickUpForm());
+					});
+					return () => {
+						var _v$57;
+						return _c$8() ? (_v$57 = ssrHydrationKey(), ssr(_tmpl$19$3, _v$57, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "font-size:", "0.875rem"))) : void 0;
+					};
+				})()), _v$15 = scope((() => {
+					var _c$9 = memo(() => {
+						return !!session()?.pickUpTime;
+					});
+					return () => {
+						var _v$58, _v$59, _v$60;
+						return _c$9() ? (_v$58 = ssrHydrationKey(), _v$59 = scope((() => {
+							var _c$18 = memo(() => {
+								return !!session()?.pickUpTime;
+							});
+							return () => {
+								return _c$18() ? escape(formatDateTime(session().pickUpTime)) : "N/A";
+							};
+						})()), _v$60 = scope(() => {
+							return escape(session()?.pickUpBy);
+						}), ssr(_tmpl$20$3, _v$58, ssrStyleProperties("background-color:", "#ebf8ff", "padding:", "1rem", "border-radius:", "4px", "border:", "1px solid var(--wa-color-brand-fill-normal)"), ssrStyleProperty("margin-bottom:", "0.5rem"), ssrStyleProperty("color:", "#2c5282"), ssrStyleProperty("color:", "var(--color-text)"), _v$59, ssrStyleProperty("color:", "#2c5282"), ssrStyleProperty("color:", "var(--color-text)"), _v$60)) : escape(Show(new _P$6$7(showPickUpForm, allPeople, pickUpSubmission, params)));
+					};
+				})()), ssr(_tmpl$4$9, _v$13, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)", "margin:", 0), _v$14, _v$15)),
+				(_v$16 = ssrHydrationKey(), _v$17 = scope((() => {
+					var _c$10 = memo(() => {
+						return !editingMeals();
+					});
+					return () => {
+						var _v$75;
+						return _c$10() ? (_v$75 = ssrHydrationKey(), ssr(_tmpl$22$2, _v$75, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "font-size:", "0.875rem"))) : void 0;
+					};
+				})()), _v$18 = scope((() => {
+					var _c$11 = memo(() => {
+						return !!editingMeals();
+					});
+					return () => {
+						var _v$76, _g$5, _v$86, _v$77, _v$78, _v$79, _v$80, _v$81, _v$82, _v$83, _v$87, _v$88, _v$89, _v$90, _v$91, _v$92;
+						return _c$11() ? (_v$76 = ssrHydrationKey(), _g$5 = ssrGroup(() => {
+							return [ssrAttribute("disabled", escape(updateSessionSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", updateSessionSubmission.pending ? "not-allowed" : "pointer", "font-weight:", "600")];
+						}, 2), _v$86 = () => {
+							return updateSessionSubmission.pending ? "Saving..." : "Save Meal Counts";
+						}, _v$77 = () => {
+							return ssrAttribute("value", escape(params.sessionId, true));
+						}, _v$78 = () => {
+							return ssrAttribute("value", escape(session()?.notes || "", true));
+						}, _v$79 = () => {
+							return ssrAttribute("value", escape(breakfastCount(), true));
+						}, _v$80 = () => {
+							return ssrAttribute("value", escape(morningSnackCount(), true));
+						}, _v$81 = () => {
+							return ssrAttribute("value", escape(lunchCount(), true));
+						}, _v$82 = () => {
+							return ssrAttribute("value", escape(afternoonSnackCount(), true));
+						}, _v$83 = () => {
+							return ssrAttribute("value", escape(dinnerCount(), true));
+						}, ssr(_tmpl$23$2, _v$76, ssrAttribute("action", escape(updateCareSession, true)), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px"), _v$77, _v$78, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(150px, 1fr))", "gap:", "1rem", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$79, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$80, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$81, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$82, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$83, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem", "justify-content:", "flex-end"), _g$5, _g$5, _v$86, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"))) : (_v$87 = ssrHydrationKey(), _v$88 = scope(() => {
+							return escape(session()?.breakfastCount || 0);
+						}), _v$89 = scope(() => {
+							return escape(session()?.morningSnackCount || 0);
+						}), _v$90 = scope(() => {
+							return escape(session()?.lunchCount || 0);
+						}), _v$91 = scope(() => {
+							return escape(session()?.afternoonSnackCount || 0);
+						}), _v$92 = scope(() => {
+							return escape(session()?.dinnerCount || 0);
+						}), ssr(_tmpl$24$2, _v$87, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(150px, 1fr))", "gap:", "1rem"), ssrStyleProperties("padding:", "1rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$88, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$89, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$90, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$91, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$92));
+					};
+				})()), ssr(_tmpl$5$9, _v$16, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)", "margin:", 0), _v$17, _v$18)),
+				(_v$19 = ssrHydrationKey(), _v$20 = scope(() => {
+					return escape(reports()?.length || 0);
+				}), _v$21 = () => {
+					return `/families/${escape(params.id, true)}/sessions/${escape(params.sessionId, true)}/reports/new`;
+				}, _v$22 = scope((() => {
+					var _c$12 = memo(() => {
+						return !!reports()?.length;
+					});
+					return () => {
+						var _v$93, _v$94, _v$95;
+						return _c$12() ? (_v$93 = ssrHydrationKey(), _v$94 = escape(For(new _P$7$7(reports, (report) => {
+							const severityColors = getSeverityColor(report.severity);
+							var _v$96 = ssrHydrationKey(), _v$97 = scope(() => {
+								return escape(report.title);
+							}), _v$98 = () => {
+								return ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", escape(severityColors.bg, true), "color:", escape(severityColors.color, true), "font-size:", "0.75rem", "font-weight:", "600");
+							}, _v$99 = scope(() => {
+								return escape(report.type);
+							}), _v$100 = scope((() => {
+								var _c$19 = memo(() => {
+									return !!report.followUpNeeded;
+								});
+								return () => {
+									var _v$106;
+									return _c$19() ? (_v$106 = ssrHydrationKey(), ssr(_tmpl$28$2, _v$106, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", "#fef3c7", "color:", "#92400e", "font-size:", "0.75rem", "font-weight:", "600"))) : void 0;
+								};
+							})()), _v$101 = scope(() => {
+								return escape(formatTime(report.timestamp));
+							}), _v$102 = scope(() => {
+								return escape(report.description);
+							}), _v$103 = scope(() => {
+								return escape(report.child.firstName);
+							}), _v$104 = scope(() => {
+								return escape(report.child.lastName);
+							}), _v$105 = scope((() => {
+								var _c$20 = memo(() => {
+									return !!report.actionTaken;
+								});
+								return () => {
+									var _v$107, _v$108;
+									return _c$20() ? (_v$107 = ssrHydrationKey(), _v$108 = scope(() => {
+										return escape(report.actionTaken);
+									}), ssr(_tmpl$29$2, _v$107, ssrStyleProperties("margin-top:", "0.5rem", "padding-top:", "0.5rem", "border-top:", "1px solid var(--color-border)"), ssrStyleProperties("color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin:", "0.25rem 0 0 0"), _v$108)) : void 0;
+								};
+							})());
+							return ssr(_tmpl$27$2, _v$96, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "margin-bottom:", "0.5rem"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0), _v$97, _v$98, _v$99, _v$100, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$101, ssrStyleProperties("color:", "var(--color-text)", "margin-bottom:", "0.5rem"), _v$102, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$103, _v$104, _v$105);
+						}))), ssr(_tmpl$25$2, _v$93, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$94)) : (_v$95 = ssrHydrationKey(), ssr(_tmpl$26$2, _v$95, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
+					};
+				})()), ssr(_tmpl$6$8, _v$19, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)", "margin:", 0), _v$20, _v$21, _v$22)),
+				(_v$23 = ssrHydrationKey(), _v$24 = scope(() => {
+					return escape(expenses()?.length || 0);
+				}), _v$25 = scope((() => {
+					var _c$13 = memo(() => {
+						return Number(moneyDisplay(expenseTotal())) > 0;
+					});
+					return () => {
+						var _v$109, _v$110;
+						return _c$13() ? (_v$109 = ssrHydrationKey(), _v$110 = scope(() => {
+							return escape(formatMoneyDisplay(expenseTotal()));
+						}), ssr(_tmpl$30$2, _v$109, ssrStyleProperties("margin:", "0.25rem 0 0 0", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text)"), _v$110)) : void 0;
+					};
+				})()), _v$26 = scope((() => {
+					var _c$14 = memo(() => {
+						return !!(!showExpenseForm() && editingExpenseId() === null);
+					});
+					return () => {
+						var _v$111;
+						return _c$14() ? (_v$111 = ssrHydrationKey(), ssr(_tmpl$31$2, _v$111, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "font-size:", "0.875rem"))) : void 0;
+					};
+				})()), _v$27 = scope((() => {
+					var _c$15 = memo(() => {
+						return !!(showExpenseForm() || editingExpenseId() !== null);
+					});
+					return () => {
+						var _v$112, _v$113, _v$115, _g$6, _v$118, _v$114;
+						return _c$15() ? (_v$112 = ssrHydrationKey(), _v$113 = () => {
+							return ssrAttribute("action", editingExpenseId() ? escape(updateExpense, true) : escape(createExpense, true));
+						}, _v$115 = scope((() => {
+							var _c$21 = memo(() => {
+								return !!editingExpenseId();
+							});
+							return () => {
+								var _v$119, _v$120;
+								return _c$21() ? (_v$119 = ssrHydrationKey(), _v$120 = () => {
+									return ssrAttribute("value", escape(editingExpenseId(), true));
+								}, ssr(_tmpl$33$2, _v$119, _v$120)) : void 0;
+							};
+						})()), _g$6 = ssrGroup(() => {
+							return [ssrAttribute("disabled", escape(expenseSubmission.pending || updateExpenseSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", expenseSubmission.pending || updateExpenseSubmission.pending ? "not-allowed" : "pointer", "font-weight:", "600")];
+						}, 2), _v$118 = (() => {
+							var _c$22 = memo(() => {
+								return !!(expenseSubmission.pending || updateExpenseSubmission.pending);
+							});
+							return () => {
+								return _c$22() ? "Saving..." : editingExpenseId() ? "Update" : "Add";
+							};
+						})(), _v$114 = () => {
+							return ssrAttribute("value", escape(params.sessionId, true));
+						}, ssr(_tmpl$32$2, _v$112, _v$113, ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px", "margin-bottom:", "1rem"), _v$114, _v$115, ssrStyleProperties("display:", "grid", "grid-template-columns:", "2fr 1fr 1fr", "gap:", "1rem", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-family:", "inherit"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _g$6, _g$6, _v$118, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"))) : void 0;
+					};
+				})()), _v$28 = scope((() => {
+					var _c$16 = memo(() => {
+						return !!expenses()?.length;
+					});
+					return () => {
+						var _v$121, _v$122, _v$123;
+						return _c$16() ? (_v$121 = ssrHydrationKey(), _v$122 = escape(For(new _P$8$6(expenses, (expense) => {
+							const categoryLabels = {
+								FOOD: "Food",
+								ACTIVITY: "Activity",
+								SUPPLIES: "Supplies",
+								TRANSPORTATION: "Transportation",
+								OTHER: "Other"
+							};
+							var _v$124 = ssrHydrationKey(), _v$125 = scope(() => {
+								return escape(expense.description);
+							}), _v$126 = scope((() => {
+								var _c$23 = memo(() => {
+									return !!expense.category;
+								});
+								return () => {
+									var _v$132, _v$133;
+									return _c$23() ? (_v$132 = ssrHydrationKey(), _v$133 = scope(() => {
+										return escape(categoryLabels[expense.category] || expense.category);
+									}), ssr(_tmpl$36$1, _v$132, ssrStyleProperties("padding:", "0.125rem 0.5rem", "border-radius:", "4px", "background-color:", "#e6fffa", "color:", "#234e52", "font-size:", "0.75rem", "font-weight:", "600"), _v$133)) : escape(expense.category);
+								};
+							})()), _v$127 = scope(() => {
+								return escape(formatTime(expense.createdAt));
+							}), _v$128 = scope((() => {
+								var _c$24 = memo(() => {
+									return !!expense.notes;
+								});
+								return () => {
+									var _v$134, _v$135;
+									return _c$24() ? (_v$134 = ssrHydrationKey(), _v$135 = scope(() => {
+										return escape(expense.notes);
+									}), ssr(_tmpl$37, _v$134, ssrStyleProperties("margin-top:", "0.5rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$135)) : void 0;
+								};
+							})()), _v$129 = scope(() => {
+								return escape(formatMoneyDisplay(expense.amount));
+							}), _v$131 = () => {
+								return ssrAttribute("disabled", escape(deleteExpenseSubmission.pending || void 0, true));
+							}, _v$130 = () => {
+								return ssrAttribute("value", escape(expense.id, true));
+							};
+							return ssr(_tmpl$35$2, _v$124, ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "flex-start", "padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.25rem"), ssrStyleProperty("color:", "var(--color-text)"), _v$125, _v$126, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$127, _v$128, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "1rem"), ssrStyleProperty("text-align:", "right"), ssrStyleProperties("font-size:", "1.125rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$129, ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.75rem"), ssrAttribute("action", escape(deleteExpense, true)), ssrStyleProperty("display:", "inline"), _v$130, _v$131);
+						}))), ssr(_tmpl$25$2, _v$121, ssrStyleProperties("display:", "grid", "gap:", "0.75rem"), _v$122)) : (_v$123 = ssrHydrationKey(), ssr(_tmpl$34$2, _v$123, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
+					};
+				})()), ssr(_tmpl$7$8, _v$23, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)", "margin:", 0), _v$24, _v$25, _v$26, _v$27, _v$28))
+			] : (_v$29 = ssrHydrationKey(), ssr(_tmpl$8$7, _v$29, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-2xl)")));
 		});
-	}
-	const familiesWithAmountOwed = families.map((family) => ({
-		...family,
-		amountOwed: roundMoney(owedByFamily.get(family.id)?.total ?? 0),
-		unpaidSessionCount: owedByFamily.get(family.id)?.count ?? 0
-	}));
-	return serializeMoneyDeep(familiesWithAmountOwed);
-});
-var getFamilies = query(createServerReference(serverFunction_1$11), "families");
-var serverFunction_2$11 = registerServerReference("943a915d-1", async (id) => {
-	await requireFamilyAccess(id);
-	const family = await db.family.findUnique({
-		where: { id },
-		include: {
-			children: { orderBy: { firstName: "asc" } },
-			familyMembers: {
-				where: { relationship: "PARENT" },
-				select: {
-					firstName: true,
-					lastName: true,
-					relationship: true
-				}
-			},
-			careSchedules: {
-				include: {
-					children: { select: {
-						id: true,
-						firstName: true,
-						lastName: true
-					} },
-					service: { select: {
-						id: true,
-						name: true,
-						code: true
-					} },
-					_count: { select: { careSessions: true } }
-				},
-				orderBy: { startDate: "desc" }
-			},
-			careSessions: {
-				include: { children: true },
-				orderBy: { scheduledStart: "desc" },
-				take: 10
-			},
-			payments: {
-				orderBy: { createdAt: "desc" },
-				take: 10
-			},
-			services: { include: { service: { select: {
-				id: true,
-				name: true,
-				code: true,
-				defaultHourlyRate: true,
-				pricingType: true,
-				requiresChildren: true
-			} } } }
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9$5(_p20, _p21, _p22, _p23, _p24, _p25, _p26, _p27, _p28, _p29, _p30, _p31, _p32, _p33, _p34, _p35, _p36, _p37, _p38, _p39, _p40, _p41, _p42, _p43, _p44) {
+	this[_m$$13] = _p20;
+	this[_m$2$9] = _p21;
+	this[_m$3$9] = _p22;
+	this[_m$4$8] = _p23;
+	this[_m$5$7] = _p24;
+	this[_m$6$7] = _p25;
+	this[_m$7$6] = _p26;
+	this[_m$8$6] = _p27;
+	this[_m$9$6] = _p28;
+	this[_m$10$6] = _p29;
+	this[_m$11$4] = _p30;
+	this[_m$12$4] = _p31;
+	this[_m$13$3] = _p32;
+	this[_m$14$3] = _p33;
+	this[_m$15$3] = _p34;
+	this[_m$16$3] = _p35;
+	this[_m$17$3] = _p36;
+	this[_m$18$3] = _p37;
+	this[_m$19$3] = _p38;
+	this[_m$20$3] = _p39;
+	this[_m$21$3] = _p40;
+	this[_m$22$3] = _p41;
+	this[_m$23$3] = _p42;
+	this[_m$24$1] = _p43;
+	this[_m$25$1] = _p44;
+	Object.defineProperty(this, "children", _d$14$4);
+}
+_P$9$5.prototype = Object.prototype;
+var route$13 = {
+	preload({ params }) {
+		if (params.sessionId) {
+			getCareSession(params.sessionId);
+			getSessionReports(params.sessionId);
+			getSessionExpenses(params.sessionId);
+			getSessionExpenseTotal(params.sessionId);
+			if (params.id) getFamilyMembers(params.id);
 		}
-	});
-	if (!family) throw new Error("Family not found");
-	return serializeMoneyDeep(family);
-});
-var getFamily = query(createServerReference(serverFunction_2$11), "family");
-var serverFunction_3$11 = registerServerReference("943a915d-2", async (formData) => {
-	await requireOwner();
-	try {
-		const familyName = String(formData.get("familyName"));
-		const parentFirstName = String(formData.get("parentFirstName"));
-		const parentLastName = String(formData.get("parentLastName"));
-		const email = String(formData.get("email"));
-		const phone = String(formData.get("phone") || "");
-		const address = String(formData.get("address") || "");
-		const city = String(formData.get("city") || "");
-		const state = String(formData.get("state") || "");
-		const zipCode = String(formData.get("zipCode") || "");
-		const emergencyContact = String(formData.get("emergencyContact") || "");
-		const emergencyPhone = String(formData.get("emergencyPhone") || "");
-		const notes = String(formData.get("notes") || "");
-		const spouseFirstName = String(formData.get("spouseFirstName") || "");
-		const spouseLastName = String(formData.get("spouseLastName") || "");
-		const spouseEmail = String(formData.get("spouseEmail") || "");
-		const spousePhone = String(formData.get("spousePhone") || "");
-		const children = [];
-		let childIndex = 0;
-		while (true) {
-			const firstName = String(formData.get(`childFirstName_${childIndex}`) || "");
-			const lastName = String(formData.get(`childLastName_${childIndex}`) || "");
-			const dateOfBirth = String(formData.get(`childDateOfBirth_${childIndex}`) || "");
-			const gender = String(formData.get(`childGender_${childIndex}`) || "");
-			if (!firstName && !lastName && !dateOfBirth) break;
-			if (firstName && lastName && dateOfBirth) children.push({
-				firstName,
-				lastName,
-				dateOfBirth,
-				gender
-			});
-			childIndex++;
-		}
-		const selectedServiceIds = formData.getAll("serviceIds");
-		if (!familyName) return /* @__PURE__ */ new Error("Family name is required");
-		if (!parentFirstName || !parentLastName) return /* @__PURE__ */ new Error("Parent first and last name are required");
-		if (!email) return /* @__PURE__ */ new Error("Email is required");
-		const family = await db.family.create({ data: {
-			familyName,
-			parentFirstName,
-			parentLastName,
-			email,
-			phone: phone || null,
-			address: address || null,
-			city: city || null,
-			state: state || null,
-			zipCode: zipCode || null,
-			emergencyContact: emergencyContact || null,
-			emergencyPhone: emergencyPhone || null,
-			notes: notes || null,
-			services: { create: selectedServiceIds.map((serviceId) => ({ serviceId })) }
-		} });
-		if (spouseFirstName && spouseLastName) await db.familyMember.create({ data: {
-			familyId: family.id,
-			firstName: spouseFirstName,
-			lastName: spouseLastName,
-			relationship: "PARENT",
-			email: spouseEmail || null,
-			phone: spousePhone || null,
-			canPickup: true
-		} });
-		for (const child of children) await db.child.create({ data: {
-			familyId: family.id,
-			firstName: child.firstName,
-			lastName: child.lastName,
-			dateOfBirth: new Date(child.dateOfBirth),
-			gender: child.gender || null
-		} });
-		return serverRedirect(`/families/${family.id}`);
-	} catch (err) {
-		console.error("Error creating family:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to create family");
-	}
-});
-var createFamily = action$1(createServerReference(serverFunction_3$11));
-var serverFunction_4$8 = registerServerReference("943a915d-3", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const familyName = String(formData.get("familyName"));
-		const parentFirstName = String(formData.get("parentFirstName"));
-		const parentLastName = String(formData.get("parentLastName"));
-		const email = String(formData.get("email"));
-		const phone = String(formData.get("phone") || "");
-		const address = String(formData.get("address") || "");
-		const city = String(formData.get("city") || "");
-		const state = String(formData.get("state") || "");
-		const zipCode = String(formData.get("zipCode") || "");
-		const emergencyContact = String(formData.get("emergencyContact") || "");
-		const emergencyPhone = String(formData.get("emergencyPhone") || "");
-		const notes = String(formData.get("notes") || "");
-		const selectedServiceIds = formData.getAll("serviceIds");
-		if (!familyName) return /* @__PURE__ */ new Error("Family name is required");
-		if (!parentFirstName || !parentLastName) return /* @__PURE__ */ new Error("Parent first and last name are required");
-		if (!email) return /* @__PURE__ */ new Error("Email is required");
-		await db.family.update({
-			where: { id },
-			data: {
-				familyName,
-				parentFirstName,
-				parentLastName,
-				email,
-				phone: phone || null,
-				address: address || null,
-				city: city || null,
-				state: state || null,
-				zipCode: zipCode || null,
-				emergencyContact: emergencyContact || null,
-				emergencyPhone: emergencyPhone || null,
-				notes: notes || null,
-				services: {
-					deleteMany: {},
-					create: selectedServiceIds.map((serviceId) => ({ serviceId }))
-				}
-			}
+	},
+	info: { ssr: false }
+};
+//#endregion
+//#region src/routes/families/index.tsx?pick=route&lang.tsx
+var _tmpl$$10 = [
+	"<div",
+	" class=\"wa-stack wa-gap-m\"><a href=\"/\" class=\"wa-body-s wa-color-text-quiet\"",
+	">&#8592; Back to Dashboard</a><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$2$9 = [
+	"<div",
+	" class=\"wa-cluster wa-gap-xs\"><wa-button",
+	"",
+	">Families</wa-button><wa-button",
+	"",
+	">All Children</wa-button></div>"
+];
+var _tmpl$3$9 = [
+	"<a",
+	" href=\"/families/new\"",
+	"><wa-button variant=\"brand\" appearance=\"filled\">+ Add New Family</wa-button></a>"
+];
+var _tmpl$4$8 = [
+	"<a",
+	" href=\"/families\"",
+	"><wa-button variant=\"brand\" appearance=\"filled\">+ Add Child (via Families)</wa-button></a>"
+];
+var _tmpl$5$8 = [
+	"<div",
+	" style=\"",
+	"\">Loading families...</div>"
+];
+var _tmpl$6$7 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Last</th><th style=\"",
+	"\">Parents</th><th style=\"",
+	"\">Children Names</th><th style=\"",
+	"\">Amount Owed</th><th style=\"",
+	"\">Watched Since</th><th style=\"",
+	"\">Actions</th></tr></thead><tbody>",
+	"</tbody></table></div></div>"
+];
+var _tmpl$7$7 = [
+	"<tr",
+	" style=\"",
+	"\" tabindex=\"0\" role=\"link\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><div style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><div style=\"",
+	"\" data-dropdown-container><button data-dropdown-button style=\"",
+	"\">Actions<span style=\"",
+	"\">&#9660;</span></button><!--$-->",
+	"<!--/--></div></td></tr>"
+];
+var _tmpl$8$6 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\"",
+	"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></a>"
+];
+var _tmpl$9$6 = [
+	"<span",
+	"",
+	"",
+	"> (allergy)</span>"
+];
+var _tmpl$10$6 = [
+	"<span",
+	" style=\"",
+	"\">None</span>"
+];
+var _tmpl$11$6 = [
+	"<span",
+	" style=\"",
+	"\">",
+	"</span>"
+];
+var _tmpl$12$6 = [
+	"<span",
+	" style=\"",
+	"\">$0.00</span>"
+];
+var _tmpl$13$6 = [
+	"<div",
+	" style=\"",
+	"\">(<!--$-->",
+	"<!--/--> unpaid)</div>"
+];
+var _tmpl$14$5 = [
+	"<div",
+	" data-dropdown-menu style=\"",
+	"\"><a href=\"",
+	"\" style=\"",
+	"\"",
+	"><span>&#128065;&#65039;</span><span>View</span></a><a href=\"",
+	"\" style=\"",
+	"\"",
+	"><span>&#9999;&#65039;</span><span>Edit</span></a><wa-button variant=\"danger\" appearance=\"plain\" style=\"",
+	"\">&#128465;&#65039; Delete</wa-button></div>"
+];
+var _tmpl$15$4 = [
+	"<div",
+	" style=\"",
+	"\">Loading children...</div>"
+];
+var _tmpl$16$4 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Last</th><th style=\"",
+	"\">First</th><th style=\"",
+	"\">Age/Birthday</th><th style=\"",
+	"\">Gender</th><th style=\"",
+	"\">Watched Since</th><th style=\"",
+	"\">Actions</th></tr></thead><tbody>",
+	"</tbody></table></div></div>"
+];
+var _tmpl$17$3 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><div style=\"",
+	"\"><span>",
+	"</span><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></td><td style=\"",
+	"\"><!--$-->",
+	"<!--/--> (<!--$-->",
+	"<!--/-->)</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><div style=\"",
+	"\" data-dropdown-container><button data-dropdown-button style=\"",
+	"\">Actions<span style=\"",
+	"\">&#9660;</span></button><!--$-->",
+	"<!--/--></div></td></tr>"
+];
+var _tmpl$18$2 = [
+	"<span",
+	" style=\"",
+	"\" title=\"Has allergies\">&#9888;&#65039;</span>"
+];
+var _tmpl$19$2 = [
+	"<span",
+	" style=\"",
+	"\" title=\"Has medications\">&#128138;</span>"
+];
+var _tmpl$20$2 = [
+	"<span",
+	" style=\"",
+	"\" title=\"Has special needs\">&#9855;</span>"
+];
+var _lk$$3 = { href: "/" };
+var _lk$2$2 = { href: "/families/new" };
+var _lk$3$2 = { href: "/families" };
+var _m$$12 = Symbol();
+var _m$2$8 = Symbol();
+var _m$3$8 = Symbol();
+var _m$4$7 = Symbol();
+var _m$5$6 = Symbol();
+var _m$6$6 = Symbol();
+var _m$7$5 = Symbol();
+var _m$8$5 = Symbol();
+var _m$9$5 = Symbol();
+var _m$10$5 = Symbol();
+var _d$$13 = {
+	get() {
+		const view = this[_m$$12];
+		return view() === "families";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$12 = {
+	get() {
+		var _v$9 = ssrHydrationKey();
+		return ssr(_tmpl$4$8, _v$9, ssrLinkClaim(_lk$3$2));
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$3$10 = {
+	get() {
+		var _v$8;
+		return _v$8 = ssrHydrationKey(), ssr(_tmpl$3$9, _v$8, ssrLinkClaim(_lk$2$2));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$13(_p) {
+	this[_m$$12] = _p;
+	Object.defineProperty(this, "when", _d$$13);
+	Object.defineProperty(this, "fallback", _d$2$12);
+	Object.defineProperty(this, "children", _d$3$10);
+}
+_P$$13.prototype = Object.prototype;
+var _d$4$8 = {
+	get() {
+		const view = this[_m$$12];
+		return view() === "families" ? "Manage Families" : "All Children";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$5$7 = {
+	get() {
+		const view = this[_m$$12];
+		return Show(new _P$$13(view));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$12(_p2) {
+	this[_m$$12] = _p2;
+	Object.defineProperty(this, "title", _d$4$8);
+	Object.defineProperty(this, "actions", _d$5$7);
+}
+_P$2$12.prototype = Object.prototype;
+var _d$6$6 = {
+	get() {
+		const view = this[_m$$12];
+		return view() === "families" ? "Search name, email, phone, city, or child" : "Search name, family, allergies, or school";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$7$6 = {
+	get() {
+		const view = this[_m$$12];
+		const families = this[_m$2$8];
+		return memo(() => {
+			return view() === "children";
+		})() ? families() ?? [] : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$8$6 = {
+	get() {
+		const view = this[_m$$12];
+		return view() === "families" ? FAMILY_SORTS : CHILD_SORTS;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$9$5 = {
+	get() {
+		const view = this[_m$$12];
+		const list = this[_m$3$8];
+		return memo(() => {
+			return !!(view() === "families" ? FAMILY_SORTS : CHILD_SORTS).some((option) => option.value === list.sort());
+		})() ? list.sort() : "name";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$10$5 = {
+	get() {
+		const view = this[_m$$12];
+		const families = this[_m$2$8];
+		const children = this[_m$4$7];
+		return memo(() => {
+			return view() === "families";
+		})() ? families()?.length ?? 0 : children()?.length ?? 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$11$4 = {
+	get() {
+		const view = this[_m$$12];
+		const filteredFamilies = this[_m$5$6];
+		const filteredChildren = this[_m$6$6];
+		return memo(() => {
+			return view() === "families";
+		})() ? filteredFamilies().length : filteredChildren().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$9(_p3, _p4, _p5, _p6, _p7, _p8, _p9) {
+	this[_m$$12] = _p3;
+	this[_m$2$8] = _p4;
+	this[_m$3$8] = _p5;
+	this[_m$4$7] = _p6;
+	this[_m$5$6] = _p7;
+	this[_m$6$6] = _p8;
+	this.query = _p9;
+	Object.defineProperty(this, "searchPlaceholder", _d$6$6);
+	Object.defineProperty(this, "families", _d$7$6);
+	Object.defineProperty(this, "sortOptions", _d$8$6);
+	Object.defineProperty(this, "sortValue", _d$9$5);
+	Object.defineProperty(this, "total", _d$10$5);
+	Object.defineProperty(this, "visible", _d$11$4);
+}
+_P$3$9.prototype = Object.prototype;
+var _d$12$4 = {
+	get() {
+		return this[_m$$12].children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$7(_p0, _p1) {
+	this[_m$$12] = _p0;
+	Object.defineProperty(this, "each", _d$12$4);
+	this.children = _p1;
+}
+_P$4$7.prototype = Object.prototype;
+var _d$13$3 = {
+	get() {
+		const openDropdown = this[_m$$12];
+		const family = this[_m$2$8];
+		const dropdownPosition = this[_m$3$8];
+		return memo(() => {
+			return openDropdown() === family.id;
+		})() && dropdownPosition();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$6(_p10, _p11, _p12, _p13) {
+	this[_m$$12] = _p10;
+	this[_m$2$8] = _p11;
+	this[_m$3$8] = _p12;
+	Object.defineProperty(this, "when", _d$13$3);
+	this.children = _p13;
+}
+_P$5$6.prototype = Object.prototype;
+var _d$14$3 = {
+	get() {
+		const filteredFamilies = this[_m$$12];
+		return filteredFamilies();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$6(_p14, _p15) {
+	this[_m$$12] = _p14;
+	Object.defineProperty(this, "each", _d$14$3);
+	this.children = _p15;
+}
+_P$6$6.prototype = Object.prototype;
+var _d$15$3 = {
+	get() {
+		const families = this[_m$$12];
+		return (families()?.length ?? 0) === 0 ? "No families yet. Add a family to get started." : "No families match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$16$3 = {
+	get() {
+		const families = this[_m$$12];
+		const list = this[_m$2$8];
+		return (families()?.length ?? 0) > 0 && list.hasFilters() ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$6(_p16, _p17, _p18) {
+	this[_m$$12] = _p16;
+	this[_m$2$8] = _p17;
+	Object.defineProperty(this, "message", _d$15$3);
+	Object.defineProperty(this, "actionLabel", _d$16$3);
+	this.onAction = _p18;
+}
+_P$7$6.prototype = Object.prototype;
+var _d$17$3 = {
+	get() {
+		const view = this[_m$$12];
+		return view() === "families";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$18$3 = {
+	get() {
+		const families = this[_m$2$8];
+		const filteredFamilies = this[_m$3$8];
+		const formatDate = this[_m$4$7];
+		const openDropdown = this[_m$5$6];
+		const dropdownPosition = this[_m$6$6];
+		const list = this[_m$7$5];
+		return memo(() => {
+			var _v$10;
+			return memo(() => {
+				return !!families();
+			})() ? memo(() => {
+				var _v$11, _v$12;
+				return memo(() => {
+					return !!filteredFamilies()?.length;
+				})() ? (_v$11 = ssrHydrationKey(), _v$12 = escape(For(new _P$6$6(filteredFamilies, (family, index) => {
+					var _v$13, _v$14, _v$15, _v$16, _v$17, _v$18, _v$19, _v$20, _v$21;
+					return _v$13 = ssrHydrationKey(), _v$14 = () => {
+						return ssrStyleProperties("borderBottom:", "1px solid var(--color-border)", "cursor:", "pointer", "transition:", "background-color 0.2s", "background-color:", index() % 2 === 0 ? "var(--color-surface)" : "var(--color-surface-muted)");
+					}, _v$15 = scope(() => {
+						return escape(family.familyName);
+					}), _v$16 = scope(() => {
+						return escape(formatParentNames(family.parentFirstName, family.parentLastName, family.familyMembers));
+					}), _v$17 = escape(For(new _P$4$7(family, (child) => {
+						var _lv$, _v$22, _v$23, _v$24, _v$25, _v$26, _v$27;
+						return _v$22 = ssrHydrationKey(), _v$23 = () => {
+							return escape(_lv$ = `/families/${family.id}/children/${child.id}`, true);
+						}, _v$24 = () => {
+							return ssrLinkClaim({ href: _lv$ });
+						}, _v$25 = scope(() => {
+							return escape(child.firstName);
+						}), _v$26 = scope(() => {
+							return escape(child.lastName);
+						}), _v$27 = scope((() => {
+							var _c$3 = memo(() => {
+								return !!child.allergies;
+							});
+							return () => {
+								var _v$28, _g$2;
+								return _c$3() ? (_v$28 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+									return [ssrAttribute("aria-label", escape(allergyLabel(child.allergies), true)), ssrAttribute("title", escape(allergyLabel(child.allergies), true))];
+								}, 2), ssr(_tmpl$9$6, _v$28, _g$2, _g$2)) : escape(child.allergies);
+							};
+						})()), ssr(_tmpl$8$6, _v$22, _v$23, ssrStyleProperties("color:", "var(--color-primary)", "text-decoration:", "none", "font-size:", "0.8125rem"), _v$24, _v$25, _v$26, _v$27);
+					}))), _v$18 = scope((() => {
+						var _c$ = memo(() => {
+							return !!(!family.children || family.children.length === 0);
+						});
+						return () => {
+							var _v$31;
+							return _c$() ? (_v$31 = ssrHydrationKey(), ssr(_tmpl$10$6, _v$31, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.8125rem"))) : escape(!family.children || family.children.length === 0);
+						};
+					})()), _v$19 = scope((() => {
+						var _c$2 = memo(() => {
+							return family.amountOwed !== void 0;
+						});
+						return () => {
+							var _v$32, _v$33, _v$34, _v$35;
+							return _c$2() ? escape([(_v$32 = ssrHydrationKey(), _v$33 = () => {
+								return ssrStyleProperties("font-weight:", "700", "color:", Number(moneyDisplay(family.amountOwed)) > 0 ? "#c53030" : "#276749");
+							}, _v$34 = scope(() => {
+								return escape(formatMoneyDisplay(family.amountOwed));
+							}), ssr(_tmpl$11$6, _v$32, _v$33, _v$34)), memo(() => {
+								var _v$36, _v$37;
+								return memo(() => {
+									return family.unpaidSessionCount > 0;
+								})() && (_v$36 = ssrHydrationKey(), _v$37 = scope(() => {
+									return escape(family.unpaidSessionCount);
+								}), ssr(_tmpl$13$6, _v$36, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.75rem", "margin-top:", "0.125rem"), _v$37));
+							})]) : (_v$35 = ssrHydrationKey(), ssr(_tmpl$12$6, _v$35, ssrStyleProperty("color:", "var(--color-text-subtle)")));
+						};
+					})()), _v$20 = scope(() => {
+						return escape(formatDate(family.createdAt));
+					}), _v$21 = escape(Show(new _P$5$6(openDropdown, family, dropdownPosition, (pos) => {
+						var _lv$2, _lv$3, _v$38, _g$4, _g$3, _v$43;
+						return _v$38 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+							return [ssrStyleProperties("position:", "fixed", "top:", `${escape(pos().top, true)}px`, "right:", `${escape(pos().right, true)}px`, "background-color:", "var(--color-surface)", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "box-shadow:", "0 4px 6px rgba(0, 0, 0, 0.1)", "z-index:", 1e3, "min-width:", "120px"), escape(_lv$2 = `/families/${family.id}`, true)];
+						}, 2), _g$3 = ssrGroup(() => {
+							return [ssrLinkClaim({ href: _lv$2 }), escape(_lv$3 = `/families/${family.id}/edit`, true)];
+						}, 2), _v$43 = () => {
+							return ssrLinkClaim({ href: _lv$3 });
+						}, ssr(_tmpl$14$5, _v$38, _g$4, _g$4, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _g$3, _g$3, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _v$43, ssrStyleProperties("width:", "100%", "justify-content:", "flex-start"));
+					}))), ssr(_tmpl$7$7, _v$13, _v$14, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$15, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$16, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("display:", "flex", "flex-wrap:", "wrap", "gap:", "0.25rem"), _v$17, _v$18, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-size:", "0.875rem"), _v$19, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$20, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), ssrStyleProperties("position:", "relative", "display:", "inline-block"), ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.75rem", "display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrStyleProperty("font-size:", "0.625rem"), _v$21);
+				}))), ssr(_tmpl$6$7, _v$11, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$12)) : EmptyState(new _P$7$6(families, list, () => list.clearFilters()));
+			}) : (_v$10 = ssrHydrationKey(), ssr(_tmpl$5$8, _v$10, ssrStyleProperties("text-align:", "center", "padding:", "2rem")));
 		});
-		return serverRedirect(`/families/${id}`);
-	} catch (err) {
-		console.error("Error updating family:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to update family");
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$5(_p19, _p20, _p21, _p22, _p23, _p24, _p25) {
+	this[_m$$12] = _p19;
+	this[_m$2$8] = _p20;
+	this[_m$3$8] = _p21;
+	this[_m$4$7] = _p22;
+	this[_m$5$6] = _p23;
+	this[_m$6$6] = _p24;
+	this[_m$7$5] = _p25;
+	Object.defineProperty(this, "when", _d$17$3);
+	Object.defineProperty(this, "children", _d$18$3);
+}
+_P$8$5.prototype = Object.prototype;
+var _d$19$3 = {
+	get() {
+		const openDropdown = this[_m$$12];
+		const child = this[_m$2$8];
+		const dropdownPosition = this[_m$3$8];
+		return memo(() => {
+			return openDropdown() === child.id;
+		})() && dropdownPosition();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9$4(_p26, _p27, _p28, _p29) {
+	this[_m$$12] = _p26;
+	this[_m$2$8] = _p27;
+	this[_m$3$8] = _p28;
+	Object.defineProperty(this, "when", _d$19$3);
+	this.children = _p29;
+}
+_P$9$4.prototype = Object.prototype;
+var _d$20$3 = {
+	get() {
+		const filteredChildren = this[_m$$12];
+		return filteredChildren();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$10$3(_p30, _p31) {
+	this[_m$$12] = _p30;
+	Object.defineProperty(this, "each", _d$20$3);
+	this.children = _p31;
+}
+_P$10$3.prototype = Object.prototype;
+var _d$21$3 = {
+	get() {
+		const children = this[_m$$12];
+		return (children()?.length ?? 0) === 0 ? "No children yet. Add children from a family." : "No children match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$22$3 = {
+	get() {
+		const children = this[_m$$12];
+		const list = this[_m$2$8];
+		return (children()?.length ?? 0) > 0 && list.hasFilters() ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$11$3(_p32, _p33, _p34) {
+	this[_m$$12] = _p32;
+	this[_m$2$8] = _p33;
+	Object.defineProperty(this, "message", _d$21$3);
+	Object.defineProperty(this, "actionLabel", _d$22$3);
+	this.onAction = _p34;
+}
+_P$11$3.prototype = Object.prototype;
+var _d$23$3 = {
+	get() {
+		const view = this[_m$$12];
+		return view() === "children";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$24$2 = {
+	get() {
+		const children = this[_m$2$8];
+		const filteredChildren = this[_m$3$8];
+		const calculateAge = this[_m$4$7];
+		const formatDate = this[_m$5$6];
+		const openDropdown = this[_m$6$6];
+		const dropdownPosition = this[_m$7$5];
+		const list = this[_m$8$5];
+		return memo(() => {
+			var _v$44;
+			return memo(() => {
+				return !!children();
+			})() ? memo(() => {
+				var _v$45, _v$46;
+				return memo(() => {
+					return !!filteredChildren()?.length;
+				})() ? (_v$45 = ssrHydrationKey(), _v$46 = escape(For(new _P$10$3(filteredChildren, (child, index) => {
+					var _v$47, _v$48, _v$49, _v$50, _v$51, _v$52, _v$53, _v$54, _v$55, _v$56, _v$57, _v$58;
+					return _v$47 = ssrHydrationKey(), _v$48 = () => {
+						return ssrStyleProperties("borderBottom:", "1px solid var(--color-border)", "cursor:", "pointer", "transition:", "background-color 0.2s", "background-color:", index() % 2 === 0 ? "var(--color-surface)" : "var(--color-surface-muted)");
+					}, _v$49 = scope(() => {
+						return escape(child.lastName);
+					}), _v$50 = scope(() => {
+						return escape(child.firstName);
+					}), _v$51 = scope((() => {
+						var _c$4 = memo(() => {
+							return !!child.allergies;
+						});
+						return () => {
+							var _v$59;
+							return _c$4() ? (_v$59 = ssrHydrationKey(), ssr(_tmpl$18$2, _v$59, ssrStyleProperty("color:", "#c53030"))) : void 0;
+						};
+					})()), _v$52 = scope((() => {
+						var _c$5 = memo(() => {
+							return !!child.medications;
+						});
+						return () => {
+							var _v$60;
+							return _c$5() ? (_v$60 = ssrHydrationKey(), ssr(_tmpl$19$2, _v$60, ssrStyleProperty("color:", "#7c2d12"))) : void 0;
+						};
+					})()), _v$53 = scope((() => {
+						var _c$6 = memo(() => {
+							return !!child.specialNeeds;
+						});
+						return () => {
+							var _v$61;
+							return _c$6() ? (_v$61 = ssrHydrationKey(), ssr(_tmpl$20$2, _v$61, ssrStyleProperty("color:", "#2c5282"))) : void 0;
+						};
+					})()), _v$54 = scope(() => {
+						return escape(calculateAge(child.dateOfBirth));
+					}), _v$55 = scope(() => {
+						return escape(formatDate(child.dateOfBirth));
+					}), _v$56 = scope(() => {
+						return escape(child.gender?.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (l) => l.toUpperCase()) || "-");
+					}), _v$57 = scope(() => {
+						return escape(formatDate(child.createdAt));
+					}), _v$58 = escape(Show(new _P$9$4(openDropdown, child, dropdownPosition, (pos) => {
+						var _lv$4, _lv$5, _v$62, _g$6, _g$5, _v$67;
+						return _v$62 = ssrHydrationKey(), _g$6 = ssrGroup(() => {
+							return [ssrStyleProperties("position:", "fixed", "top:", `${escape(pos().top, true)}px`, "right:", `${escape(pos().right, true)}px`, "background-color:", "var(--color-surface)", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "box-shadow:", "0 4px 6px rgba(0, 0, 0, 0.1)", "z-index:", 1e3, "min-width:", "120px"), escape(_lv$4 = `/families/${child.familyId}/children/${child.id}`, true)];
+						}, 2), _g$5 = ssrGroup(() => {
+							return [ssrLinkClaim({ href: _lv$4 }), escape(_lv$5 = `/families/${child.familyId}/children/${child.id}/edit`, true)];
+						}, 2), _v$67 = () => {
+							return ssrLinkClaim({ href: _lv$5 });
+						}, ssr(_tmpl$14$5, _v$62, _g$6, _g$6, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _g$5, _g$5, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _v$67, ssrStyleProperties("width:", "100%", "justify-content:", "flex-start"));
+					}))), ssr(_tmpl$17$3, _v$47, _v$48, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$49, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.25rem"), _v$50, _v$51, _v$52, _v$53, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$54, _v$55, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$56, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$57, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), ssrStyleProperties("position:", "relative", "display:", "inline-block"), ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.75rem", "display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrStyleProperty("font-size:", "0.625rem"), _v$58);
+				}))), ssr(_tmpl$16$4, _v$45, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$46)) : EmptyState(new _P$11$3(children, list, () => list.clearFilters()));
+			}) : (_v$44 = ssrHydrationKey(), ssr(_tmpl$15$4, _v$44, ssrStyleProperties("text-align:", "center", "padding:", "2rem")));
+		});
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$12$3(_p35, _p36, _p37, _p38, _p39, _p40, _p41, _p42) {
+	this[_m$$12] = _p35;
+	this[_m$2$8] = _p36;
+	this[_m$3$8] = _p37;
+	this[_m$4$7] = _p38;
+	this[_m$5$6] = _p39;
+	this[_m$6$6] = _p40;
+	this[_m$7$5] = _p41;
+	this[_m$8$5] = _p42;
+	Object.defineProperty(this, "when", _d$23$3);
+	Object.defineProperty(this, "children", _d$24$2);
+}
+_P$12$3.prototype = Object.prototype;
+var _d$25$2 = {
+	get() {
+		const view = this[_m$$12];
+		const families = this[_m$2$8];
+		const list = this[_m$3$8];
+		const children = this[_m$4$7];
+		const filteredFamilies = this[_m$5$6];
+		const filteredChildren = this[_m$6$6];
+		const formatDate = this[_m$7$5];
+		const openDropdown = this[_m$8$5];
+		const dropdownPosition = this[_m$9$5];
+		const calculateAge = this[_m$10$5];
+		var _v$, _v$2, _v$3, _g$;
+		return [
+			(_v$ = ssrHydrationKey(), _v$2 = escape(PageHeader(new _P$2$12(view))), ssr(_tmpl$$10, _v$, ssrLinkClaim(_lk$$3), _v$2)),
+			(_v$3 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+				return [
+					ssrAttribute("appearance", view() === "families" ? "filled" : "outlined"),
+					ssrAttribute("variant", view() === "families" ? "brand" : "neutral"),
+					ssrAttribute("appearance", view() === "children" ? "filled" : "outlined"),
+					ssrAttribute("variant", view() === "children" ? "brand" : "neutral")
+				];
+			}, 4), ssr(_tmpl$2$9, _v$3, _g$, _g$, _g$, _g$)),
+			ListToolbar(new _P$3$9(view, families, list, children, filteredFamilies, filteredChildren, list)),
+			Show(new _P$8$5(view, families, filteredFamilies, formatDate, openDropdown, dropdownPosition, list)),
+			Show(new _P$12$3(view, children, filteredChildren, calculateAge, formatDate, openDropdown, dropdownPosition, list))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$13$3(_p43, _p44, _p45, _p46, _p47, _p48, _p49, _p50, _p51, _p52) {
+	this[_m$$12] = _p43;
+	this[_m$2$8] = _p44;
+	this[_m$3$8] = _p45;
+	this[_m$4$7] = _p46;
+	this[_m$5$6] = _p47;
+	this[_m$6$6] = _p48;
+	this[_m$7$5] = _p49;
+	this[_m$8$5] = _p50;
+	this[_m$9$5] = _p51;
+	this[_m$10$5] = _p52;
+	Object.defineProperty(this, "children", _d$25$2);
+}
+_P$13$3.prototype = Object.prototype;
+var route$12 = { preload() {
+	getFamilies();
+	getAllChildren();
+} };
+var FAMILY_SORTS = [
+	{
+		value: "name",
+		label: "Name"
+	},
+	{
+		value: "children",
+		label: "Children"
+	},
+	{
+		value: "owed",
+		label: "Amount owed"
+	},
+	{
+		value: "since",
+		label: "Watched since"
 	}
-});
-var updateFamily = action$1(createServerReference(serverFunction_4$8));
-var serverFunction_5$8 = registerServerReference("943a915d-4", async (id) => {
-	await requireOwner();
-	try {
-		await cascadeSoftDeleteFamily(id);
-		return reload();
-	} catch (err) {
-		console.error("Error deleting family:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to delete family");
+];
+var CHILD_SORTS = [
+	{
+		value: "name",
+		label: "Name"
+	},
+	{
+		value: "birthday",
+		label: "Birthday"
+	},
+	{
+		value: "family",
+		label: "Family"
 	}
-});
-action$1(createServerReference(serverFunction_5$8));
+];
 //#endregion
 //#region src/lib/stats.ts
-var serverFunction_1$10 = registerServerReference("8847209d-0", async (period) => {
+var serverFunction_1$5 = registerServerReference("getStatsForPeriod-8847209d", async (period) => {
 	await requireOwner();
 	const now = /* @__PURE__ */ new Date();
 	let startDate;
@@ -3026,16 +9745,7 @@ var serverFunction_1$10 = registerServerReference("8847209d-0", async (period) =
 			startDate = new Date(now.getFullYear(), 0, 1);
 			startDate.setHours(0, 0, 0, 0);
 	}
-	const sessions = await db.careSession.findMany({
-		where: {
-			scheduledStart: {
-				gte: startDate,
-				lte: endDate
-			},
-			status: { in: ["COMPLETED", "IN_PROGRESS"] }
-		},
-		include: { expenses: { select: { amount: true } } }
-	});
+	const sessions = await live(db.careSession).where((session) => session.scheduledStart.gte(startDate)).where((session) => session.scheduledStart.lte(endDate)).where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"])).include("expenses", (expenses) => expenses.select("amount")).all();
 	const hours = sessions.reduce((total, session) => {
 		return total + calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
 	}, 0);
@@ -3055,8 +9765,8 @@ var serverFunction_1$10 = registerServerReference("8847209d-0", async (period) =
 		period
 	};
 });
-var getStatsForPeriod = query(createServerReference(serverFunction_1$10), "stats-for-period");
-var serverFunction_2$10 = registerServerReference("8847209d-1", async () => {
+var getStatsForPeriod = query(createServerReference(serverFunction_1$5), "stats-for-period");
+var serverFunction_2$5 = registerServerReference("getWeeklyStats-8847209d", async () => {
 	await requireOwner();
 	const now = /* @__PURE__ */ new Date();
 	const thisWeekStart = new Date(now);
@@ -3069,26 +9779,8 @@ var serverFunction_2$10 = registerServerReference("8847209d-1", async () => {
 	lastWeekStart.setDate(thisWeekStart.getDate() - 7);
 	const lastWeekEnd = new Date(thisWeekEnd);
 	lastWeekEnd.setDate(thisWeekEnd.getDate() - 7);
-	const thisWeekSessions = await db.careSession.findMany({
-		where: {
-			scheduledStart: {
-				gte: thisWeekStart,
-				lte: thisWeekEnd
-			},
-			status: { in: ["COMPLETED", "IN_PROGRESS"] }
-		},
-		include: { expenses: { select: { amount: true } } }
-	});
-	const lastWeekSessions = await db.careSession.findMany({
-		where: {
-			scheduledStart: {
-				gte: lastWeekStart,
-				lte: lastWeekEnd
-			},
-			status: { in: ["COMPLETED", "IN_PROGRESS"] }
-		},
-		include: { expenses: { select: { amount: true } } }
-	});
+	const thisWeekSessions = await live(db.careSession).where((session) => session.scheduledStart.gte(thisWeekStart)).where((session) => session.scheduledStart.lte(thisWeekEnd)).where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"])).include("expenses", (expenses) => expenses.select("amount")).all();
+	const lastWeekSessions = await live(db.careSession).where((session) => session.scheduledStart.gte(lastWeekStart)).where((session) => session.scheduledStart.lte(lastWeekEnd)).where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"])).include("expenses", (expenses) => expenses.select("amount")).all();
 	const calculateHours$1 = (sessions) => {
 		return sessions.reduce((total, session) => {
 			return total + calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
@@ -3122,47 +9814,26 @@ var serverFunction_2$10 = registerServerReference("8847209d-1", async () => {
 		}
 	};
 });
-var getWeeklyStats = query(createServerReference(serverFunction_2$10), "weekly-stats");
-var serverFunction_3$10 = registerServerReference("8847209d-2", async () => {
+var getWeeklyStats = query(createServerReference(serverFunction_2$5), "weekly-stats");
+var serverFunction_3$5 = registerServerReference("getDashboardStats-8847209d", async () => {
 	await requireOwner();
 	const now = /* @__PURE__ */ new Date();
 	const thisMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
 	const thisMonthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
-	const activeFamiliesCount = await db.family.count({ where: { careSessions: { some: { scheduledStart: { gte: thisMonthStart } } } } });
+	const activeFamiliesCount = await countRows(live(db.family).where((family) => family.careSessions.some((session) => session.scheduledStart.gte(thisMonthStart))));
 	const upcomingDate = /* @__PURE__ */ new Date();
 	upcomingDate.setDate(upcomingDate.getDate() + 7);
-	const upcomingSessionsCount = await db.careSession.count({ where: {
-		scheduledStart: {
-			gte: now,
-			lte: upcomingDate
-		},
-		status: { not: "CANCELLED" }
-	} });
-	const unpaidSessionsCount = await db.careSession.count({ where: {
-		isConfirmed: true,
-		status: { in: ["SCHEDULED", "COMPLETED"] },
-		payments: { none: { status: "PAID" } }
-	} });
-	const thisMonthSessions = await db.careSession.findMany({ where: {
-		scheduledStart: {
-			gte: thisMonthStart,
-			lte: thisMonthEnd
-		},
-		status: { in: ["COMPLETED", "IN_PROGRESS"] }
-	} });
+	const upcomingSessionsCount = await countRows(live(db.careSession).where((session) => session.scheduledStart.gte(now)).where((session) => session.scheduledStart.lte(upcomingDate)).where((session) => session.status.neq("CANCELLED")));
+	const unpaidSessionsCount = await countRows(live(db.careSession).where({ isConfirmed: true }).where((session) => session.status.in([
+		"SCHEDULED",
+		"IN_PROGRESS",
+		"COMPLETED"
+	])).where((session) => session.payments.none({ status: "PAID" })));
+	const thisMonthSessions = await live(db.careSession).where((session) => session.scheduledStart.gte(thisMonthStart)).where((session) => session.scheduledStart.lte(thisMonthEnd)).where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"])).all();
 	const thisMonthHours = thisMonthSessions.reduce((total, session) => {
 		return total + calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
 	}, 0);
-	const thisMonthSessionsWithExpenses = await db.careSession.findMany({
-		where: {
-			scheduledStart: {
-				gte: thisMonthStart,
-				lte: thisMonthEnd
-			},
-			status: { in: ["COMPLETED", "IN_PROGRESS"] }
-		},
-		include: { expenses: { select: { amount: true } } }
-	});
+	const thisMonthSessionsWithExpenses = await live(db.careSession).where((session) => session.scheduledStart.gte(thisMonthStart)).where((session) => session.scheduledStart.lte(thisMonthEnd)).where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"])).include("expenses", (expenses) => expenses.select("amount")).all();
 	const thisMonthMoneyAmounts = [];
 	for (const session of thisMonthSessionsWithExpenses) {
 		const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
@@ -3184,10 +9855,1274 @@ var serverFunction_3$10 = registerServerReference("8847209d-2", async () => {
 		averageHourlyRate: sessionsWithRates.length > 0 ? toDecimal(sumMoney(sessionsWithRates.map((s) => s.hourlyRate)).dividedBy(sessionsWithRates.length)).toNumber() : 0
 	};
 });
-var getDashboardStats = query(createServerReference(serverFunction_3$10), "dashboard-stats");
+var getDashboardStats = query(createServerReference(serverFunction_3$5), "dashboard-stats");
 //#endregion
 //#region src/routes/index.tsx?pick=route&lang.tsx
-var route$22 = {
+var _tmpl$$9 = [
+	"<wa-callout",
+	" variant=\"brand\">View your family&apos;s schedule, sessions, and updates on the <a href=\"",
+	"\"",
+	">family page</a>.</wa-callout>"
+];
+var _tmpl$2$8 = [
+	"<wa-card",
+	" style=\"",
+	"\"><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><wa-button appearance=\"outlined\" size=\"small\">&#8592;</wa-button><h3 class=\"wa-heading-s\" style=\"",
+	"\">",
+	"</h3><wa-button appearance=\"outlined\" size=\"small\">&#8594;</wa-button></div><div class=\"calendar-grid\"><div class=\"calendar-grid-inner\" style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></div></wa-card>"
+];
+var _tmpl$3$8 = [
+	"<div",
+	" class=\"wa-grid wa-gap-m grid-responsive\" style=\"",
+	"\"><wa-card><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><h2 class=\"wa-heading-m\">Yesterday</h2><wa-badge variant=\"neutral\" appearance=\"filled-outlined\" pill>",
+	"</wa-badge></div><!--$-->",
+	"<!--/--></wa-card><wa-card style=\"",
+	"\"><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><h2 class=\"wa-heading-m\">Today</h2><wa-badge variant=\"brand\" appearance=\"filled-outlined\" pill>",
+	"</wa-badge></div><!--$-->",
+	"<!--/--></wa-card><wa-card><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><h2 class=\"wa-heading-m\">Tomorrow</h2><wa-badge variant=\"neutral\" appearance=\"filled-outlined\" pill>",
+	"</wa-badge></div><!--$-->",
+	"<!--/--></wa-card></div>"
+];
+var _tmpl$4$7 = [
+	"<div",
+	" class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-card><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><div class=\"wa-heading-m\">Hours</div><div class=\"wa-cluster wa-gap-xs\"><wa-button size=\"small\"",
+	"",
+	">Last Week</wa-button><wa-button size=\"small\"",
+	"",
+	">Week</wa-button><wa-button size=\"small\"",
+	"",
+	">Month</wa-button><wa-button size=\"small\"",
+	"",
+	">YTD</wa-button></div></div><!--$-->",
+	"<!--/--></wa-card><wa-card><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><div class=\"wa-heading-m\">Money</div><div class=\"wa-cluster wa-gap-xs\"><wa-button size=\"small\"",
+	"",
+	">Last Week</wa-button><wa-button size=\"small\"",
+	"",
+	">Week</wa-button><wa-button size=\"small\"",
+	"",
+	">Month</wa-button><wa-button size=\"small\"",
+	"",
+	">YTD</wa-button></div></div><!--$-->",
+	"<!--/--></wa-card></div>"
+];
+var _tmpl$5$7 = [
+	"<div",
+	" class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><wa-card><div class=\"wa-body-s wa-color-text-quiet\">Upcoming Sessions</div><div class=\"wa-heading-xl\" style=\"",
+	"\">",
+	"</div><div class=\"wa-body-s wa-color-text-quiet\">Next 7 days</div></wa-card><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$6$6 = [
+	"<div",
+	" class=\"wa-grid wa-gap-m grid-responsive\" style=\"",
+	"\"><wa-card><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><h2 class=\"wa-heading-m\">Upcoming Sessions</h2><a href=\"/schedule\"",
+	">View All &#8594;</a></div><!--$-->",
+	"<!--/--></wa-card><wa-card><div class=\"wa-flank wa-gap-s\" style=\"",
+	"\"><h2 class=\"wa-heading-m\">Recent Incidents & Reports</h2><a href=\"/reports/activity\"",
+	">View All &#8594;</a></div><!--$-->",
+	"<!--/--></wa-card></div>"
+];
+var _tmpl$7$6 = [
+	"<form",
+	"",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"recurrence\" value=\"ONCE\"><input type=\"hidden\" name=\"timezoneOffset\"",
+	"><!--$-->",
+	"<!--/--><wa-select label=\"Family *\" name=\"familyId\" required",
+	"><wa-option value>Select a family...</wa-option><!--$-->",
+	"<!--/--></wa-select><!--$-->",
+	"<!--/--><wa-input label=\"Date *\" name=\"startDate\" type=\"date\" required",
+	"></wa-input><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Start Time *\" name=\"startTime\" type=\"time\" required",
+	"></wa-input><wa-input label=\"End Time *\" name=\"endTime\" type=\"time\" required></wa-input></div><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button type=\"button\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"success\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form>"
+];
+var _tmpl$8$5 = ["<wa-button", " variant=\"success\" appearance=\"filled\">+ Add Care Session</wa-button>"];
+var _tmpl$9$5 = [
+	"<div",
+	" style=\"",
+	"\">",
+	"</div>"
+];
+var _tmpl$10$5 = [
+	"<button",
+	" style=\"",
+	"\">",
+	"</button>"
+];
+var _tmpl$11$5 = [
+	"<p",
+	" style=\"",
+	"\">No sessions</p>"
+];
+var _tmpl$12$5 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\"",
+	"><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></a>"
+];
+var _tmpl$13$5 = [
+	"<div",
+	" class=\"wa-heading-xl\">",
+	"</div>"
+];
+var _tmpl$14$4 = [
+	"<div",
+	" class=\"wa-heading-xl\" style=\"",
+	"\">",
+	"</div>"
+];
+var _tmpl$15$3 = [
+	"<wa-card",
+	"><div class=\"wa-body-s wa-color-text-quiet\">Hours This Month</div><div class=\"wa-heading-xl\">",
+	"</div><div class=\"wa-body-s wa-color-text-quiet\"><!--$-->",
+	"<!--/--> earned</div></wa-card>"
+];
+var _tmpl$16$3 = [
+	"<wa-card",
+	"><div class=\"wa-body-s wa-color-text-quiet\">Care Hours This Month</div><div class=\"wa-heading-xl\">",
+	"</div></wa-card>"
+];
+var _tmpl$17$2 = [
+	"<a",
+	" href=\"/payments?queue=unpaid\" style=\"",
+	"\"",
+	"><wa-card><div class=\"wa-body-s wa-color-text-quiet\">Unpaid Sessions</div><div class=\"wa-heading-xl\" style=\"",
+	"\">",
+	"</div><div class=\"wa-body-s wa-color-text-quiet\">View unpaid sessions</div></wa-card></a>"
+];
+var _tmpl$18$1 = [
+	"<wa-card",
+	"><div class=\"wa-body-s wa-color-text-quiet\">Active Families</div><div class=\"wa-heading-xl\">",
+	"</div><div class=\"wa-body-s wa-color-text-quiet\">This month</div></wa-card>"
+];
+var _tmpl$19$1 = [
+	"<wa-card",
+	"><div class=\"wa-body-s wa-color-text-quiet\">Avg Hourly Rate</div><div class=\"wa-heading-xl\">",
+	"</div><div class=\"wa-body-s wa-color-text-quiet\">This month</div></wa-card>"
+];
+var _tmpl$20$1 = [
+	"<div",
+	" style=\"",
+	"\">Loading...</div>"
+];
+var _tmpl$21$1 = [
+	"<div",
+	" style=\"",
+	"\">No upcoming sessions scheduled</div>"
+];
+var _tmpl$22$1 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\"",
+	"><div style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><h3 class=\"wa-heading-s\">",
+	"</h3><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\">",
+	"</div></div></div></a>"
+];
+var _tmpl$23$1 = ["<wa-badge", " variant=\"success\" appearance=\"filled-outlined\" pill>&#10003; Confirmed</wa-badge>"];
+var _tmpl$24$1 = [
+	"<div",
+	" style=\"",
+	"\">No recent incidents or reports</div>"
+];
+var _tmpl$25$1 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\"",
+	"><div style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><span style=\"",
+	"\">",
+	"</span><h3 style=\"",
+	"\">",
+	"</h3><span style=\"",
+	"\">",
+	"</span><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--> &#8226; <!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\">",
+	"</div></div></div></a>"
+];
+var _tmpl$26$1 = [
+	"<span",
+	" style=\"",
+	"\">Follow-up Needed</span>"
+];
+var _tmpl$27$1 = [
+	"<wa-select",
+	" label=\"Service *\" name=\"serviceId\" required",
+	">",
+	"</wa-select>"
+];
+var _tmpl$28$1 = [
+	"<p",
+	" class=\"wa-body-s wa-color-text-quiet\">No services assigned to this family. <a href=\"",
+	"\"",
+	">Assign services</a> to default this selection.</p>"
+];
+var _tmpl$29$1 = ["<div", " class=\"wa-color-text-quiet\">Loading services...</div>"];
+var _tmpl$30$1 = ["<wa-option", " value>Select a service...</wa-option>"];
+var _tmpl$31$1 = [
+	"<wa-option",
+	"",
+	"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></wa-option>"
+];
+var _tmpl$32$1 = [
+	"<wa-option",
+	"",
+	">",
+	"</wa-option>"
+];
+var _tmpl$33$1 = [
+	"<div",
+	" style=\"",
+	"\"><label style=\"",
+	"\">",
+	"</label><div style=\"",
+	"\">",
+	"</div></div>"
+];
+var _tmpl$34$1 = [
+	"<label",
+	" style=\"",
+	"\"><input type=\"checkbox\" name=\"childIds\"",
+	" style=\"",
+	"\"><span><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></span></label>"
+];
+var _tmpl$35$1 = [
+	"<wa-callout",
+	" variant=\"danger\">",
+	"</wa-callout>"
+];
+var _lk$$2 = { href: "/schedule" };
+var _lk$2$1 = { href: "/reports/activity" };
+var _lk$3$1 = { href: "/payments?queue=unpaid" };
+var _m$$11 = Symbol();
+var _m$2$7 = Symbol();
+var _m$3$7 = Symbol();
+var _m$4$6 = Symbol();
+var _m$5$5 = Symbol();
+var _m$6$5 = Symbol();
+var _m$7$4 = Symbol();
+var _m$8$4 = Symbol();
+var _m$9$4 = Symbol();
+var _m$10$4 = Symbol();
+var _m$11$3 = Symbol();
+var _m$12$3 = Symbol();
+var _m$13$2 = Symbol();
+var _m$14$2 = Symbol();
+var _m$15$2 = Symbol();
+var _m$16$2 = Symbol();
+var _m$17$2 = Symbol();
+var _m$18$2 = Symbol();
+var _m$19$2 = Symbol();
+var _m$20$2 = Symbol();
+var _m$21$2 = Symbol();
+var _m$22$2 = Symbol();
+var _m$23$2 = Symbol();
+var _m$24 = Symbol();
+var _m$25 = Symbol();
+var _m$26 = Symbol();
+var _d$$12 = {
+	get() {
+		const isOwner = this[_m$$11];
+		return isOwner();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$11 = {
+	get() {
+		var _v$53;
+		return _v$53 = ssrHydrationKey(), ssr(_tmpl$8$5, _v$53);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$12(_p) {
+	this[_m$$11] = _p;
+	Object.defineProperty(this, "when", _d$$12);
+	Object.defineProperty(this, "children", _d$2$11);
+}
+_P$$12.prototype = Object.prototype;
+var _d$3$9 = {
+	get() {
+		const user = this[_m$$11];
+		return memo(() => {
+			return !!user();
+		})() ? `Welcome back, ${user()?.firstName || user()?.username}` : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$7 = {
+	get() {
+		const isOwner = this[_m$2$7];
+		return Show(new _P$$12(isOwner));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$11(_p2, _p3, _p4) {
+	this[_m$$11] = _p2;
+	this[_m$2$7] = _p3;
+	this.title = _p4;
+	Object.defineProperty(this, "description", _d$3$9);
+	Object.defineProperty(this, "actions", _d$4$7);
+}
+_P$2$11.prototype = Object.prototype;
+var _d$5$6 = {
+	get() {
+		const user = this[_m$$11];
+		const isOwner = this[_m$2$7];
+		return memo(() => {
+			return !!(user() && !isOwner());
+		})() ? user().familyId : user() && !isOwner();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$6$5 = {
+	get() {
+		const user = this[_m$$11];
+		var _v$, _g$, _lv$;
+		return _v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
+			return [escape(_lv$ = `/families/${user().familyId}`, true), ssrLinkClaim({ href: _lv$ })];
+		}, 2), ssr(_tmpl$$9, _v$, _g$, _g$);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$8(_p5, _p6) {
+	this[_m$$11] = _p5;
+	this[_m$2$7] = _p6;
+	Object.defineProperty(this, "when", _d$5$6);
+	Object.defineProperty(this, "children", _d$6$5);
+}
+_P$3$8.prototype = Object.prototype;
+var _d$7$5 = {
+	get() {
+		const getCalendarDays = this[_m$$11];
+		return getCalendarDays();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$6(_p7, _p8) {
+	this[_m$$11] = _p7;
+	Object.defineProperty(this, "each", _d$7$5);
+	this.children = _p8;
+}
+_P$4$6.prototype = Object.prototype;
+var _d$8$5 = {
+	get() {
+		const yesterdaySessions = this[_m$$11];
+		return yesterdaySessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$5(_p9, _p0) {
+	this[_m$$11] = _p9;
+	Object.defineProperty(this, "each", _d$8$5);
+	this.children = _p0;
+}
+_P$5$5.prototype = Object.prototype;
+var _d$9$4 = {
+	get() {
+		const todaySessions = this[_m$$11];
+		return todaySessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$5(_p1, _p10) {
+	this[_m$$11] = _p1;
+	Object.defineProperty(this, "each", _d$9$4);
+	this.children = _p10;
+}
+_P$6$5.prototype = Object.prototype;
+var _d$10$4 = {
+	get() {
+		const tomorrowSessions = this[_m$$11];
+		return tomorrowSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$5(_p11, _p12) {
+	this[_m$$11] = _p11;
+	Object.defineProperty(this, "each", _d$10$4);
+	this.children = _p12;
+}
+_P$7$5.prototype = Object.prototype;
+var _d$11$3 = {
+	get() {
+		const isOwner = this[_m$$11];
+		return isOwner();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$12$3 = {
+	get() {
+		const hoursPeriod = this[_m$2$7];
+		const hoursStats = this[_m$3$7];
+		const moneyPeriod = this[_m$4$6];
+		const moneyStats = this[_m$5$5];
+		var _v$15, _g$3, _v$24, _g$2, _v$33;
+		return _v$15 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+			return [
+				ssrAttribute("appearance", hoursPeriod() === "lastWeek" ? "filled" : "outlined"),
+				ssrAttribute("variant", hoursPeriod() === "lastWeek" ? "brand" : "neutral"),
+				ssrAttribute("appearance", hoursPeriod() === "thisWeek" ? "filled" : "outlined"),
+				ssrAttribute("variant", hoursPeriod() === "thisWeek" ? "brand" : "neutral"),
+				ssrAttribute("appearance", hoursPeriod() === "month" ? "filled" : "outlined"),
+				ssrAttribute("variant", hoursPeriod() === "month" ? "brand" : "neutral"),
+				ssrAttribute("appearance", hoursPeriod() === "ytd" ? "filled" : "outlined"),
+				ssrAttribute("variant", hoursPeriod() === "ytd" ? "brand" : "neutral")
+			];
+		}, 8), _v$24 = scope((() => {
+			var _c$4 = memo(() => {
+				return !!hoursStats();
+			});
+			return () => {
+				var _v$92, _v$93;
+				return _c$4() ? (_v$92 = ssrHydrationKey(), _v$93 = scope(() => {
+					return escape(hoursDisplay(hoursStats()?.hours));
+				}), ssr(_tmpl$13$5, _v$92, _v$93)) : void 0;
+			};
+		})()), _g$2 = ssrGroup(() => {
+			return [
+				ssrAttribute("appearance", moneyPeriod() === "lastWeek" ? "filled" : "outlined"),
+				ssrAttribute("variant", moneyPeriod() === "lastWeek" ? "brand" : "neutral"),
+				ssrAttribute("appearance", moneyPeriod() === "thisWeek" ? "filled" : "outlined"),
+				ssrAttribute("variant", moneyPeriod() === "thisWeek" ? "brand" : "neutral"),
+				ssrAttribute("appearance", moneyPeriod() === "month" ? "filled" : "outlined"),
+				ssrAttribute("variant", moneyPeriod() === "month" ? "brand" : "neutral"),
+				ssrAttribute("appearance", moneyPeriod() === "ytd" ? "filled" : "outlined"),
+				ssrAttribute("variant", moneyPeriod() === "ytd" ? "brand" : "neutral")
+			];
+		}, 8), _v$33 = scope((() => {
+			var _c$5 = memo(() => {
+				return !!moneyStats();
+			});
+			return () => {
+				var _v$94, _v$95;
+				return _c$5() ? (_v$94 = ssrHydrationKey(), _v$95 = scope(() => {
+					return escape(formatMoneyDisplay(moneyStats()?.money));
+				}), ssr(_tmpl$14$4, _v$94, ssrStyleProperty("color:", "var(--wa-color-success-40)"), _v$95)) : void 0;
+			};
+		})()), ssr(_tmpl$4$7, _v$15, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _v$24, ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _v$33);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$4(_p13, _p14, _p15, _p16, _p17) {
+	this[_m$$11] = _p13;
+	this[_m$2$7] = _p14;
+	this[_m$3$7] = _p15;
+	this[_m$4$6] = _p16;
+	this[_m$5$5] = _p17;
+	Object.defineProperty(this, "when", _d$11$3);
+	Object.defineProperty(this, "children", _d$12$3);
+}
+_P$8$4.prototype = Object.prototype;
+var _d$13$2 = {
+	get() {
+		const dashboardStats = this[_m$$11];
+		return Number(moneyDisplay(dashboardStats()?.averageHourlyRate)) > 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$14$2 = {
+	get() {
+		const dashboardStats = this[_m$$11];
+		var _v$105, _v$106;
+		return _v$105 = ssrHydrationKey(), _v$106 = scope(() => {
+			return escape(formatMoneyDisplay(dashboardStats()?.averageHourlyRate));
+		}), ssr(_tmpl$19$1, _v$105, _v$106);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9$3(_p18) {
+	this[_m$$11] = _p18;
+	Object.defineProperty(this, "when", _d$13$2);
+	Object.defineProperty(this, "children", _d$14$2);
+}
+_P$9$3.prototype = Object.prototype;
+var _d$15$2 = {
+	get() {
+		const dashboardStats = this[_m$$11];
+		return dashboardStats();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$16$2 = {
+	get() {
+		const isOwner = this[_m$2$7];
+		const dashboardStats = this[_m$$11];
+		var _v$34, _v$35, _v$36, _v$37, _v$38;
+		return _v$34 = ssrHydrationKey(), _v$35 = scope((() => {
+			var _c$6 = memo(() => {
+				return !!isOwner();
+			});
+			return () => {
+				var _v$96, _v$97, _v$98;
+				return _c$6() ? (_v$96 = ssrHydrationKey(), _v$97 = scope(() => {
+					return escape(hoursDisplay(dashboardStats()?.thisMonthHours));
+				}), _v$98 = scope(() => {
+					return escape(formatMoneyDisplay(dashboardStats()?.thisMonthMoney));
+				}), ssr(_tmpl$15$3, _v$96, _v$97, _v$98)) : void 0;
+			};
+		})()), _v$36 = scope((() => {
+			var _c$7 = memo(() => {
+				return !isOwner();
+			});
+			return () => {
+				var _v$99, _v$100;
+				return _c$7() ? (_v$99 = ssrHydrationKey(), _v$100 = scope(() => {
+					return escape(hoursDisplay(dashboardStats()?.thisMonthHours));
+				}), ssr(_tmpl$16$3, _v$99, _v$100)) : void 0;
+			};
+		})()), _v$37 = scope(() => {
+			return escape(dashboardStats()?.upcomingSessions || 0);
+		}), _v$38 = scope((() => {
+			var _c$8 = memo(() => {
+				return !!isOwner();
+			});
+			return () => {
+				var _v$101, _v$102, _v$103, _v$104;
+				return _c$8() ? escape([
+					(_v$101 = ssrHydrationKey(), _v$102 = scope(() => {
+						return escape(dashboardStats()?.unpaidSessions || 0);
+					}), ssr(_tmpl$17$2, _v$101, ssrStyleProperties("text-decoration:", "none", "color:", "inherit"), ssrLinkClaim(_lk$3$1), ssrStyleProperty("color:", "var(--wa-color-warning-40)"), _v$102)),
+					(_v$103 = ssrHydrationKey(), _v$104 = scope(() => {
+						return escape(dashboardStats()?.activeFamilies || 0);
+					}), ssr(_tmpl$18$1, _v$103, _v$104)),
+					Show(new _P$9$3(dashboardStats))
+				]) : void 0;
+			};
+		})()), ssr(_tmpl$5$7, _v$34, ssrStyleProperty("--min-column-size:", "180px"), _v$35, _v$36, ssrStyleProperty("color:", "var(--wa-color-brand-50)"), _v$37, _v$38);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$10$2(_p19, _p20) {
+	this[_m$$11] = _p19;
+	this[_m$2$7] = _p20;
+	Object.defineProperty(this, "when", _d$15$2);
+	Object.defineProperty(this, "children", _d$16$2);
+}
+_P$10$2.prototype = Object.prototype;
+var _d$17$2 = {
+	get() {
+		return this[_m$$11].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$11$2(_p21) {
+	this[_m$$11] = _p21;
+	Object.defineProperty(this, "status", _d$17$2);
+}
+_P$11$2.prototype = Object.prototype;
+var _d$18$2 = {
+	get() {
+		const upcomingSessions = this[_m$$11];
+		return upcomingSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$12$2(_p22, _p23) {
+	this[_m$$11] = _p22;
+	Object.defineProperty(this, "each", _d$18$2);
+	this.children = _p23;
+}
+_P$12$2.prototype = Object.prototype;
+var _d$19$2 = {
+	get() {
+		const recentIncidents = this[_m$$11];
+		return recentIncidents();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$13$2(_p24, _p25) {
+	this[_m$$11] = _p24;
+	Object.defineProperty(this, "each", _d$19$2);
+	this.children = _p25;
+}
+_P$13$2.prototype = Object.prototype;
+var _d$20$2 = {
+	get() {
+		const selectedFamily = this[_m$$11];
+		return selectedFamily()?.services || [];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$14$1(_p26, _p27) {
+	this[_m$$11] = _p26;
+	Object.defineProperty(this, "each", _d$20$2);
+	this.children = _p27;
+}
+_P$14$1.prototype = Object.prototype;
+var _d$21$2 = {
+	get() {
+		const services = this[_m$$11];
+		return services();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$15$1(_p28, _p29) {
+	this[_m$$11] = _p28;
+	Object.defineProperty(this, "each", _d$21$2);
+	this.children = _p29;
+}
+_P$15$1.prototype = Object.prototype;
+var _d$22$2 = {
+	get() {
+		const selectedFamilyId = this[_m$$11];
+		const selectedFamily = this[_m$2$7];
+		return memo(() => {
+			return !!selectedFamilyId();
+		})() ? !selectedFamily()?.services || selectedFamily().services.length === 0 : selectedFamilyId();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$23$2 = {
+	get() {
+		const selectedFamilyId = this[_m$$11];
+		var _v$143, _g$4, _lv$7;
+		return _v$143 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+			return [escape(_lv$7 = `/families/${selectedFamilyId()}/edit`, true), ssrLinkClaim({ href: _lv$7 })];
+		}, 2), ssr(_tmpl$28$1, _v$143, _g$4, _g$4);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$16$1(_p30, _p31) {
+	this[_m$$11] = _p30;
+	this[_m$2$7] = _p31;
+	Object.defineProperty(this, "when", _d$22$2);
+	Object.defineProperty(this, "children", _d$23$2);
+}
+_P$16$1.prototype = Object.prototype;
+var _d$24$1 = {
+	get() {
+		const families = this[_m$$11];
+		return families();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$17$1(_p32, _p33) {
+	this[_m$$11] = _p32;
+	Object.defineProperty(this, "each", _d$24$1);
+	this.children = _p33;
+}
+_P$17$1.prototype = Object.prototype;
+var _d$25$1 = {
+	get() {
+		const selectedFamilyId = this[_m$$11];
+		const selectedFamily = this[_m$2$7];
+		return (selectedFamilyId() && selectedFamily()).children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$18$1(_p34, _p35, _p36) {
+	this[_m$$11] = _p34;
+	this[_m$2$7] = _p35;
+	Object.defineProperty(this, "each", _d$25$1);
+	this.children = _p36;
+}
+_P$18$1.prototype = Object.prototype;
+var _d$26$1 = {
+	get() {
+		const showQuickAddModal = this[_m$$11];
+		return showQuickAddModal();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$27$1 = {
+	get() {
+		const services = this[_m$2$7];
+		const serviceId = this[_m$3$7];
+		const selectedFamily = this[_m$4$6];
+		const selectedFamilyId = this[_m$5$5];
+		const families = this[_m$6$5];
+		const getCurrentDate = this[_m$7$4];
+		const getCurrentTime = this[_m$8$4];
+		const submission = this[_m$9$4];
+		var _v$42, _v$44, _v$45, _v$46, _v$47, _v$48, _v$49, _v$50, _v$51, _v$52, _v$43;
+		return _v$42 = ssrHydrationKey(), _v$44 = scope((() => {
+			var _c$11 = memo(() => {
+				return !!services();
+			});
+			return () => {
+				var _v$140, _v$141, _v$142, _v$146;
+				return _c$11() ? escape([(_v$140 = ssrHydrationKey(), _v$141 = () => {
+					return ssrAttribute("value", escape(serviceId(), true));
+				}, _v$142 = scope((() => {
+					var _c$20 = memo(() => {
+						return !!(selectedFamily()?.services && selectedFamily().services.length > 0);
+					});
+					return () => {
+						var _v$147;
+						return _c$20() ? escape(For(new _P$14$1(selectedFamily, (fs) => {
+							var _v$148, _v$149, _v$150, _v$151;
+							return _v$148 = ssrHydrationKey(), _v$149 = () => {
+								return ssrAttribute("value", escape(fs.service.id, true));
+							}, _v$150 = scope(() => {
+								return escape(fs.service.name);
+							}), _v$151 = scope((() => {
+								var _c$21 = memo(() => {
+									return !!fs.service.defaultHourlyRate;
+								});
+								return () => {
+									return _c$21() ? ` ($${escape(fs.service.defaultHourlyRate)}/hr${fs.service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(fs.service.defaultHourlyRate);
+								};
+							})()), ssr(_tmpl$31$1, _v$148, _v$149, _v$150, _v$151);
+						}))) : escape([(_v$147 = ssrHydrationKey(), ssr(_tmpl$30$1, _v$147)), For(new _P$15$1(services, (service) => {
+							var _v$152, _v$153, _v$154, _v$155;
+							return _v$152 = ssrHydrationKey(), _v$153 = () => {
+								return ssrAttribute("value", escape(service.id, true));
+							}, _v$154 = scope(() => {
+								return escape(service.name);
+							}), _v$155 = scope((() => {
+								var _c$22 = memo(() => {
+									return !!service.defaultHourlyRate;
+								});
+								return () => {
+									return _c$22() ? ` ($${escape(service.defaultHourlyRate)}/hr${service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(service.defaultHourlyRate);
+								};
+							})()), ssr(_tmpl$31$1, _v$152, _v$153, _v$154, _v$155);
+						}))]);
+					};
+				})()), ssr(_tmpl$27$1, _v$140, _v$141, _v$142)), Show(new _P$16$1(selectedFamilyId, selectedFamily))]) : (_v$146 = ssrHydrationKey(), ssr(_tmpl$29$1, _v$146));
+			};
+		})()), _v$45 = () => {
+			return ssrAttribute("value", escape(selectedFamilyId(), true));
+		}, _v$46 = escape(For(new _P$17$1(families, (family) => {
+			var _v$156, _v$157, _v$158;
+			return _v$156 = ssrHydrationKey(), _v$157 = () => {
+				return ssrAttribute("value", escape(family.id, true));
+			}, _v$158 = scope(() => {
+				return escape(family.familyName);
+			}), ssr(_tmpl$32$1, _v$156, _v$157, _v$158);
+		}))), _v$47 = scope((() => {
+			var _c$12 = memo(() => {
+				return !!(selectedFamilyId() && selectedFamily());
+			});
+			return () => {
+				return _c$12() ? escape(memo(() => {
+					var _v$159, _v$160, _v$161;
+					return memo(() => {
+						return !!(() => {
+							return !(services()?.find((s) => s.id === serviceId()))?.requiresChildren || (selectedFamilyId() && selectedFamily()).children.length > 0;
+						})();
+					})() ? (_v$159 = ssrHydrationKey(), _v$160 = scope(() => {
+						return (() => {
+							return (services()?.find((s) => s.id === serviceId()))?.requiresChildren ? "Children *" : "Student (optional)";
+						})();
+					}), _v$161 = escape(For(new _P$18$1(selectedFamilyId, selectedFamily, (child) => {
+						var _v$162, _v$164, _v$165, _v$166, _v$163;
+						return _v$162 = ssrHydrationKey(), _v$164 = scope(() => {
+							return escape(child.firstName);
+						}), _v$165 = scope(() => {
+							return escape(child.lastName);
+						}), _v$166 = scope(() => {
+							return child.allergies && " ⚠️";
+						}), _v$163 = () => {
+							return ssrAttribute("value", escape(child.id, true));
+						}, ssr(_tmpl$34$1, _v$162, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$163, ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), _v$164, _v$165, _v$166);
+					}))), ssr(_tmpl$33$1, _v$159, ssrStyleProperty("margin-bottom:", "1.5rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$160, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$161)) : void 0;
+				})) : void 0;
+			};
+		})()), _v$48 = () => {
+			return ssrAttribute("value", escape(getCurrentDate(), true));
+		}, _v$49 = () => {
+			return ssrAttribute("value", escape(getCurrentTime(), true));
+		}, _v$50 = scope((() => {
+			var _c$13 = memo(() => {
+				return submission.result instanceof Error;
+			});
+			return () => {
+				var _v$167, _v$168;
+				return _c$13() ? (_v$167 = ssrHydrationKey(), _v$168 = scope(() => {
+					return escape(submission.result.message);
+				}), ssr(_tmpl$35$1, _v$167, _v$168)) : void 0;
+			};
+		})()), _v$51 = () => {
+			return ssrAttribute("disabled", escape(submission.pending || void 0, true));
+		}, _v$52 = () => {
+			return submission.pending ? "Creating..." : "Create Session";
+		}, _v$43 = () => {
+			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).getTimezoneOffset(), true) * -1);
+		}, ssr(_tmpl$7$6, _v$42, ssrAttribute("action", escape(createCareSchedule, true)), _v$43, _v$44, _v$45, _v$46, _v$47, _v$48, ssrStyleProperty("--min-column-size:", "140px"), _v$49, _v$50, ssrStyleProperty("justify-content:", "flex-end"), _v$51, _v$52);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$19$1(_p37, _p38, _p39, _p40, _p41, _p42, _p43, _p44, _p45, _p46, _p47) {
+	this[_m$$11] = _p37;
+	this[_m$2$7] = _p38;
+	this[_m$3$7] = _p39;
+	this[_m$4$6] = _p40;
+	this[_m$5$5] = _p41;
+	this[_m$6$5] = _p42;
+	this[_m$7$4] = _p43;
+	this[_m$8$4] = _p44;
+	this[_m$9$4] = _p45;
+	Object.defineProperty(this, "open", _d$26$1);
+	this.title = _p46;
+	this.onClose = _p47;
+	Object.defineProperty(this, "children", _d$27$1);
+}
+_P$19$1.prototype = Object.prototype;
+var _d$28$1 = {
+	get() {
+		const isOwner = this[_m$$11];
+		return isOwner();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$29$1 = {
+	get() {
+		const showQuickAddModal = this[_m$2$7];
+		const services = this[_m$3$7];
+		const serviceId = this[_m$4$6];
+		const selectedFamily = this[_m$5$5];
+		const selectedFamilyId = this[_m$6$5];
+		const families = this[_m$7$4];
+		const getCurrentDate = this[_m$8$4];
+		const getCurrentTime = this[_m$9$4];
+		const submission = this[_m$10$4];
+		const handleCloseModal = this[_m$11$3];
+		return Dialog(new _P$19$1(showQuickAddModal, services, serviceId, selectedFamily, selectedFamilyId, families, getCurrentDate, getCurrentTime, submission, "Quick Add Session", handleCloseModal));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$20$1(_p48, _p49, _p50, _p51, _p52, _p53, _p54, _p55, _p56, _p57, _p58) {
+	this[_m$$11] = _p48;
+	this[_m$2$7] = _p49;
+	this[_m$3$7] = _p50;
+	this[_m$4$6] = _p51;
+	this[_m$5$5] = _p52;
+	this[_m$6$5] = _p53;
+	this[_m$7$4] = _p54;
+	this[_m$8$4] = _p55;
+	this[_m$9$4] = _p56;
+	this[_m$10$4] = _p57;
+	this[_m$11$3] = _p58;
+	Object.defineProperty(this, "when", _d$28$1);
+	Object.defineProperty(this, "children", _d$29$1);
+}
+_P$20$1.prototype = Object.prototype;
+var _d$30$1 = {
+	get() {
+		const user = this[_m$$11];
+		const isOwner = this[_m$2$7];
+		const calendarMonth = this[_m$3$7];
+		const getCalendarDays = this[_m$4$6];
+		const isCurrentMonth = this[_m$5$5];
+		const isToday = this[_m$6$5];
+		const yesterdaySessions = this[_m$7$4];
+		const todaySessions = this[_m$8$4];
+		const tomorrowSessions = this[_m$9$4];
+		const hoursPeriod = this[_m$10$4];
+		const hoursStats = this[_m$11$3];
+		const moneyPeriod = this[_m$12$3];
+		const moneyStats = this[_m$13$2];
+		const dashboardStats = this[_m$14$2];
+		const upcomingSessions = this[_m$15$2];
+		const recentIncidents = this[_m$16$2];
+		const showQuickAddModal = this[_m$17$2];
+		const services = this[_m$18$2];
+		const serviceId = this[_m$19$2];
+		const selectedFamily = this[_m$20$2];
+		const selectedFamilyId = this[_m$21$2];
+		const families = this[_m$22$2];
+		const getCurrentDate = this[_m$23$2];
+		const getCurrentTime = this[_m$24];
+		const submission = this[_m$25];
+		const handleCloseModal = this[_m$26];
+		var _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$13, _v$14, _v$39, _v$40, _v$41;
+		return [
+			PageHeader(new _P$2$11(user, isOwner, "Dashboard")),
+			Show(new _P$3$8(user, isOwner)),
+			(_v$4 = ssrHydrationKey(), _v$5 = scope(() => {
+				return escape(calendarMonth().toLocaleDateString("en-US", {
+					month: "long",
+					year: "numeric"
+				}));
+			}), _v$6 = escape(For({
+				each: [
+					"Sun",
+					"Mon",
+					"Tue",
+					"Wed",
+					"Thu",
+					"Fri",
+					"Sat"
+				],
+				children: (day) => {
+					var _v$54, _v$55;
+					return _v$54 = ssrHydrationKey(), _v$55 = escape(day), ssr(_tmpl$9$5, _v$54, ssrStyleProperties("padding:", "0.25rem", "text-align:", "center", "font-size:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text-muted)"), _v$55);
+				}
+			})), _v$7 = escape(For(new _P$4$6(getCalendarDays, (day) => {
+				const isCurrentMonthDay = isCurrentMonth(day);
+				const isTodayDay = isToday(day);
+				var _v$56 = ssrHydrationKey(), _v$57 = () => {
+					return ssrStyleProperties("padding:", "0.5rem", "background-color:", isTodayDay ? "var(--wa-color-brand-fill-normal)" : isCurrentMonthDay ? "var(--color-surface)" : "var(--color-surface-muted)", "color:", isCurrentMonthDay ? "var(--color-text)" : "var(--color-text-subtle)", "border:", isTodayDay ? "2px solid var(--color-primary)" : "1px solid var(--color-border)", "border-radius:", "4px", "cursor:", isOwner() ? "pointer" : "default", "font-size:", "0.75rem", "font-weight:", isTodayDay ? "700" : "400", "transition:", "all 0.2s", "min-height:", "32px", "display:", "flex", "align-items:", "center", "justify-content:", "center");
+				}, _v$58 = scope(() => {
+					return escape(day.getDate());
+				});
+				return ssr(_tmpl$10$5, _v$56, _v$57, _v$58);
+			}))), ssr(_tmpl$2$8, _v$4, ssrStyleProperty("max-width:", "350px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), ssrStyleProperties("margin:", 0, "flex:", 1, "text-align:", "center"), _v$5, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)", "gap:", "0.25rem"), _v$6, _v$7)),
+			(_v$8 = ssrHydrationKey(), _v$9 = scope(() => {
+				return escape(yesterdaySessions()?.length || 0);
+			}), _v$10 = scope((() => {
+				var _c$ = memo(() => {
+					return !!(yesterdaySessions() && yesterdaySessions().length > 0);
+				});
+				return () => {
+					var _v$59, _v$60, _v$61;
+					return _c$() ? (_v$59 = ssrHydrationKey(), _v$60 = escape(For(new _P$5$5(yesterdaySessions, (session) => {
+						var _lv$2, _v$62, _v$63, _v$64, _v$65, _v$66, _v$67, _v$68, _v$69;
+						return _v$62 = ssrHydrationKey(), _v$63 = () => {
+							return escape(_lv$2 = `/families/${session.family.id}/sessions/${session.id}`, true);
+						}, _v$64 = () => {
+							return ssrLinkClaim({ href: _lv$2 });
+						}, _v$65 = scope(() => {
+							return escape(session.family.familyName);
+						}), _v$66 = scope(() => {
+							return escape(formatTimeLocal(session.scheduledStart));
+						}), _v$67 = scope(() => {
+							return escape(formatTimeLocal(session.scheduledEnd));
+						}), _v$68 = scope(() => {
+							return escape(session.service.name);
+						}), _v$69 = (() => {
+							var _c$14 = memo(() => {
+								return session.children.length > 0;
+							});
+							return () => {
+								return _c$14() && ` • ${escape(session.children.length)} child${session.children.length > 1 ? "ren" : ""}`;
+							};
+						})(), ssr(_tmpl$12$5, _v$62, _v$63, ssrStyleProperties("padding:", "0.5rem 0.75rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$64, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$65, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$66, _v$67, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$68, _v$69);
+					}))), ssr(_tmpl$9$5, _v$59, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.375rem"), _v$60)) : (_v$61 = ssrHydrationKey(), ssr(_tmpl$11$5, _v$61, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.875rem", "text-align:", "center", "padding:", "0.75rem")));
+				};
+			})()), _v$11 = scope(() => {
+				return escape(todaySessions()?.length || 0);
+			}), _v$12 = scope((() => {
+				var _c$2 = memo(() => {
+					return !!(todaySessions() && todaySessions().length > 0);
+				});
+				return () => {
+					var _v$70, _v$71, _v$72;
+					return _c$2() ? (_v$70 = ssrHydrationKey(), _v$71 = escape(For(new _P$6$5(todaySessions, (session) => {
+						var _lv$3, _v$73, _v$74, _v$75, _v$76, _v$77, _v$78, _v$79, _v$80;
+						return _v$73 = ssrHydrationKey(), _v$74 = () => {
+							return escape(_lv$3 = `/families/${session.family.id}/sessions/${session.id}`, true);
+						}, _v$75 = () => {
+							return ssrLinkClaim({ href: _lv$3 });
+						}, _v$76 = scope(() => {
+							return escape(session.family.familyName);
+						}), _v$77 = scope(() => {
+							return escape(formatTimeLocal(session.scheduledStart));
+						}), _v$78 = scope(() => {
+							return escape(formatTimeLocal(session.scheduledEnd));
+						}), _v$79 = scope(() => {
+							return escape(session.service.name);
+						}), _v$80 = (() => {
+							var _c$15 = memo(() => {
+								return session.children.length > 0;
+							});
+							return () => {
+								return _c$15() && ` • ${escape(session.children.length)} child${session.children.length > 1 ? "ren" : ""}`;
+							};
+						})(), ssr(_tmpl$12$5, _v$73, _v$74, ssrStyleProperties("padding:", "0.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$75, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$76, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$77, _v$78, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$79, _v$80);
+					}))), ssr(_tmpl$9$5, _v$70, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$71)) : (_v$72 = ssrHydrationKey(), ssr(_tmpl$11$5, _v$72, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.875rem", "text-align:", "center", "padding:", "0.75rem")));
+				};
+			})()), _v$13 = scope(() => {
+				return escape(tomorrowSessions()?.length || 0);
+			}), _v$14 = scope((() => {
+				var _c$3 = memo(() => {
+					return !!(tomorrowSessions() && tomorrowSessions().length > 0);
+				});
+				return () => {
+					var _v$81, _v$82, _v$83;
+					return _c$3() ? (_v$81 = ssrHydrationKey(), _v$82 = escape(For(new _P$7$5(tomorrowSessions, (session) => {
+						var _lv$4, _v$84, _v$85, _v$86, _v$87, _v$88, _v$89, _v$90, _v$91;
+						return _v$84 = ssrHydrationKey(), _v$85 = () => {
+							return escape(_lv$4 = `/families/${session.family.id}/sessions/${session.id}`, true);
+						}, _v$86 = () => {
+							return ssrLinkClaim({ href: _lv$4 });
+						}, _v$87 = scope(() => {
+							return escape(session.family.familyName);
+						}), _v$88 = scope(() => {
+							return escape(formatTimeLocal(session.scheduledStart));
+						}), _v$89 = scope(() => {
+							return escape(formatTimeLocal(session.scheduledEnd));
+						}), _v$90 = scope(() => {
+							return escape(session.service.name);
+						}), _v$91 = (() => {
+							var _c$16 = memo(() => {
+								return session.children.length > 0;
+							});
+							return () => {
+								return _c$16() && ` • ${escape(session.children.length)} child${session.children.length > 1 ? "ren" : ""}`;
+							};
+						})(), ssr(_tmpl$12$5, _v$84, _v$85, ssrStyleProperties("padding:", "0.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$86, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$87, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$88, _v$89, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$90, _v$91);
+					}))), ssr(_tmpl$9$5, _v$81, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$82)) : (_v$83 = ssrHydrationKey(), ssr(_tmpl$11$5, _v$83, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.875rem", "text-align:", "center", "padding:", "0.75rem")));
+				};
+			})()), ssr(_tmpl$3$8, _v$8, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$9, _v$10, ssrStyleProperty("border:", "2px solid var(--wa-color-brand-50)"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$11, _v$12, ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$13, _v$14)),
+			Show(new _P$8$4(isOwner, hoursPeriod, hoursStats, moneyPeriod, moneyStats)),
+			Show(new _P$10$2(dashboardStats, isOwner)),
+			(_v$39 = ssrHydrationKey(), _v$40 = scope((() => {
+				var _c$9 = memo(() => {
+					return !!(!upcomingSessions.loading && upcomingSessions());
+				});
+				return () => {
+					var _v$107;
+					return _c$9() ? escape(memo(() => {
+						var _v$108, _v$109, _v$110;
+						return memo(() => {
+							return !!upcomingSessions()?.length;
+						})() ? (_v$108 = ssrHydrationKey(), _v$109 = escape(For(new _P$12$2(upcomingSessions, (session) => {
+							var _lv$5;
+							const sessionDate = ensureDate(session.scheduledStart);
+							const today = /* @__PURE__ */ new Date();
+							const tomorrow = new Date(today);
+							tomorrow.setDate(tomorrow.getDate() + 1);
+							const isToday = isSameDay(sessionDate, today);
+							const isTomorrow = isSameDay(sessionDate, tomorrow);
+							var _v$111 = ssrHydrationKey(), _v$112 = () => {
+								return escape(_lv$5 = `/families/${session.familyId}/sessions/${session.id}`, true);
+							}, _v$113 = () => {
+								return ssrLinkClaim({ href: _lv$5 });
+							}, _v$114 = scope(() => {
+								return escape(session.family.familyName);
+							}), _v$115 = escape(SessionStatusBadge(new _P$11$2(session))), _v$116 = scope((() => {
+								var _c$17 = memo(() => {
+									return !!session.isConfirmed;
+								});
+								return () => {
+									var _v$120;
+									return _c$17() ? (_v$120 = ssrHydrationKey(), ssr(_tmpl$23$1, _v$120)) : escape(session.isConfirmed);
+								};
+							})()), _v$117 = scope(() => {
+								return escape(session.children.map((c) => c.firstName).join(", "));
+							}), _v$118 = scope(() => {
+								return isToday ? "Today" : isTomorrow ? "Tomorrow" : escape(sessionDate.toLocaleDateString("en-US", {
+									weekday: "short",
+									month: "short",
+									day: "numeric"
+								}));
+							}), _v$119 = scope(() => {
+								return escape(formatTimeLocal(sessionDate));
+							});
+							return ssr(_tmpl$22$1, _v$111, _v$112, ssrStyleProperties("padding:", "0.75rem", "background-color:", "var(--color-surface-muted)", "border:", "1px solid var(--color-border)", "border-radius:", "6px", "text-decoration:", "none", "color:", "inherit", "display:", "block", "transition:", "all 0.2s"), _v$113, ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start", "margin-bottom:", "0.375rem"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.25rem"), _v$114, _v$115, _v$116, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text)"), _v$117, ssrStyleProperty("text-align:", "right"), ssrStyleProperties("font-size:", "0.875rem", "font-weight:", "600", "color:", isToday ? "#e53e3e" : isTomorrow ? "#ed8936" : "var(--color-text)"), _v$118, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$119);
+						}))), ssr(_tmpl$9$5, _v$108, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$109)) : (_v$110 = ssrHydrationKey(), ssr(_tmpl$21$1, _v$110, ssrStyleProperties("text-align:", "center", "padding:", "1.5rem", "color:", "var(--color-text-muted)")));
+					})) : (_v$107 = ssrHydrationKey(), ssr(_tmpl$20$1, _v$107, ssrStyleProperties("text-align:", "center", "padding:", "1.5rem", "color:", "var(--color-text-muted)")));
+				};
+			})()), _v$41 = scope((() => {
+				var _c$10 = memo(() => {
+					return !!(!recentIncidents.loading && recentIncidents());
+				});
+				return () => {
+					var _v$121;
+					return _c$10() ? escape(memo(() => {
+						var _v$122, _v$123, _v$124;
+						return memo(() => {
+							return !!recentIncidents()?.length;
+						})() ? (_v$122 = ssrHydrationKey(), _v$123 = escape(For(new _P$13$2(recentIncidents, (report) => {
+							var _lv$6;
+							const severityColors = {
+								INFO: {
+									bg: "#e6fffa",
+									color: "#234e52",
+									icon: "ℹ️"
+								},
+								MINOR: {
+									bg: "#feebc8",
+									color: "#7c2d12",
+									icon: "⚠️"
+								},
+								MODERATE: {
+									bg: "#fed7aa",
+									color: "#7c2d12",
+									icon: "⚡"
+								},
+								SEVERE: {
+									bg: "var(--wa-color-danger-fill-normal)",
+									color: "#c53030",
+									icon: "🚨"
+								}
+							}[report.severity] || {
+								bg: "var(--color-border)",
+								color: "var(--color-text)",
+								icon: "📝"
+							};
+							const typeLabels = {
+								INCIDENT: "Incident",
+								ACCIDENT: "Accident",
+								BEHAVIOR: "Behavior",
+								MEAL: "Meal",
+								NAP: "Nap",
+								ACTIVITY: "Activity",
+								MEDICATION: "Medication",
+								MILESTONE: "Milestone",
+								GENERAL: "General"
+							};
+							const reportDate = new Date(report.timestamp);
+							const isToday = reportDate.toDateString() === (/* @__PURE__ */ new Date()).toDateString();
+							var _v$125 = ssrHydrationKey(), _v$126 = () => {
+								return escape(_lv$6 = `/families/${report.careSession.family.id}/sessions/${report.careSessionId}`, true);
+							}, _v$127 = () => {
+								return ssrLinkClaim({ href: _lv$6 });
+							}, _v$128 = scope(() => {
+								return escape(severityColors.icon);
+							}), _v$129 = scope(() => {
+								return escape(report.title);
+							}), _v$130 = () => {
+								return ssrStyleProperties("padding:", "0.125rem 0.5rem", "border-radius:", "9999px", "background-color:", escape(severityColors.bg, true), "color:", escape(severityColors.color, true), "font-size:", "0.75rem", "font-weight:", "600");
+							}, _v$131 = scope(() => {
+								return escape(typeLabels[report.type] || report.type);
+							}), _v$132 = scope((() => {
+								var _c$18 = memo(() => {
+									return !!report.followUpNeeded;
+								});
+								return () => {
+									var _v$139;
+									return _c$18() ? (_v$139 = ssrHydrationKey(), ssr(_tmpl$26$1, _v$139, ssrStyleProperties("padding:", "0.125rem 0.5rem", "border-radius:", "9999px", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "font-size:", "0.75rem", "font-weight:", "600"))) : escape(report.followUpNeeded);
+								};
+							})()), _v$133 = scope(() => {
+								return escape(report.child.firstName);
+							}), _v$134 = scope(() => {
+								return escape(report.child.lastName);
+							}), _v$135 = scope(() => {
+								return escape(report.careSession.family.familyName);
+							}), _v$136 = scope((() => {
+								var _c$19 = memo(() => {
+									return report.description.length > 100;
+								});
+								return () => {
+									return _c$19() ? `${escape(report.description.substring(0, 100))}...` : escape(report.description);
+								};
+							})()), _v$137 = scope(() => {
+								return isToday ? "Today" : escape(reportDate.toLocaleDateString("en-US", {
+									month: "short",
+									day: "numeric"
+								}));
+							}), _v$138 = scope(() => {
+								return escape(formatTimeLocal(reportDate));
+							});
+							return ssr(_tmpl$25$1, _v$125, _v$126, ssrStyleProperties("padding:", "0.75rem", "background-color:", "var(--color-surface-muted)", "border:", "1px solid var(--color-border)", "border-radius:", "6px", "text-decoration:", "none", "color:", "inherit", "display:", "block", "transition:", "all 0.2s"), _v$127, ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start", "margin-bottom:", "0.375rem"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.25rem"), ssrStyleProperty("font-size:", "1.25rem"), _v$128, ssrStyleProperties("font-size:", "1rem", "color:", "var(--color-text)", "margin:", 0, "font-weight:", "600"), _v$129, _v$130, _v$131, _v$132, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text)"), _v$133, _v$134, _v$135, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-top:", "0.25rem"), _v$136, ssrStyleProperty("text-align:", "right"), ssrStyleProperties("font-size:", "0.875rem", "color:", isToday ? "#e53e3e" : "var(--color-text-muted)", "font-weight:", isToday ? "600" : "400"), _v$137, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)"), _v$138);
+						}))), ssr(_tmpl$9$5, _v$122, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$123)) : (_v$124 = ssrHydrationKey(), ssr(_tmpl$24$1, _v$124, ssrStyleProperties("text-align:", "center", "padding:", "1.5rem", "color:", "var(--color-text-muted)")));
+					})) : (_v$121 = ssrHydrationKey(), ssr(_tmpl$20$1, _v$121, ssrStyleProperties("text-align:", "center", "padding:", "1.5rem", "color:", "var(--color-text-muted)")));
+				};
+			})()), ssr(_tmpl$6$6, _v$39, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), ssrLinkClaim(_lk$$2), _v$40, ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), ssrLinkClaim(_lk$2$1), _v$41)),
+			Show(new _P$20$1(isOwner, showQuickAddModal, services, serviceId, selectedFamily, selectedFamilyId, families, getCurrentDate, getCurrentTime, submission, handleCloseModal))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$21$1(_p59, _p60, _p61, _p62, _p63, _p64, _p65, _p66, _p67, _p68, _p69, _p70, _p71, _p72, _p73, _p74, _p75, _p76, _p77, _p78, _p79, _p80, _p81, _p82, _p83, _p84) {
+	this[_m$$11] = _p59;
+	this[_m$2$7] = _p60;
+	this[_m$3$7] = _p61;
+	this[_m$4$6] = _p62;
+	this[_m$5$5] = _p63;
+	this[_m$6$5] = _p64;
+	this[_m$7$4] = _p65;
+	this[_m$8$4] = _p66;
+	this[_m$9$4] = _p67;
+	this[_m$10$4] = _p68;
+	this[_m$11$3] = _p69;
+	this[_m$12$3] = _p70;
+	this[_m$13$2] = _p71;
+	this[_m$14$2] = _p72;
+	this[_m$15$2] = _p73;
+	this[_m$16$2] = _p74;
+	this[_m$17$2] = _p75;
+	this[_m$18$2] = _p76;
+	this[_m$19$2] = _p77;
+	this[_m$20$2] = _p78;
+	this[_m$21$2] = _p79;
+	this[_m$22$2] = _p80;
+	this[_m$23$2] = _p81;
+	this[_m$24] = _p82;
+	this[_m$25] = _p83;
+	this[_m$26] = _p84;
+	Object.defineProperty(this, "children", _d$30$1);
+}
+_P$21$1.prototype = Object.prototype;
+var route$11 = {
 	preload() {
 		getUser();
 		getUpcomingSessions(10);
@@ -3209,399 +11144,31 @@ var route$22 = {
 	info: { ssr: false }
 };
 //#endregion
-//#region src/routes/children/index.tsx?pick=route&lang.tsx
-var route$21 = { preload() {
-	throw serverRedirect("/families");
-} };
-//#endregion
-//#region src/lib/expenses.ts
-var serverFunction_1$9 = registerServerReference("7a48fd69-0", async (sessionId) => {
-	await requireOwner();
-	await requireSessionFamilyAccess(sessionId);
-	const expenses = await db.sessionExpense.findMany({
-		where: { sessionId },
-		orderBy: { createdAt: "desc" }
-	});
-	return serializeMoneyDeep(expenses);
-});
-var getSessionExpenses = query(createServerReference(serverFunction_1$9), "session-expenses");
-var serverFunction_2$9 = registerServerReference("7a48fd69-1", async (formData) => {
-	await requireOwner();
-	try {
-		const sessionId = String(formData.get("sessionId"));
-		const description = String(formData.get("description"));
-		const amount = String(formData.get("amount"));
-		const category = String(formData.get("category") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!sessionId || !description || !amount) return /* @__PURE__ */ new Error("Session ID, description, and amount are required");
-		await requireSessionFamilyAccess(sessionId);
-		return {
-			success: true,
-			expense: await db.sessionExpense.create({ data: {
-				sessionId,
-				description,
-				amount: parseMoney(amount),
-				category: category || null,
-				notes: notes || null
-			} })
-		};
-	} catch (err) {
-		console.error("Error creating expense:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to create expense");
-	}
-});
-var createExpense = action$1(createServerReference(serverFunction_2$9));
-var serverFunction_3$9 = registerServerReference("7a48fd69-2", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const description = String(formData.get("description"));
-		const amount = String(formData.get("amount"));
-		const category = String(formData.get("category") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!description || !amount) return /* @__PURE__ */ new Error("Description and amount are required");
-		const existing = await db.sessionExpense.findUnique({
-			where: { id },
-			select: { sessionId: true }
-		});
-		if (!existing) return /* @__PURE__ */ new Error("Expense not found");
-		await requireSessionFamilyAccess(existing.sessionId);
-		await db.sessionExpense.update({
-			where: { id },
-			data: {
-				description,
-				amount: parseMoney(amount),
-				category: category || null,
-				notes: notes || null
-			}
-		});
-		return { success: true };
-	} catch (err) {
-		console.error("Error updating expense:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to update expense");
-	}
-});
-var updateExpense = action$1(createServerReference(serverFunction_3$9));
-var serverFunction_4$7 = registerServerReference("7a48fd69-3", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const existing = await db.sessionExpense.findUnique({
-			where: { id },
-			select: { sessionId: true }
-		});
-		if (!existing) return /* @__PURE__ */ new Error("Expense not found");
-		await requireSessionFamilyAccess(existing.sessionId);
-		await db.sessionExpense.delete({ where: { id } });
-		return { success: true };
-	} catch (err) {
-		console.error("Error deleting expense:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to delete expense");
-	}
-});
-var deleteExpense = action$1(createServerReference(serverFunction_4$7));
-var serverFunction_5$7 = registerServerReference("7a48fd69-4", async (sessionId) => {
-	await requireOwner();
-	await requireSessionFamilyAccess(sessionId);
-	const expenses = await db.sessionExpense.findMany({
-		where: { sessionId },
-		select: { amount: true }
-	});
-	return roundMoney(sumMoney(expenses.map((expense) => expense.amount)));
-});
-var getSessionExpenseTotal = query(createServerReference(serverFunction_5$7), "session-expense-total");
-var serverFunction_6$7 = registerServerReference("7a48fd69-5", async (familyId) => {
-	await requireOwner();
-	if (familyId) await assertFamilyExists(familyId);
-	const expenses = await db.expense.findMany({
-		where: familyId ? { familyId } : {},
-		include: { family: { select: {
-			id: true,
-			familyName: true
-		} } },
-		orderBy: { expenseDate: "desc" }
-	});
-	return serializeMoneyDeep(expenses);
-});
-var getExpenses = query(createServerReference(serverFunction_6$7), "expenses");
-var serverFunction_7$5 = registerServerReference("7a48fd69-6", async (startDate, endDate, familyId) => {
-	await requireOwner();
-	if (familyId) await assertFamilyExists(familyId);
-	const expenses = await db.expense.findMany({
-		where: {
-			expenseDate: {
-				gte: startDate,
-				lte: endDate
-			},
-			...familyId ? { familyId } : {}
-		},
-		include: { family: { select: {
-			id: true,
-			familyName: true
-		} } },
-		orderBy: { expenseDate: "desc" }
-	});
-	return serializeMoneyDeep(expenses);
-});
-query(createServerReference(serverFunction_7$5), "expenses-by-date-range");
-var serverFunction_8$1 = registerServerReference("7a48fd69-7", async (formData) => {
-	await requireOwner();
-	try {
-		const description = String(formData.get("description"));
-		const amount = String(formData.get("amount"));
-		const category = String(formData.get("category") || "");
-		const expenseDate = String(formData.get("expenseDate") || "");
-		const familyId = String(formData.get("familyId") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!description || !amount) return /* @__PURE__ */ new Error("Description and amount are required");
-		if (familyId) await assertFamilyExists(familyId);
-		await db.expense.create({ data: {
-			description,
-			amount: parseMoney(amount),
-			category: category || null,
-			expenseDate: expenseDate ? parseFormDate(expenseDate) : /* @__PURE__ */ new Date(),
-			familyId: familyId || null,
-			notes: notes || null
-		} });
-		return reload();
-	} catch (err) {
-		console.error("Error creating expense:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to create expense");
-	}
-});
-var createStandaloneExpense = action$1(createServerReference(serverFunction_8$1));
-var serverFunction_9 = registerServerReference("7a48fd69-8", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const description = String(formData.get("description"));
-		const amount = String(formData.get("amount"));
-		const category = String(formData.get("category") || "");
-		const expenseDate = String(formData.get("expenseDate") || "");
-		const familyId = String(formData.get("familyId") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!id || !description || !amount) return /* @__PURE__ */ new Error("ID, description, and amount are required");
-		await db.expense.update({
-			where: { id },
-			data: {
-				description,
-				amount: parseMoney(amount),
-				category: category || null,
-				expenseDate: expenseDate ? parseFormDate(expenseDate) : /* @__PURE__ */ new Date(),
-				familyId: familyId || null,
-				notes: notes || null
-			}
-		});
-		return reload();
-	} catch (err) {
-		console.error("Error updating expense:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to update expense");
-	}
-});
-var updateStandaloneExpense = action$1(createServerReference(serverFunction_9));
-var serverFunction_10 = registerServerReference("7a48fd69-9", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		if (!id) return /* @__PURE__ */ new Error("Expense ID is required");
-		await db.expense.delete({ where: { id } });
-		return reload();
-	} catch (err) {
-		console.error("Error deleting expense:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to delete expense");
-	}
-});
-action$1(createServerReference(serverFunction_10));
-//#endregion
-//#region src/routes/expenses/index.tsx?pick=route&lang.tsx
-var route$20 = { preload() {
-	getFamilies();
-	getExpenses();
-} };
-//#endregion
-//#region src/lib/children.ts
-var serverFunction_1$8 = registerServerReference("b12af1cb-0", async (familyId) => {
-	await requireOwner();
-	await assertFamilyExists(familyId);
-	return await db.child.findMany({
-		where: { familyId },
-		orderBy: { firstName: "asc" }
-	});
-});
-var getChildren = query(createServerReference(serverFunction_1$8), "children");
-var serverFunction_2$8 = registerServerReference("b12af1cb-1", async (id) => {
-	await requireOwner();
-	await requireChildAccess(id);
-	const child = await db.child.findUnique({
-		where: { id },
-		include: {
-			family: true,
-			careSessions: {
-				orderBy: { scheduledStart: "desc" },
-				take: 10
-			}
-		}
-	});
-	if (!child) throw new Error("Child not found");
-	return child;
-});
-var getChild = query(createServerReference(serverFunction_2$8), "child");
-var serverFunction_3$8 = registerServerReference("b12af1cb-2", async () => {
-	await requireOwner();
-	return await db.child.findMany({
-		include: { family: { select: {
-			id: true,
-			familyName: true
-		} } },
-		orderBy: { firstName: "asc" }
-	});
-});
-var getAllChildren = query(createServerReference(serverFunction_3$8), "all-children");
-var serverFunction_4$6 = registerServerReference("b12af1cb-3", async (formData) => {
-	await requireOwner();
-	try {
-		const familyId = String(formData.get("familyId"));
-		const firstName = String(formData.get("firstName"));
-		const lastName = String(formData.get("lastName"));
-		const dateOfBirth = String(formData.get("dateOfBirth"));
-		const gender = String(formData.get("gender") || "");
-		const allergies = String(formData.get("allergies") || "");
-		const medications = String(formData.get("medications") || "");
-		const specialNeeds = String(formData.get("specialNeeds") || "");
-		const schoolName = String(formData.get("schoolName") || "");
-		const schoolGrade = String(formData.get("schoolGrade") || "");
-		const schoolTeacher = String(formData.get("schoolTeacher") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
-		if (!dateOfBirth) return /* @__PURE__ */ new Error("Date of birth is required");
-		await assertFamilyExists(familyId);
-		await db.child.create({ data: {
-			familyId,
-			firstName,
-			lastName,
-			dateOfBirth: new Date(dateOfBirth),
-			gender: gender || null,
-			allergies: allergies || null,
-			medications: medications || null,
-			specialNeeds: specialNeeds || null,
-			schoolName: schoolName || null,
-			schoolGrade: schoolGrade || null,
-			schoolTeacher: schoolTeacher || null,
-			notes: notes || null
-		} });
-		return serverRedirect(`/families/${familyId}`);
-	} catch (err) {
-		console.error("Error creating child:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to create child");
-	}
-});
-var createChild = action$1(createServerReference(serverFunction_4$6));
-var serverFunction_5$6 = registerServerReference("b12af1cb-4", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const familyId = String(formData.get("familyId"));
-		const firstName = String(formData.get("firstName"));
-		const lastName = String(formData.get("lastName"));
-		const dateOfBirth = String(formData.get("dateOfBirth"));
-		const gender = String(formData.get("gender") || "");
-		const allergies = String(formData.get("allergies") || "");
-		const medications = String(formData.get("medications") || "");
-		const specialNeeds = String(formData.get("specialNeeds") || "");
-		const schoolName = String(formData.get("schoolName") || "");
-		const schoolGrade = String(formData.get("schoolGrade") || "");
-		const schoolTeacher = String(formData.get("schoolTeacher") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
-		if (!dateOfBirth) return /* @__PURE__ */ new Error("Date of birth is required");
-		await assertChildInFamily(id, familyId);
-		await db.child.update({
-			where: { id },
-			data: {
-				firstName,
-				lastName,
-				dateOfBirth: new Date(dateOfBirth),
-				gender: gender || null,
-				allergies: allergies || null,
-				medications: medications || null,
-				specialNeeds: specialNeeds || null,
-				schoolName: schoolName || null,
-				schoolGrade: schoolGrade || null,
-				schoolTeacher: schoolTeacher || null,
-				notes: notes || null
-			}
-		});
-		return serverRedirect(`/families/${familyId}`);
-	} catch (err) {
-		console.error("Error updating child:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to update child");
-	}
-});
-var updateChild = action$1(createServerReference(serverFunction_5$6));
-var serverFunction_6$6 = registerServerReference("b12af1cb-5", async (id) => {
-	await requireOwner();
-	try {
-		await requireChildAccess(id);
-		await db.child.delete({ where: { id } });
-		return reload();
-	} catch (err) {
-		console.error("Error deleting child:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to delete child");
-	}
-});
-action$1(createServerReference(serverFunction_6$6));
-//#endregion
-//#region src/routes/families/index.tsx?pick=route&lang.tsx
-var route$19 = { preload() {
-	getFamilies();
-	getAllChildren();
-} };
-//#endregion
 //#region src/lib/payments.ts
-var serverFunction_1$7 = registerServerReference("1d0bf669-0", async (familyId) => {
+var unpaidSessionsQuery = function unpaidSessionsQuery(familyId) {
+	let queryBuilder = live(db.careSession).where({ isConfirmed: true }).where((session) => session.status.in([
+		"SCHEDULED",
+		"IN_PROGRESS",
+		"COMPLETED"
+	])).where((session) => session.payments.none({ status: "PAID" }));
+	if (familyId) queryBuilder = queryBuilder.where({ familyId });
+	return queryBuilder.include("service", (service) => service.select("id", "name", "code")).include("children").include("expenses", (expenses) => expenses.select("amount")).include("family", (family) => family.select("id", "familyName")).orderBy((session) => session.scheduledStart.asc());
+};
+var serverFunction_1$4 = registerServerReference("getUnpaidSessions-1d0bf669", async (familyId) => {
 	await requireOwner();
 	await assertFamilyExists(familyId);
-	console.log("[getUnpaidSessions] ========== START ==========");
-	console.log("[getUnpaidSessions] familyId:", familyId);
-	const allSessions = await db.careSession.findMany({
-		where: {
-			familyId,
-			isConfirmed: true,
-			status: { in: [
-				"SCHEDULED",
-				"IN_PROGRESS",
-				"COMPLETED"
-			] }
-		},
-		include: {
-			service: { select: {
-				id: true,
-				name: true,
-				code: true
-			} },
-			children: true,
-			expenses: { select: { amount: true } },
-			payments: { where: { status: "PAID" } }
-		},
-		orderBy: { scheduledStart: "asc" }
-	});
-	console.log("[getUnpaidSessions] allSessions count:", allSessions.length);
-	allSessions.forEach((s, i) => {
-		console.log(`[getUnpaidSessions] Session ${i}:`, {
-			id: s.id,
-			status: s.status,
-			isConfirmed: s.isConfirmed,
-			scheduledStart: s.scheduledStart,
-			paymentsCount: s.payments.length
-		});
-	});
-	const unpaidSessions = allSessions.filter((session) => session.payments.length === 0);
-	console.log("[getUnpaidSessions] unpaidSessions count:", unpaidSessions.length);
-	console.log("[getUnpaidSessions] ========== END ==========");
+	const unpaidSessions = await unpaidSessionsQuery(familyId).all();
 	return serializeMoneyDeep(unpaidSessions);
 });
-var getUnpaidSessions = query(createServerReference(serverFunction_1$7), "unpaidSessions");
-var serverFunction_2$7 = registerServerReference("1d0bf669-1", async (formData) => {
+var getUnpaidSessions = query(createServerReference(serverFunction_1$4), "unpaidSessions");
+var serverFunction_2$4 = registerServerReference("getUnpaidQueue-1d0bf669", async (familyId) => {
+	await requireOwner();
+	if (familyId) await assertFamilyExists(familyId);
+	const unpaidSessions = await unpaidSessionsQuery(familyId).all();
+	return serializeMoneyDeep(unpaidSessions);
+});
+var getUnpaidQueue = query(createServerReference(serverFunction_2$4), "unpaidQueue");
+var serverFunction_3$4 = registerServerReference("createPayment-1d0bf669", async (formData) => {
 	await requireOwner();
 	try {
 		const familyId = String(formData.get("familyId"));
@@ -3613,23 +11180,14 @@ var serverFunction_2$7 = registerServerReference("1d0bf669-1", async (formData) 
 		if (!familyId) return /* @__PURE__ */ new Error("Family is required");
 		await assertFamilyExists(familyId);
 		if (sessionIds.length === 0) return /* @__PURE__ */ new Error("Please select at least one session");
-		const sessions = await db.careSession.findMany({
-			where: {
-				id: { in: sessionIds },
-				familyId
-			},
-			include: { children: true }
-		});
+		const sessions = await live(db.careSession).where({ familyId }).where((session) => session.id.in(sessionIds)).include("children").all();
 		if (sessions.length === 0) return /* @__PURE__ */ new Error("No sessions found");
 		const sessionAmounts = [];
 		for (const session of sessions) {
 			const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
 			const sessionCost = calculateSessionCost(hours, session.hourlyRate);
 			sessionAmounts.push(sessionCost);
-			const expenses = await db.sessionExpense.findMany({
-				where: { sessionId: session.id },
-				select: { amount: true }
-			});
+			const expenses = await live(db.sessionExpense).where({ sessionId: session.id }).select("amount").all();
 			sessionAmounts.push(sumMoney(expenses.map((exp) => exp.amount)));
 		}
 		const tipsAmount = parseMoney(tips);
@@ -3644,12 +11202,9 @@ var serverFunction_2$7 = registerServerReference("1d0bf669-1", async (formData) 
 			if (session) {
 				const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
 				const sessionAmount = calculateSessionCost(hours, session.hourlyRate);
-				const expenses = await db.sessionExpense.findMany({
-					where: { sessionId },
-					select: { amount: true }
-				});
+				const expenses = await live(db.sessionExpense).where({ sessionId }).select("amount").all();
 				const totalSessionAmount = addMoney(sessionAmount, sumMoney(expenses.map((exp) => exp.amount)));
-				await db.payment.create({ data: {
+				await db.payment.create({
 					familyId,
 					careSessionId: sessionId,
 					amount: totalSessionAmount,
@@ -3659,11 +11214,11 @@ var serverFunction_2$7 = registerServerReference("1d0bf669-1", async (formData) 
 					notes: notes || null,
 					invoiceNumber: `${baseInvoiceNumber}-${(sessionIndex + 1).toString().padStart(2, "0")}`,
 					taxYear: today.getFullYear()
-				} });
+				});
 				sessionIndex++;
 			}
 		}
-		if (isPositiveMoney(tipsAmount)) await db.payment.create({ data: {
+		if (isPositiveMoney(tipsAmount)) await db.payment.create({
 			familyId,
 			amount: tipsAmount,
 			status: "PAID",
@@ -3672,145 +11227,914 @@ var serverFunction_2$7 = registerServerReference("1d0bf669-1", async (formData) 
 			notes: `Tips/Bonus${notes ? ` - ${notes}` : ""}`,
 			invoiceNumber: `${baseInvoiceNumber}-TIPS`,
 			taxYear: today.getFullYear()
-		} });
+		});
 		return serverRedirect(`/payments?success=true`);
 	} catch (err) {
 		console.error("Error creating payment:", err);
 		return new Error(err instanceof Error ? err.message : "Failed to create payment");
 	}
 });
-var createPayment = action$1(createServerReference(serverFunction_2$7));
-var serverFunction_3$7 = registerServerReference("1d0bf669-2", async (year) => {
+var createPayment = action$1(createServerReference(serverFunction_3$4));
+var serverFunction_4$3 = registerServerReference("getPayments-1d0bf669", async (year) => {
 	await requireOwner();
-	const where = {};
+	let queryBuilder = live(db.payment);
 	if (year) {
 		const startOfYear = new Date(year, 0, 1);
 		const endOfYear = new Date(year, 11, 31, 23, 59, 59);
-		where.OR = [{ paidDate: {
-			gte: startOfYear,
-			lte: endOfYear
-		} }, {
-			paidDate: null,
-			createdAt: {
-				gte: startOfYear,
-				lte: endOfYear
-			}
-		}];
+		queryBuilder = queryBuilder.where((payment) => or(and(payment.paidDate.gte(startOfYear), payment.paidDate.lte(endOfYear)), and(payment.paidDate.isNull(), payment.createdAt.gte(startOfYear), payment.createdAt.lte(endOfYear))));
 	}
-	const payments = await db.payment.findMany({
-		where,
-		include: {
-			family: { select: {
-				id: true,
-				familyName: true
-			} },
-			careSession: { select: {
-				id: true,
-				scheduledStart: true,
-				scheduledEnd: true
-			} }
-		},
-		orderBy: { createdAt: "desc" }
-	});
+	const payments = await queryBuilder.include("family", (family) => family.select("id", "familyName")).include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd")).orderBy((payment) => payment.createdAt.desc()).all();
 	return serializeMoneyDeep(payments);
 });
-var getPayments = query(createServerReference(serverFunction_3$7), "payments");
+var getPayments = query(createServerReference(serverFunction_4$3), "payments");
 //#endregion
 //#region src/routes/payments/index.tsx?pick=route&lang.tsx
-var route$18 = { preload() {
+var _tmpl$$8 = [
+	"<wa-card",
+	">",
+	"</wa-card>"
+];
+var _tmpl$2$7 = [
+	"<form",
+	"",
+	" method=\"post\"><input type=\"hidden\" name=\"familyId\"",
+	"><input type=\"hidden\" name=\"paidDate\"",
+	"><wa-select label=\"Select Family *\" name=\"familySelect\" required",
+	"><wa-option value>Select a family...</wa-option><!--$-->",
+	"<!--/--></wa-select><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button type=\"button\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"success\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form>"
+];
+var _tmpl$3$7 = [
+	"<wa-button",
+	" variant=\"success\" appearance=\"filled\">",
+	"</wa-button>"
+];
+var _tmpl$4$6 = [
+	"<wa-select",
+	" label=\"Year\"",
+	">",
+	"</wa-select>"
+];
+var _tmpl$5$6 = [
+	"<wa-option",
+	"",
+	">",
+	"</wa-option>"
+];
+var _tmpl$6$5 = [
+	"<p",
+	" class=\"wa-body-m wa-color-text-quiet\" style=\"",
+	"\">Loading unpaid sessions...</p>"
+];
+var _tmpl$7$5 = [
+	"<div",
+	" style=\"",
+	"\" class=\"table-responsive\"><table style=\"",
+	"\"><thead style=\"",
+	"\"><tr><th style=\"",
+	"\">Date</th><th style=\"",
+	"\">Family</th><th style=\"",
+	"\">Children</th><th style=\"",
+	"\">Status</th><th style=\"",
+	"\">Estimated</th><th style=\"",
+	"\"></th></tr></thead><tbody>",
+	"</tbody></table></div>"
+];
+var _tmpl$8$4 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\"><a href=\"",
+	"\"",
+	">",
+	"</a><div class=\"wa-body-s wa-color-text-quiet\">",
+	"</div></td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><wa-button size=\"small\" variant=\"success\" appearance=\"filled\">Record</wa-button></td></tr>"
+];
+var _tmpl$9$4 = [
+	"<div",
+	" style=\"",
+	"\">Loading payments...</div>"
+];
+var _tmpl$10$4 = [
+	"<div",
+	" style=\"",
+	"\" class=\"table-responsive\"><table style=\"",
+	"\"><thead style=\"",
+	"\"><tr><th style=\"",
+	"\">Date <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Family <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Invoice #</th><th style=\"",
+	"\">Amount <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Method <!--$-->",
+	"<!--/--></th><th style=\"",
+	"\">Status</th></tr></thead><tbody>",
+	"</tbody><tfoot style=\"",
+	"\"><tr><td colSpan=\"3\" style=\"",
+	"\">Total (<!--$-->",
+	"<!--/--> payments):</td><td style=\"",
+	"\">",
+	"</td><td colSpan=\"2\"></td></tr></tfoot></table></div>"
+];
+var _tmpl$11$4 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _tmpl$12$4 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><label style=\"",
+	"\">Select Unpaid Sessions *</label><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\" class=\"table-responsive\"><table style=\"",
+	"\"><thead style=\"",
+	"\"><tr><th style=\"",
+	"\"><input type=\"checkbox\"",
+	" style=\"",
+	"\"></th><th style=\"",
+	"\">Date & Time</th><th style=\"",
+	"\">Children</th><th style=\"",
+	"\">Duration</th><th style=\"",
+	"\">Rate</th><th style=\"",
+	"\">Amount</th></tr></thead><tbody>",
+	"</tbody></table></div></div>"
+];
+var _tmpl$13$4 = [
+	"<div",
+	" style=\"",
+	"\">No unpaid confirmed sessions found for this family.</div>"
+];
+var _tmpl$14$3 = [
+	"<wa-button",
+	" type=\"button\" appearance=\"outlined\" size=\"small\">",
+	"</wa-button>"
+];
+var _tmpl$15$2 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\"><input type=\"checkbox\" name=\"sessionIds\"",
+	"",
+	" style=\"",
+	"\"></td><td style=\"",
+	"\"><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">",
+	"</div></td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><!--$-->",
+	"<!--/-->/hr</td><td style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _tmpl$16$2 = [
+	"<div",
+	" style=\"",
+	"\"><h3 style=\"",
+	"\">Payment Summary</h3><div style=\"",
+	"\"><wa-input label=\"Tips / Bonuses ($)\" name=\"tips\" type=\"number\" step=\"0.01\" min=\"0\"",
+	" placeholder=\"0.00\"></wa-input><wa-select label=\"Payment Method\" name=\"method\"",
+	"><wa-option value>Select method...</wa-option><wa-option value=\"cash\">Cash</wa-option><wa-option value=\"check\">Check</wa-option><wa-option value=\"venmo\">Venmo</wa-option><wa-option value=\"zelle\">Zelle</wa-option><wa-option value=\"paypal\">PayPal</wa-option><wa-option value=\"bank_transfer\">Bank Transfer</wa-option><wa-option value=\"other\">Other</wa-option></wa-select><wa-textarea label=\"Notes (Optional)\" name=\"notes\"",
+	" rows=\"3\" placeholder=\"Additional notes about this payment...\"></wa-textarea></div><div style=\"",
+	"\"><div style=\"",
+	"\"><span>Total Amount:</span><span style=\"",
+	"\">",
+	"</span></div></div></div>"
+];
+var _tmpl$17$1 = [
+	"<div",
+	" style=\"",
+	"\">",
+	"</div>"
+];
+var _m$$10 = Symbol();
+var _m$2$6 = Symbol();
+var _m$3$6 = Symbol();
+var _m$4$5 = Symbol();
+var _m$5$4 = Symbol();
+var _m$6$4 = Symbol();
+var _m$7$3 = Symbol();
+var _m$8$3 = Symbol();
+var _m$9$3 = Symbol();
+var _m$10$3 = Symbol();
+var _m$11$2 = Symbol();
+var _m$12$2 = Symbol();
+var _m$13$1 = Symbol();
+var _m$14$1 = Symbol();
+var _m$15$1 = Symbol();
+var _m$16$1 = Symbol();
+var _m$17$1 = Symbol();
+var _m$18$1 = Symbol();
+var _m$19$1 = Symbol();
+var _m$20$1 = Symbol();
+var _m$21$1 = Symbol();
+var _m$22$1 = Symbol();
+var _m$23$1 = Symbol();
+var _d$$11 = {
+	get() {
+		const showRecordPayment = this[_m$$10];
+		var _v$13 = ssrHydrationKey(), _v$14 = () => {
+			return showRecordPayment() ? "Hide Record Payment" : "+ Record Payment";
+		};
+		return ssr(_tmpl$3$7, _v$13, _v$14);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$11(_p, _p2, _p3) {
+	this[_m$$10] = _p;
+	this.title = _p2;
+	this.description = _p3;
+	Object.defineProperty(this, "actions", _d$$11);
+}
+_P$$11.prototype = Object.prototype;
+var _d$2$10 = {
+	get() {
+		const families = this[_m$$10];
+		return families() ?? [];
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$3$8 = {
+	get() {
+		return this[_m$2$6].queue() === "unpaid" ? [
+			{
+				value: "date",
+				label: "Date"
+			},
+			{
+				value: "family",
+				label: "Family"
+			},
+			{
+				value: "amount",
+				label: "Amount"
+			}
+		] : [
+			{
+				value: "date",
+				label: "Date"
+			},
+			{
+				value: "family",
+				label: "Family"
+			},
+			{
+				value: "amount",
+				label: "Amount"
+			},
+			{
+				value: "method",
+				label: "Method"
+			}
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$6 = {
+	get() {
+		const list = this[_m$2$6];
+		return memo(() => {
+			return !!(list.queue() === "unpaid" ? [
+				"date",
+				"family",
+				"amount"
+			] : [
+				"date",
+				"family",
+				"amount",
+				"method"
+			]).includes(list.sort());
+		})() ? list.sort() : "date";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$5$5 = {
+	get() {
+		const list = this[_m$2$6];
+		const unpaidQueue = this[_m$3$6];
+		const allPayments = this[_m$4$5];
+		return memo(() => {
+			return list.queue() === "unpaid";
+		})() ? unpaidQueue()?.length ?? 0 : allPayments()?.length ?? 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$6$4 = {
+	get() {
+		const list = this[_m$2$6];
+		const filteredUnpaid = this[_m$5$4];
+		const filteredAndSortedPayments = this[_m$6$4];
+		return memo(() => {
+			return list.queue() === "unpaid";
+		})() ? filteredUnpaid().length : filteredAndSortedPayments().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$7$4 = {
+	get() {
+		const list = this[_m$2$6];
+		const selectedYear = this[_m$7$3];
+		const currentYear = this[_m$8$3];
+		return memo(() => {
+			var _v$15, _v$16, _v$17;
+			return memo(() => {
+				return list.queue() !== "unpaid";
+			})() ? (_v$15 = ssrHydrationKey(), _v$16 = () => {
+				return ssrAttribute("value", escape(String(selectedYear()), true));
+			}, _v$17 = scope(() => {
+				return escape(Array.from({ length: 5 }, (_, i) => currentYear - i).map((year) => {
+					var _v$18, _v$19, _v$20;
+					return _v$18 = ssrHydrationKey(), _v$19 = () => {
+						return ssrAttribute("value", escape(String(year), true));
+					}, _v$20 = escape(year), ssr(_tmpl$5$6, _v$18, _v$19, _v$20);
+				}));
+			}), ssr(_tmpl$4$6, _v$15, _v$16, _v$17)) : void 0;
+		});
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$10(_p4, _p5, _p6, _p7, _p8, _p9, _p0, _p1, _p10, _p11, _p12) {
+	this[_m$$10] = _p4;
+	this[_m$2$6] = _p5;
+	this[_m$3$6] = _p6;
+	this[_m$4$5] = _p7;
+	this[_m$5$4] = _p8;
+	this[_m$6$4] = _p9;
+	this[_m$7$3] = _p0;
+	this[_m$8$3] = _p1;
+	this.query = _p10;
+	this.searchPlaceholder = _p11;
+	Object.defineProperty(this, "families", _d$2$10);
+	this.chipGroups = _p12;
+	Object.defineProperty(this, "sortOptions", _d$3$8);
+	Object.defineProperty(this, "sortValue", _d$4$6);
+	Object.defineProperty(this, "total", _d$5$5);
+	Object.defineProperty(this, "visible", _d$6$4);
+	Object.defineProperty(this, "children", _d$7$4);
+}
+_P$2$10.prototype = Object.prototype;
+var _d$8$4 = {
+	get() {
+		return this[_m$$10].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$7(_p13) {
+	this[_m$$10] = _p13;
+	Object.defineProperty(this, "status", _d$8$4);
+}
+_P$3$7.prototype = Object.prototype;
+var _d$9$3 = {
+	get() {
+		const filteredUnpaid = this[_m$$10];
+		return filteredUnpaid();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$5(_p14, _p15) {
+	this[_m$$10] = _p14;
+	Object.defineProperty(this, "each", _d$9$3);
+	this.children = _p15;
+}
+_P$4$5.prototype = Object.prototype;
+var _d$10$3 = {
+	get() {
+		const unpaidQueue = this[_m$$10];
+		return (unpaidQueue()?.length ?? 0) === 0 ? "No unpaid sessions. Confirmed sessions without a paid payment show up here." : "No unpaid sessions match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$11$2 = {
+	get() {
+		const unpaidQueue = this[_m$$10];
+		const list = this[_m$2$6];
+		return (unpaidQueue()?.length ?? 0) > 0 && list.hasFilters() ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$4(_p16, _p17, _p18) {
+	this[_m$$10] = _p16;
+	this[_m$2$6] = _p17;
+	Object.defineProperty(this, "message", _d$10$3);
+	Object.defineProperty(this, "actionLabel", _d$11$2);
+	this.onAction = _p18;
+}
+_P$5$4.prototype = Object.prototype;
+var _d$12$2 = {
+	get() {
+		return this[_m$$10].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$4(_p19) {
+	this[_m$$10] = _p19;
+	Object.defineProperty(this, "status", _d$12$2);
+}
+_P$6$4.prototype = Object.prototype;
+var _d$13$1 = {
+	get() {
+		const filteredAndSortedPayments = this[_m$$10];
+		return filteredAndSortedPayments();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$4(_p20, _p21) {
+	this[_m$$10] = _p20;
+	Object.defineProperty(this, "each", _d$13$1);
+	this.children = _p21;
+}
+_P$7$4.prototype = Object.prototype;
+var _d$14$1 = {
+	get() {
+		const allPayments = this[_m$$10];
+		const selectedYear = this[_m$2$6];
+		return memo(() => {
+			return (allPayments()?.length ?? 0) === 0;
+		})() ? `No payments recorded for ${selectedYear()}.` : "No payments match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$15$1 = {
+	get() {
+		const allPayments = this[_m$$10];
+		const list = this[_m$3$6];
+		return (allPayments()?.length ?? 0) > 0 && list.hasFilters() ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$3(_p22, _p23, _p24, _p25) {
+	this[_m$$10] = _p22;
+	this[_m$2$6] = _p23;
+	this[_m$3$6] = _p24;
+	Object.defineProperty(this, "message", _d$14$1);
+	Object.defineProperty(this, "actionLabel", _d$15$1);
+	this.onAction = _p25;
+}
+_P$8$3.prototype = Object.prototype;
+var _d$16$1 = {
+	get() {
+		return this[_m$$10].queue() !== "unpaid";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$17$1 = {
+	get() {
+		const unpaidQueue = this[_m$2$6];
+		const filteredUnpaid = this[_m$3$6];
+		const formatDate = this[_m$4$5];
+		const formatTime = this[_m$5$4];
+		const sessionAmount = this[_m$6$4];
+		const list = this[_m$$10];
+		var _v$21 = ssrHydrationKey(), _v$22 = scope((() => {
+			var _c$5 = memo(() => {
+				return !!unpaidQueue();
+			});
+			return () => {
+				var _v$23;
+				return _c$5() ? escape(memo(() => {
+					var _v$24, _v$25;
+					return memo(() => {
+						return filteredUnpaid().length > 0;
+					})() ? (_v$24 = ssrHydrationKey(), _v$25 = escape(For(new _P$4$5(filteredUnpaid, (session) => {
+						var _lv$, _v$26, _g$, _v$29, _v$30, _v$31, _v$32, _v$33, _v$34;
+						return _v$26 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+							return [escape(_lv$ = `/families/${session.familyId}/sessions/${session.id}`, true), ssrLinkClaim({ href: _lv$ })];
+						}, 2), _v$29 = scope(() => {
+							return escape(formatDate(session.scheduledStart));
+						}), _v$30 = scope(() => {
+							return escape(formatTime(session.scheduledStart));
+						}), _v$31 = scope(() => {
+							return escape(session.family?.familyName || "N/A");
+						}), _v$32 = scope(() => {
+							return escape(session.children?.map((child) => child.firstName).join(", ") || "—");
+						}), _v$33 = escape(SessionStatusBadge(new _P$3$7(session))), _v$34 = scope(() => {
+							return escape(formatMoneyDisplay(sessionAmount(session)));
+						}), ssr(_tmpl$8$4, _v$26, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _g$, _g$, _v$29, _v$30, ssrStyleProperty("padding:", "0.75rem"), _v$31, ssrStyleProperty("padding:", "0.75rem"), _v$32, ssrStyleProperty("padding:", "0.75rem"), _v$33, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$34, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"));
+					}))), ssr(_tmpl$7$5, _v$24, ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), _v$25)) : EmptyState(new _P$5$4(unpaidQueue, list, () => list.clearFilters()));
+				})) : (_v$23 = ssrHydrationKey(), ssr(_tmpl$6$5, _v$23, ssrStyleProperty("text-align:", "center")));
+			};
+		})());
+		return ssr(_tmpl$$8, _v$21, _v$22);
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$18$1 = {
+	get() {
+		const allPayments = this[_m$7$3];
+		const filteredAndSortedPayments = this[_m$8$3];
+		const sortMark = this[_m$9$3];
+		const formatDate = this[_m$4$5];
+		const selectedYear = this[_m$10$3];
+		const list = this[_m$$10];
+		var _v$, _v$2;
+		return _v$ = ssrHydrationKey(), _v$2 = scope((() => {
+			var _c$ = memo(() => {
+				return !!allPayments();
+			});
+			return () => {
+				var _v$35;
+				return _c$() ? escape(memo(() => {
+					var _v$36, _v$37, _v$38, _v$39, _v$40, _v$41, _v$42, _v$43;
+					return memo(() => {
+						return filteredAndSortedPayments().length > 0;
+					})() ? (_v$36 = ssrHydrationKey(), _v$37 = scope(() => {
+						return escape(sortMark("date"));
+					}), _v$38 = scope(() => {
+						return escape(sortMark("family"));
+					}), _v$39 = scope(() => {
+						return escape(sortMark("amount"));
+					}), _v$40 = scope(() => {
+						return escape(sortMark("method"));
+					}), _v$41 = escape(For(new _P$7$4(filteredAndSortedPayments, (payment) => {
+						var _v$44 = ssrHydrationKey(), _v$45 = scope(() => {
+							return escape(formatDate(payment.paidDate || payment.createdAt));
+						}), _v$46 = scope(() => {
+							return escape(payment.family?.familyName || "N/A");
+						}), _v$47 = scope(() => {
+							return escape(payment.invoiceNumber || "-");
+						}), _v$48 = scope(() => {
+							return escape(formatMoneyDisplay(payment.amount));
+						}), _v$49 = scope(() => {
+							return escape(payment.method || "-");
+						}), _v$50 = escape(PaymentStatusBadge(new _P$6$4(payment)));
+						return ssr(_tmpl$11$4, _v$44, ssrStyleProperties("border-bottom:", "1px solid var(--color-border)", "transition:", "background-color 0.2s"), ssrStyleProperty("padding:", "0.75rem"), _v$45, ssrStyleProperty("padding:", "0.75rem"), _v$46, ssrStyleProperties("padding:", "0.75rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$47, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$48, ssrStyleProperties("padding:", "0.75rem", "font-size:", "0.875rem"), _v$49, ssrStyleProperty("padding:", "0.75rem"), _v$50);
+					}))), _v$42 = scope(() => {
+						return escape(filteredAndSortedPayments().length);
+					}), _v$43 = scope(() => {
+						return escape(formatMoneyDisplay(filteredAndSortedPayments().reduce((sum, p) => sum + Number(moneyDisplay(p.amount)), 0)));
+					}), ssr(_tmpl$10$4, _v$36, ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$37, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$38, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$39, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$40, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), _v$41, ssrStyleProperties("background-color:", "var(--color-surface-muted)", "border-top:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "font-weight:", "700", "text-align:", "right"), _v$42, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "700", "font-size:", "1.125rem", "color:", "#48bb78"), _v$43)) : EmptyState(new _P$8$3(allPayments, selectedYear, list, () => list.clearFilters()));
+				})) : (_v$35 = ssrHydrationKey(), ssr(_tmpl$9$4, _v$35, ssrStyleProperties("text-align:", "center", "padding:", "3rem", "color:", "var(--color-text-muted)")));
+			};
+		})()), ssr(_tmpl$$8, _v$, _v$2);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9$2(_p26, _p27, _p28, _p29, _p30, _p31, _p32, _p33, _p34, _p35) {
+	this[_m$$10] = _p26;
+	this[_m$2$6] = _p27;
+	this[_m$3$6] = _p28;
+	this[_m$4$5] = _p29;
+	this[_m$5$4] = _p30;
+	this[_m$6$4] = _p31;
+	this[_m$7$3] = _p32;
+	this[_m$8$3] = _p33;
+	this[_m$9$3] = _p34;
+	this[_m$10$3] = _p35;
+	Object.defineProperty(this, "when", _d$16$1);
+	Object.defineProperty(this, "fallback", _d$17$1);
+	Object.defineProperty(this, "children", _d$18$1);
+}
+_P$9$2.prototype = Object.prototype;
+var _d$19$1 = {
+	get() {
+		const families = this[_m$$10];
+		return families();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$10$1(_p36, _p37) {
+	this[_m$$10] = _p36;
+	Object.defineProperty(this, "each", _d$19$1);
+	this.children = _p37;
+}
+_P$10$1.prototype = Object.prototype;
+var _d$20$1 = {
+	get() {
+		const unpaidSessions = this[_m$$10];
+		return unpaidSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$11$1(_p38, _p39) {
+	this[_m$$10] = _p38;
+	Object.defineProperty(this, "each", _d$20$1);
+	this.children = _p39;
+}
+_P$11$1.prototype = Object.prototype;
+var _d$21$1 = {
+	get() {
+		const showRecordPayment = this[_m$$10];
+		return showRecordPayment();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$22$1 = {
+	get() {
+		const selectedFamilyId = this[_m$2$6];
+		const families = this[_m$3$6];
+		const unpaidSessions = this[_m$4$5];
+		const selectedSessionIds = this[_m$5$4];
+		const formatDate = this[_m$6$4];
+		const formatTime = this[_m$7$3];
+		const formatDuration = this[_m$8$3];
+		const tips = this[_m$9$3];
+		const method = this[_m$10$3];
+		const notes = this[_m$11$2];
+		const calculateTotal = this[_m$12$2];
+		const submission = this[_m$13$1];
+		var _v$3, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$4, _v$5;
+		return _v$3 = ssrHydrationKey(), _v$6 = () => {
+			return ssrAttribute("value", escape(selectedFamilyId(), true));
+		}, _v$7 = escape(For(new _P$10$1(families, (family) => {
+			var _v$51, _v$52, _v$53;
+			return _v$51 = ssrHydrationKey(), _v$52 = () => {
+				return ssrAttribute("value", escape(family.id, true));
+			}, _v$53 = scope(() => {
+				return escape(family.familyName);
+			}), ssr(_tmpl$5$6, _v$51, _v$52, _v$53);
+		}))), _v$8 = scope((() => {
+			var _c$2 = memo(() => {
+				return !!selectedFamilyId();
+			});
+			return () => {
+				return _c$2() ? escape(memo(() => {
+					var _v$54, _v$55, _v$57, _v$56, _v$58;
+					return memo(() => {
+						return !!(unpaidSessions() && unpaidSessions().length > 0);
+					})() ? (_v$54 = ssrHydrationKey(), _v$55 = scope((() => {
+						var _c$6 = memo(() => {
+							return !!(unpaidSessions() && unpaidSessions().length > 0);
+						});
+						return () => {
+							var _v$59, _v$60;
+							return _c$6() ? (_v$59 = ssrHydrationKey(), _v$60 = () => {
+								return selectedSessionIds().length === unpaidSessions().length ? "Deselect All" : "Select All";
+							}, ssr(_tmpl$14$3, _v$59, _v$60)) : void 0;
+						};
+					})()), _v$57 = escape(For(new _P$11$1(unpaidSessions, (session) => {
+						const startTime = new Date(session.scheduledStart);
+						const endTime = new Date(session.scheduledEnd);
+						const hours = (endTime.getTime() - startTime.getTime()) / 36e5;
+						const rate = Number(moneyDisplay(session.hourlyRate));
+						const amount = hours * rate + (session.expenses?.reduce((sum, exp) => sum + Number(moneyDisplay(exp.amount)), 0) || 0);
+						const isSelected = selectedSessionIds().includes(session.id);
+						var _v$61 = ssrHydrationKey(), _v$63 = scope(() => {
+							return escape(formatDate(session.scheduledStart));
+						}), _v$64 = scope(() => {
+							return escape(formatTime(session.scheduledStart));
+						}), _v$65 = scope(() => {
+							return escape(formatTime(session.scheduledEnd));
+						}), _v$66 = scope(() => {
+							return escape(session.service?.name || "");
+						}), _v$67 = scope((() => {
+							var _c$7 = memo(() => {
+								return !!(session.children && session.children.length > 0);
+							});
+							return () => {
+								return _c$7() ? escape(session.children.map((c) => c.firstName).join(", ")) : "N/A";
+							};
+						})()), _v$68 = scope(() => {
+							return escape(formatDuration(startTime, endTime));
+						}), _v$69 = scope(() => {
+							return escape(formatMoneyDisplay(rate));
+						}), _v$70 = scope(() => {
+							return escape(formatMoneyDisplay(amount));
+						}), _v$62 = () => {
+							return ssrAttribute("value", escape(session.id, true));
+						};
+						return ssr(_tmpl$15$2, _v$61, ssrStyleProperties("border-bottom:", "1px solid var(--color-border)", "background-color:", isSelected ? "#f0fff4" : "transparent"), ssrStyleProperty("padding:", "0.75rem"), _v$62, ssrAttribute("checked", escape(isSelected, true)), ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), ssrStyleProperty("padding:", "0.75rem"), ssrStyleProperty("font-weight:", "500"), _v$63, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$64, _v$65, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.25rem"), _v$66, ssrStyleProperty("padding:", "0.75rem"), _v$67, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), _v$68, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), _v$69, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$70);
+					}))), _v$56 = () => {
+						return ssrAttribute("checked", unpaidSessions() && unpaidSessions().length > 0 && escape(selectedSessionIds().length, true) === escape(unpaidSessions().length, true));
+					}, ssr(_tmpl$12$4, _v$54, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$55, ssrStyleProperties("max-height:", "400px", "overflow:", "auto", "border:", "1px solid var(--color-border)", "border-radius:", "4px"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "position:", "sticky", "top:", 0), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)", "width:", "40px"), _v$56, ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "border-bottom:", "1px solid var(--color-border)"), _v$57)) : (_v$58 = ssrHydrationKey(), ssr(_tmpl$13$4, _v$58, ssrStyleProperties("padding:", "1rem", "text-align:", "center", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "color:", "var(--color-text-muted)", "margin-bottom:", "1rem")));
+				})) : void 0;
+			};
+		})()), _v$9 = scope((() => {
+			var _c$3 = memo(() => {
+				return selectedSessionIds().length > 0;
+			});
+			return () => {
+				var _v$71, _g$2, _v$75;
+				return _c$3() ? (_v$71 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(tips(), true)),
+						ssrAttribute("value", escape(method(), true)),
+						ssrAttribute("value", escape(notes(), true))
+					];
+				}, 3), _v$75 = scope(() => {
+					return escape(formatMoneyDisplay(calculateTotal()));
+				}), ssr(_tmpl$16$2, _v$71, ssrStyleProperties("padding:", "1.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "margin-bottom:", "1rem"), ssrStyleProperties("color:", "var(--color-text)", "font-size:", "1rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("display:", "grid", "gap:", "0.75rem", "margin-bottom:", "1rem"), _g$2, _g$2, _g$2, ssrStyleProperties("padding:", "0.75rem", "background-color:", "var(--color-surface)", "border-radius:", "4px", "border:", "2px solid #48bb78"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "font-size:", "1.25rem", "font-weight:", "700", "color:", "var(--color-text)"), ssrStyleProperty("color:", "#48bb78"), _v$75)) : void 0;
+			};
+		})()), _v$10 = scope((() => {
+			var _c$4 = memo(() => {
+				return !!(submission.result && submission.result instanceof Error);
+			});
+			return () => {
+				var _v$76, _v$77;
+				return _c$4() ? (_v$76 = ssrHydrationKey(), _v$77 = scope(() => {
+					return escape(submission.result?.message);
+				}), ssr(_tmpl$17$1, _v$76, ssrStyleProperties("padding:", "0.75rem", "background-color:", "var(--wa-color-danger-fill-quiet)", "border:", "1px solid #feb2b2", "border-radius:", "4px", "color:", "#c53030", "margin-bottom:", "0.75rem"), _v$77)) : void 0;
+			};
+		})()), _v$11 = () => {
+			return ssrAttribute("disabled", escape(submission.pending || selectedSessionIds().length === 0 || void 0, true));
+		}, _v$12 = () => {
+			return submission.pending ? "Recording Payment..." : "Record Payment";
+		}, _v$4 = () => {
+			return ssrAttribute("value", escape(selectedFamilyId(), true));
+		}, _v$5 = () => {
+			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).toISOString(), true));
+		}, ssr(_tmpl$2$7, _v$3, ssrAttribute("action", escape(createPayment, true)), _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, ssrStyleProperty("justify-content:", "flex-end"), _v$11, _v$12);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$12$1(_p40, _p41, _p42, _p43, _p44, _p45, _p46, _p47, _p48, _p49, _p50, _p51, _p52, _p53, _p54, _p55) {
+	this[_m$$10] = _p40;
+	this[_m$2$6] = _p41;
+	this[_m$3$6] = _p42;
+	this[_m$4$5] = _p43;
+	this[_m$5$4] = _p44;
+	this[_m$6$4] = _p45;
+	this[_m$7$3] = _p46;
+	this[_m$8$3] = _p47;
+	this[_m$9$3] = _p48;
+	this[_m$10$3] = _p49;
+	this[_m$11$2] = _p50;
+	this[_m$12$2] = _p51;
+	this[_m$13$1] = _p52;
+	Object.defineProperty(this, "open", _d$21$1);
+	this.title = _p53;
+	this.maxWidth = _p54;
+	this.onClose = _p55;
+	Object.defineProperty(this, "children", _d$22$1);
+}
+_P$12$1.prototype = Object.prototype;
+var _d$23$1 = {
+	get() {
+		const showRecordPayment = this[_m$$10];
+		const families = this[_m$2$6];
+		const list = this[_m$3$6];
+		const unpaidQueue = this[_m$4$5];
+		const allPayments = this[_m$5$4];
+		const filteredUnpaid = this[_m$6$4];
+		const filteredAndSortedPayments = this[_m$7$3];
+		const selectedYear = this[_m$8$3];
+		const currentYear = this[_m$9$3];
+		const formatDate = this[_m$10$3];
+		const formatTime = this[_m$11$2];
+		const sessionAmount = this[_m$12$2];
+		const sortMark = this[_m$13$1];
+		const selectedFamilyId = this[_m$14$1];
+		const unpaidSessions = this[_m$15$1];
+		const selectedSessionIds = this[_m$16$1];
+		const formatDuration = this[_m$17$1];
+		const tips = this[_m$18$1];
+		const method = this[_m$19$1];
+		const notes = this[_m$20$1];
+		const calculateTotal = this[_m$21$1];
+		const submission = this[_m$22$1];
+		const setShowRecordPayment = this[_m$23$1];
+		return [
+			PageHeader(new _P$$11(showRecordPayment, "Payments", "Recorded payments are stored as paid. Unpaid sessions are confirmed care that does not have a paid payment yet.")),
+			ListToolbar(new _P$2$10(families, list, unpaidQueue, allPayments, filteredUnpaid, filteredAndSortedPayments, selectedYear, currentYear, list, "Search family, invoice, method, notes, or status", [{
+				param: "queue",
+				label: "Show",
+				options: [{
+					value: "unpaid",
+					label: "Unpaid sessions"
+				}]
+			}])),
+			Show(new _P$9$2(list, unpaidQueue, filteredUnpaid, formatDate, formatTime, sessionAmount, allPayments, filteredAndSortedPayments, sortMark, selectedYear)),
+			Dialog(new _P$12$1(showRecordPayment, selectedFamilyId, families, unpaidSessions, selectedSessionIds, formatDate, formatTime, formatDuration, tips, method, notes, calculateTotal, submission, "Record Payment", "900px", () => setShowRecordPayment(false)))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$13$1(_p56, _p57, _p58, _p59, _p60, _p61, _p62, _p63, _p64, _p65, _p66, _p67, _p68, _p69, _p70, _p71, _p72, _p73, _p74, _p75, _p76, _p77, _p78) {
+	this[_m$$10] = _p56;
+	this[_m$2$6] = _p57;
+	this[_m$3$6] = _p58;
+	this[_m$4$5] = _p59;
+	this[_m$5$4] = _p60;
+	this[_m$6$4] = _p61;
+	this[_m$7$3] = _p62;
+	this[_m$8$3] = _p63;
+	this[_m$9$3] = _p64;
+	this[_m$10$3] = _p65;
+	this[_m$11$2] = _p66;
+	this[_m$12$2] = _p67;
+	this[_m$13$1] = _p68;
+	this[_m$14$1] = _p69;
+	this[_m$15$1] = _p70;
+	this[_m$16$1] = _p71;
+	this[_m$17$1] = _p72;
+	this[_m$18$1] = _p73;
+	this[_m$19$1] = _p74;
+	this[_m$20$1] = _p75;
+	this[_m$21$1] = _p76;
+	this[_m$22$1] = _p77;
+	this[_m$23$1] = _p78;
+	Object.defineProperty(this, "children", _d$23$1);
+}
+_P$13$1.prototype = Object.prototype;
+var route$10 = { preload() {
 	getFamilies();
 	getPayments((/* @__PURE__ */ new Date()).getFullYear());
+	getUnpaidQueue();
 } };
 //#endregion
 //#region src/lib/route-guards.ts
-var serverFunction_1$6 = registerServerReference("6896560-0", async () => {
+var serverFunction_1$3 = registerServerReference("ensureOwner-6896560", async () => {
 	await requireOwner();
 });
 /** Route preload guard: owner only. Redirects parents to /portal. */
-var ensureOwner = query(createServerReference(serverFunction_1$6), "ensure-owner");
-var serverFunction_2$6 = registerServerReference("6896560-1", async () => {
+var ensureOwner = query(createServerReference(serverFunction_1$3), "ensure-owner");
+var serverFunction_2$3 = registerServerReference("ensureAuth-6896560", async () => {
 	await requireUser();
 });
-query(createServerReference(serverFunction_2$6), "ensure-auth");
-var serverFunction_3$6 = registerServerReference("6896560-2", async () => {
+query(createServerReference(serverFunction_2$3), "ensure-auth");
+var serverFunction_3$3 = registerServerReference("ensureParent-6896560", async () => {
 	await requireParent();
 });
 /** Route preload guard: parent portal users only. Redirects owners to /. */
-var ensureParent = query(createServerReference(serverFunction_3$6), "ensure-parent");
+var ensureParent = query(createServerReference(serverFunction_3$3), "ensure-parent");
 //#endregion
 //#region src/lib/portal.ts
-var serverFunction_1$5 = registerServerReference("83d26547-0", async () => {
+var serverFunction_1$2 = registerServerReference("getMyFamily-83d26547", async () => {
 	const user = await requireParent();
-	const family = await db.family.findUnique({
-		where: { id: user.familyId },
-		include: { children: { orderBy: { firstName: "asc" } } }
-	});
+	const family = await live(db.family).where({ id: user.familyId }).include("children", (children) => children.orderBy((child) => child.firstName.asc())).first();
 	if (!family) throw new Error("Family not found");
 	return family;
 });
-var getMyFamily = query(createServerReference(serverFunction_1$5), "portal-family");
-var serverFunction_2$5 = registerServerReference("83d26547-1", async () => {
+var getMyFamily = query(createServerReference(serverFunction_1$2), "portal-family");
+var serverFunction_2$2 = registerServerReference("getMyUpcomingSessions-83d26547", async () => {
 	const user = await requireParent();
 	const now = /* @__PURE__ */ new Date();
-	const sessions = await db.careSession.findMany({
-		where: {
-			familyId: user.familyId,
-			scheduledStart: { gte: now },
-			status: { not: "CANCELLED" }
-		},
-		include: {
-			service: { select: { name: true } },
-			children: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} }
-		},
-		orderBy: { scheduledStart: "asc" },
-		take: 10
-	});
+	const sessions = await live(db.careSession).where({ familyId: user.familyId }).where((session) => session.scheduledStart.gte(now)).where((session) => session.status.neq("CANCELLED")).include("service", (service) => service.select("name")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).limit(10).all();
 	return serializeMoneyDeep(sessions);
 });
-var getMyUpcomingSessions = query(createServerReference(serverFunction_2$5), "portal-upcoming-sessions");
-var serverFunction_3$5 = registerServerReference("83d26547-2", async () => {
+var getMyUpcomingSessions = query(createServerReference(serverFunction_2$2), "portal-upcoming-sessions");
+var serverFunction_3$2 = registerServerReference("getMyChildren-83d26547", async () => {
 	const user = await requireParent();
-	return db.child.findMany({
-		where: { familyId: user.familyId },
-		orderBy: { firstName: "asc" }
-	});
+	return live(db.child).where({ familyId: user.familyId }).orderBy((child) => child.firstName.asc()).all();
 });
-query(createServerReference(serverFunction_3$5), "portal-children");
-var serverFunction_4$5 = registerServerReference("83d26547-3", async (limit = 20) => {
+query(createServerReference(serverFunction_3$2), "portal-children");
+var serverFunction_4$2 = registerServerReference("getMyChildReports-83d26547", async (limit = 20) => {
 	const user = await requireParent();
-	const childIds = (await db.child.findMany({
-		where: { familyId: user.familyId },
-		select: { id: true }
-	})).map((child) => child.id);
+	const childIds = (await live(db.child).where({ familyId: user.familyId }).select("id").all()).map((child) => child.id);
 	if (childIds.length === 0) return [];
-	return db.sessionReport.findMany({
-		where: { childId: { in: childIds } },
-		include: {
-			child: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			careSession: { select: {
-				id: true,
-				scheduledStart: true,
-				breakfastCount: true,
-				morningSnackCount: true,
-				lunchCount: true,
-				afternoonSnackCount: true,
-				dinnerCount: true
-			} }
-		},
-		orderBy: { timestamp: "desc" },
-		take: limit
-	});
+	return live(db.sessionReport).where((report) => report.childId.in(childIds)).include("child", (child) => child.select("id", "firstName", "lastName")).include("careSession", (session) => session.select("id", "scheduledStart", "breakfastCount", "morningSnackCount", "lunchCount", "afternoonSnackCount", "dinnerCount")).orderBy((report) => report.timestamp.desc()).limit(limit).all();
 });
-var getMyChildReports = query(createServerReference(serverFunction_4$5), "portal-child-reports");
-var serverFunction_5$5 = registerServerReference("83d26547-4", async (date) => {
+var getMyChildReports = query(createServerReference(serverFunction_4$2), "portal-child-reports");
+var serverFunction_5$2 = registerServerReference("getMyDailyDigest-83d26547", async (date) => {
 	const user = await requireParent();
 	const day = date ?? /* @__PURE__ */ new Date();
 	const start = new Date(day);
@@ -3818,27 +12142,7 @@ var serverFunction_5$5 = registerServerReference("83d26547-4", async (date) => {
 	const end = new Date(day);
 	end.setHours(23, 59, 59, 999);
 	await sendDailySummary(user.familyId, start);
-	return (await db.careSession.findMany({
-		where: {
-			familyId: user.familyId,
-			scheduledStart: {
-				gte: start,
-				lte: end
-			},
-			status: { not: "CANCELLED" }
-		},
-		include: {
-			children: { select: {
-				firstName: true,
-				lastName: true
-			} },
-			reports: { include: { child: { select: {
-				firstName: true,
-				lastName: true
-			} } } }
-		},
-		orderBy: { scheduledStart: "asc" }
-	})).map((session) => ({
+	return (await live(db.careSession).where({ familyId: user.familyId }).where((session) => session.scheduledStart.gte(start)).where((session) => session.scheduledStart.lte(end)).where((session) => session.status.neq("CANCELLED")).include("children", (children) => children.select("firstName", "lastName")).include("reports", (reports) => reports.include("child", (child) => child.select("firstName", "lastName"))).orderBy((session) => session.scheduledStart.asc()).all()).map((session) => ({
 		id: session.id,
 		scheduledStart: session.scheduledStart,
 		scheduledEnd: session.scheduledEnd,
@@ -3854,27 +12158,67 @@ var serverFunction_5$5 = registerServerReference("83d26547-4", async (date) => {
 		reports: session.reports
 	}));
 });
-var getMyDailyDigest = query(createServerReference(serverFunction_5$5), "portal-daily-digest");
-var serverFunction_6$5 = registerServerReference("83d26547-5", async (sessionId) => {
+var getMyDailyDigest = query(createServerReference(serverFunction_5$2), "portal-daily-digest");
+var serverFunction_6$2 = registerServerReference("confirmMySession-83d26547", async (sessionId) => {
 	const user = await requireParent();
-	if (!await db.careSession.findFirst({ where: {
+	if (!await live(db.careSession).where({
 		id: sessionId,
 		familyId: user.familyId
-	} })) return /* @__PURE__ */ new Error("Session not found");
-	await db.careSession.update({
-		where: { id: sessionId },
-		data: { isConfirmed: true }
-	});
+	}).first()) return /* @__PURE__ */ new Error("Session not found");
+	await db.careSession.where({ id: sessionId }).updateFirst({ isConfirmed: true });
 	return reload();
 });
-var confirmMySession = action$1(createServerReference(serverFunction_6$5));
-var serverFunction_7$4 = registerServerReference("83d26547-6", async () => {
+var confirmMySession = action$1(createServerReference(serverFunction_6$2));
+var serverFunction_7$1 = registerServerReference("getPortalContext-83d26547", async () => {
 	return { familyId: await getCurrentFamilyId() };
 });
-query(createServerReference(serverFunction_7$4), "portal-context");
+query(createServerReference(serverFunction_7$1), "portal-context");
 //#endregion
 //#region src/routes/portal/index.tsx?pick=route&lang.tsx
-var route$17 = { preload() {
+var _m$$9 = Symbol();
+var _d$$10 = {
+	get() {
+		const family = this[_m$$9];
+		return family();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$10(_p, _p2) {
+	this[_m$$9] = _p;
+	Object.defineProperty(this, "when", _d$$10);
+	this.children = _p2;
+}
+_P$$10.prototype = Object.prototype;
+var _d$2$9 = {
+	get() {
+		const sessions = this[_m$$9];
+		return sessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$9(_p3, _p4) {
+	this[_m$$9] = _p3;
+	Object.defineProperty(this, "each", _d$2$9);
+	this.children = _p4;
+}
+_P$2$9.prototype = Object.prototype;
+var _d$3$7 = {
+	get() {
+		const reports = this[_m$$9];
+		return reports();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$6(_p5, _p6) {
+	this[_m$$9] = _p5;
+	Object.defineProperty(this, "each", _d$3$7);
+	this.children = _p6;
+}
+_P$3$6.prototype = Object.prototype;
+var route$9 = { preload() {
 	ensureParent();
 	getUser();
 	getMyFamily();
@@ -3883,115 +12227,892 @@ var route$17 = { preload() {
 } };
 //#endregion
 //#region src/routes/portal/today.tsx?pick=route&lang.tsx
-var route$16 = { preload() {
+var _m$$8 = Symbol();
+var _d$$9 = {
+	get() {
+		return this[_m$$8].reports;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$9(_p, _p2) {
+	this[_m$$8] = _p;
+	Object.defineProperty(this, "each", _d$$9);
+	this.children = _p2;
+}
+_P$$9.prototype = Object.prototype;
+var _d$2$8 = {
+	get() {
+		const digest = this[_m$$8];
+		return digest();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$8(_p3, _p4) {
+	this[_m$$8] = _p3;
+	Object.defineProperty(this, "each", _d$2$8);
+	this.children = _p4;
+}
+_P$2$8.prototype = Object.prototype;
+var route$8 = { preload() {
 	ensureParent();
 	getUser();
 	getMyDailyDigest();
 } };
 //#endregion
+//#region src/routes/reports/activity.tsx?pick=route&lang.tsx
+var _tmpl$$7 = [
+	"<a",
+	" href=\"/reports\"",
+	"><wa-button appearance=\"outlined\">Back to reports</wa-button></a>"
+];
+var _tmpl$2$6 = [
+	"<p",
+	" class=\"wa-body-m wa-color-text-quiet\" style=\"",
+	"\">Loading reports...</p>"
+];
+var _tmpl$3$6 = [
+	"<wa-card",
+	" style=\"",
+	"\"><div style=\"",
+	"\" class=\"table-responsive\"><table style=\"",
+	"\"><thead style=\"",
+	"\"><tr><th style=\"",
+	"\">When</th><th style=\"",
+	"\">Child</th><th style=\"",
+	"\">Family</th><th style=\"",
+	"\">Type</th><th style=\"",
+	"\">Severity</th><th style=\"",
+	"\">Title</th></tr></thead><tbody>",
+	"</tbody></table></div></wa-card>"
+];
+var _tmpl$4$5 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></td></tr>"
+];
+var _tmpl$5$5 = [
+	"<a",
+	" href=\"",
+	"\"",
+	">",
+	"</a>"
+];
+var _tmpl$6$4 = [
+	"<span",
+	">",
+	"</span>"
+];
+var _tmpl$7$4 = ["<div", " class=\"wa-body-s wa-color-text-quiet\">Follow-up needed</div>"];
+var _lk$$1 = { href: "/reports" };
+var _m$$7 = Symbol();
+var _m$2$5 = Symbol();
+var _m$3$5 = Symbol();
+var _m$4$4 = Symbol();
+var _d$$8 = {
+	get() {
+		var _v$ = ssrHydrationKey();
+		return ssr(_tmpl$$7, _v$, ssrLinkClaim(_lk$$1));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$8(_p, _p2) {
+	this.title = _p;
+	this.description = _p2;
+	Object.defineProperty(this, "actions", _d$$8);
+}
+_P$$8.prototype = Object.prototype;
+var _d$2$7 = {
+	get() {
+		const reports = this[_m$$7];
+		return reports()?.length ?? 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$3$6 = {
+	get() {
+		const filtered = this[_m$2$5];
+		return filtered().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$7(_p3, _p4, _p5, _p6, _p7, _p8) {
+	this[_m$$7] = _p3;
+	this[_m$2$5] = _p4;
+	this.query = _p5;
+	this.searchPlaceholder = _p6;
+	this.chipGroups = _p7;
+	this.sortOptions = _p8;
+	Object.defineProperty(this, "total", _d$2$7);
+	Object.defineProperty(this, "visible", _d$3$6);
+}
+_P$2$7.prototype = Object.prototype;
+var _d$4$5 = {
+	get() {
+		return this[_m$$7].type;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$5(_p9) {
+	this[_m$$7] = _p9;
+	Object.defineProperty(this, "type", _d$4$5);
+}
+_P$3$5.prototype = Object.prototype;
+var _d$5$4 = {
+	get() {
+		return this[_m$$7].severity;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$4(_p0) {
+	this[_m$$7] = _p0;
+	Object.defineProperty(this, "severity", _d$5$4);
+}
+_P$4$4.prototype = Object.prototype;
+var _d$6$3 = {
+	get() {
+		const filtered = this[_m$$7];
+		return filtered();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$3(_p1, _p10) {
+	this[_m$$7] = _p1;
+	Object.defineProperty(this, "each", _d$6$3);
+	this.children = _p10;
+}
+_P$5$3.prototype = Object.prototype;
+var _d$7$3 = {
+	get() {
+		const reports = this[_m$$7];
+		return (reports()?.length ?? 0) === 0 ? "No session reports yet." : "No reports match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$8$3 = {
+	get() {
+		const reports = this[_m$$7];
+		return (reports()?.length ?? 0) > 0 ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$3(_p11, _p12) {
+	this[_m$$7] = _p11;
+	Object.defineProperty(this, "message", _d$7$3);
+	Object.defineProperty(this, "actionLabel", _d$8$3);
+	this.onAction = _p12;
+}
+_P$6$3.prototype = Object.prototype;
+var _d$9$2 = {
+	get() {
+		const reports = this[_m$$7];
+		return reports();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$10$2 = {
+	get() {
+		var _v$2 = ssrHydrationKey();
+		return ssr(_tmpl$2$6, _v$2, ssrStyleProperty("text-align:", "center"));
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$11$1 = {
+	get() {
+		const filtered = this[_m$2$5];
+		const formatWhen = this[_m$3$5];
+		const reports = this[_m$$7];
+		const list = this[_m$4$4];
+		return memo(() => {
+			var _v$3, _v$4;
+			return memo(() => {
+				return filtered().length > 0;
+			})() ? (_v$3 = ssrHydrationKey(), _v$4 = escape(For(new _P$5$3(filtered, (report) => {
+				var _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$13;
+				return _v$5 = ssrHydrationKey(), _v$6 = scope(() => {
+					return escape(formatWhen(report.timestamp));
+				}), _v$7 = scope(() => {
+					return escape(report.child.firstName);
+				}), _v$8 = scope(() => {
+					return escape(report.child.lastName);
+				}), _v$9 = scope(() => {
+					return escape(report.careSession.family?.familyName ?? "—");
+				}), _v$10 = escape(ReportTypeBadge(new _P$3$5(report))), _v$11 = escape(ReportSeverityBadge(new _P$4$4(report))), _v$12 = scope((() => {
+					var _c$ = memo(() => {
+						return !!report.careSession.family;
+					});
+					return () => {
+						var _lv$, _v$14, _g$, _v$17, _v$18, _v$19;
+						return _c$() ? (_v$14 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+							return [escape(_lv$ = `/families/${report.careSession.family?.id}/sessions/${report.careSessionId}`, true), ssrLinkClaim({ href: _lv$ })];
+						}, 2), _v$17 = scope(() => {
+							return escape(report.title);
+						}), ssr(_tmpl$5$5, _v$14, _g$, _g$, _v$17)) : (_v$18 = ssrHydrationKey(), _v$19 = scope(() => {
+							return escape(report.title);
+						}), ssr(_tmpl$6$4, _v$18, _v$19));
+					};
+				})()), _v$13 = scope((() => {
+					var _c$2 = memo(() => {
+						return !!report.followUpNeeded;
+					});
+					return () => {
+						var _v$20;
+						return _c$2() ? (_v$20 = ssrHydrationKey(), ssr(_tmpl$7$4, _v$20)) : void 0;
+					};
+				})()), ssr(_tmpl$4$5, _v$5, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$6, ssrStyleProperty("padding:", "0.75rem"), _v$7, _v$8, ssrStyleProperty("padding:", "0.75rem"), _v$9, ssrStyleProperty("padding:", "0.75rem"), _v$10, ssrStyleProperty("padding:", "0.75rem"), _v$11, ssrStyleProperty("padding:", "0.75rem"), _v$12, _v$13);
+			}))), ssr(_tmpl$3$6, _v$3, ssrStyleProperties("overflow:", "hidden", "padding:", 0), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), _v$4)) : EmptyState(new _P$6$3(reports, () => list.clearFilters()));
+		});
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$3(_p13, _p14, _p15, _p16) {
+	this[_m$$7] = _p13;
+	this[_m$2$5] = _p14;
+	this[_m$3$5] = _p15;
+	this[_m$4$4] = _p16;
+	Object.defineProperty(this, "when", _d$9$2);
+	Object.defineProperty(this, "fallback", _d$10$2);
+	Object.defineProperty(this, "children", _d$11$1);
+}
+_P$7$3.prototype = Object.prototype;
+var _d$12$1 = {
+	get() {
+		const reports = this[_m$$7];
+		const filtered = this[_m$2$5];
+		const list = this[_m$3$5];
+		const formatWhen = this[_m$4$4];
+		return [
+			PageHeader(new _P$$8("Session reports", "Incidents, meals, naps, and other notes logged during care.")),
+			ListToolbar(new _P$2$7(reports, filtered, list, "Search child, family, title, type, or severity", [{
+				param: "status",
+				label: "Type",
+				options: REPORT_TYPE_OPTIONS
+			}, {
+				param: "severity",
+				label: "Severity",
+				options: REPORT_SEVERITY_OPTIONS
+			}], [
+				{
+					value: "date",
+					label: "Date"
+				},
+				{
+					value: "child",
+					label: "Child"
+				},
+				{
+					value: "type",
+					label: "Type"
+				},
+				{
+					value: "severity",
+					label: "Severity"
+				}
+			])),
+			Show(new _P$7$3(reports, filtered, formatWhen, list))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$2(_p17, _p18, _p19, _p20) {
+	this[_m$$7] = _p17;
+	this[_m$2$5] = _p18;
+	this[_m$3$5] = _p19;
+	this[_m$4$4] = _p20;
+	Object.defineProperty(this, "children", _d$12$1);
+}
+_P$8$2.prototype = Object.prototype;
+var route$7 = { preload() {
+	getReportLog();
+} };
+//#endregion
 //#region src/routes/reports/calendar.tsx?pick=route&lang.tsx
-var route$15 = { preload() {
+var _tmpl$$6 = [
+	"<div",
+	" class=\"no-print wa-stack wa-gap-m\"><wa-button href=\"/reports\" appearance=\"plain\" size=\"small\">&#8592; Back to Reports</wa-button><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-m\" style=\"",
+	"\"><div><label style=\"",
+	"\">Month</label><select style=\"",
+	"\">",
+	"</select></div><div><label style=\"",
+	"\">Year</label><select style=\"",
+	"\">",
+	"</select></div></div></div>"
+];
+var _tmpl$2$5 = [
+	"<div",
+	" style=\"",
+	"\" class=\"print-header\"><h1 style=\"",
+	"\" class=\"print-title no-print\">Care Sessions Calendar</h1><div style=\"",
+	"\" class=\"print-month\">",
+	"</div><div style=\"",
+	"\" class=\"print-summary\">Total Sessions: <!--$-->",
+	"<!--/--> | Total Hours: <!--$-->",
+	"<!--/-->h</div></div>"
+];
+var _tmpl$3$5 = [
+	"<div",
+	" style=\"",
+	"\" class=\"calendar-container\"><div style=\"",
+	"\" class=\"calendar-day-headers\">",
+	"</div><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$4$4 = ["<style", ">\n          @media print {\n            .no-print {\n              display: none !important;\n            }\n\n            /* Optimize for landscape orientation - single page */\n            @page {\n              size: landscape;\n              margin: 0.05in 0.2in;\n            }\n\n            * {\n              box-sizing: border-box;\n            }\n\n            html, body {\n              margin: 0 !important;\n              padding: 0 !important;\n              height: 100% !important;\n            }\n\n            /* Container optimization */\n            div[style*=\"max-width\"] {\n              max-width: 100% !important;\n              padding: 0 !important;\n              margin: 0 !important;\n              height: 100% !important;\n            }\n\n            /* Ultra-compact header for single page - override all inline styles */\n            .print-header {\n              page-break-after: avoid;\n              margin-bottom: 0.05rem !important;\n              padding: 0 !important;\n              line-height: 1 !important;\n              height: auto !important;\n              text-align: center !important;\n            }\n\n            /* Hide title in print */\n            .print-header h1.print-title,\n            .print-title {\n              display: none !important;\n            }\n\n            /* Month name - bigger for print */\n            .print-header .print-month,\n            .print-month {\n              font-size: 0.85rem !important;\n              margin: 0 0 0.02rem 0 !important;\n              padding: 0 !important;\n              line-height: 1 !important;\n              display: block !important;\n              font-weight: 600 !important;\n            }\n\n            /* Summary - show in print with appropriate size */\n            .print-header .print-summary,\n            .print-summary {\n              font-size: 0.65rem !important;\n              margin: 0 !important;\n              padding: 0 !important;\n              line-height: 1 !important;\n              display: block !important;\n            }\n\n            /* Calendar container - maximize space */\n            .calendar-container {\n              page-break-inside: avoid;\n              border-radius: 0 !important;\n              border: 1px solid #2d3748 !important;\n              margin-top: 0.02rem !important;\n              height: calc(100% - 0.2in) !important;\n              display: flex !important;\n              flex-direction: column !important;\n            }\n\n            /* Day headers - ultra compact */\n            .calendar-day-headers {\n              padding: 0.08rem 0.06rem !important;\n              border-bottom: 1px solid #2d3748 !important;\n              flex-shrink: 0 !important;\n            }\n\n            .calendar-day-header {\n              padding: 0.08rem 0.06rem !important;\n              font-size: 0.6rem !important;\n              font-weight: 700 !important;\n              line-height: 1 !important;\n            }\n\n            /* Calendar grid - ensure proper layout */\n            .calendar-grid {\n              display: grid !important;\n              grid-template-columns: repeat(7, 1fr) !important;\n              flex: 1 !important;\n              min-height: 0 !important;\n            }\n\n            /* Calendar day cells - fit on single page with header */\n            /* Landscape: 11in - 0.1in margins = 10.9in usable */\n            /* Header ~0.12in + Day headers ~0.12in = 0.24in */\n            /* Remaining ~10.66in / 6 rows = ~1.78in per row, use 1.15in to be safe */\n            .calendar-day-cell {\n              min-height: 0 !important;\n              height: 1.15in !important;\n              max-height: 1.15in !important;\n              padding: 0.08rem 0.08rem !important;\n              border: 1px solid #cbd5e0 !important;\n              overflow: hidden !important;\n              display: flex !important;\n              flex-direction: column !important;\n            }\n\n            /* Date numbers - compact */\n            .calendar-day-number {\n              font-size: 0.7rem !important;\n              margin-bottom: 0.08rem !important;\n              line-height: 1 !important;\n              flex-shrink: 0 !important;\n            }\n\n            /* Sessions container */\n            .calendar-sessions {\n              gap: 0.08rem !important;\n              flex: 1 !important;\n              overflow: hidden !important;\n              min-height: 0 !important;\n            }\n\n            /* Hide \"No sessions\" text in print */\n            .no-sessions-text {\n              display: none !important;\n            }\n\n            /* Session blocks - ultra compact for print */\n            .session-block {\n              padding: 0.1rem 0.15rem !important;\n              margin-bottom: 0.06rem !important;\n              font-size: 0.55rem !important;\n              line-height: 1.1 !important;\n              border-left-width: 1.5px !important;\n            }\n\n            .session-family {\n              font-size: 0.6rem !important;\n              font-weight: 700 !important;\n              margin-bottom: 0.03rem !important;\n              line-height: 1.1 !important;\n            }\n\n            .session-children {\n              font-size: 0.5rem !important;\n              margin-bottom: 0.03rem !important;\n              line-height: 1.1 !important;\n            }\n\n            .session-time {\n              font-size: 0.5rem !important;\n              line-height: 1.1 !important;\n            }\n          }\n        </style>"];
+var _tmpl$5$4 = ["<wa-button", " variant=\"brand\" appearance=\"filled\">Print Calendar</wa-button>"];
+var _tmpl$6$3 = [
+	"<option",
+	"",
+	"",
+	">",
+	"</option>"
+];
+var _tmpl$7$3 = [
+	"<div",
+	" style=\"",
+	"\" class=\"calendar-day-header\">",
+	"</div>"
+];
+var _tmpl$8$3 = [
+	"<div",
+	" style=\"",
+	"\" class=\"calendar-grid\">",
+	"</div>"
+];
+var _tmpl$9$3 = [
+	"<div",
+	" style=\"",
+	"\">Loading sessions...</div>"
+];
+var _tmpl$10$3 = [
+	"<div",
+	" style=\"",
+	"\" class=\"calendar-day-cell\"><div style=\"",
+	"\" class=\"calendar-day-number\">",
+	"</div><div style=\"",
+	"\" class=\"calendar-sessions\">",
+	"</div></div>"
+];
+var _tmpl$11$3 = [
+	"<div",
+	" style=\"",
+	"\" class=\"no-sessions-text\">No sessions</div>"
+];
+var _tmpl$12$3 = [
+	"<div",
+	" style=\"",
+	"\" class=\"session-block\"><div style=\"",
+	"\" class=\"session-family\">",
+	"</div><!--$-->",
+	"<!--/--><div style=\"",
+	"\" class=\"session-time\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--> (<!--$-->",
+	"<!--/-->)</div></div>"
+];
+var _tmpl$13$3 = [
+	"<div",
+	" style=\"",
+	"\" class=\"session-children\">",
+	"</div>"
+];
+var _m$$6 = Symbol();
+var _m$2$4 = Symbol();
+var _m$3$4 = Symbol();
+var _m$4$3 = Symbol();
+var _m$5$3 = Symbol();
+var _m$6$3 = Symbol();
+var _m$7$2 = Symbol();
+var _m$8$2 = Symbol();
+var _m$9$2 = Symbol();
+var _m$10$2 = Symbol();
+var _m$11$1 = Symbol();
+var _m$12$1 = Symbol();
+var _d$$7 = {
+	get() {
+		const monthName = this[_m$$6];
+		return monthName();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$6 = {
+	get() {
+		var _v$13 = ssrHydrationKey();
+		return ssr(_tmpl$5$4, _v$13);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$7(_p, _p2) {
+	this[_m$$6] = _p;
+	this.title = _p2;
+	Object.defineProperty(this, "description", _d$$7);
+	Object.defineProperty(this, "actions", _d$2$6);
+}
+_P$$7.prototype = Object.prototype;
+var _d$3$5 = {
+	get() {
+		const getSessionsForDay = this[_m$$6];
+		const day = this[_m$2$4];
+		return getSessionsForDay(day);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$6(_p3, _p4, _p5) {
+	this[_m$$6] = _p3;
+	this[_m$2$4] = _p4;
+	Object.defineProperty(this, "each", _d$3$5);
+	this.children = _p5;
+}
+_P$2$6.prototype = Object.prototype;
+var _d$4$4 = {
+	get() {
+		const calendarDays = this[_m$$6];
+		return calendarDays();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$4(_p6, _p7) {
+	this[_m$$6] = _p6;
+	Object.defineProperty(this, "each", _d$4$4);
+	this.children = _p7;
+}
+_P$3$4.prototype = Object.prototype;
+var _d$5$3 = {
+	get() {
+		const monthName = this[_m$$6];
+		const selectedMonth = this[_m$2$4];
+		const selectedYear = this[_m$3$4];
+		const today = this[_m$4$3];
+		const totalSessions = this[_m$5$3];
+		const totalHours = this[_m$6$3];
+		const sessions = this[_m$7$2];
+		const calendarDays = this[_m$8$2];
+		const getSessionsForDay = this[_m$9$2];
+		const isCurrentMonth = this[_m$10$2];
+		const formatDuration = this[_m$11$1];
+		const formatTime = this[_m$12$1];
+		var _v$, _v$2, _s$, _v$3, _s$2, _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12;
+		return [
+			(_v$ = ssrHydrationKey(), _v$2 = escape(PageHeader(new _P$$7(monthName, "Care Sessions Calendar"))), _s$ = ssrSelect(selectedMonth()), _v$3 = scope(() => {
+				return ssrIn(_s$, () => {
+					return escape(Array.from({ length: 12 }, (_, i) => {
+						var _v$14, _v$15, _v$16;
+						return _v$14 = ssrHydrationKey(), _v$15 = () => {
+							return ssrOption(i);
+						}, _v$16 = scope(() => {
+							return escape(new Date(selectedYear(), i, 1).toLocaleDateString("en-US", { month: "long" }));
+						}), ssr(_tmpl$6$3, _v$14, ssrAttribute("value", escape(i, true)), _v$15, _v$16);
+					}));
+				});
+			}), _s$2 = ssrSelect(selectedYear()), _v$4 = scope(() => {
+				return ssrIn(_s$2, () => {
+					return escape(Array.from({ length: 5 }, (_, i) => {
+						const year = today.getFullYear() - i;
+						var _v$17 = ssrHydrationKey(), _v$18 = () => {
+							return ssrOption(year);
+						}, _v$19 = escape(year);
+						return ssr(_tmpl$6$3, _v$17, ssrAttribute("value", escape(year, true)), _v$18, _v$19);
+					}));
+				});
+			}), ssr(_tmpl$$6, _v$, _v$2, ssrStyleProperty("flex-wrap:", "wrap"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.25rem", "font-size:", "0.875rem", "color:", "var(--color-text)", "font-weight:", "500"), ssrStyleProperties("padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "0.875rem"), _v$3, ssrStyleProperties("display:", "block", "margin-bottom:", "0.25rem", "font-size:", "0.875rem", "color:", "var(--color-text)", "font-weight:", "500"), ssrStyleProperties("padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "0.875rem"), _v$4)),
+			(_v$5 = ssrHydrationKey(), _v$6 = scope(() => {
+				return escape(monthName());
+			}), _v$7 = scope(() => {
+				return escape(totalSessions());
+			}), _v$8 = scope(() => {
+				return escape(totalHours());
+			}), ssr(_tmpl$2$5, _v$5, ssrStyleProperties("margin-bottom:", "1rem", "text-align:", "center"), ssrStyleProperties("font-size:", "1.75rem", "font-weight:", "700", "color:", "var(--color-text)", "margin:", "0 0 0.5rem 0"), ssrStyleProperties("font-size:", "1.125rem", "color:", "var(--color-text)", "margin-bottom:", "0.5rem"), _v$6, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$7, _v$8)),
+			(_v$9 = ssrHydrationKey(), _v$10 = escape(For({
+				each: [
+					"Sun",
+					"Mon",
+					"Tue",
+					"Wed",
+					"Thu",
+					"Fri",
+					"Sat"
+				],
+				children: (day) => {
+					var _v$20, _v$21;
+					return _v$20 = ssrHydrationKey(), _v$21 = escape(day), ssr(_tmpl$7$3, _v$20, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$21);
+				}
+			})), _v$11 = scope((() => {
+				var _c$ = memo(() => {
+					return sessions() !== void 0;
+				});
+				return () => {
+					var _v$22, _v$23, _v$24;
+					return _c$() ? (_v$22 = ssrHydrationKey(), _v$23 = escape(For(new _P$3$4(calendarDays, (day) => {
+						const daySessions = createMemo(() => {
+							if (!sessions()) return [];
+							return getSessionsForDay(day);
+						});
+						const isCurrentMonthDay = isCurrentMonth(day);
+						const isToday = day.getDate() === today.getDate() && day.getMonth() === today.getMonth() && day.getFullYear() === today.getFullYear();
+						var _v$25 = ssrHydrationKey(), _v$26 = scope(() => {
+							return escape(day.getDate());
+						}), _v$27 = scope((() => {
+							var _c$2 = memo(() => {
+								return daySessions().length > 0;
+							});
+							return () => {
+								var _v$28;
+								return _c$2() ? escape(For(new _P$2$6(getSessionsForDay, day, (session) => {
+									const startTime = ensureDate(session.scheduledStart);
+									const endTime = ensureDate(session.scheduledEnd);
+									const duration = formatDuration(startTime, endTime);
+									var _v$29 = ssrHydrationKey(), _v$30 = scope(() => {
+										return escape(session.family.familyName);
+									}), _v$31 = scope((() => {
+										var _c$3 = memo(() => {
+											return !!(session.children && session.children.length > 0);
+										});
+										return () => {
+											var _v$35, _v$36;
+											return _c$3() ? (_v$35 = ssrHydrationKey(), _v$36 = scope(() => {
+												return escape(session.children.map((c) => `${c.firstName} ${c.lastName}`).join(", "));
+											}), ssr(_tmpl$13$3, _v$35, ssrStyleProperties("font-size:", "0.65rem", "color:", "var(--color-text)", "margin-bottom:", "0.125rem"), _v$36)) : void 0;
+										};
+									})()), _v$32 = scope(() => {
+										return escape(formatTime(startTime));
+									}), _v$33 = scope(() => {
+										return escape(formatTime(endTime));
+									}), _v$34 = escape(duration);
+									return ssr(_tmpl$12$3, _v$29, ssrStyleProperties("padding:", "0.25rem 0.375rem", "background-color:", "var(--wa-color-brand-fill-normal)", "color:", "#2c5282", "border-radius:", "4px", "font-size:", "0.7rem", "line-height:", "1.3", "border-left:", "2px solid #2c5282", "margin-bottom:", "0.2rem"), ssrStyleProperties("font-weight:", "600", "font-size:", "0.7rem", "margin-bottom:", "0.125rem"), _v$30, _v$31, ssrStyleProperties("font-size:", "0.65rem", "color:", "#1a365d", "font-weight:", "500"), _v$32, _v$33, _v$34);
+								}))) : (_v$28 = ssrHydrationKey(), ssr(_tmpl$11$3, _v$28, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "font-style:", "italic")));
+							};
+						})());
+						return ssr(_tmpl$10$3, _v$25, ssrStyleProperties("minHeight:", "120px", "border:", "1px solid var(--color-border)", "padding:", "0.5rem", "background-color:", isCurrentMonthDay ? "var(--color-surface)" : "var(--color-surface-muted)", "position:", "relative"), ssrStyleProperties("font-weight:", isToday ? "700" : "400", "color:", isCurrentMonthDay ? "var(--color-text)" : "var(--color-text-subtle)", "margin-bottom:", "0.25rem", "font-size:", isToday ? "1rem" : "0.875rem"), _v$26, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.25rem"), _v$27);
+					}))), ssr(_tmpl$8$3, _v$22, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)"), _v$23)) : (_v$24 = ssrHydrationKey(), ssr(_tmpl$9$3, _v$24, ssrStyleProperties("padding:", "2rem", "text-align:", "center", "color:", "var(--color-text-muted)")));
+				};
+			})()), ssr(_tmpl$3$5, _v$9, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)", "background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), _v$10, _v$11)),
+			(_v$12 = ssrHydrationKey(), ssr(_tmpl$4$4, _v$12))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$3(_p8, _p9, _p0, _p1, _p10, _p11, _p12, _p13, _p14, _p15, _p16, _p17) {
+	this[_m$$6] = _p8;
+	this[_m$2$4] = _p9;
+	this[_m$3$4] = _p0;
+	this[_m$4$3] = _p1;
+	this[_m$5$3] = _p10;
+	this[_m$6$3] = _p11;
+	this[_m$7$2] = _p12;
+	this[_m$8$2] = _p13;
+	this[_m$9$2] = _p14;
+	this[_m$10$2] = _p15;
+	this[_m$11$1] = _p16;
+	this[_m$12$1] = _p17;
+	Object.defineProperty(this, "children", _d$5$3);
+}
+_P$4$3.prototype = Object.prototype;
+var route$6 = { preload() {
 	const today = /* @__PURE__ */ new Date();
 	getCareSessionsForRange(new Date(today.getFullYear(), today.getMonth() - 1, 1), new Date(today.getFullYear(), today.getMonth(), 0, 23, 59, 59));
 } };
 //#endregion
-//#region src/lib/services.ts
-var serverFunction_1$4 = registerServerReference("b7fcc162-0", async () => {
-	await requireOwner();
-	const services = await db.service.findMany({
-		where: { isActive: true },
-		orderBy: { name: "asc" }
-	});
-	return serializeMoneyDeep(services);
-});
-var getServices = query(createServerReference(serverFunction_1$4), "services");
-var serverFunction_2$4 = registerServerReference("b7fcc162-1", async () => {
-	await requireOwner();
-	const services = await db.service.findMany({ orderBy: { name: "asc" } });
-	return serializeMoneyDeep(services);
-});
-var getAllServices = query(createServerReference(serverFunction_2$4), "all-services");
-var serverFunction_3$4 = registerServerReference("b7fcc162-2", async (id) => {
-	await requireOwner();
-	const service = await db.service.findUnique({ where: { id } });
-	if (!service) throw new Error("Service not found");
-	return serializeMoneyDeep(service);
-});
-var getService = query(createServerReference(serverFunction_3$4), "service");
-var serverFunction_4$4 = registerServerReference("b7fcc162-3", async (code) => {
-	await requireOwner();
-	const service = await db.service.findUnique({ where: { code } });
-	return service ? serializeMoneyDeep(service) : null;
-});
-query(createServerReference(serverFunction_4$4), "service-by-code");
-var serverFunction_5$4 = registerServerReference("b7fcc162-4", async (formData) => {
-	await requireOwner();
-	try {
-		const name = String(formData.get("name"));
-		const code = String(formData.get("code"));
-		const description = String(formData.get("description") || "");
-		const defaultHourlyRate = String(formData.get("defaultHourlyRate") || "");
-		const pricingType = String(formData.get("pricingType") || "FLAT");
-		const requiresChildren = formData.get("requiresChildren") === "true";
-		if (!name || !code) return /* @__PURE__ */ new Error("Name and code are required");
-		if (await db.service.findUnique({ where: { code } })) return /* @__PURE__ */ new Error("Service with this code already exists");
-		return {
-			success: true,
-			service: await db.service.create({ data: {
-				name,
-				code: code.toUpperCase(),
-				description: description || null,
-				defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
-				pricingType,
-				requiresChildren
-			} })
-		};
-	} catch (err) {
-		console.error("Error creating service:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to create service");
-	}
-});
-var createService = action$1(createServerReference(serverFunction_5$4));
-var serverFunction_6$4 = registerServerReference("b7fcc162-5", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const name = String(formData.get("name"));
-		const description = String(formData.get("description") || "");
-		const defaultHourlyRate = String(formData.get("defaultHourlyRate") || "");
-		const pricingType = String(formData.get("pricingType") || "FLAT");
-		const requiresChildren = formData.get("requiresChildren") === "true";
-		const isActive = formData.get("isActive") === "true";
-		if (!name) return /* @__PURE__ */ new Error("Name is required");
-		await db.service.update({
-			where: { id },
-			data: {
-				name,
-				description: description || null,
-				defaultHourlyRate: defaultHourlyRate ? parseMoney(defaultHourlyRate) : null,
-				pricingType,
-				requiresChildren,
-				isActive
-			}
-		});
-		return { success: true };
-	} catch (err) {
-		console.error("Error updating service:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to update service");
-	}
-});
-var updateService = action$1(createServerReference(serverFunction_6$4));
-var serverFunction_7$3 = registerServerReference("b7fcc162-6", async (serviceId, childCount = 0) => {
-	await requireOwner();
-	const service = await db.service.findUnique({ where: { id: serviceId } });
-	if (!service || !service.defaultHourlyRate) return null;
-	if (service.pricingType === "PER_CHILD") return multiplyMoney(service.defaultHourlyRate, childCount);
-	return service.defaultHourlyRate;
-});
-var calculateServiceRate = createServerReference(serverFunction_7$3);
-//#endregion
 //#region src/routes/reports/index.tsx?pick=route&lang.tsx
-var route$14 = { preload() {
+var _tmpl$$5 = [
+	"<wa-tab-group",
+	"><wa-tab slot=\"nav\" panel=\"reports\" active>Reports</wa-tab><wa-tab slot=\"nav\" panel=\"services\">Services</wa-tab><wa-tab-panel name=\"reports\"><div class=\"wa-grid wa-gap-l\" style=\"",
+	"\"><wa-card><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-m\">Session reports</h2><p class=\"wa-body-s wa-color-text-quiet\">Search and filter incidents, meals, naps, and other notes by type and severity.</p><a href=\"/reports/activity\"",
+	"><wa-button variant=\"brand\">View reports</wa-button></a></div></wa-card><wa-card><div class=\"wa-stack wa-gap-m\"><div style=\"",
+	"\">&#128196;</div><h2 class=\"wa-heading-m\">Year-End Receipt Report</h2><p class=\"wa-body-s wa-color-text-quiet\">Generate detailed year-end reports for families including dates, children, hours worked, and money paid. Exportable to PDF.</p><a href=\"/reports/year-end\"",
+	"><wa-button variant=\"brand\">View Report</wa-button></a></div></wa-card><wa-card><div class=\"wa-stack wa-gap-m\"><div style=\"",
+	"\">&#128197;</div><h2 class=\"wa-heading-m\">Calendar View Report</h2><p class=\"wa-body-s wa-color-text-quiet\">View all care sessions in a calendar format for any month. Perfect for printing to show how busy you were.</p><a href=\"/reports/calendar\"",
+	"><wa-button variant=\"brand\">View Report</wa-button></a></div></wa-card><wa-card><div class=\"wa-stack wa-gap-m\"><div style=\"",
+	"\">&#128176;</div><h2 class=\"wa-heading-m\">Income Report (Gross & Net)</h2><p class=\"wa-body-s wa-color-text-quiet\">View gross income, expenses, and net income for your business. Breakdown by family and month. Exportable to PDF and CSV.</p><a href=\"/reports/income\"",
+	"><wa-button variant=\"brand\">View Report</wa-button></a></div></wa-card></div></wa-tab-panel><wa-tab-panel name=\"services\"><div class=\"wa-stack wa-gap-l\"><header class=\"wa-flank wa-gap-m\"><div class=\"wa-stack wa-gap-xs\"><h2 class=\"wa-heading-l\">Services</h2><p class=\"wa-body-m wa-color-text-quiet\">Manage your service types and pricing</p></div><!--$-->",
+	"<!--/--></header><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></wa-tab-panel></wa-tab-group>"
+];
+var _tmpl$2$4 = ["<wa-button", " variant=\"brand\">+ Add Service</wa-button>"];
+var _tmpl$3$4 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-l\"><h2 class=\"wa-heading-m\">",
+	"</h2><form",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><!--$-->",
+	"<!--/--><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Service Name *\" id=\"name\" name=\"name\" type=\"text\" required placeholder=\"e.g., Childcare, Piano Lesson\"",
+	"></wa-input><div class=\"wa-stack wa-gap-xs\"><wa-input",
+	" id=\"code\" name=\"code\" type=\"text\" required",
+	" placeholder=\"CHILDCARE\"",
+	"></wa-input><!--$-->",
+	"<!--/--></div></div><wa-textarea label=\"Description\" id=\"description\" name=\"description\" rows=\"2\" placeholder=\"Brief description of the service...\"",
+	"></wa-textarea><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Default Hourly Rate ($)\" id=\"defaultHourlyRate\" name=\"defaultHourlyRate\" type=\"number\" step=\"0.01\" min=\"0\" placeholder=\"0.00\"",
+	"></wa-input><wa-select label=\"Pricing Type *\" id=\"pricingType\" name=\"pricingType\" required",
+	"><wa-option value=\"FLAT\">Flat Rate</wa-option><wa-option value=\"PER_CHILD\">Per Child</wa-option></wa-select><div class=\"wa-stack wa-gap-s\"><span class=\"wa-body-s wa-color-text-normal\" style=\"",
+	"\">Options</span><wa-checkbox name=\"requiresChildren\" value=\"true\"",
+	">Requires Children</wa-checkbox><!--$-->",
+	"<!--/--></div></div><div class=\"wa-cluster wa-gap-s\"><wa-button type=\"submit\" variant=\"brand\"",
+	">",
+	"</wa-button><wa-button type=\"button\" appearance=\"outlined\">Cancel</wa-button></div></form></div></wa-card>"
+];
+var _tmpl$4$3 = [
+	"<input",
+	" type=\"hidden\" name=\"id\"",
+	">"
+];
+var _tmpl$5$3 = ["<wa-callout", " variant=\"neutral\">Code cannot be changed after creation</wa-callout>"];
+var _tmpl$6$2 = [
+	"<wa-checkbox",
+	" name=\"isActive\" value=\"true\"",
+	">Active</wa-checkbox>"
+];
+var _tmpl$7$2 = [
+	"<p",
+	" class=\"wa-body-m wa-color-text-quiet\" style=\"",
+	"\">Loading services...</p>"
+];
+var _tmpl$8$2 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-m\">",
+	"</div></wa-card>"
+];
+var _tmpl$9$2 = [
+	"<wa-card",
+	"><div class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><p class=\"wa-body-m wa-color-text-quiet\">No services yet.</p><wa-button variant=\"brand\">Create Your First Service</wa-button></div></wa-card>"
+];
+var _tmpl$10$2 = [
+	"<wa-card",
+	"><div class=\"wa-flank wa-gap-m\"><div class=\"wa-stack wa-gap-s\" style=\"",
+	"\"><div class=\"wa-cluster wa-gap-s\"><h3 class=\"wa-heading-s\">",
+	"</h3><wa-tag variant=\"brand\" appearance=\"filled-outlined\">",
+	"</wa-tag><!--$-->",
+	"<!--/--></div><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-l\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></div><wa-button appearance=\"outlined\">Edit</wa-button></div></wa-card>"
+];
+var _tmpl$11$2 = ["<wa-tag", " variant=\"warning\" appearance=\"filled-outlined\">Per Child</wa-tag>"];
+var _tmpl$12$2 = [
+	"<p",
+	" class=\"wa-body-s wa-color-text-quiet\">",
+	"</p>"
+];
+var _tmpl$13$2 = [
+	"<span",
+	" class=\"wa-body-s wa-color-text-quiet\"><strong class=\"wa-color-text-normal\">Rate:</strong> <!--$-->",
+	"<!--/-->/hr<!--$-->",
+	"<!--/--></span>"
+];
+var _tmpl$14$2 = ["<span", " class=\"wa-body-s wa-color-text-quiet\"><strong class=\"wa-color-text-normal\">Requires:</strong> Children</span>"];
+var _lk$ = { href: "/reports/activity" };
+var _lk$2 = { href: "/reports/year-end" };
+var _lk$3 = { href: "/reports/calendar" };
+var _lk$4 = { href: "/reports/income" };
+var _m$$5 = Symbol();
+var _m$2$3 = Symbol();
+var _m$3$3 = Symbol();
+var _m$4$2 = Symbol();
+var _m$5$2 = Symbol();
+var _m$6$2 = Symbol();
+var _d$$6 = {
+	get() {
+		const allServices = this[_m$$5];
+		return allServices();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$6(_p, _p2) {
+	this[_m$$5] = _p;
+	Object.defineProperty(this, "each", _d$$6);
+	this.children = _p2;
+}
+_P$$6.prototype = Object.prototype;
+var _d$2$5 = {
+	get() {
+		const showCreateForm = this[_m$$5];
+		const editingServiceId = this[_m$2$3];
+		const editingService = this[_m$3$3];
+		const createSubmission = this[_m$4$2];
+		const updateSubmission = this[_m$5$2];
+		const allServices = this[_m$6$2];
+		var _v$, _v$2, _v$3, _v$4;
+		return [PageHeader({
+			title: "Reports",
+			description: "Manage services and generate reports for your business."
+		}), (_v$ = ssrHydrationKey(), _v$2 = scope((() => {
+			var _c$ = memo(() => {
+				return !!(!showCreateForm() && editingServiceId() === null);
+			});
+			return () => {
+				var _v$5;
+				return _c$() ? (_v$5 = ssrHydrationKey(), ssr(_tmpl$2$4, _v$5)) : void 0;
+			};
+		})()), _v$3 = scope((() => {
+			var _c$2 = memo(() => {
+				return !!(showCreateForm() || editingServiceId() !== null);
+			});
+			return () => {
+				var _v$6, _v$7, _v$8, _v$9, _g$2, _v$14, _v$15, _g$, _v$18, _v$19, _v$20, _v$21;
+				return _c$2() ? (_v$6 = ssrHydrationKey(), _v$7 = () => {
+					return editingServiceId() ? "Edit Service" : "Create New Service";
+				}, _v$8 = () => {
+					return ssrAttribute("action", editingServiceId() ? escape(updateService, true) : escape(createService, true));
+				}, _v$9 = scope((() => {
+					var _c$4 = memo(() => {
+						return !!editingServiceId();
+					});
+					return () => {
+						var _v$22, _v$23;
+						return _c$4() ? (_v$22 = ssrHydrationKey(), _v$23 = () => {
+							return ssrAttribute("value", escape(editingServiceId(), true));
+						}, ssr(_tmpl$4$3, _v$22, _v$23)) : void 0;
+					};
+				})()), _g$2 = ssrGroup(() => {
+					return [
+						ssrAttribute("value", escape(editingService()?.name || "", true)),
+						ssrAttribute("label", editingServiceId() ? "Code *" : "Code * (e.g., CHILDCARE)"),
+						ssrAttribute("disabled", escape(!!editingServiceId() || void 0, true)),
+						ssrAttribute("value", escape(editingService()?.code || "", true))
+					];
+				}, 4), _v$14 = scope((() => {
+					var _c$5 = memo(() => {
+						return !!editingServiceId();
+					});
+					return () => {
+						var _v$24;
+						return _c$5() ? (_v$24 = ssrHydrationKey(), ssr(_tmpl$5$3, _v$24)) : void 0;
+					};
+				})()), _v$15 = () => {
+					return ssrAttribute("value", escape(editingService()?.description || "", true));
+				}, _g$ = ssrGroup(() => {
+					return [ssrAttribute("value", escape(editingService()?.defaultHourlyRate?.toString() || "", true)), ssrAttribute("value", escape(editingService()?.pricingType || "FLAT", true))];
+				}, 2), _v$18 = () => {
+					return ssrAttribute("checked", escape(editingService()?.requiresChildren || void 0, true));
+				}, _v$19 = scope((() => {
+					var _c$6 = memo(() => {
+						return !!editingServiceId();
+					});
+					return () => {
+						var _v$25, _v$26;
+						return _c$6() ? (_v$25 = ssrHydrationKey(), _v$26 = () => {
+							return ssrAttribute("checked", escape(editingService()?.isActive !== false || void 0, true));
+						}, ssr(_tmpl$6$2, _v$25, _v$26)) : void 0;
+					};
+				})()), _v$20 = () => {
+					return ssrAttribute("disabled", escape(createSubmission.pending || updateSubmission.pending || void 0, true));
+				}, _v$21 = (() => {
+					var _c$7 = memo(() => {
+						return !!(createSubmission.pending || updateSubmission.pending);
+					});
+					return () => {
+						return _c$7() ? "Saving..." : editingServiceId() ? "Update Service" : "Create Service";
+					};
+				})(), ssr(_tmpl$3$4, _v$6, _v$7, _v$8, _v$9, ssrStyleProperty("--min-column-size:", "16rem"), _g$2, _g$2, _g$2, _g$2, _v$14, _v$15, ssrStyleProperty("--min-column-size:", "14rem"), _g$, _g$, ssrStyleProperty("font-weight:", "600"), _v$18, _v$19, _v$20, _v$21)) : void 0;
+			};
+		})()), _v$4 = scope((() => {
+			var _c$3 = memo(() => {
+				return !!allServices();
+			});
+			return () => {
+				var _v$27;
+				return _c$3() ? escape(memo(() => {
+					var _v$28, _v$29, _v$30;
+					return memo(() => {
+						return !!allServices()?.length;
+					})() ? (_v$28 = ssrHydrationKey(), _v$29 = escape(For(new _P$$6(allServices, (service) => {
+						var _v$31, _v$32, _v$33, _v$34, _v$35, _v$36, _v$37;
+						return _v$31 = ssrHydrationKey(), _v$32 = scope(() => {
+							return escape(service.name);
+						}), _v$33 = scope(() => {
+							return escape(service.code);
+						}), _v$34 = scope((() => {
+							var _c$8 = memo(() => {
+								return service.pricingType === "PER_CHILD";
+							});
+							return () => {
+								var _v$38;
+								return _c$8() ? (_v$38 = ssrHydrationKey(), ssr(_tmpl$11$2, _v$38)) : void 0;
+							};
+						})()), _v$35 = scope((() => {
+							var _c$9 = memo(() => {
+								return !!service.description;
+							});
+							return () => {
+								var _v$39, _v$40;
+								return _c$9() ? (_v$39 = ssrHydrationKey(), _v$40 = scope(() => {
+									return escape(service.description);
+								}), ssr(_tmpl$12$2, _v$39, _v$40)) : void 0;
+							};
+						})()), _v$36 = scope((() => {
+							var _c$10 = memo(() => {
+								return !!service.defaultHourlyRate;
+							});
+							return () => {
+								var _v$41, _v$42, _v$43;
+								return _c$10() ? (_v$41 = ssrHydrationKey(), _v$42 = scope(() => {
+									return escape(formatMoneyDisplay(service.defaultHourlyRate));
+								}), _v$43 = () => {
+									return service.pricingType === "PER_CHILD" && " per child";
+								}, ssr(_tmpl$13$2, _v$41, _v$42, _v$43)) : void 0;
+							};
+						})()), _v$37 = scope((() => {
+							var _c$11 = memo(() => {
+								return !!service.requiresChildren;
+							});
+							return () => {
+								var _v$44;
+								return _c$11() ? (_v$44 = ssrHydrationKey(), ssr(_tmpl$14$2, _v$44)) : void 0;
+							};
+						})()), ssr(_tmpl$10$2, _v$31, ssrStyleProperty("flex:", "1"), _v$32, _v$33, _v$34, _v$35, _v$36, _v$37);
+					}))), ssr(_tmpl$8$2, _v$28, _v$29)) : (_v$30 = ssrHydrationKey(), ssr(_tmpl$9$2, _v$30, ssrStyleProperty("text-align:", "center")));
+				})) : (_v$27 = ssrHydrationKey(), ssr(_tmpl$7$2, _v$27, ssrStyleProperties("text-align:", "center", "padding:", "3rem")));
+			};
+		})()), ssr(_tmpl$$5, _v$, ssrStyleProperty("--min-column-size:", "18rem"), ssrLinkClaim(_lk$), ssrStyleProperty("font-size:", "2rem"), ssrLinkClaim(_lk$2), ssrStyleProperty("font-size:", "2rem"), ssrLinkClaim(_lk$3), ssrStyleProperty("font-size:", "2rem"), ssrLinkClaim(_lk$4), _v$2, _v$3, _v$4))];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$5(_p3, _p4, _p5, _p6, _p7, _p8) {
+	this[_m$$5] = _p3;
+	this[_m$2$3] = _p4;
+	this[_m$3$3] = _p5;
+	this[_m$4$2] = _p6;
+	this[_m$5$2] = _p7;
+	this[_m$6$2] = _p8;
+	Object.defineProperty(this, "children", _d$2$5);
+}
+_P$2$5.prototype = Object.prototype;
+var route$5 = { preload() {
 	getUser();
 	getAllServices();
 } };
@@ -4044,36 +13165,13 @@ var csvEscape = function csvEscape(value) {
 var getExpenseCategoriesForYear = async function getExpenseCategoriesForYear(year, familyId) {
 	const startDate = new Date(year, 0, 1);
 	const endDate = new Date(year, 11, 31, 23, 59, 59, 999);
-	const standalone = await dbIncludingDeleted.expense.findMany({
-		where: {
-			expenseDate: {
-				gte: startDate,
-				lte: endDate
-			},
-			...familyId ? { familyId } : {}
-		},
-		select: {
-			amount: true,
-			category: true
-		}
-	});
-	const sessions = await dbIncludingDeleted.careSession.findMany({
-		where: {
-			scheduledStart: {
-				gte: startDate,
-				lte: endDate
-			},
-			...familyId ? { familyId } : {}
-		},
-		select: { id: true }
-	});
-	const sessionExpenses = await dbIncludingDeleted.sessionExpense.findMany({
-		where: { sessionId: { in: sessions.map((s) => s.id) } },
-		select: {
-			amount: true,
-			category: true
-		}
-	});
+	let standaloneQuery = dbIncludingDeleted.expense.where((expense) => expense.expenseDate.gte(startDate)).where((expense) => expense.expenseDate.lte(endDate));
+	if (familyId) standaloneQuery = standaloneQuery.where({ familyId });
+	const standalone = await standaloneQuery.select("amount", "category").all();
+	let sessionsQuery = dbIncludingDeleted.careSession.where((session) => session.scheduledStart.gte(startDate)).where((session) => session.scheduledStart.lte(endDate));
+	if (familyId) sessionsQuery = sessionsQuery.where({ familyId });
+	const sessionIds = (await sessionsQuery.select("id").all()).map((s) => s.id);
+	const sessionExpenses = sessionIds.length ? await dbIncludingDeleted.sessionExpense.where((expense) => expense.sessionId.in(sessionIds)).select("amount", "category").all() : [];
 	const categoryMap = /* @__PURE__ */ new Map();
 	for (const expense of [...standalone, ...sessionExpenses]) {
 		const category = expense.category || "UNCATEGORIZED";
@@ -4095,63 +13193,13 @@ var getExpenseCategoriesForYear = async function getExpenseCategoriesForYear(yea
 var generateYearEndReport = async function generateYearEndReport(familyId, year) {
 	const startDate = new Date(year, 0, 1);
 	const endDate = new Date(year, 11, 31, 23, 59, 59, 999);
-	const family = await dbIncludingDeleted.family.findUnique({
-		where: { id: familyId },
-		include: {
-			children: {
-				select: {
-					id: true,
-					firstName: true,
-					lastName: true,
-					dateOfBirth: true
-				},
-				orderBy: { firstName: "asc" }
-			},
-			familyMembers: {
-				where: { relationship: "PARENT" },
-				select: {
-					firstName: true,
-					lastName: true,
-					relationship: true
-				}
-			}
-		}
-	});
+	const family = await dbIncludingDeleted.family.where({ id: familyId }).include("children", (children) => children.select("id", "firstName", "lastName", "dateOfBirth").orderBy((child) => child.firstName.asc())).include("familyMembers", (members) => members.where({ relationship: "PARENT" }).select("firstName", "lastName", "relationship")).first();
 	if (!family) throw new Error("Family not found");
-	const sessions = await dbIncludingDeleted.careSession.findMany({
-		where: {
-			familyId,
-			scheduledStart: {
-				gte: startDate,
-				lte: endDate
-			},
-			status: { in: [
-				"COMPLETED",
-				"IN_PROGRESS",
-				"SCHEDULED"
-			] }
-		},
-		include: {
-			service: { select: {
-				id: true,
-				name: true
-			} },
-			children: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			expenses: { select: { amount: true } },
-			payments: {
-				where: { status: "PAID" },
-				select: {
-					amount: true,
-					paidDate: true
-				}
-			}
-		},
-		orderBy: { scheduledStart: "asc" }
-	});
+	const sessions = await dbIncludingDeleted.careSession.where({ familyId }).where((session) => session.scheduledStart.gte(startDate)).where((session) => session.scheduledStart.lte(endDate)).where((session) => session.status.in([
+		"COMPLETED",
+		"IN_PROGRESS",
+		"SCHEDULED"
+	])).include("service", (service) => service.select("id", "name")).include("children", (children) => children.select("id", "firstName", "lastName")).include("expenses", (expenses) => expenses.select("amount")).include("payments", (payments) => payments.where({ status: "PAID" }).select("amount", "paidDate")).orderBy((session) => session.scheduledStart.asc()).all();
 	let totalHours = 0;
 	let totalAmount = sumMoney([]);
 	let totalPaid = sumMoney([]);
@@ -4169,7 +13217,7 @@ var generateYearEndReport = async function generateYearEndReport(familyId, year)
 			date: session.scheduledStart,
 			startTime: session.scheduledStart,
 			endTime: session.scheduledEnd,
-			serviceName: session.service.name,
+			serviceName: session.service?.name ?? "Unknown",
 			children: session.children,
 			hours,
 			hourlyRate: session.hourlyRate != null ? moneyToString(session.hourlyRate) : null,
@@ -4179,34 +13227,13 @@ var generateYearEndReport = async function generateYearEndReport(familyId, year)
 			status: session.status
 		};
 	});
-	const allPayments = await dbIncludingDeleted.payment.findMany({
-		where: {
-			familyId,
-			paidDate: {
-				gte: startDate,
-				lte: endDate
-			},
-			status: "PAID"
-		},
-		select: { amount: true }
-	});
+	const allPayments = await dbIncludingDeleted.payment.where({
+		familyId,
+		status: "PAID"
+	}).where((payment) => payment.paidDate.gte(startDate)).where((payment) => payment.paidDate.lte(endDate)).select("amount").all();
 	const totalPaidFromPayments = sumMoney(allPayments.map((pay) => pay.amount));
 	if (compareMoney(totalPaidFromPayments, totalPaid) > 0) totalPaid = totalPaidFromPayments;
-	const standaloneExpenses = await dbIncludingDeleted.expense.findMany({
-		where: {
-			familyId: family.id,
-			expenseDate: {
-				gte: startDate,
-				lte: endDate
-			}
-		},
-		select: {
-			amount: true,
-			description: true,
-			category: true,
-			expenseDate: true
-		}
-	});
+	const standaloneExpenses = await dbIncludingDeleted.expense.where({ familyId: family.id }).where((expense) => expense.expenseDate.gte(startDate)).where((expense) => expense.expenseDate.lte(endDate)).select("amount", "description", "category", "expenseDate").all();
 	const totalStandaloneExpenses = sumMoney(standaloneExpenses.map((exp) => exp.amount));
 	const totalOutstanding = subtractMoney(totalAmount, totalPaid);
 	return serializeMoneyDeep({
@@ -4230,42 +13257,23 @@ var generateYearEndReport = async function generateYearEndReport(familyId, year)
 		totalStandaloneExpenses: moneyToString(totalStandaloneExpenses)
 	});
 };
-var serverFunction_1$3 = registerServerReference("ea5a4f78-0", async (familyId, year) => {
+var serverFunction_1$1 = registerServerReference("getYearEndFamilyReport-ea5a4f78", async (familyId, year) => {
 	await requireOwner();
 	return generateYearEndReport(familyId, year);
 });
-var getYearEndFamilyReport = query(createServerReference(serverFunction_1$3));
-var serverFunction_2$3 = registerServerReference("ea5a4f78-1", async () => {
+var getYearEndFamilyReport = query(createServerReference(serverFunction_1$1), "year-end-family-report");
+var serverFunction_2$1 = registerServerReference("getAllFamiliesForReports-ea5a4f78", async () => {
 	await requireOwner();
-	return await dbIncludingDeleted.family.findMany({
-		select: {
-			id: true,
-			familyName: true,
-			parentFirstName: true,
-			parentLastName: true,
-			familyMembers: {
-				where: { relationship: "PARENT" },
-				select: {
-					firstName: true,
-					lastName: true,
-					relationship: true
-				}
-			}
-		},
-		orderBy: { familyName: "asc" }
-	});
+	return await dbIncludingDeleted.family.select("id", "familyName", "parentFirstName", "parentLastName").include("familyMembers", (members) => members.where({ relationship: "PARENT" }).select("firstName", "lastName", "relationship")).orderBy((family) => family.familyName.asc()).all();
 });
-var getAllFamiliesForReports = query(createServerReference(serverFunction_2$3));
-var serverFunction_3$3 = registerServerReference("ea5a4f78-2", async (year) => {
+var getAllFamiliesForReports = query(createServerReference(serverFunction_2$1), "all-families-for-reports");
+var serverFunction_3$1 = registerServerReference("getAllYearEndReports-ea5a4f78", async (year) => {
 	await requireOwner();
-	const families = await dbIncludingDeleted.family.findMany({
-		select: { id: true },
-		orderBy: { familyName: "asc" }
-	});
+	const families = await dbIncludingDeleted.family.select("id").orderBy((family) => family.familyName.asc()).all();
 	return await Promise.all(families.map((family) => generateYearEndReport(family.id, year)));
 });
-var getAllYearEndReports = query(createServerReference(serverFunction_3$3));
-var serverFunction_4$3 = registerServerReference("ea5a4f78-3", async (year, month) => {
+var getAllYearEndReports = query(createServerReference(serverFunction_3$1), "all-year-end-reports");
+var serverFunction_4$1 = registerServerReference("getIncomeReport-ea5a4f78", async (year, month) => {
 	await requireOwner();
 	let startDate;
 	let endDate;
@@ -4279,32 +13287,11 @@ var serverFunction_4$3 = registerServerReference("ea5a4f78-3", async (year, mont
 		endDate = new Date(year, 11, 31, 23, 59, 59, 999);
 		period = String(year);
 	}
-	const payments = await dbIncludingDeleted.payment.findMany({
-		where: {
-			status: "PAID",
-			paidDate: {
-				gte: startDate,
-				lte: endDate
-			}
-		},
-		include: { family: { select: {
-			id: true,
-			familyName: true
-		} } }
-	});
+	const payments = await dbIncludingDeleted.payment.where({ status: "PAID" }).where((payment) => payment.paidDate.gte(startDate)).where((payment) => payment.paidDate.lte(endDate)).include("family", (family) => family.select("id", "familyName")).all();
 	const grossIncome = sumMoney(payments.map((payment) => payment.amount));
-	const sessions = await dbIncludingDeleted.careSession.findMany({
-		where: { scheduledStart: {
-			gte: startDate,
-			lte: endDate
-		} },
-		select: {
-			id: true,
-			scheduledStart: true
-		}
-	});
+	const sessions = await dbIncludingDeleted.careSession.where((session) => session.scheduledStart.gte(startDate)).where((session) => session.scheduledStart.lte(endDate)).select("id", "scheduledStart").all();
 	const sessionIds = sessions.map((s) => s.id);
-	const expenses = await dbIncludingDeleted.sessionExpense.findMany({ where: { sessionId: { in: sessionIds } } });
+	const expenses = sessionIds.length ? await dbIncludingDeleted.sessionExpense.where((expense) => expense.sessionId.in(sessionIds)).all() : [];
 	const totalExpenses = sumMoney(expenses.map((exp) => exp.amount));
 	const netIncome = subtractMoney(grossIncome, totalExpenses);
 	const familyMap = /* @__PURE__ */ new Map();
@@ -4377,23 +13364,15 @@ var serverFunction_4$3 = registerServerReference("ea5a4f78-3", async (year, mont
 		byMonth
 	};
 });
-query(createServerReference(serverFunction_4$3));
-var serverFunction_5$3 = registerServerReference("ea5a4f78-4", async (year, familyId) => {
+query(createServerReference(serverFunction_4$1), "income-report");
+var serverFunction_5$1 = registerServerReference("getAnnualTaxSummary-ea5a4f78", async (year, familyId) => {
 	await requireOwner();
 	if (familyId) await assertFamilyExists(familyId);
 	const startDate = new Date(year, 0, 1);
 	const endDate = new Date(year, 11, 31, 23, 59, 59, 999);
-	const payments = await dbIncludingDeleted.payment.findMany({
-		where: {
-			status: "PAID",
-			OR: [{ taxYear: year }, { paidDate: {
-				gte: startDate,
-				lte: endDate
-			} }],
-			...familyId ? { familyId } : {}
-		},
-		select: { amount: true }
-	});
+	let paymentsQuery = dbIncludingDeleted.payment.where({ status: "PAID" }).where((payment) => or(payment.taxYear.eq(year), and(payment.paidDate.gte(startDate), payment.paidDate.lte(endDate))));
+	if (familyId) paymentsQuery = paymentsQuery.where({ familyId });
+	const payments = await paymentsQuery.select("amount").all();
 	const grossIncome = sumMoney(payments.map((p) => p.amount));
 	const byCategory = await getExpenseCategoriesForYear(year, familyId);
 	const totalExpenses = sumMoney(byCategory.map((c) => c.amount));
@@ -4406,23 +13385,16 @@ var serverFunction_5$3 = registerServerReference("ea5a4f78-4", async (year, fami
 		byCategory
 	};
 });
-var getAnnualTaxSummary = query(createServerReference(serverFunction_5$3), "annual-tax-summary");
-var serverFunction_6$3 = registerServerReference("ea5a4f78-5", async (year, familyId) => {
+var getAnnualTaxSummary = query(createServerReference(serverFunction_5$1), "annual-tax-summary");
+var serverFunction_6$1 = registerServerReference("exportYearEndCsv-ea5a4f78", async (year, familyId) => {
 	await requireOwner();
 	if (familyId) {
 		const report = await generateYearEndReport(familyId, year);
 		const taxSummary = await getExpenseCategoriesForYear(year, familyId).then(async (byCategory) => {
-			const payments = await dbIncludingDeleted.payment.findMany({
-				where: {
-					status: "PAID",
-					familyId,
-					OR: [{ taxYear: year }, { paidDate: {
-						gte: new Date(year, 0, 1),
-						lte: new Date(year, 11, 31, 23, 59, 59, 999)
-					} }]
-				},
-				select: { amount: true }
-			});
+			const payments = await dbIncludingDeleted.payment.where({
+				status: "PAID",
+				familyId
+			}).where((payment) => or(payment.taxYear.eq(year), and(payment.paidDate.gte(new Date(year, 0, 1)), payment.paidDate.lte(new Date(year, 11, 31, 23, 59, 59, 999))))).select("amount").all();
 			const grossIncome = sumMoney(payments.map((p) => p.amount));
 			const totalExpenses = sumMoney(byCategory.map((c) => c.amount));
 			return {
@@ -4439,7 +13411,7 @@ var serverFunction_6$3 = registerServerReference("ea5a4f78-5", async (year, fami
 			content: buildYearEndCsv(report, taxSummary)
 		};
 	}
-	const families = await dbIncludingDeleted.family.findMany({ select: { id: true } });
+	const families = await dbIncludingDeleted.family.select("id").all();
 	const sections = [];
 	for (const family of families) {
 		const report = await generateYearEndReport(family.id, year);
@@ -4459,574 +13431,2275 @@ var serverFunction_6$3 = registerServerReference("ea5a4f78-5", async (year, fami
 		content: sections.join("\n")
 	};
 });
-query(createServerReference(serverFunction_6$3), "export-year-end-csv");
+query(createServerReference(serverFunction_6$1), "export-year-end-csv");
 //#endregion
 //#region src/routes/reports/tax-summary.tsx?pick=route&lang.tsx
-var route$13 = { preload() {
+var _tmpl$3$3 = ["<p", " class=\"empty-state\">Loading tax summary&#8230;</p>"];
+var _m$$4 = Symbol();
+var _d$$5 = {
+	get() {
+		const families = this[_m$$4];
+		return families();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$5(_p, _p2) {
+	this[_m$$4] = _p;
+	Object.defineProperty(this, "each", _d$$5);
+	this.children = _p2;
+}
+_P$$5.prototype = Object.prototype;
+var _d$2$4 = {
+	get() {
+		const data = this[_m$$4];
+		return data().byCategory;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$4(_p3, _p4) {
+	this[_m$$4] = _p3;
+	Object.defineProperty(this, "each", _d$2$4);
+	this.children = _p4;
+}
+_P$2$4.prototype = Object.prototype;
+var _d$3$4 = {
+	get() {
+		const summary = this[_m$$4];
+		return summary();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$3 = {
+	get() {
+		var _v$12 = ssrHydrationKey();
+		return ssr(_tmpl$3$3, _v$12);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$3(_p5, _p6) {
+	this[_m$$4] = _p5;
+	Object.defineProperty(this, "when", _d$3$4);
+	Object.defineProperty(this, "fallback", _d$4$3);
+	this.children = _p6;
+}
+_P$3$3.prototype = Object.prototype;
+var route$4 = { preload() {
 	ensureOwner();
 	getUser();
 	getAllFamiliesForReports();
 } };
 //#endregion
 //#region src/routes/reports/year-end.tsx?pick=route&lang.tsx
-var route$12 = { preload() {
+var _tmpl$$4 = ["<wa-button", " href=\"/reports\" appearance=\"plain\" size=\"small\">&#8592; Back to Reports</wa-button>"];
+var _tmpl$2$3 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><label style=\"",
+	"\">Year</label><select style=\"",
+	"\">",
+	"</select></div><div style=\"",
+	"\"><label style=\"",
+	"\">View Mode</label><select style=\"",
+	"\"><option value=\"all\"",
+	">All Families</option><option value=\"single\"",
+	">Single Family</option></select></div><!--$-->",
+	"<!--/--></div></div>"
+];
+var _tmpl$3$2 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\">Select a family to view their year-end report</div><div style=\"",
+	"\">Choose a family from the dropdown above to generate their report for <!--$-->",
+	"<!--/-->.</div></div>"
+];
+var _tmpl$4$2 = [
+	"<option",
+	"",
+	"",
+	">",
+	"</option>"
+];
+var _tmpl$5$2 = [
+	"<div",
+	" style=\"",
+	"\"><label style=\"",
+	"\">Family</label><select style=\"",
+	"\"><option value",
+	">Select a family...</option><!--$-->",
+	"<!--/--></select></div>"
+];
+var _tmpl$6$1 = [
+	"<option",
+	"",
+	"",
+	"><!--$-->",
+	"<!--/--> (<!--$-->",
+	"<!--/-->)</option>"
+];
+var _tmpl$7$1 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><h2 style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--> Report</h2><div style=\"",
+	"\"><button style=\"",
+	"\">&#128196; Print/PDF</button><button style=\"",
+	"\">&#128202; Export CSV</button></div></div><div style=\"",
+	"\"><h3 style=\"",
+	"\">Family Information</h3><div style=\"",
+	"\"><div><div style=\"",
+	"\">Family Name</div><div style=\"",
+	"\">",
+	"</div></div><div><div style=\"",
+	"\">Parent/Guardian</div><div style=\"",
+	"\">",
+	"</div></div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></div><div style=\"",
+	"\"><h3 style=\"",
+	"\">Children</h3><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><h3 style=\"",
+	"\">Sessions (<!--$-->",
+	"<!--/-->)</h3><div style=\"",
+	"\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Date</th><th style=\"",
+	"\">Service</th><th style=\"",
+	"\">Children</th><th style=\"",
+	"\">Time</th><th style=\"",
+	"\">Hours</th><th style=\"",
+	"\">Rate</th><th style=\"",
+	"\">Amount</th><th style=\"",
+	"\">Total</th></tr></thead><tbody>",
+	"</tbody></table></div></div><div style=\"",
+	"\"><h3 style=\"",
+	"\">Summary</h3><div style=\"",
+	"\"><div><div style=\"",
+	"\">Total Sessions</div><div style=\"",
+	"\">",
+	"</div></div><div><div style=\"",
+	"\">Total Hours</div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--> hrs</div></div><div><div style=\"",
+	"\">Total Amount</div><div style=\"",
+	"\">",
+	"</div></div><div><div style=\"",
+	"\">Total Paid</div><div style=\"",
+	"\">",
+	"</div></div><!--$-->",
+	"<!--/--></div></div><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$8$1 = [
+	"<div",
+	"><div style=\"",
+	"\">Email</div><div style=\"",
+	"\">",
+	"</div></div>"
+];
+var _tmpl$9$1 = [
+	"<div",
+	"><div style=\"",
+	"\">Phone</div><div style=\"",
+	"\">",
+	"</div></div>"
+];
+var _tmpl$10$1 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">Age <!--$-->",
+	"<!--/--> as of <!--$-->",
+	"<!--/--></div></div>"
+];
+var _tmpl$11$1 = [
+	"<tr",
+	"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _tmpl$12$1 = [
+	"<div",
+	"><div style=\"",
+	"\">Outstanding</div><div style=\"",
+	"\">",
+	"</div></div>"
+];
+var _tmpl$13$1 = [
+	"<div",
+	" style=\"",
+	"\"><h3 style=\"",
+	"\">Standalone Expenses (<!--$-->",
+	"<!--/-->)</h3><div style=\"",
+	"\"><table style=\"",
+	"\"><thead><tr style=\"",
+	"\"><th style=\"",
+	"\">Date</th><th style=\"",
+	"\">Description</th><th style=\"",
+	"\">Category</th><th style=\"",
+	"\">Amount</th></tr></thead><tbody><!--$-->",
+	"<!--/--><tr style=\"",
+	"\"><td colSpan=\"3\" style=\"",
+	"\">Total Standalone Expenses:</td><td style=\"",
+	"\">",
+	"</td></tr></tbody></table></div></div>"
+];
+var _tmpl$14$1 = [
+	"<tr",
+	" style=\"",
+	"\"><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\">",
+	"</td><td style=\"",
+	"\"><span style=\"",
+	"\">",
+	"</span></td><td style=\"",
+	"\">",
+	"</td></tr>"
+];
+var _tmpl$15$1 = [
+	"<div",
+	" style=\"",
+	"\"><h2 style=\"",
+	"\">All Families - <!--$-->",
+	"<!--/--> Reports</h2><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$16$1 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div><h3 style=\"",
+	"\">",
+	"</h3><div style=\"",
+	"\">",
+	"</div></div><a href=\"",
+	"\" style=\"",
+	"\"",
+	">View Full Report</a></div><div style=\"",
+	"\"><div><div style=\"",
+	"\">Sessions</div><div style=\"",
+	"\">",
+	"</div></div><div><div style=\"",
+	"\">Hours</div><div style=\"",
+	"\">",
+	"</div></div><div><div style=\"",
+	"\">Total Amount</div><div style=\"",
+	"\">",
+	"</div></div><div><div style=\"",
+	"\">Paid</div><div style=\"",
+	"\">",
+	"</div></div><!--$-->",
+	"<!--/--></div></div>"
+];
+var _m$$3 = Symbol();
+var _m$2$2 = Symbol();
+var _m$3$2 = Symbol();
+var _m$4$1 = Symbol();
+var _m$5$1 = Symbol();
+var _m$6$1 = Symbol();
+var _m$7$1 = Symbol();
+var _m$8$1 = Symbol();
+var _m$9$1 = Symbol();
+var _m$10$1 = Symbol();
+var _d$$4 = {
+	get() {
+		const families = this[_m$$3];
+		return families();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$4(_p, _p2) {
+	this[_m$$3] = _p;
+	Object.defineProperty(this, "each", _d$$4);
+	this.children = _p2;
+}
+_P$$4.prototype = Object.prototype;
+var _d$2$3 = {
+	get() {
+		const report = this[_m$$3];
+		return report().children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$3(_p3, _p4) {
+	this[_m$$3] = _p3;
+	Object.defineProperty(this, "each", _d$2$3);
+	this.children = _p4;
+}
+_P$2$3.prototype = Object.prototype;
+var _d$3$3 = {
+	get() {
+		const report = this[_m$$3];
+		return report().sessions;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$2(_p5, _p6) {
+	this[_m$$3] = _p5;
+	Object.defineProperty(this, "each", _d$3$3);
+	this.children = _p6;
+}
+_P$3$2.prototype = Object.prototype;
+var _d$4$2 = {
+	get() {
+		const report = this[_m$$3];
+		return report().standaloneExpenses;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$2(_p7, _p8) {
+	this[_m$$3] = _p7;
+	Object.defineProperty(this, "each", _d$4$2);
+	this.children = _p8;
+}
+_P$4$2.prototype = Object.prototype;
+var _d$5$2 = {
+	get() {
+		const viewMode = this[_m$$3];
+		const singleReport = this[_m$2$2];
+		return memo(() => {
+			return viewMode() === "single";
+		})() && singleReport();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$2(_p9, _p0, _p1) {
+	this[_m$$3] = _p9;
+	this[_m$2$2] = _p0;
+	Object.defineProperty(this, "when", _d$5$2);
+	this.children = _p1;
+}
+_P$5$2.prototype = Object.prototype;
+var _d$6$2 = {
+	get() {
+		const reports = this[_m$$3];
+		return reports();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$2(_p10, _p11) {
+	this[_m$$3] = _p10;
+	Object.defineProperty(this, "each", _d$6$2);
+	this.children = _p11;
+}
+_P$6$2.prototype = Object.prototype;
+var _d$7$2 = {
+	get() {
+		const viewMode = this[_m$$3];
+		const allReports = this[_m$2$2];
+		return memo(() => {
+			return viewMode() === "all";
+		})() && allReports();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$2(_p12, _p13, _p14) {
+	this[_m$$3] = _p12;
+	this[_m$2$2] = _p13;
+	Object.defineProperty(this, "when", _d$7$2);
+	this.children = _p14;
+}
+_P$7$2.prototype = Object.prototype;
+var _d$8$2 = {
+	get() {
+		const viewMode = this[_m$$3];
+		const selectedFamilyId = this[_m$2$2];
+		return memo(() => {
+			return viewMode() === "single";
+		})() && !selectedFamilyId();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$9$1 = {
+	get() {
+		const selectedYear = this[_m$3$2];
+		var _v$5, _v$6;
+		return _v$5 = ssrHydrationKey(), _v$6 = scope(() => {
+			return escape(selectedYear());
+		}), ssr(_tmpl$3$2, _v$5, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "3rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "text-align:", "center"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.5rem"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$6);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8$1(_p15, _p16, _p17) {
+	this[_m$$3] = _p15;
+	this[_m$2$2] = _p16;
+	this[_m$3$2] = _p17;
+	Object.defineProperty(this, "when", _d$8$2);
+	Object.defineProperty(this, "children", _d$9$1);
+}
+_P$8$1.prototype = Object.prototype;
+var _d$10$1 = {
+	get() {
+		const selectedYear = this[_m$$3];
+		const currentYear = this[_m$2$2];
+		const viewMode = this[_m$3$2];
+		const selectedFamilyId = this[_m$4$1];
+		const families = this[_m$5$1];
+		const singleReport = this[_m$6$1];
+		const formatDate = this[_m$7$1];
+		const formatTime = this[_m$8$1];
+		const formatCurrency = this[_m$9$1];
+		const allReports = this[_m$10$1];
+		var _v$, _v$2, _s$, _v$3, _s$2, _v$4;
+		return [
+			(_v$ = ssrHydrationKey(), ssr(_tmpl$$4, _v$)),
+			PageHeader({
+				title: "Year-End Receipt Report",
+				description: "Generate detailed year-end reports for families with session details, hours, and payment information."
+			}),
+			(_v$2 = ssrHydrationKey(), _s$ = ssrSelect(selectedYear()), _v$3 = scope(() => {
+				return ssrIn(_s$, () => {
+					return escape(Array.from({ length: 5 }, (_, i) => currentYear - i).map((year) => {
+						var _v$7, _v$8, _v$9;
+						return _v$7 = ssrHydrationKey(), _v$8 = () => {
+							return ssrOption(year);
+						}, _v$9 = escape(year), ssr(_tmpl$4$2, _v$7, ssrAttribute("value", escape(year, true)), _v$8, _v$9);
+					}));
+				});
+			}), _s$2 = ssrSelect(viewMode()), _v$4 = scope((() => {
+				var _c$ = memo(() => {
+					return viewMode() === "single";
+				});
+				return () => {
+					var _v$10, _s$3, _v$11;
+					return _c$() ? (_v$10 = ssrHydrationKey(), _s$3 = ssrSelect(selectedFamilyId()), _v$11 = ssrIn(_s$3, () => {
+						return escape(For(new _P$$4(families, (family) => {
+							var _v$12, _v$14, _v$15, _v$16, _v$13;
+							return _v$12 = ssrHydrationKey(), _v$14 = () => {
+								return ssrOption(family.id);
+							}, _v$15 = scope(() => {
+								return escape(family.familyName);
+							}), _v$16 = scope(() => {
+								return escape(formatParentNames(family.parentFirstName, family.parentLastName, family.familyMembers));
+							}), _v$13 = () => {
+								return ssrAttribute("value", escape(family.id, true));
+							}, ssr(_tmpl$6$1, _v$12, _v$13, _v$14, _v$15, _v$16);
+						})));
+					}), ssr(_tmpl$5$2, _v$10, ssrStyleProperties("flex:", "2", "min-width:", "250px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrOption("", _s$3), _v$11)) : void 0;
+				};
+			})()), ssr(_tmpl$2$3, _v$2, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "gap:", "1rem", "flex-wrap:", "wrap", "align-items:", "end"), ssrStyleProperties("flex:", "1", "min-width:", "200px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), _v$3, ssrStyleProperties("flex:", "1", "min-width:", "200px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrOption("all", _s$2), ssrOption("single", _s$2), _v$4)),
+			Show(new _P$5$2(viewMode, singleReport, (report) => {
+				var _v$17, _v$18, _v$19, _v$20, _v$21, _v$22, _v$23, _v$24, _v$25, _v$26, _v$27, _v$28, _v$29, _v$30, _v$31, _v$32;
+				return _v$17 = ssrHydrationKey(), _v$18 = scope(() => {
+					return escape(report().familyName);
+				}), _v$19 = scope(() => {
+					return escape(selectedYear());
+				}), _v$20 = scope(() => {
+					return escape(report().familyName);
+				}), _v$21 = scope(() => {
+					return escape(report().parentName);
+				}), _v$22 = scope((() => {
+					var _c$2 = memo(() => {
+						return !!report().email;
+					});
+					return () => {
+						var _v$33, _v$34;
+						return _c$2() ? (_v$33 = ssrHydrationKey(), _v$34 = scope(() => {
+							return escape(report().email);
+						}), ssr(_tmpl$8$1, _v$33, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$34)) : escape(report().email);
+					};
+				})()), _v$23 = scope((() => {
+					var _c$3 = memo(() => {
+						return !!report().phone;
+					});
+					return () => {
+						var _v$35, _v$36;
+						return _c$3() ? (_v$35 = ssrHydrationKey(), _v$36 = scope(() => {
+							return escape(report().phone);
+						}), ssr(_tmpl$9$1, _v$35, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$36)) : escape(report().phone);
+					};
+				})()), _v$24 = escape(For(new _P$2$3(report, (child) => {
+					const dob = new Date(child.dateOfBirth);
+					const age = selectedYear() - dob.getFullYear();
+					var _v$37 = ssrHydrationKey(), _v$38 = scope(() => {
+						return escape(child.firstName);
+					}), _v$39 = scope(() => {
+						return escape(child.lastName);
+					}), _v$40 = escape(age), _v$41 = scope(() => {
+						return escape(selectedYear());
+					});
+					return ssr(_tmpl$10$1, _v$37, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$38, _v$39, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$40, _v$41);
+				}))), _v$25 = scope(() => {
+					return escape(report().totalSessions);
+				}), _v$26 = escape(For(new _P$3$2(report, (session) => {
+					var _v$42, _v$43, _v$44, _v$45, _v$46, _v$47, _v$48, _v$49, _v$50, _v$51;
+					return _v$42 = ssrHydrationKey(), _v$43 = scope(() => {
+						return escape(formatDate(session.date));
+					}), _v$44 = scope(() => {
+						return escape(session.serviceName);
+					}), _v$45 = scope(() => {
+						return escape(session.children.map((c) => `${c.firstName} ${c.lastName}`).join(", ") || "N/A");
+					}), _v$46 = scope(() => {
+						return escape(formatTime(session.startTime));
+					}), _v$47 = scope(() => {
+						return escape(formatTime(session.endTime));
+					}), _v$48 = scope(() => {
+						return escape(hoursDisplay(session.hours, 2));
+					}), _v$49 = scope((() => {
+						var _c$6 = memo(() => {
+							return !!session.hourlyRate;
+						});
+						return () => {
+							return _c$6() ? escape(formatCurrency(session.hourlyRate)) : "N/A";
+						};
+					})()), _v$50 = scope(() => {
+						return escape(formatCurrency(session.sessionAmount));
+					}), _v$51 = scope(() => {
+						return escape(formatCurrency(session.totalAmount));
+					}), ssr(_tmpl$11$1, _v$42, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$43, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$44, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$45, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$46, _v$47, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$48, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$49, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$50, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right", "font-weight:", "600"), _v$51);
+				}))), _v$27 = scope(() => {
+					return escape(report().totalSessions);
+				}), _v$28 = scope(() => {
+					return escape(hoursDisplay(report().totalHours, 2));
+				}), _v$29 = scope(() => {
+					return escape(formatCurrency(report().totalAmount));
+				}), _v$30 = scope(() => {
+					return escape(formatCurrency(report().totalPaid));
+				}), _v$31 = scope((() => {
+					var _c$4 = memo(() => {
+						return report().totalOutstanding > 0;
+					});
+					return () => {
+						var _v$52, _v$53;
+						return _c$4() && (_v$52 = ssrHydrationKey(), _v$53 = scope(() => {
+							return escape(formatCurrency(report().totalOutstanding));
+						}), ssr(_tmpl$12$1, _v$52, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "#e53e3e"), _v$53));
+					};
+				})()), _v$32 = scope((() => {
+					var _c$5 = memo(() => {
+						return !!(report().standaloneExpenses && report().standaloneExpenses.length > 0);
+					});
+					return () => {
+						var _v$54, _v$55, _v$56, _v$57;
+						return _c$5() ? (_v$54 = ssrHydrationKey(), _v$55 = scope(() => {
+							return escape(report().standaloneExpenses.length);
+						}), _v$56 = escape(For(new _P$4$2(report, (expense) => {
+							var _v$58, _v$59, _v$60, _v$61, _v$62;
+							return _v$58 = ssrHydrationKey(), _v$59 = scope(() => {
+								return escape(formatDate(expense.expenseDate));
+							}), _v$60 = scope(() => {
+								return escape(expense.description);
+							}), _v$61 = scope(() => {
+								return escape(expense.category || "Uncategorized");
+							}), _v$62 = scope(() => {
+								return escape(formatCurrency(expense.amount));
+							}), ssr(_tmpl$14$1, _v$58, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$59, ssrStyleProperty("padding:", "0.75rem"), _v$60, ssrStyleProperty("padding:", "0.75rem"), ssrStyleProperties("display:", "inline-block", "padding:", "0.25rem 0.75rem", "border-radius:", "12px", "font-size:", "0.875rem", "font-weight:", "600", "background-color:", "#e6fffa", "color:", "#234e52"), _v$61, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$62);
+						}))), _v$57 = scope(() => {
+							return escape(formatCurrency(report().totalStandaloneExpenses));
+						}), ssr(_tmpl$13$1, _v$54, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), _v$55, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)"), _v$56, ssrStyleProperties("background-color:", "var(--color-surface-muted)", "font-weight:", "700"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), _v$57)) : void 0;
+					};
+				})()), ssr(_tmpl$7$1, _v$17, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "2rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "2rem", "flex-wrap:", "wrap", "gap:", "1rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$18, _v$19, ssrStyleProperties("display:", "flex", "gap:", "0.5rem", "flex-wrap:", "wrap"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "var(--color-text)", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "transition:", "background-color 0.2s"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "#38a169", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "transition:", "background-color 0.2s"), ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(250px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$20, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$21, _v$22, _v$23, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "flex", "flex-wrap:", "wrap", "gap:", "1rem"), _v$24, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), _v$25, ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), _v$26, ssrStyleProperties("padding:", "1.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "8px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$27, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$28, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$29, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "#38a169"), _v$30, _v$31, _v$32);
+			})),
+			Show(new _P$7$2(viewMode, allReports, (reports) => {
+				var _v$63, _v$64, _v$65;
+				return _v$63 = ssrHydrationKey(), _v$64 = scope(() => {
+					return escape(selectedYear());
+				}), _v$65 = escape(For(new _P$6$2(reports, (report) => {
+					var _lv$, _v$66, _v$67, _v$68, _v$69, _v$70, _v$71, _v$72, _v$73, _v$74, _v$75;
+					return _v$66 = ssrHydrationKey(), _v$67 = scope(() => {
+						return escape(report.familyName);
+					}), _v$68 = scope(() => {
+						return escape(report.parentName);
+					}), _v$69 = () => {
+						return escape(_lv$ = `/reports/year-end?family=${report.familyId}&year=${selectedYear()}`, true);
+					}, _v$70 = () => {
+						return ssrLinkClaim({ href: _lv$ });
+					}, _v$71 = scope(() => {
+						return escape(report.totalSessions);
+					}), _v$72 = scope(() => {
+						return escape(hoursDisplay(report.totalHours, 2));
+					}), _v$73 = scope(() => {
+						return escape(formatCurrency(report.totalAmount));
+					}), _v$74 = scope(() => {
+						return escape(formatCurrency(report.totalPaid));
+					}), _v$75 = scope((() => {
+						var _c$7 = memo(() => {
+							return report.totalOutstanding > 0;
+						});
+						return () => {
+							var _v$76, _v$77;
+							return _c$7() && (_v$76 = ssrHydrationKey(), _v$77 = scope(() => {
+								return escape(formatCurrency(report.totalOutstanding));
+							}), ssr(_tmpl$12$1, _v$76, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "#e53e3e"), _v$77));
+						};
+					})()), ssr(_tmpl$16$1, _v$66, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem", "flex-wrap:", "wrap", "gap:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.25rem"), _v$67, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$68, _v$69, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-text)", "color:", "#fff", "text-decoration:", "none", "border-radius:", "4px", "font-weight:", "600", "transition:", "background-color 0.2s"), _v$70, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(150px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$71, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$72, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$73, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "#38a169"), _v$74, _v$75);
+				}))), ssr(_tmpl$15$1, _v$63, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "1.5rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$64, _v$65);
+			})),
+			Show(new _P$8$1(viewMode, selectedFamilyId, selectedYear))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9$1(_p18, _p19, _p20, _p21, _p22, _p23, _p24, _p25, _p26, _p27) {
+	this[_m$$3] = _p18;
+	this[_m$2$2] = _p19;
+	this[_m$3$2] = _p20;
+	this[_m$4$1] = _p21;
+	this[_m$5$1] = _p22;
+	this[_m$6$1] = _p23;
+	this[_m$7$1] = _p24;
+	this[_m$8$1] = _p25;
+	this[_m$9$1] = _p26;
+	this[_m$10$1] = _p27;
+	Object.defineProperty(this, "children", _d$10$1);
+}
+_P$9$1.prototype = Object.prototype;
+var route$3 = { preload() {
 	getUser();
 	getAllFamiliesForReports();
 } };
 //#endregion
+//#region src/components/ClientTime.tsx
+var _tmpl$$3 = [
+	"<span",
+	"",
+	"",
+	">",
+	"</span>"
+];
+var _tmpl$2$2 = [
+	"<span",
+	"",
+	"",
+	">\xA0</span>"
+];
+function ClientTime(props) {
+	const [formattedTime, setFormattedTime] = createSignal("");
+	const [mounted, setMounted] = createSignal(false);
+	onSettled(() => {
+		setMounted(true);
+		if (props.date) {
+			const date = typeof props.date === "string" ? new Date(props.date) : ensureDate(props.date);
+			if (isNaN(date.getTime())) {
+				console.error("[ClientTime] Invalid date:", props.date);
+				setFormattedTime("");
+				return;
+			}
+			setFormattedTime(formatTimeLocal(date));
+		}
+	});
+	createEffect(() => [mounted(), props.date], ([isMounted, dateValue]) => {
+		if (!isMounted || !dateValue) return;
+		const date = typeof dateValue === "string" ? new Date(dateValue) : ensureDate(dateValue);
+		if (!isNaN(date.getTime())) setFormattedTime(formatTimeLocal(date));
+	});
+	return memo(() => {
+		var _v$, _g$, _v$6, _v$7, _g$2;
+		return memo(() => {
+			return !!mounted();
+		})() ? (_v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
+			return [((_v$2) => _v$2 == null ? "" : ssrAttribute("class", ssrClassName(_v$2)))(props.class), ((_v$4) => _v$4 == null ? "" : ssrAttribute("style", ssrStyle(_v$4)))(props.style)];
+		}, 2), _v$6 = scope(() => {
+			return escape(formattedTime());
+		}), ssr(_tmpl$$3, _v$, _g$, _g$, _v$6)) : (_v$7 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+			return [((_v$8) => _v$8 == null ? "" : ssrAttribute("class", ssrClassName(_v$8)))(props.class), ((_v$10) => _v$10 == null ? "" : ssrAttribute("style", ssrStyle(_v$10)))(props.style)];
+		}, 2), ssr(_tmpl$2$2, _v$7, _g$2, _g$2));
+	});
+}
+//#endregion
 //#region src/routes/schedule/index.tsx?pick=route&lang.tsx
-var route$11 = { info: { ssr: false } };
+var _tmpl$$2 = [
+	"<div",
+	" class=\"wa-flank wa-gap-m calendar-controls flex-row-mobile\" style=\"",
+	"\"><div class=\"wa-cluster wa-gap-s calendar-view-buttons\"><wa-button",
+	"",
+	">Month</wa-button><wa-button",
+	"",
+	">Week</wa-button><wa-button",
+	"",
+	">Day</wa-button><wa-button",
+	"",
+	">List</wa-button></div><div class=\"wa-cluster wa-gap-s\"><wa-button appearance=\"outlined\">&#8592;</wa-button><wa-button variant=\"brand\" appearance=\"filled\">Today</wa-button><wa-button appearance=\"outlined\">&#8594;</wa-button><span class=\"wa-body-m\">",
+	"</span><!--$-->",
+	"<!--/--></div></div>"
+];
+var _tmpl$2$1 = [
+	"<wa-card",
+	"><div class=\"wa-flank wa-gap-m\" style=\"",
+	"\"><h2 class=\"wa-heading-l\">Upcoming Unavailable Times</h2><wa-button href=\"/unavailability/new\" variant=\"danger\" appearance=\"filled\" size=\"small\">+ Add New</wa-button></div><!--$-->",
+	"<!--/--></wa-card>"
+];
+var _tmpl$3$1 = [
+	"<form",
+	"",
+	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"recurrence\" value=\"ONCE\"><input type=\"hidden\" name=\"timezoneOffset\"",
+	"><!--$-->",
+	"<!--/--><wa-select label=\"Family *\" name=\"familyId\" required",
+	"><wa-option value>Select a family...</wa-option><!--$-->",
+	"<!--/--></wa-select><!--$-->",
+	"<!--/--><wa-input label=\"Date *\" name=\"startDate\" type=\"date\" required",
+	"></wa-input><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Start Time *\" name=\"startTime\" type=\"time\" required",
+	"></wa-input><wa-input label=\"End Time *\" name=\"endTime\" type=\"time\" required></wa-input></div><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button type=\"button\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"success\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form>"
+];
+var _tmpl$4$1 = [
+	"<div",
+	" class=\"wa-cluster wa-gap-s calendar-view-buttons\"><wa-button",
+	"",
+	"><!--$-->",
+	"<!--/--> Unavailability</wa-button><wa-button variant=\"success\" appearance=\"filled\">+ Add Care Session</wa-button><wa-button href=\"/unavailability/new\" variant=\"danger\" appearance=\"filled\">+ Block Time</wa-button></div>"
+];
+var _tmpl$5$1 = ["<span", " class=\"wa-body-s wa-color-text-quiet\">List uses this month</span>"];
+var _tmpl$6 = [
+	"<div",
+	" style=\"",
+	"\">",
+	"</div>"
+];
+var _tmpl$7 = [
+	"<p",
+	" style=\"",
+	"\">No upcoming unavailable times. Click \"+ Add New\" to block out time.</p>"
+];
+var _tmpl$8 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\"><h3 style=\"",
+	"\">",
+	"</h3><span style=\"",
+	"\">",
+	"</span></div><div style=\"",
+	"\"><div><span style=\"",
+	"\">From: </span><span style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></span></div><div><span style=\"",
+	"\">To: </span><span style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></span></div></div><!--$-->",
+	"<!--/--></div><div class=\"wa-cluster wa-gap-s\"><wa-button href=\"",
+	"\" appearance=\"outlined\" size=\"small\">Edit</wa-button><wa-button variant=\"danger\" appearance=\"outlined\" size=\"small\">Delete</wa-button></div></div>"
+];
+var _tmpl$9 = [
+	"<p",
+	" style=\"",
+	"\">",
+	"</p>"
+];
+var _tmpl$10 = [
+	"<div",
+	" style=\"",
+	"\">Loading schedule...</div>"
+];
+var _tmpl$11 = [
+	"<wa-select",
+	" label=\"Service *\" name=\"serviceId\" required",
+	">",
+	"</wa-select>"
+];
+var _tmpl$12 = [
+	"<p",
+	" class=\"wa-body-s wa-color-text-quiet\">No services assigned to this family. <a href=\"",
+	"\"",
+	">Assign services</a> to default this selection.</p>"
+];
+var _tmpl$13 = [
+	"<div",
+	" style=\"",
+	"\" class=\"wa-color-text-quiet\">Loading services...</div>"
+];
+var _tmpl$14 = ["<wa-option", " value>Select a service...</wa-option>"];
+var _tmpl$15 = [
+	"<wa-option",
+	"",
+	"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></wa-option>"
+];
+var _tmpl$16 = [
+	"<wa-option",
+	"",
+	">",
+	"</wa-option>"
+];
+var _tmpl$17 = [
+	"<div",
+	" style=\"",
+	"\"><label style=\"",
+	"\">",
+	"</label><div style=\"",
+	"\">",
+	"</div></div>"
+];
+var _tmpl$18 = [
+	"<label",
+	" style=\"",
+	"\"><input type=\"checkbox\" name=\"childIds\"",
+	" style=\"",
+	"\"><span><!--$-->",
+	"<!--/--> <!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></span></label>"
+];
+var _tmpl$19 = [
+	"<wa-callout",
+	" variant=\"danger\">",
+	"</wa-callout>"
+];
+var _tmpl$20 = [
+	"<wa-card",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\">",
+	"</div></div></wa-card>"
+];
+var _tmpl$21 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\"",
+	"><div style=\"",
+	"\"><div style=\"",
+	"\"><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\">",
+	"</div></div><div style=\"",
+	"\"><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">",
+	"</div></div><!--$-->",
+	"<!--/--></div></a>"
+];
+var _tmpl$22 = ["<wa-badge", " variant=\"success\" appearance=\"filled-outlined\" pill>&#10003; Confirmed</wa-badge>"];
+var _tmpl$23 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\">Rate</div><div style=\"",
+	"\">$<!--$-->",
+	"<!--/-->/hr</div></div>"
+];
+var _tmpl$24 = [
+	"<div",
+	" class=\"calendar-grid\" style=\"",
+	"\"><div class=\"calendar-grid-inner\"><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\">",
+	"</div></div></div>"
+];
+var _tmpl$25 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\">",
+	"</div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></div>"
+];
+var _tmpl$26 = [
+	"<div",
+	" style=\"",
+	"\"",
+	">",
+	"</div>"
+];
+var _tmpl$27 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\" title=\"",
+	"\"",
+	"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></a>"
+];
+var _tmpl$28 = [
+	"<div",
+	" style=\"",
+	"\">+<!--$-->",
+	"<!--/--> more</div>"
+];
+var _tmpl$29 = [
+	"<div",
+	" class=\"calendar-grid\" style=\"",
+	"\"><div class=\"calendar-grid-inner calendar-week-grid\" style=\"",
+	"\"><div style=\"",
+	"\">Time</div><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div></div>"
+];
+var _tmpl$30 = [
+	"<div",
+	" style=\"",
+	"\"><div>",
+	"</div><div style=\"",
+	"\">",
+	"</div></div>"
+];
+var _tmpl$31 = [
+	"<div",
+	" style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div>"
+];
+var _tmpl$32 = [
+	"<div",
+	" style=\"",
+	"\"></div>"
+];
+var _tmpl$33 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\" title=\"",
+	"\"",
+	"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></a>"
+];
+var _tmpl$34 = [
+	"<div",
+	" style=\"",
+	"\"><div style=\"",
+	"\"><div style=\"",
+	"\">Time</div><div style=\"",
+	"\">",
+	"</div><!--$-->",
+	"<!--/--></div></div>"
+];
+var _tmpl$35 = [
+	"<div",
+	" style=\"",
+	"\"",
+	"></div>"
+];
+var _tmpl$36 = [
+	"<a",
+	" href=\"",
+	"\" style=\"",
+	"\" title=\"",
+	"\"",
+	"><div style=\"",
+	"\"><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--><!--$-->",
+	"<!--/--></div><div style=\"",
+	"\"><!--$-->",
+	"<!--/--> - <!--$-->",
+	"<!--/--></div><div style=\"",
+	"\">",
+	"</div></a>"
+];
+var _m$$2 = Symbol();
+var _m$2$1 = Symbol();
+var _m$3$1 = Symbol();
+var _m$4 = Symbol();
+var _m$5 = Symbol();
+var _m$6 = Symbol();
+var _m$7 = Symbol();
+var _m$8 = Symbol();
+var _m$9 = Symbol();
+var _m$10 = Symbol();
+var _m$11 = Symbol();
+var _m$12 = Symbol();
+var _m$13 = Symbol();
+var _m$14 = Symbol();
+var _m$15 = Symbol();
+var _m$16 = Symbol();
+var _m$17 = Symbol();
+var _m$18 = Symbol();
+var _m$19 = Symbol();
+var _m$20 = Symbol();
+var _m$21 = Symbol();
+var _m$22 = Symbol();
+var _m$23 = Symbol();
+var _d$$3 = {
+	get() {
+		const showUnavailabilityPanel = this[_m$$2];
+		var _v$25 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+			return [ssrAttribute("appearance", showUnavailabilityPanel() ? "filled" : "outlined"), ssrAttribute("variant", showUnavailabilityPanel() ? "brand" : "neutral")];
+		}, 2), _v$28 = () => {
+			return showUnavailabilityPanel() ? "Hide" : "Show";
+		};
+		return ssr(_tmpl$4$1, _v$25, _g$2, _g$2, _v$28);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$3(_p, _p2) {
+	this[_m$$2] = _p;
+	this.title = _p2;
+	Object.defineProperty(this, "actions", _d$$3);
+}
+_P$$3.prototype = Object.prototype;
+var _d$2$2 = {
+	get() {
+		const upcomingUnavailabilities = this[_m$$2];
+		return upcomingUnavailabilities();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$2(_p3, _p4) {
+	this[_m$$2] = _p3;
+	Object.defineProperty(this, "each", _d$2$2);
+	this.children = _p4;
+}
+_P$2$2.prototype = Object.prototype;
+var _d$3$2 = {
+	get() {
+		const showUnavailabilityPanel = this[_m$$2];
+		return showUnavailabilityPanel();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$4$1 = {
+	get() {
+		const upcomingUnavailabilities = this[_m$2$1];
+		const formatDate = this[_m$3$1];
+		const formatTime = this[_m$4];
+		var _v$12, _v$13;
+		return _v$12 = ssrHydrationKey(), _v$13 = scope((() => {
+			var _c$2 = memo(() => {
+				return !!upcomingUnavailabilities()?.length;
+			});
+			return () => {
+				var _v$30, _v$31, _v$32;
+				return _c$2() ? (_v$30 = ssrHydrationKey(), _v$31 = escape(For(new _P$2$2(upcomingUnavailabilities, (unavailability) => {
+					var _v$33, _v$34, _v$35, _v$36, _v$37, _v$38, _v$39, _v$40, _v$41;
+					return _v$33 = ssrHydrationKey(), _v$34 = scope(() => {
+						return escape(unavailability.reason || "Time Off");
+					}), _v$35 = () => {
+						return unavailability.allDay ? "All Day" : "Specific Hours";
+					}, _v$36 = scope(() => {
+						return escape(formatDate(unavailability.startDate));
+					}), _v$37 = scope((() => {
+						var _c$6 = memo(() => {
+							return !!(!unavailability.allDay && unavailability.startTime);
+						});
+						return () => {
+							return _c$6() ? ` at ${escape(formatTime(unavailability.startTime))}` : !unavailability.allDay && escape(unavailability.startTime);
+						};
+					})()), _v$38 = scope(() => {
+						return escape(formatDate(unavailability.endDate));
+					}), _v$39 = scope((() => {
+						var _c$7 = memo(() => {
+							return !!(!unavailability.allDay && unavailability.endTime);
+						});
+						return () => {
+							return _c$7() ? ` at ${escape(formatTime(unavailability.endTime))}` : !unavailability.allDay && escape(unavailability.endTime);
+						};
+					})()), _v$40 = scope((() => {
+						var _c$8 = memo(() => {
+							return !!unavailability.notes;
+						});
+						return () => {
+							var _v$42, _v$43;
+							return _c$8() ? (_v$42 = ssrHydrationKey(), _v$43 = scope(() => {
+								return escape(unavailability.notes);
+							}), ssr(_tmpl$9, _v$42, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin:", "0.5rem 0 0 0"), _v$43)) : void 0;
+						};
+					})()), _v$41 = () => {
+						return `/unavailability/${escape(unavailability.id, true)}/edit`;
+					}, ssr(_tmpl$8, _v$33, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--wa-color-danger-fill-quiet)", "border:", "1px solid #feb2b2", "border-radius:", "4px", "display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.75rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0, "font-size:", "1rem"), _v$34, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "9999px", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "font-size:", "0.75rem", "font-weight:", "600"), _v$35, ssrStyleProperties("display:", "flex", "gap:", "2rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text-muted)"), ssrStyleProperties("color:", "var(--color-text)", "font-weight:", "500"), _v$36, _v$37, ssrStyleProperty("color:", "var(--color-text-muted)"), ssrStyleProperties("color:", "var(--color-text)", "font-weight:", "500"), _v$38, _v$39, _v$40, _v$41);
+				}))), ssr(_tmpl$6, _v$30, ssrStyleProperties("display:", "grid", "gap:", "0.5rem"), _v$31)) : (_v$32 = ssrHydrationKey(), ssr(_tmpl$7, _v$32, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
+			};
+		})()), ssr(_tmpl$2$1, _v$12, ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$13);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3$1(_p5, _p6, _p7, _p8) {
+	this[_m$$2] = _p5;
+	this[_m$2$1] = _p6;
+	this[_m$3$1] = _p7;
+	this[_m$4] = _p8;
+	Object.defineProperty(this, "when", _d$3$2);
+	Object.defineProperty(this, "children", _d$4$1);
+}
+_P$3$1.prototype = Object.prototype;
+var _d$5$1 = {
+	get() {
+		const families = this[_m$$2];
+		return families() ?? [];
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$6$1 = {
+	get() {
+		const services = this[_m$2$1];
+		return services() ?? [];
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$7$1 = {
+	get() {
+		const sessions = this[_m$3$1];
+		return sessions()?.length ?? 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$8$1 = {
+	get() {
+		const filteredSessions = this[_m$4];
+		return filteredSessions().length;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4$1(_p9, _p0, _p1, _p10, _p11, _p12, _p13, _p14) {
+	this[_m$$2] = _p9;
+	this[_m$2$1] = _p0;
+	this[_m$3$1] = _p1;
+	this[_m$4] = _p10;
+	this.query = _p11;
+	this.searchPlaceholder = _p12;
+	Object.defineProperty(this, "families", _d$5$1);
+	Object.defineProperty(this, "services", _d$6$1);
+	this.chipGroups = _p13;
+	this.sortOptions = _p14;
+	Object.defineProperty(this, "total", _d$7$1);
+	Object.defineProperty(this, "visible", _d$8$1);
+}
+_P$4$1.prototype = Object.prototype;
+var _d$9 = {
+	get() {
+		const sessions = this[_m$$2];
+		const view = this[_m$2$1];
+		return memo(() => {
+			return (sessions()?.length ?? 0) === 0;
+		})() ? memo(() => {
+			return view() === "week";
+		})() ? "No sessions this week." : view() === "day" ? "No sessions on this day." : "No sessions in this month." : "No sessions match these filters.";
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$10 = {
+	get() {
+		const sessions = this[_m$$2];
+		return (sessions()?.length ?? 0) > 0 ? "Clear filters" : void 0;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5$1(_p15, _p16, _p17) {
+	this[_m$$2] = _p15;
+	this[_m$2$1] = _p16;
+	Object.defineProperty(this, "message", _d$9);
+	Object.defineProperty(this, "actionLabel", _d$10);
+	this.onAction = _p17;
+}
+_P$5$1.prototype = Object.prototype;
+var _d$11 = {
+	get() {
+		const filteredSessions = this[_m$$2];
+		const sessions = this[_m$2$1];
+		const view = this[_m$3$1];
+		return memo(() => {
+			return filteredSessions().length === 0;
+		})() && ((sessions()?.length ?? 0) > 0 || view() === "list");
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$12 = {
+	get() {
+		const sessions = this[_m$2$1];
+		const view = this[_m$3$1];
+		const list = this[_m$4];
+		return EmptyState(new _P$5$1(sessions, view, () => list.clearFilters()));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6$1(_p18, _p19, _p20, _p21) {
+	this[_m$$2] = _p18;
+	this[_m$2$1] = _p19;
+	this[_m$3$1] = _p20;
+	this[_m$4] = _p21;
+	Object.defineProperty(this, "when", _d$11);
+	Object.defineProperty(this, "children", _d$12);
+}
+_P$6$1.prototype = Object.prototype;
+var _d$13 = {
+	get() {
+		const currentDate = this[_m$$2];
+		return currentDate();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$14 = {
+	get() {
+		const filteredSessions = this[_m$2$1];
+		return filteredSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$15 = {
+	get() {
+		const unavailabilities = this[_m$3$1];
+		return unavailabilities() || [];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7$1(_p22, _p23, _p24, _p25) {
+	this[_m$$2] = _p22;
+	this[_m$2$1] = _p23;
+	this[_m$3$1] = _p24;
+	Object.defineProperty(this, "currentDate", _d$13);
+	Object.defineProperty(this, "sessions", _d$14);
+	Object.defineProperty(this, "unavailabilities", _d$15);
+	this.onDateClick = _p25;
+}
+_P$7$1.prototype = Object.prototype;
+var _d$16 = {
+	get() {
+		const currentDate = this[_m$$2];
+		return currentDate();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$17 = {
+	get() {
+		const filteredSessions = this[_m$2$1];
+		return filteredSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$18 = {
+	get() {
+		const unavailabilities = this[_m$3$1];
+		return unavailabilities() || [];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$8(_p26, _p27, _p28) {
+	this[_m$$2] = _p26;
+	this[_m$2$1] = _p27;
+	this[_m$3$1] = _p28;
+	Object.defineProperty(this, "currentDate", _d$16);
+	Object.defineProperty(this, "sessions", _d$17);
+	Object.defineProperty(this, "unavailabilities", _d$18);
+}
+_P$8.prototype = Object.prototype;
+var _d$19 = {
+	get() {
+		const currentDate = this[_m$$2];
+		return currentDate();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$20 = {
+	get() {
+		const filteredSessions = this[_m$2$1];
+		return filteredSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$21 = {
+	get() {
+		const unavailabilities = this[_m$3$1];
+		return unavailabilities() || [];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$9(_p29, _p30, _p31) {
+	this[_m$$2] = _p29;
+	this[_m$2$1] = _p30;
+	this[_m$3$1] = _p31;
+	Object.defineProperty(this, "currentDate", _d$19);
+	Object.defineProperty(this, "sessions", _d$20);
+	Object.defineProperty(this, "unavailabilities", _d$21);
+}
+_P$9.prototype = Object.prototype;
+var _d$22 = {
+	get() {
+		const sortedSessions = this[_m$$2];
+		return sortedSessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$10(_p32) {
+	this[_m$$2] = _p32;
+	Object.defineProperty(this, "sessions", _d$22);
+}
+_P$10.prototype = Object.prototype;
+var _d$23 = {
+	get() {
+		const sessions = this[_m$$2];
+		const unavailabilities = this[_m$2$1];
+		return memo(() => {
+			return !!sessions();
+		})() ? unavailabilities() : sessions();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$24 = {
+	get() {
+		var _v$44 = ssrHydrationKey();
+		return ssr(_tmpl$10, _v$44, ssrStyleProperties("text-align:", "center", "padding:", "3rem"));
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$25 = {
+	get() {
+		const filteredSessions = this[_m$3$1];
+		const sessions = this[_m$$2];
+		const view = this[_m$4];
+		const list = this[_m$5];
+		const currentDate = this[_m$6];
+		const unavailabilities = this[_m$2$1];
+		const handleDateClick = this[_m$7];
+		const sortedSessions = this[_m$8];
+		return [
+			Show(new _P$6$1(filteredSessions, sessions, view, list)),
+			memo(() => {
+				return memo(() => {
+					return view() === "month";
+				})() && MonthView(new _P$7$1(currentDate, filteredSessions, unavailabilities, handleDateClick));
+			}),
+			memo(() => {
+				return memo(() => {
+					return view() === "week";
+				})() && WeekView(new _P$8(currentDate, filteredSessions, unavailabilities));
+			}),
+			memo(() => {
+				return memo(() => {
+					return view() === "day";
+				})() && DayView(new _P$9(currentDate, filteredSessions, unavailabilities));
+			}),
+			memo(() => {
+				return memo(() => {
+					return !!(view() === "list" && filteredSessions().length > 0);
+				})() ? ListView(new _P$10(sortedSessions)) : view() === "list" && filteredSessions().length > 0;
+			})
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$11(_p33, _p34, _p35, _p36, _p37, _p38, _p39, _p40) {
+	this[_m$$2] = _p33;
+	this[_m$2$1] = _p34;
+	this[_m$3$1] = _p35;
+	this[_m$4] = _p36;
+	this[_m$5] = _p37;
+	this[_m$6] = _p38;
+	this[_m$7] = _p39;
+	this[_m$8] = _p40;
+	Object.defineProperty(this, "when", _d$23);
+	Object.defineProperty(this, "fallback", _d$24);
+	Object.defineProperty(this, "children", _d$25);
+}
+_P$11.prototype = Object.prototype;
+var _d$26 = {
+	get() {
+		const selectedFamily = this[_m$$2];
+		return selectedFamily()?.services || [];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$12(_p41, _p42) {
+	this[_m$$2] = _p41;
+	Object.defineProperty(this, "each", _d$26);
+	this.children = _p42;
+}
+_P$12.prototype = Object.prototype;
+var _d$27 = {
+	get() {
+		const services = this[_m$$2];
+		return services();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$13(_p43, _p44) {
+	this[_m$$2] = _p43;
+	Object.defineProperty(this, "each", _d$27);
+	this.children = _p44;
+}
+_P$13.prototype = Object.prototype;
+var _d$28 = {
+	get() {
+		const selectedFamilyId = this[_m$$2];
+		const selectedFamily = this[_m$2$1];
+		return memo(() => {
+			return !!selectedFamilyId();
+		})() ? !selectedFamily()?.services || selectedFamily().services.length === 0 : selectedFamilyId();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$29 = {
+	get() {
+		const selectedFamilyId = this[_m$$2];
+		var _v$48, _g$3, _lv$;
+		return _v$48 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+			return [escape(_lv$ = `/families/${selectedFamilyId()}/edit`, true), ssrLinkClaim({ href: _lv$ })];
+		}, 2), ssr(_tmpl$12, _v$48, _g$3, _g$3);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$14(_p45, _p46) {
+	this[_m$$2] = _p45;
+	this[_m$2$1] = _p46;
+	Object.defineProperty(this, "when", _d$28);
+	Object.defineProperty(this, "children", _d$29);
+}
+_P$14.prototype = Object.prototype;
+var _d$30 = {
+	get() {
+		const families = this[_m$$2];
+		return families();
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$15(_p47, _p48) {
+	this[_m$$2] = _p47;
+	Object.defineProperty(this, "each", _d$30);
+	this.children = _p48;
+}
+_P$15.prototype = Object.prototype;
+var _d$31 = {
+	get() {
+		const selectedFamilyId = this[_m$$2];
+		const selectedFamily = this[_m$2$1];
+		return (selectedFamilyId() && selectedFamily()).children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$16(_p49, _p50, _p51) {
+	this[_m$$2] = _p49;
+	this[_m$2$1] = _p50;
+	Object.defineProperty(this, "each", _d$31);
+	this.children = _p51;
+}
+_P$16.prototype = Object.prototype;
+var _d$32 = {
+	get() {
+		const showAddSessionModal = this[_m$$2];
+		return showAddSessionModal();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$33 = {
+	get() {
+		const services = this[_m$2$1];
+		const serviceId = this[_m$3$1];
+		const selectedFamily = this[_m$4];
+		const selectedFamilyId = this[_m$5];
+		const families = this[_m$6];
+		const getCurrentDate = this[_m$7];
+		const getCurrentTime = this[_m$8];
+		const submission = this[_m$9];
+		var _v$14, _v$16, _v$17, _v$18, _v$19, _v$20, _v$21, _v$22, _v$23, _v$24, _v$15;
+		return _v$14 = ssrHydrationKey(), _v$16 = scope((() => {
+			var _c$3 = memo(() => {
+				return !!services();
+			});
+			return () => {
+				var _v$45, _v$46, _v$47, _v$51;
+				return _c$3() ? escape([(_v$45 = ssrHydrationKey(), _v$46 = () => {
+					return ssrAttribute("value", escape(serviceId(), true));
+				}, _v$47 = scope((() => {
+					var _c$9 = memo(() => {
+						return !!(selectedFamily()?.services && selectedFamily().services.length > 0);
+					});
+					return () => {
+						var _v$52;
+						return _c$9() ? escape(For(new _P$12(selectedFamily, (fs) => {
+							var _v$53, _v$54, _v$55, _v$56;
+							return _v$53 = ssrHydrationKey(), _v$54 = () => {
+								return ssrAttribute("value", escape(fs.service.id, true));
+							}, _v$55 = scope(() => {
+								return escape(fs.service.name);
+							}), _v$56 = scope((() => {
+								var _c$10 = memo(() => {
+									return !!fs.service.defaultHourlyRate;
+								});
+								return () => {
+									return _c$10() ? ` ($${escape(fs.service.defaultHourlyRate)}/hr${fs.service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(fs.service.defaultHourlyRate);
+								};
+							})()), ssr(_tmpl$15, _v$53, _v$54, _v$55, _v$56);
+						}))) : escape([(_v$52 = ssrHydrationKey(), ssr(_tmpl$14, _v$52)), For(new _P$13(services, (service) => {
+							var _v$57, _v$58, _v$59, _v$60;
+							return _v$57 = ssrHydrationKey(), _v$58 = () => {
+								return ssrAttribute("value", escape(service.id, true));
+							}, _v$59 = scope(() => {
+								return escape(service.name);
+							}), _v$60 = scope((() => {
+								var _c$11 = memo(() => {
+									return !!service.defaultHourlyRate;
+								});
+								return () => {
+									return _c$11() ? ` ($${escape(service.defaultHourlyRate)}/hr${service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(service.defaultHourlyRate);
+								};
+							})()), ssr(_tmpl$15, _v$57, _v$58, _v$59, _v$60);
+						}))]);
+					};
+				})()), ssr(_tmpl$11, _v$45, _v$46, _v$47)), Show(new _P$14(selectedFamilyId, selectedFamily))]) : (_v$51 = ssrHydrationKey(), ssr(_tmpl$13, _v$51, ssrStyleProperty("padding:", "0.75rem")));
+			};
+		})()), _v$17 = () => {
+			return ssrAttribute("value", escape(selectedFamilyId(), true));
+		}, _v$18 = escape(For(new _P$15(families, (family) => {
+			var _v$61, _v$62, _v$63;
+			return _v$61 = ssrHydrationKey(), _v$62 = () => {
+				return ssrAttribute("value", escape(family.id, true));
+			}, _v$63 = scope(() => {
+				return escape(family.familyName);
+			}), ssr(_tmpl$16, _v$61, _v$62, _v$63);
+		}))), _v$19 = scope((() => {
+			var _c$4 = memo(() => {
+				return !!(selectedFamilyId() && selectedFamily());
+			});
+			return () => {
+				return _c$4() ? escape(memo(() => {
+					var _v$64, _v$65, _v$66;
+					return memo(() => {
+						return !!(() => {
+							return !(services()?.find((s) => s.id === serviceId()))?.requiresChildren || (selectedFamilyId() && selectedFamily()).children.length > 0;
+						})();
+					})() ? (_v$64 = ssrHydrationKey(), _v$65 = scope(() => {
+						return (() => {
+							return (services()?.find((s) => s.id === serviceId()))?.requiresChildren ? "Children *" : "Student (optional)";
+						})();
+					}), _v$66 = escape(For(new _P$16(selectedFamilyId, selectedFamily, (child) => {
+						var _v$67, _v$69, _v$70, _v$71, _v$68;
+						return _v$67 = ssrHydrationKey(), _v$69 = scope(() => {
+							return escape(child.firstName);
+						}), _v$70 = scope(() => {
+							return escape(child.lastName);
+						}), _v$71 = scope(() => {
+							return child.allergies && " ⚠️";
+						}), _v$68 = () => {
+							return ssrAttribute("value", escape(child.id, true));
+						}, ssr(_tmpl$18, _v$67, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$68, ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), _v$69, _v$70, _v$71);
+					}))), ssr(_tmpl$17, _v$64, ssrStyleProperty("margin-bottom:", "1.5rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$65, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$66)) : void 0;
+				})) : void 0;
+			};
+		})()), _v$20 = () => {
+			return ssrAttribute("value", escape(getCurrentDate(), true));
+		}, _v$21 = () => {
+			return ssrAttribute("value", escape(getCurrentTime(), true));
+		}, _v$22 = scope((() => {
+			var _c$5 = memo(() => {
+				return submission.result instanceof Error;
+			});
+			return () => {
+				var _v$72, _v$73;
+				return _c$5() ? (_v$72 = ssrHydrationKey(), _v$73 = scope(() => {
+					return escape(submission.result.message);
+				}), ssr(_tmpl$19, _v$72, _v$73)) : void 0;
+			};
+		})()), _v$23 = () => {
+			return ssrAttribute("disabled", escape(submission.pending || void 0, true));
+		}, _v$24 = () => {
+			return submission.pending ? "Creating..." : "Create Session";
+		}, _v$15 = () => {
+			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).getTimezoneOffset(), true) * -1);
+		}, ssr(_tmpl$3$1, _v$14, ssrAttribute("action", escape(createCareSchedule, true)), _v$15, _v$16, _v$17, _v$18, _v$19, _v$20, ssrStyleProperty("--min-column-size:", "140px"), _v$21, _v$22, ssrStyleProperty("justify-content:", "flex-end"), _v$23, _v$24);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$17(_p52, _p53, _p54, _p55, _p56, _p57, _p58, _p59, _p60, _p61, _p62) {
+	this[_m$$2] = _p52;
+	this[_m$2$1] = _p53;
+	this[_m$3$1] = _p54;
+	this[_m$4] = _p55;
+	this[_m$5] = _p56;
+	this[_m$6] = _p57;
+	this[_m$7] = _p58;
+	this[_m$8] = _p59;
+	this[_m$9] = _p60;
+	Object.defineProperty(this, "open", _d$32);
+	this.title = _p61;
+	this.onClose = _p62;
+	Object.defineProperty(this, "children", _d$33);
+}
+_P$17.prototype = Object.prototype;
+var _d$34 = {
+	get() {
+		const showUnavailabilityPanel = this[_m$$2];
+		const view = this[_m$2$1];
+		const formatDateHeader = this[_m$3$1];
+		const upcomingUnavailabilities = this[_m$4];
+		const formatDate = this[_m$5];
+		const formatTime = this[_m$6];
+		const families = this[_m$7];
+		const services = this[_m$8];
+		const sessions = this[_m$9];
+		const filteredSessions = this[_m$10];
+		const list = this[_m$11];
+		const unavailabilities = this[_m$12];
+		const currentDate = this[_m$13];
+		const handleDateClick = this[_m$14];
+		const sortedSessions = this[_m$15];
+		const showAddSessionModal = this[_m$16];
+		const serviceId = this[_m$17];
+		const selectedFamily = this[_m$18];
+		const selectedFamilyId = this[_m$19];
+		const getCurrentDate = this[_m$20];
+		const getCurrentTime = this[_m$21];
+		const submission = this[_m$22];
+		const handleCloseModal = this[_m$23];
+		var _v$, _g$, _v$10, _v$11;
+		return [
+			PageHeader(new _P$$3(showUnavailabilityPanel, "Schedule")),
+			(_v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
+				return [
+					ssrAttribute("appearance", view() === "month" ? "filled" : "outlined"),
+					ssrAttribute("variant", view() === "month" ? "brand" : "neutral"),
+					ssrAttribute("appearance", view() === "week" ? "filled" : "outlined"),
+					ssrAttribute("variant", view() === "week" ? "brand" : "neutral"),
+					ssrAttribute("appearance", view() === "day" ? "filled" : "outlined"),
+					ssrAttribute("variant", view() === "day" ? "brand" : "neutral"),
+					ssrAttribute("appearance", view() === "list" ? "filled" : "outlined"),
+					ssrAttribute("variant", view() === "list" ? "brand" : "neutral")
+				];
+			}, 8), _v$10 = scope(() => {
+				return escape(formatDateHeader());
+			}), _v$11 = scope((() => {
+				var _c$ = memo(() => {
+					return view() === "list";
+				});
+				return () => {
+					var _v$29;
+					return _c$() ? (_v$29 = ssrHydrationKey(), ssr(_tmpl$5$1, _v$29)) : void 0;
+				};
+			})()), ssr(_tmpl$$2, _v$, ssrStyleProperties("margin-top:", "var(--wa-space-m)", "flex-wrap:", "wrap"), _g$, _g$, _g$, _g$, _g$, _g$, _g$, _g$, _v$10, _v$11)),
+			Show(new _P$3$1(showUnavailabilityPanel, upcomingUnavailabilities, formatDate, formatTime)),
+			ListToolbar(new _P$4$1(families, services, sessions, filteredSessions, list, "Search family, child, service, or status", [{
+				param: "status",
+				label: "Status",
+				options: SESSION_STATUS_OPTIONS
+			}], [
+				{
+					value: "date",
+					label: "Date"
+				},
+				{
+					value: "family",
+					label: "Family"
+				},
+				{
+					value: "status",
+					label: "Status"
+				}
+			])),
+			Show(new _P$11(sessions, unavailabilities, filteredSessions, view, list, currentDate, handleDateClick, sortedSessions)),
+			Dialog(new _P$17(showAddSessionModal, services, serviceId, selectedFamily, selectedFamilyId, families, getCurrentDate, getCurrentTime, submission, "Add Care Session", handleCloseModal))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$18(_p63, _p64, _p65, _p66, _p67, _p68, _p69, _p70, _p71, _p72, _p73, _p74, _p75, _p76, _p77, _p78, _p79, _p80, _p81, _p82, _p83, _p84, _p85) {
+	this[_m$$2] = _p63;
+	this[_m$2$1] = _p64;
+	this[_m$3$1] = _p65;
+	this[_m$4] = _p66;
+	this[_m$5] = _p67;
+	this[_m$6] = _p68;
+	this[_m$7] = _p69;
+	this[_m$8] = _p70;
+	this[_m$9] = _p71;
+	this[_m$10] = _p72;
+	this[_m$11] = _p73;
+	this[_m$12] = _p74;
+	this[_m$13] = _p75;
+	this[_m$14] = _p76;
+	this[_m$15] = _p77;
+	this[_m$16] = _p78;
+	this[_m$17] = _p79;
+	this[_m$18] = _p80;
+	this[_m$19] = _p81;
+	this[_m$20] = _p82;
+	this[_m$21] = _p83;
+	this[_m$22] = _p84;
+	this[_m$23] = _p85;
+	Object.defineProperty(this, "children", _d$34);
+}
+_P$18.prototype = Object.prototype;
+var _d$35 = {
+	get() {
+		return this[_m$$2].status;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$19(_p86) {
+	this[_m$$2] = _p86;
+	Object.defineProperty(this, "status", _d$35);
+}
+_P$19.prototype = Object.prototype;
+var _d$36 = {
+	get() {
+		return this[_m$$2].scheduledStart;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$20(_p87) {
+	this[_m$$2] = _p87;
+	Object.defineProperty(this, "date", _d$36);
+}
+_P$20.prototype = Object.prototype;
+var _d$37 = {
+	get() {
+		return this[_m$$2].scheduledEnd;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$21(_p88) {
+	this[_m$$2] = _p88;
+	Object.defineProperty(this, "date", _d$37);
+}
+_P$21.prototype = Object.prototype;
+var _d$38 = {
+	get() {
+		return this[_m$$2].sessions;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$22(_p89, _p90) {
+	this[_m$$2] = _p89;
+	Object.defineProperty(this, "each", _d$38);
+	this.children = _p90;
+}
+_P$22.prototype = Object.prototype;
+var _d$39 = {
+	get() {
+		return this[_m$$2].scheduledStart;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$23(_p91) {
+	this[_m$$2] = _p91;
+	Object.defineProperty(this, "date", _d$39);
+}
+_P$23.prototype = Object.prototype;
+var _d$40 = {
+	get() {
+		return this[_m$$2].slice(0, 3);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$24(_p92, _p93) {
+	this[_m$$2] = _p92;
+	Object.defineProperty(this, "each", _d$40);
+	this.children = _p93;
+}
+_P$24.prototype = Object.prototype;
+var _d$41 = {
+	get() {
+		return this[_m$$2].scheduledStart;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$25(_p94) {
+	this[_m$$2] = _p94;
+	Object.defineProperty(this, "date", _d$41);
+}
+_P$25.prototype = Object.prototype;
+var _d$42 = {
+	get() {
+		return this[_m$$2].scheduledEnd;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$26(_p95) {
+	this[_m$$2] = _p95;
+	Object.defineProperty(this, "date", _d$42);
+}
+_P$26.prototype = Object.prototype;
+var route$2 = { info: { ssr: false } };
+function ListView(props) {
+	const formatDate = (date) => {
+		return new Date(date).toLocaleDateString("en-US", {
+			year: "numeric",
+			month: "short",
+			day: "numeric"
+		});
+	};
+	const formatDuration = (start, end) => {
+		return `${((end.getTime() - start.getTime()) / 36e5).toFixed(1)}h`;
+	};
+	var _v$74 = ssrHydrationKey(), _v$75 = escape(For(new _P$22(props, (session) => {
+		var _lv$2;
+		const startTime = new Date(session.scheduledStart);
+		const endTime = new Date(session.scheduledEnd);
+		const isPast = endTime < /* @__PURE__ */ new Date();
+		var _v$76 = ssrHydrationKey(), _v$77 = () => {
+			return escape(_lv$2 = `/families/${session.familyId}/sessions/${session.id}`, true);
+		}, _v$78 = () => {
+			return ssrLinkClaim({ href: _lv$2 });
+		}, _v$79 = escape(SessionStatusBadge(new _P$19(session))), _v$80 = scope((() => {
+			var _c$12 = memo(() => {
+				return !!session.isConfirmed;
+			});
+			return () => {
+				var _v$88;
+				return _c$12() ? (_v$88 = ssrHydrationKey(), ssr(_tmpl$22, _v$88)) : escape(session.isConfirmed);
+			};
+		})()), _v$81 = scope(() => {
+			return escape(session.family?.familyName || "Unknown Family");
+		}), _v$82 = scope(() => {
+			return escape(session.children?.map((c) => `${c.firstName} ${c.lastName}`).join(", ") || "No children");
+		}), _v$83 = scope(() => {
+			return escape(formatDate(session.scheduledStart));
+		}), _v$84 = escape(ClientTime(new _P$20(session))), _v$85 = escape(ClientTime(new _P$21(session))), _v$86 = scope(() => {
+			return escape(formatDuration(startTime, endTime));
+		}), _v$87 = scope((() => {
+			var _c$13 = memo(() => {
+				return !!session.hourlyRate;
+			});
+			return () => {
+				var _v$89, _v$90;
+				return _c$13() ? (_v$89 = ssrHydrationKey(), _v$90 = scope(() => {
+					return escape(session.hourlyRate);
+				}), ssr(_tmpl$23, _v$89, ssrStyleProperties("min-width:", "100px", "text-align:", "right"), ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$90)) : void 0;
+			};
+		})());
+		return ssr(_tmpl$21, _v$76, _v$77, ssrStyleProperties("display:", "block", "padding:", "1rem 1.5rem", "border-bottom:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "background-color 0.2s", "opacity:", isPast ? .7 : 1), _v$78, ssrStyleProperties("display:", "flex", "gap:", "1rem", "align-items:", "flex-start", "flex-wrap:", "wrap"), ssrStyleProperties("flex:", "1", "min-width:", "200px"), ssrStyleProperty("margin-bottom:", "0.25rem"), _v$79, _v$80, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "font-size:", "1.125rem"), _v$81, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin-top:", "0.25rem"), _v$82, ssrStyleProperty("min-width:", "150px"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$83, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem", "margin-top:", "0.25rem"), _v$84, _v$85, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$86, _v$87);
+	})));
+	return ssr(_tmpl$20, _v$74, ssrStyleProperties("overflow:", "hidden", "padding:", 0), ssrStyleProperties("max-height:", "70vh", "overflow:", "auto"), ssrStyleProperties("display:", "flex", "flex-direction:", "column"), _v$75);
+}
+function MonthView(props) {
+	const year = props.currentDate.getFullYear();
+	const month = props.currentDate.getMonth();
+	const firstDay = new Date(year, month, 1);
+	new Date(year, month + 1, 0);
+	const startDate = new Date(firstDay);
+	startDate.setDate(startDate.getDate() - startDate.getDay());
+	const days = [];
+	const current = new Date(startDate);
+	for (let i = 0; i < 42; i++) {
+		days.push(new Date(current));
+		current.setDate(current.getDate() + 1);
+	}
+	const isToday = (date) => {
+		const today = /* @__PURE__ */ new Date();
+		return date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear();
+	};
+	const isCurrentMonth = (date) => {
+		return date.getMonth() === month;
+	};
+	const getSessionsForDay = (date) => {
+		return props.sessions.filter((session) => {
+			return isSameDay(session.scheduledStart, date);
+		});
+	};
+	const getUnavailabilitiesForDay = (date) => {
+		return props.unavailabilities.filter((unav) => {
+			const unavStart = ensureDate(unav.startDate);
+			const unavEnd = ensureDate(unav.endDate);
+			const checkDate = new Date(date);
+			checkDate.setHours(12, 0, 0, 0);
+			return checkDate >= unavStart && checkDate <= unavEnd;
+		});
+	};
+	var _v$91 = ssrHydrationKey(), _v$92 = escape(For({
+		each: [
+			"Sun",
+			"Mon",
+			"Tue",
+			"Wed",
+			"Thu",
+			"Fri",
+			"Sat"
+		],
+		children: (day) => {
+			var _v$94, _v$95;
+			return _v$94 = ssrHydrationKey(), _v$95 = escape(day), ssr(_tmpl$6, _v$94, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)"), _v$95);
+		}
+	})), _v$93 = escape(For({
+		each: days,
+		children: (day) => {
+			const daySessions = getSessionsForDay(day);
+			const dayUnavailabilities = getUnavailabilitiesForDay(day);
+			const isCurrentMonthDay = isCurrentMonth(day);
+			const isTodayDay = isToday(day);
+			var _v$96 = ssrHydrationKey(), _v$97 = () => {
+				return ssrStyleProperties("minHeight:", "120px", "border:", "1px solid var(--color-border)", "padding:", "0.5rem", "background-color:", isCurrentMonthDay ? "var(--color-surface)" : "var(--color-surface-muted)", "position:", "relative", "cursor:", props.onDateClick ? "pointer" : "default", "transition:", "background-color 0.2s");
+			}, _v$98 = scope(() => {
+				return escape(day.getDate());
+			}), _v$99 = escape(For({
+				each: dayUnavailabilities,
+				children: (unav) => {
+					var _v$102, _v$103, _v$104;
+					return _v$102 = ssrHydrationKey(), _v$103 = () => {
+						return ssrAttribute("title", escape(unav.reason || "Unavailable", true));
+					}, _v$104 = () => {
+						return unav.allDay ? "🚫 Unavailable" : "🚫 Busy";
+					}, ssr(_tmpl$26, _v$102, ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "border-radius:", "4px", "font-size:", "0.75rem", "font-weight:", "600"), _v$103, _v$104);
+				}
+			})), _v$100 = escape(For(new _P$24(daySessions, (session) => {
+				var _lv$3;
+				const statusColors = {
+					SCHEDULED: {
+						bg: "var(--wa-color-brand-fill-normal)",
+						color: "#2c5282"
+					},
+					IN_PROGRESS: {
+						bg: "#feebc8",
+						color: "#7c2d12"
+					},
+					COMPLETED: {
+						bg: "#c6f6d5",
+						color: "#276749"
+					},
+					CANCELLED: {
+						bg: "var(--wa-color-danger-fill-normal)",
+						color: "#c53030"
+					}
+				}[session.status] || {
+					bg: "var(--color-border)",
+					color: "var(--color-text)"
+				};
+				const isConfirmed = session.isConfirmed;
+				const isRecurring = !!session.scheduleId;
+				var _v$105 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+					return [
+						escape(_lv$3 = `/families/${session.familyId}/sessions/${session.id}`, true),
+						ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", isConfirmed ? escape(statusColors.bg, true) : "transparent", "color:", escape(statusColors.color, true), "border:", isConfirmed ? `2px solid ${escape(statusColors.color, true)}` : `2px dashed ${escape(statusColors.color, true)}`, "border-radius:", "4px", "font-size:", "0.75rem", "text-decoration:", "none", "display:", "block", "opacity:", isConfirmed ? 1 : .7, "font-weight:", isConfirmed ? "600" : "400"),
+						`${escape(session.family.familyName, true)}${isConfirmed ? " ✓ Confirmed" : isRecurring ? " (Planned)" : ""}`,
+						ssrLinkClaim({ href: _lv$3 })
+					];
+				}, 4), _v$110 = isConfirmed && "✓ ", _v$111 = escape(ClientTime(new _P$23(session))), _v$112 = scope(() => {
+					return escape(session.family.familyName);
+				});
+				return ssr(_tmpl$27, _v$105, _g$4, _g$4, _g$4, _g$4, _v$110, _v$111, _v$112);
+			}))), _v$101 = scope((() => {
+				var _c$14 = memo(() => {
+					return daySessions.length > 3;
+				});
+				return () => {
+					var _v$113, _v$114;
+					return _c$14() && (_v$113 = ssrHydrationKey(), _v$114 = () => {
+						return escape(daySessions.length) - 3;
+					}, ssr(_tmpl$28, _v$113, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-muted)", "padding:", "0.25rem"), _v$114));
+				};
+			})());
+			return ssr(_tmpl$25, _v$96, _v$97, ssrStyleProperties("font-weight:", isTodayDay ? "700" : "400", "color:", isCurrentMonthDay ? "var(--color-text)" : "var(--color-text-subtle)", "margin-bottom:", "0.25rem", "font-size:", isTodayDay ? "1rem" : "0.875rem"), _v$98, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.25rem"), _v$99, _v$100, _v$101);
+		}
+	}));
+	return ssr(_tmpl$24, _v$91, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)", "background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), _v$92, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)"), _v$93);
+}
+function WeekView(props) {
+	const date = props.currentDate;
+	const dayOfWeek = date.getDay();
+	const startDate = new Date(date);
+	startDate.setDate(date.getDate() - dayOfWeek);
+	const days = [];
+	for (let i = 0; i < 7; i++) {
+		const day = new Date(startDate);
+		day.setDate(startDate.getDate() + i);
+		days.push(day);
+	}
+	const hours = Array.from({ length: 24 }, (_, i) => i);
+	const getSessionsForDayAndHour = (day, hour) => {
+		return props.sessions.filter((session) => {
+			if (!isSameDay(session.scheduledStart, day)) return false;
+			return ensureDate(session.scheduledStart).getHours() === hour;
+		});
+	};
+	const getUnavailabilitiesForDay = (day) => {
+		return props.unavailabilities.filter((unav) => {
+			const unavStart = ensureDate(unav.startDate);
+			const unavEnd = ensureDate(unav.endDate);
+			const checkDate = new Date(day);
+			checkDate.setHours(12, 0, 0, 0);
+			return checkDate >= unavStart && checkDate <= unavEnd;
+		});
+	};
+	const formatTime = (hour) => {
+		const ampm = hour >= 12 ? "PM" : "AM";
+		return `${hour % 12 || 12}:00 ${ampm}`;
+	};
+	var _v$115 = ssrHydrationKey(), _v$116 = escape(For({
+		each: days,
+		children: (day) => {
+			var _v$118, _v$119, _v$120;
+			return _v$118 = ssrHydrationKey(), _v$119 = scope(() => {
+				return escape(day.toLocaleDateString("en-US", { weekday: "short" }));
+			}), _v$120 = scope(() => {
+				return escape(day.getDate());
+			}), ssr(_tmpl$30, _v$118, ssrStyleProperties("padding:", "1rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "borderLeft:", "1px solid var(--color-border)"), _v$119, ssrStyleProperties("font-size:", "1.25rem", "margin-top:", "0.25rem"), _v$120);
+		}
+	})), _v$117 = escape(For({
+		each: hours,
+		children: (hour) => {
+			var _v$121, _v$122;
+			return [(_v$121 = ssrHydrationKey(), _v$122 = scope(() => {
+				return escape(formatTime(hour));
+			}), ssr(_tmpl$6, _v$121, ssrStyleProperties("padding:", "0.5rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)", "borderTop:", "1px solid var(--color-border)"), _v$122)), For({
+				each: days,
+				children: (day) => {
+					const daySessions = getSessionsForDayAndHour(day, hour);
+					const dayUnavailabilities = getUnavailabilitiesForDay(day);
+					var _v$123 = ssrHydrationKey(), _v$124 = escape(For({
+						each: dayUnavailabilities,
+						children: (unav) => {
+							if (unav.allDay || unav.startTime && hour >= parseInt(unav.startTime.split(":")[0])) {
+								var _v$126 = ssrHydrationKey();
+								return ssr(_tmpl$32, _v$126, ssrStyleProperties("position:", "absolute", "top:", 0, "left:", 0, "right:", 0, "bottom:", 0, "background-color:", "var(--wa-color-danger-fill-normal)", "opacity:", .3, "z-index:", 1));
+							}
+						}
+					})), _v$125 = escape(For({
+						each: daySessions,
+						children: (session) => {
+							var _lv$4;
+							const statusColors = {
+								SCHEDULED: {
+									bg: "var(--wa-color-brand-fill-normal)",
+									color: "#2c5282"
+								},
+								IN_PROGRESS: {
+									bg: "#feebc8",
+									color: "#7c2d12"
+								},
+								COMPLETED: {
+									bg: "#c6f6d5",
+									color: "#276749"
+								},
+								CANCELLED: {
+									bg: "var(--wa-color-danger-fill-normal)",
+									color: "#c53030"
+								}
+							}[session.status] || {
+								bg: "var(--color-border)",
+								color: "var(--color-text)"
+							};
+							const isConfirmed = session.isConfirmed;
+							const isRecurring = !!session.scheduleId;
+							var _v$127 = ssrHydrationKey(), _g$5 = ssrGroup(() => {
+								return [
+									escape(_lv$4 = `/families/${session.familyId}/sessions/${session.id}`, true),
+									ssrStyleProperties("display:", "block", "padding:", "0.25rem 0.5rem", "background-color:", isConfirmed ? escape(statusColors.bg, true) : "transparent", "color:", escape(statusColors.color, true), "border:", isConfirmed ? `2px solid ${escape(statusColors.color, true)}` : `2px dashed ${escape(statusColors.color, true)}`, "border-radius:", "4px", "font-size:", "0.75rem", "text-decoration:", "none", "margin-bottom:", "0.25rem", "z-index:", 2, "position:", "relative", "opacity:", isConfirmed ? 1 : .7, "font-weight:", isConfirmed ? "600" : "400"),
+									`${escape(session.family.familyName, true)}${isConfirmed ? " ✓ Confirmed" : isRecurring ? " (Planned)" : ""}`,
+									ssrLinkClaim({ href: _lv$4 })
+								];
+							}, 4), _v$132 = isConfirmed && "✓ ", _v$133 = scope(() => {
+								return escape(session.family.familyName);
+							});
+							return ssr(_tmpl$33, _v$127, _g$5, _g$5, _g$5, _g$5, _v$132, _v$133);
+						}
+					}));
+					return ssr(_tmpl$31, _v$123, ssrStyleProperties("minHeight:", "60px", "borderTop:", "1px solid var(--color-border)", "borderLeft:", "1px solid var(--color-border)", "padding:", "0.25rem", "position:", "relative"), _v$124, _v$125);
+				}
+			})];
+		}
+	}));
+	return ssr(_tmpl$29, _v$115, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "auto"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "80px repeat(7, 1fr)"), ssrStyleProperties("padding:", "1rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$116, _v$117);
+}
+function DayView(props) {
+	const date = props.currentDate;
+	const intervals = Array.from({ length: 48 }, (_, i) => i * 30);
+	const getSessionsForInterval = (minutes) => {
+		const hour = Math.floor(minutes / 60);
+		const minute = minutes % 60;
+		const intervalStart = new Date(date);
+		intervalStart.setHours(hour, minute, 0, 0);
+		const intervalEnd = new Date(intervalStart);
+		intervalEnd.setMinutes(intervalEnd.getMinutes() + 30);
+		return props.sessions.filter((session) => {
+			const sessionStart = ensureDate(session.scheduledStart);
+			if (!isSameDay(sessionStart, date)) return false;
+			return sessionStart >= intervalStart && sessionStart < intervalEnd;
+		});
+	};
+	const getUnavailabilitiesForInterval = (minutes) => {
+		const hour = Math.floor(minutes / 60);
+		return props.unavailabilities.filter((unav) => {
+			if (unav.allDay) return true;
+			if (!unav.startTime || !unav.endTime) return false;
+			const startHour = parseInt(unav.startTime.split(":")[0]);
+			const endHour = parseInt(unav.endTime.split(":")[0]);
+			return hour >= startHour && hour < endHour;
+		});
+	};
+	const formatTime = (minutes) => {
+		const hour = Math.floor(minutes / 60);
+		const minute = minutes % 60;
+		const ampm = hour >= 12 ? "PM" : "AM";
+		return `${hour % 12 || 12}:${minute.toString().padStart(2, "0")} ${ampm}`;
+	};
+	var _v$134 = ssrHydrationKey(), _v$135 = scope(() => {
+		return escape(date.toLocaleDateString("en-US", {
+			weekday: "long",
+			month: "long",
+			day: "numeric",
+			year: "numeric"
+		}));
+	}), _v$136 = escape(For({
+		each: intervals,
+		children: (intervalMinutes) => {
+			var _v$137, _v$138, _v$139, _v$140, _v$141;
+			const intervalSessions = getSessionsForInterval(intervalMinutes);
+			const intervalUnavailabilities = getUnavailabilitiesForInterval(intervalMinutes);
+			return [(_v$137 = ssrHydrationKey(), _v$138 = scope(() => {
+				return escape(formatTime(intervalMinutes));
+			}), ssr(_tmpl$6, _v$137, ssrStyleProperties("padding:", "0.5rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)", "borderTop:", "1px solid var(--color-border)", "min-height:", "60px"), _v$138)), (_v$139 = ssrHydrationKey(), _v$140 = escape(For({
+				each: intervalUnavailabilities,
+				children: (unav) => {
+					var _v$142, _v$143;
+					return _v$142 = ssrHydrationKey(), _v$143 = () => {
+						return ssrAttribute("title", escape(unav.reason || "Unavailable", true));
+					}, ssr(_tmpl$35, _v$142, ssrStyleProperties("position:", "absolute", "top:", 0, "left:", 0, "right:", 0, "bottom:", 0, "background-color:", "var(--wa-color-danger-fill-normal)", "opacity:", .3, "z-index:", 1), _v$143);
+				}
+			})), _v$141 = escape(For({
+				each: intervalSessions,
+				children: (session) => {
+					var _lv$5;
+					const statusColors = {
+						SCHEDULED: {
+							bg: "var(--wa-color-brand-fill-normal)",
+							color: "#2c5282"
+						},
+						IN_PROGRESS: {
+							bg: "#feebc8",
+							color: "#7c2d12"
+						},
+						COMPLETED: {
+							bg: "#c6f6d5",
+							color: "#276749"
+						},
+						CANCELLED: {
+							bg: "var(--wa-color-danger-fill-normal)",
+							color: "#c53030"
+						}
+					}[session.status] || {
+						bg: "var(--color-border)",
+						color: "var(--color-text)"
+					};
+					const isConfirmed = session.isConfirmed;
+					const isRecurring = !!session.scheduleId;
+					const startTime = ensureDate(session.scheduledStart);
+					const duration = (ensureDate(session.scheduledEnd).getTime() - startTime.getTime()) / 6e4;
+					const height = Math.max(60, duration / 30 * 60);
+					var _v$144 = ssrHydrationKey(), _g$6 = ssrGroup(() => {
+						return [
+							escape(_lv$5 = `/families/${session.familyId}/sessions/${session.id}`, true),
+							ssrStyleProperties("display:", "block", "padding:", "0.5rem", "background-color:", isConfirmed ? escape(statusColors.bg, true) : "transparent", "color:", escape(statusColors.color, true), "border:", isConfirmed ? `2px solid ${escape(statusColors.color, true)}` : `2px dashed ${escape(statusColors.color, true)}`, "border-radius:", "4px", "font-size:", "0.875rem", "text-decoration:", "none", "margin-bottom:", "0.25rem", "z-index:", 2, "position:", "relative", "min-height:", `${escape(height, true)}px`, "opacity:", isConfirmed ? 1 : .7),
+							`${escape(session.family.familyName, true)}${isConfirmed ? " ✓ Confirmed" : isRecurring ? " (Planned Recurring)" : ""}`,
+							ssrLinkClaim({ href: _lv$5 })
+						];
+					}, 4), _v$149 = isConfirmed && "✓ ", _v$150 = scope(() => {
+						return escape(session.family.familyName);
+					}), _v$151 = !isConfirmed && isRecurring && " (Planned)", _v$152 = escape(ClientTime(new _P$25(session))), _v$153 = escape(ClientTime(new _P$26(session))), _v$154 = scope(() => {
+						return escape(session.children.map((c) => c.firstName).join(", "));
+					});
+					return ssr(_tmpl$36, _v$144, _g$6, _g$6, _g$6, _g$6, ssrStyleProperty("font-weight:", isConfirmed ? "700" : "500"), _v$149, _v$150, _v$151, ssrStyleProperties("font-size:", "0.75rem", "margin-top:", "0.25rem"), _v$152, _v$153, ssrStyleProperties("font-size:", "0.75rem", "margin-top:", "0.25rem"), _v$154);
+				}
+			})), ssr(_tmpl$31, _v$139, ssrStyleProperties("padding:", "0.5rem", "borderTop:", "1px solid var(--color-border)", "min-height:", "60px", "position:", "relative"), _v$140, _v$141))];
+		}
+	}));
+	return ssr(_tmpl$34, _v$134, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "auto"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "120px 1fr"), ssrStyleProperties("padding:", "1rem", "font-weight:", "600", "color:", "var(--color-text)", "borderBottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "1rem", "font-weight:", "600", "color:", "var(--color-text)", "borderBottom:", "2px solid var(--color-border)", "text-align:", "center"), _v$135, _v$136);
+}
 //#endregion
 //#region src/routes/services/index.tsx?pick=route&lang.tsx
-var route$10 = { preload() {
+var route$1 = { preload() {
 	throw serverRedirect("/reports");
 } };
 //#endregion
-//#region src/routes/children/[id]/edit.tsx?pick=route&lang.tsx
-var route$9 = { preload({ params }) {
-	return getChild(params.id).then((child) => {
-		throw serverRedirect(`/families/${child.familyId}/children/${params.id}/edit`);
-	});
-} };
-//#endregion
-//#region src/routes/children/[id]/index.tsx?pick=route&lang.tsx
-var route$8 = { preload({ params }) {
-	return getChild(params.id).then((child) => {
-		throw serverRedirect(`/families/${child.familyId}/children/${params.id}`);
-	});
-} };
-//#endregion
-//#region src/routes/families/[id]/edit.tsx?pick=route&lang.tsx
-var route$7 = { preload({ params }) {
-	if (params.id) getFamily(params.id);
-} };
-//#endregion
-//#region src/lib/family-members.ts
-var serverFunction_1$2 = registerServerReference("d2bd027d-0", async (familyId) => {
-	await requireOwner();
-	await assertFamilyExists(familyId);
-	return await db.familyMember.findMany({
-		where: { familyId },
-		include: { user: { select: {
-			id: true,
-			email: true,
-			username: true
-		} } },
-		orderBy: { lastName: "asc" }
-	});
-});
-var getFamilyMembers = query(createServerReference(serverFunction_1$2), "family-members");
-var serverFunction_2$2 = registerServerReference("d2bd027d-1", async (id) => {
-	await requireOwner();
-	await requireFamilyMemberAccess(id);
-	const member = await db.familyMember.findUnique({
-		where: { id },
-		include: {
-			family: true,
-			user: { select: {
-				id: true,
-				email: true,
-				username: true
-			} }
-		}
-	});
-	if (!member) throw new Error("Family member not found");
-	return member;
-});
-var getFamilyMember = query(createServerReference(serverFunction_2$2), "family-member");
-var serverFunction_3$2 = registerServerReference("d2bd027d-2", async (formData) => {
-	await requireOwner();
-	try {
-		const familyId = String(formData.get("familyId"));
-		const firstName = String(formData.get("firstName"));
-		const lastName = String(formData.get("lastName"));
-		const relationship = String(formData.get("relationship"));
-		const email = String(formData.get("email") || "");
-		const phone = String(formData.get("phone") || "");
-		const canPickup = formData.get("canPickup") === "true";
-		const allergies = String(formData.get("allergies") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
-		if (!relationship) return /* @__PURE__ */ new Error("Relationship is required");
-		await assertFamilyExists(familyId);
-		await db.familyMember.create({ data: {
-			familyId,
-			firstName,
-			lastName,
-			relationship,
-			email: email || null,
-			phone: phone || null,
-			canPickup,
-			allergies: allergies || null,
-			notes: notes || null
-		} });
-		return serverRedirect(`/families/${familyId}`);
-	} catch (err) {
-		console.error("Error creating family member:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to create family member");
-	}
-});
-var createFamilyMember = action$1(createServerReference(serverFunction_3$2));
-var serverFunction_4$2 = registerServerReference("d2bd027d-3", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const familyId = String(formData.get("familyId"));
-		const firstName = String(formData.get("firstName"));
-		const lastName = String(formData.get("lastName"));
-		const relationship = String(formData.get("relationship"));
-		const email = String(formData.get("email") || "");
-		const phone = String(formData.get("phone") || "");
-		const canPickup = formData.get("canPickup") === "true";
-		const allergies = String(formData.get("allergies") || "");
-		const notes = String(formData.get("notes") || "");
-		if (!firstName || !lastName) return /* @__PURE__ */ new Error("First and last name are required");
-		if (!relationship) return /* @__PURE__ */ new Error("Relationship is required");
-		await assertFamilyMemberInFamily(id, familyId);
-		await db.familyMember.update({
-			where: { id },
-			data: {
-				firstName,
-				lastName,
-				relationship,
-				email: email || null,
-				phone: phone || null,
-				canPickup,
-				allergies: allergies || null,
-				notes: notes || null
-			}
-		});
-		return serverRedirect(`/families/${familyId}`);
-	} catch (err) {
-		console.error("Error updating family member:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to update family member");
-	}
-});
-var updateFamilyMember = action$1(createServerReference(serverFunction_4$2));
-var serverFunction_5$2 = registerServerReference("d2bd027d-4", async (id) => {
-	await requireOwner();
-	try {
-		await requireFamilyMemberAccess(id);
-		await db.familyMember.delete({ where: { id } });
-		return reload();
-	} catch (err) {
-		console.error("Error deleting family member:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to delete family member");
-	}
-});
-action$1(createServerReference(serverFunction_5$2));
-var serverFunction_6$2 = registerServerReference("d2bd027d-5", async (formData) => {
-	await requireOwner();
-	try {
-		const memberId = String(formData.get("memberId"));
-		const username = String(formData.get("username"));
-		const password = String(formData.get("password"));
-		const member = await db.familyMember.findUnique({ where: { id: memberId } });
-		if (!member) return /* @__PURE__ */ new Error("Family member not found");
-		if (!member.email) return /* @__PURE__ */ new Error("Family member must have an email address to receive an invite");
-		if (member.userId) return /* @__PURE__ */ new Error("This family member already has app access");
-		if (await db.user.findUnique({ where: { username } })) return /* @__PURE__ */ new Error("Username already exists");
-		if (await db.user.findUnique({ where: { email: member.email } })) return /* @__PURE__ */ new Error("Email already registered");
-		const user = await db.user.create({ data: {
-			email: member.email,
-			username,
-			password: hashPassword(password),
-			firstName: member.firstName,
-			lastName: member.lastName,
-			phone: member.phone,
-			isOwner: false
-		} });
-		await db.familyMember.update({
-			where: { id: memberId },
-			data: { userId: user.id }
-		});
-		return {
-			success: true,
-			message: "Family member invited successfully"
-		};
-	} catch (err) {
-		console.error("Error inviting family member:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to invite family member");
-	}
-});
-action$1(createServerReference(serverFunction_6$2));
-var serverFunction_7$2 = registerServerReference("d2bd027d-6", async (memberId) => {
-	await requireOwner();
-	try {
-		const member = await db.familyMember.findUnique({
-			where: { id: memberId },
-			include: { user: true }
-		});
-		if (!member || !member.userId) return /* @__PURE__ */ new Error("Family member does not have app access");
-		await db.familyMember.update({
-			where: { id: memberId },
-			data: { userId: null }
-		});
-		if (member.user && !member.user.isOwner) await db.user.delete({ where: { id: member.userId } });
-		return reload();
-	} catch (err) {
-		console.error("Error revoking access:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to revoke access");
-	}
-});
-action$1(createServerReference(serverFunction_7$2));
-//#endregion
-//#region src/lib/care-schedules.ts
-var serverFunction_1$1 = registerServerReference("f6ec08ad-0", async (familyId) => {
-	await requireOwner();
-	await assertFamilyExists(familyId);
-	return await db.careSchedule.findMany({
-		where: { familyId },
-		include: {
-			children: { select: {
-				id: true,
-				firstName: true,
-				lastName: true
-			} },
-			service: { select: {
-				id: true,
-				name: true,
-				code: true
-			} },
-			_count: { select: { careSessions: true } }
-		},
-		orderBy: { startDate: "desc" }
-	});
-});
-var getCareSchedules = query(createServerReference(serverFunction_1$1), "care-schedules");
-var serverFunction_2$1 = registerServerReference("f6ec08ad-1", async (id) => {
-	await requireOwner();
-	await requireCareScheduleAccess(id);
-	const schedule = await db.careSchedule.findUnique({
-		where: { id },
-		include: {
-			family: true,
-			children: true,
-			careSessions: {
-				orderBy: { scheduledStart: "desc" },
-				take: 20
-			}
-		}
-	});
-	if (!schedule) throw new Error("Care schedule not found");
-	return schedule;
-});
-query(createServerReference(serverFunction_2$1), "care-schedule");
-var serverFunction_3$1 = registerServerReference("f6ec08ad-2", async (formData) => {
-	await requireOwner();
-	try {
-		const familyId = String(formData.get("familyId"));
-		const name = String(formData.get("name"));
-		const serviceId = String(formData.get("serviceId"));
-		const recurrence = String(formData.get("recurrence"));
-		const startTime = String(formData.get("startTime"));
-		const endTime = String(formData.get("endTime"));
-		const hourlyRate = String(formData.get("hourlyRate") || "");
-		const startDate = String(formData.get("startDate"));
-		const endDate = String(formData.get("endDate") || "");
-		const notes = String(formData.get("notes") || "");
-		const daysOfWeek = [];
-		for (const day of [
-			"SUNDAY",
-			"MONDAY",
-			"TUESDAY",
-			"WEDNESDAY",
-			"THURSDAY",
-			"FRIDAY",
-			"SATURDAY"
-		]) if (formData.get(`day_${day}`) === "true") daysOfWeek.push(day);
-		const childIds = [];
-		const childIdData = formData.getAll("childIds");
-		for (const id of childIdData) if (id) childIds.push(String(id));
-		const scheduleName = name || (recurrence === "ONCE" ? `Session on ${new Date(startDate).toLocaleDateString()}` : "");
-		if (!scheduleName && recurrence !== "ONCE") return /* @__PURE__ */ new Error("Schedule name is required");
-		await assertFamilyExists(familyId);
-		if (!startTime || !endTime) return /* @__PURE__ */ new Error("Start and end times are required");
-		if (!startDate) return /* @__PURE__ */ new Error("Start date is required");
-		if (recurrence !== "ONCE" && daysOfWeek.length === 0) return /* @__PURE__ */ new Error("Please select at least one day of the week");
-		if (!serviceId || serviceId === "") return /* @__PURE__ */ new Error("Please select a service");
-		const service = await db.service.findUnique({ where: { id: serviceId } });
-		if (!service) return /* @__PURE__ */ new Error("Service not found");
-		if (service.requiresChildren && childIds.length === 0) return /* @__PURE__ */ new Error(`Please select at least one child for ${service.name}`);
-		let finalHourlyRate = null;
-		if (hourlyRate) finalHourlyRate = parseMoney(hourlyRate);
-		else finalHourlyRate = await calculateServiceRate(serviceId, childIds.length);
-		const finalDaysOfWeek = recurrence === "ONCE" ? [] : daysOfWeek;
-		const schedule = await db.careSchedule.create({ data: {
-			familyId,
-			name: scheduleName,
-			serviceId,
-			recurrence,
-			daysOfWeek: finalDaysOfWeek,
-			startTime,
-			endTime,
-			hourlyRate: finalHourlyRate,
-			startDate: parseFormDate$1(startDate),
-			endDate: endDate ? parseFormDate$1(endDate) : null,
-			notes: notes || null,
-			children: { connect: childIds.map((id) => ({ id })) }
-		} });
-		const timezoneOffsetMinutes = formData.get("timezoneOffset") ? parseInt(String(formData.get("timezoneOffset"))) : void 0;
-		const timezoneOffsetHours = timezoneOffsetMinutes !== void 0 ? timezoneOffsetMinutes / 60 : void 0;
-		if (recurrence === "ONCE") {
-			const sessionStart = datetimeLocalToUTC(`${startDate}T${startTime}`, timezoneOffsetHours);
-			const sessionEnd = datetimeLocalToUTC(`${startDate}T${endTime}`, timezoneOffsetHours);
-			await db.careSession.create({ data: {
-				familyId,
-				scheduleId: schedule.id,
-				serviceId,
-				scheduledStart: sessionStart,
-				scheduledEnd: sessionEnd,
-				hourlyRate: finalHourlyRate,
-				status: "SCHEDULED",
-				isConfirmed: true,
-				notes: notes || null,
-				children: { connect: childIds.map((id) => ({ id })) }
-			} });
-			return serverRedirect(`/families/${familyId}`);
-		}
-		return serverRedirect(`/families/${familyId}/schedules/${schedule.id}`);
-	} catch (err) {
-		console.error("Error creating care schedule:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to create care schedule");
-	}
-});
-var createCareSchedule = action$1(createServerReference(serverFunction_3$1));
-var serverFunction_4$1 = registerServerReference("f6ec08ad-3", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		const familyId = String(formData.get("familyId"));
-		const name = String(formData.get("name"));
-		const serviceId = String(formData.get("serviceId"));
-		const recurrence = String(formData.get("recurrence"));
-		const startTime = String(formData.get("startTime"));
-		const endTime = String(formData.get("endTime"));
-		const hourlyRate = String(formData.get("hourlyRate") || "");
-		const startDate = String(formData.get("startDate"));
-		const endDate = String(formData.get("endDate") || "");
-		const notes = String(formData.get("notes") || "");
-		const isActive = formData.get("isActive") === "true";
-		const daysOfWeek = [];
-		for (const day of [
-			"SUNDAY",
-			"MONDAY",
-			"TUESDAY",
-			"WEDNESDAY",
-			"THURSDAY",
-			"FRIDAY",
-			"SATURDAY"
-		]) if (formData.get(`day_${day}`) === "true") daysOfWeek.push(day);
-		const childIds = [];
-		const childIdData = formData.getAll("childIds");
-		for (const id of childIdData) if (id) childIds.push(String(id));
-		if (!name) return /* @__PURE__ */ new Error("Schedule name is required");
-		await assertScheduleInFamily(id, familyId);
-		if (!startTime || !endTime) return /* @__PURE__ */ new Error("Start and end times are required");
-		if (!startDate) return /* @__PURE__ */ new Error("Start date is required");
-		if (recurrence === "WEEKLY" && daysOfWeek.length === 0) return /* @__PURE__ */ new Error("Please select at least one day of the week");
-		const service = await db.service.findUnique({ where: { id: serviceId } });
-		if (!service) return /* @__PURE__ */ new Error("Service not found");
-		if (service.requiresChildren && childIds.length === 0) return /* @__PURE__ */ new Error(`Please select at least one child for ${service.name}`);
-		await db.careSchedule.update({
-			where: { id },
-			data: {
-				name,
-				serviceId,
-				recurrence,
-				daysOfWeek,
-				startTime,
-				endTime,
-				hourlyRate: hourlyRate ? parseMoney(hourlyRate) : null,
-				startDate: parseFormDate$1(startDate),
-				endDate: endDate ? parseFormDate$1(endDate) : null,
-				notes: notes || null,
-				isActive,
-				children: { set: childIds.map((id) => ({ id })) }
-			}
-		});
-		return serverRedirect(`/families/${familyId}/schedules/${id}`);
-	} catch (err) {
-		console.error("Error updating care schedule:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to update care schedule");
-	}
-});
-var updateCareSchedule = action$1(createServerReference(serverFunction_4$1));
-var serverFunction_5$1 = registerServerReference("f6ec08ad-4", async (formData) => {
-	await requireOwner();
-	try {
-		const id = String(formData.get("id"));
-		if (!id) return /* @__PURE__ */ new Error("Schedule ID is required");
-		await requireCareScheduleAccess(id);
-		await db.careSchedule.delete({ where: { id } });
-		return reload();
-	} catch (err) {
-		console.error("Error deleting care schedule:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to delete care schedule");
-	}
-});
-var deleteCareSchedule = action$1(createServerReference(serverFunction_5$1));
-var serverFunction_6$1 = registerServerReference("f6ec08ad-5", async (formData) => {
-	await requireOwner();
-	try {
-		const scheduleId = String(formData.get("scheduleId"));
-		const startDate = parseFormDate$1(String(formData.get("startDate")));
-		const endDate = parseFormDate$1(String(formData.get("endDate")));
-		await requireCareScheduleAccess(scheduleId);
-		const schedule = await db.careSchedule.findUnique({
-			where: { id: scheduleId },
-			include: {
-				children: true,
-				service: true
-			}
-		});
-		if (!schedule) return /* @__PURE__ */ new Error("Schedule not found");
-		if (!schedule.isActive) return /* @__PURE__ */ new Error("Cannot generate sessions from inactive schedule");
-		const sessions = [];
-		const currentDate = new Date(startDate);
-		while (currentDate <= endDate) {
-			const dayOfWeek = [
-				"SUNDAY",
-				"MONDAY",
-				"TUESDAY",
-				"WEDNESDAY",
-				"THURSDAY",
-				"FRIDAY",
-				"SATURDAY"
-			][currentDate.getDay()];
-			if (schedule.daysOfWeek.includes(dayOfWeek)) {
-				const dateString = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, "0")}-${String(currentDate.getDate()).padStart(2, "0")}`;
-				const timezoneOffsetMinutes = formData.get("timezoneOffset") ? parseInt(String(formData.get("timezoneOffset"))) : void 0;
-				const timezoneOffsetHours = timezoneOffsetMinutes !== void 0 ? timezoneOffsetMinutes / 60 : void 0;
-				const scheduledStart = datetimeLocalToUTC(`${dateString}T${schedule.startTime}`, timezoneOffsetHours);
-				const scheduledEnd = datetimeLocalToUTC(`${dateString}T${schedule.endTime}`, timezoneOffsetHours);
-				if (!await db.careSession.findFirst({ where: {
-					scheduleId,
-					scheduledStart
-				} })) {
-					let sessionHourlyRate = schedule.hourlyRate;
-					if (!sessionHourlyRate && schedule.service) sessionHourlyRate = await calculateServiceRate(schedule.service.id, schedule.children.length);
-					sessions.push({
-						familyId: schedule.familyId,
-						scheduleId: schedule.id,
-						serviceId: schedule.serviceId,
-						scheduledStart,
-						scheduledEnd,
-						hourlyRate: sessionHourlyRate,
-						status: "SCHEDULED",
-						isConfirmed: false,
-						children: { connect: schedule.children.map((child) => ({ id: child.id })) }
-					});
-				}
-			}
-			currentDate.setDate(currentDate.getDate() + 1);
-		}
-		for (const sessionData of sessions) await db.careSession.create({ data: sessionData });
-		return {
-			success: true,
-			count: sessions.length,
-			message: `Generated ${sessions.length} care session(s)`
-		};
-	} catch (err) {
-		console.error("Error generating sessions:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to generate sessions");
-	}
-});
-var generateSessionsFromSchedule = action$1(createServerReference(serverFunction_6$1));
-var serverFunction_7$1 = registerServerReference("f6ec08ad-6", async (formData) => {
-	await requireOwner();
-	try {
-		const sessionId = String(formData.get("sessionId"));
-		const dropOffBy = String(formData.get("dropOffBy"));
-		const dropOffById = String(formData.get("dropOffById") || "");
-		const dropOffTime = String(formData.get("dropOffTime") || "");
-		if (!sessionId) return /* @__PURE__ */ new Error("Session ID is required");
-		if (!dropOffBy) return /* @__PURE__ */ new Error("Drop-off person is required");
-		await requireSessionFamilyAccess(sessionId);
-		await db.careSession.update({
-			where: { id: sessionId },
-			data: {
-				dropOffBy,
-				dropOffById: dropOffById || null,
-				dropOffTime: dropOffTime ? datetimeLocalToUTC(dropOffTime) : /* @__PURE__ */ new Date(),
-				status: "IN_PROGRESS",
-				isConfirmed: true
-			}
-		});
-		return reload();
-	} catch (err) {
-		console.error("Error recording drop-off:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to record drop-off");
-	}
-});
-var recordDropOff = action$1(createServerReference(serverFunction_7$1));
-var serverFunction_8 = registerServerReference("f6ec08ad-7", async (formData) => {
-	await requireOwner();
-	try {
-		const sessionId = String(formData.get("sessionId"));
-		const pickUpBy = String(formData.get("pickUpBy"));
-		const pickUpById = String(formData.get("pickUpById") || "");
-		const pickUpTime = String(formData.get("pickUpTime") || "");
-		if (!sessionId) return /* @__PURE__ */ new Error("Session ID is required");
-		if (!pickUpBy) return /* @__PURE__ */ new Error("Pick-up person is required");
-		await requireSessionFamilyAccess(sessionId);
-		await db.careSession.update({
-			where: { id: sessionId },
-			data: {
-				pickUpBy,
-				pickUpById: pickUpById || null,
-				pickUpTime: pickUpTime ? datetimeLocalToUTC(pickUpTime) : /* @__PURE__ */ new Date(),
-				status: "COMPLETED",
-				isConfirmed: true
-			}
-		});
-		return reload();
-	} catch (err) {
-		console.error("Error recording pick-up:", err);
-		return new Error(err instanceof Error ? err.message : "Failed to record pick-up");
-	}
-});
-var recordPickUp = action$1(createServerReference(serverFunction_8));
-//#endregion
-//#region src/routes/families/[id]/index.tsx?pick=route&lang.tsx
-var route$6 = {
-	preload({ params }) {
-		if (params.id) {
-			getFamily(params.id);
-			getFamilyMembers(params.id);
-			getCareSchedules(params.id);
-			getChildren(params.id);
-			getServices();
-		}
-	},
-	info: { ssr: false }
-};
-//#endregion
 //#region src/lib/unavailability.ts
-var serverFunction_1 = registerServerReference("a104bfbe-0", async (userId) => {
+var serverFunction_1 = registerServerReference("getUnavailabilities-a104bfbe", async (userId) => {
 	await requireOwner();
-	return await db.unavailability.findMany({
-		where: userId ? { userId } : {},
-		orderBy: { startDate: "desc" }
-	});
+	let queryBuilder = live(db.unavailability);
+	if (userId) queryBuilder = queryBuilder.where({ userId });
+	return await queryBuilder.orderBy((row) => row.startDate.desc()).all();
 });
 query(createServerReference(serverFunction_1), "unavailabilities");
-var serverFunction_2 = registerServerReference("a104bfbe-1", async (id) => {
+var serverFunction_2 = registerServerReference("getUnavailability-a104bfbe", async (id) => {
 	await requireOwner();
-	const unavailability = await db.unavailability.findUnique({
-		where: { id },
-		include: { user: { select: {
-			id: true,
-			firstName: true,
-			lastName: true,
-			email: true
-		} } }
-	});
+	const unavailability = await live(db.unavailability).where({ id }).include("user", (user) => user.select("id", "firstName", "lastName", "email")).first();
 	if (!unavailability) throw new Error("Unavailability not found");
 	return unavailability;
 });
 var getUnavailability = query(createServerReference(serverFunction_2), "unavailability");
-var serverFunction_3 = registerServerReference("a104bfbe-2", async (formData) => {
+var serverFunction_3 = registerServerReference("createUnavailability-a104bfbe", async (formData) => {
 	await requireOwner();
 	try {
 		const userId = String(formData.get("userId") || "");
@@ -5040,10 +15713,10 @@ var serverFunction_3 = registerServerReference("a104bfbe-2", async (formData) =>
 		if (!startDate) return /* @__PURE__ */ new Error("Start date is required");
 		if (!endDate) return /* @__PURE__ */ new Error("End date is required");
 		if (!allDay && (!startTime || !endTime)) return /* @__PURE__ */ new Error("Start and end times are required for specific time blocks");
-		const start = parseFormDate$1(startDate);
-		const end = parseFormDate$1(endDate);
+		const start = parseFormDate(startDate);
+		const end = parseFormDate(endDate);
 		if (end < start) return /* @__PURE__ */ new Error("End date must be after start date");
-		await db.unavailability.create({ data: {
+		await db.unavailability.create({
 			userId: userId || null,
 			startDate: start,
 			endDate: end,
@@ -5052,7 +15725,7 @@ var serverFunction_3 = registerServerReference("a104bfbe-2", async (formData) =>
 			endTime: !allDay && endTime ? endTime : null,
 			reason: reason || null,
 			notes: notes || null
-		} });
+		});
 		return serverRedirect("/schedule");
 	} catch (err) {
 		console.error("Error creating unavailability:", err);
@@ -5060,7 +15733,7 @@ var serverFunction_3 = registerServerReference("a104bfbe-2", async (formData) =>
 	}
 });
 var createUnavailability = action$1(createServerReference(serverFunction_3));
-var serverFunction_4 = registerServerReference("a104bfbe-3", async (formData) => {
+var serverFunction_4 = registerServerReference("updateUnavailability-a104bfbe", async (formData) => {
 	await requireOwner();
 	try {
 		const id = String(formData.get("id"));
@@ -5075,21 +15748,18 @@ var serverFunction_4 = registerServerReference("a104bfbe-3", async (formData) =>
 		if (!startDate) return /* @__PURE__ */ new Error("Start date is required");
 		if (!endDate) return /* @__PURE__ */ new Error("End date is required");
 		if (!allDay && (!startTime || !endTime)) return /* @__PURE__ */ new Error("Start and end times are required for specific time blocks");
-		const start = parseFormDate$1(startDate);
-		const end = parseFormDate$1(endDate);
+		const start = parseFormDate(startDate);
+		const end = parseFormDate(endDate);
 		if (end < start) return /* @__PURE__ */ new Error("End date must be after start date");
-		await db.unavailability.update({
-			where: { id },
-			data: {
-				userId: userId || null,
-				startDate: start,
-				endDate: end,
-				allDay,
-				startTime: !allDay && startTime ? startTime : null,
-				endTime: !allDay && endTime ? endTime : null,
-				reason: reason || null,
-				notes: notes || null
-			}
+		await db.unavailability.where({ id }).updateFirst({
+			userId: userId || null,
+			startDate: start,
+			endDate: end,
+			allDay,
+			startTime: !allDay && startTime ? startTime : null,
+			endTime: !allDay && endTime ? endTime : null,
+			reason: reason || null,
+			notes: notes || null
 		});
 		return serverRedirect("/schedule");
 	} catch (err) {
@@ -5098,10 +15768,10 @@ var serverFunction_4 = registerServerReference("a104bfbe-3", async (formData) =>
 	}
 });
 var updateUnavailability = action$1(createServerReference(serverFunction_4));
-var serverFunction_5 = registerServerReference("a104bfbe-4", async (id) => {
+var serverFunction_5 = registerServerReference("deleteUnavailability-a104bfbe", async (id) => {
 	await requireOwner();
 	try {
-		await db.unavailability.delete({ where: { id } });
+		await softDelete(db.unavailability, id);
 		return reload();
 	} catch (err) {
 		console.error("Error deleting unavailability:", err);
@@ -5109,9 +15779,9 @@ var serverFunction_5 = registerServerReference("a104bfbe-4", async (id) => {
 	}
 });
 action$1(createServerReference(serverFunction_5));
-var serverFunction_6 = registerServerReference("a104bfbe-5", async (date, startTime, endTime) => {
+var serverFunction_6 = registerServerReference("checkAvailability-a104bfbe", async (date, startTime, endTime) => {
 	await requireOwner();
-	const conflicts = await db.unavailability.findMany({ where: { AND: [{ startDate: { lte: date } }, { endDate: { gte: date } }] } });
+	const conflicts = await live(db.unavailability).where((row) => row.startDate.lte(date)).where((row) => row.endDate.gte(date)).all();
 	if (startTime && endTime && conflicts.length > 0) return conflicts.filter((c) => {
 		if (c.allDay) return true;
 		if (c.startTime && c.endTime) return !(endTime <= c.startTime || startTime >= c.endTime);
@@ -5120,105 +15790,190 @@ var serverFunction_6 = registerServerReference("a104bfbe-5", async (date, startT
 	return conflicts;
 });
 query(createServerReference(serverFunction_6), "check-availability");
-var serverFunction_7 = registerServerReference("a104bfbe-6", async (userId) => {
+var serverFunction_7 = registerServerReference("getUpcomingUnavailabilities-a104bfbe", async (userId) => {
 	await requireOwner();
 	const today = /* @__PURE__ */ new Date();
 	today.setHours(0, 0, 0, 0);
-	return await db.unavailability.findMany({
-		where: {
-			userId: userId || void 0,
-			endDate: { gte: today }
-		},
-		orderBy: { startDate: "asc" }
-	});
+	let queryBuilder = live(db.unavailability).where((row) => row.endDate.gte(today));
+	if (userId) queryBuilder = queryBuilder.where({ userId });
+	return await queryBuilder.orderBy((row) => row.startDate.asc()).all();
 });
 var getUpcomingUnavailabilities = query(createServerReference(serverFunction_7), "upcoming-unavailabilities");
 //#endregion
 //#region src/routes/unavailability/[id]/edit.tsx?pick=route&lang.tsx
-var route$5 = { preload({ params }) {
+var _tmpl$$1 = ["<wa-button", " href=\"/schedule\" appearance=\"plain\" size=\"small\">&#8592; Back to Schedule</wa-button>"];
+var _tmpl$2 = ["<p", " class=\"wa-color-text-quiet\">Loading...</p>"];
+var _tmpl$3 = [
+	"<wa-card",
+	"><form",
+	" method=\"post\" class=\"wa-stack wa-gap-l\"><input type=\"hidden\" name=\"id\"",
+	"><fieldset class=\"wa-stack wa-gap-m\" style=\"",
+	"\"><legend class=\"wa-heading-s\">Time Period</legend><wa-checkbox name=\"allDay\" value=\"true\"",
+	">All Day Unavailability</wa-checkbox><div class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Start Date *\" name=\"startDate\" type=\"date\" required",
+	"></wa-input><wa-input label=\"End Date *\" name=\"endDate\" type=\"date\" required",
+	"></wa-input></div><!--$-->",
+	"<!--/--></fieldset><wa-input label=\"Reason\" name=\"reason\"",
+	"></wa-input><wa-textarea label=\"Notes\" name=\"notes\" rows=\"4\"",
+	"></wa-textarea><!--$-->",
+	"<!--/--><div class=\"wa-cluster wa-gap-s\" style=\"",
+	"\"><wa-button href=\"/schedule\" appearance=\"outlined\">Cancel</wa-button><wa-button type=\"submit\" variant=\"danger\" appearance=\"filled\"",
+	">",
+	"</wa-button></div></form></wa-card>"
+];
+var _tmpl$4 = [
+	"<div",
+	" class=\"wa-grid wa-gap-m\" style=\"",
+	"\"><wa-input label=\"Start Time *\" name=\"startTime\" type=\"time\"",
+	"",
+	"></wa-input><wa-input label=\"End Time *\" name=\"endTime\" type=\"time\"",
+	"",
+	"></wa-input></div>"
+];
+var _tmpl$5 = [
+	"<wa-callout",
+	" variant=\"danger\">",
+	"</wa-callout>"
+];
+var _m$$1 = Symbol();
+var _m$2 = Symbol();
+var _m$3 = Symbol();
+var _d$$2 = {
+	get() {
+		const unavailability = this[_m$$1];
+		return unavailability();
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2$1 = {
+	get() {
+		var _v$2 = ssrHydrationKey();
+		return ssr(_tmpl$2, _v$2);
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$2(_p, _p2) {
+	this[_m$$1] = _p;
+	Object.defineProperty(this, "when", _d$$2);
+	Object.defineProperty(this, "fallback", _d$2$1);
+	this.children = _p2;
+}
+_P$$2.prototype = Object.prototype;
+var _d$3$1 = {
+	get() {
+		const unavailability = this[_m$$1];
+		const allDay = this[_m$2];
+		const submission = this[_m$3];
+		var _v$;
+		return [
+			(_v$ = ssrHydrationKey(), ssr(_tmpl$$1, _v$)),
+			PageHeader({ title: "Edit Blocked Time" }),
+			Show(new _P$$2(unavailability, (item) => {
+				var _v$3, _v$5, _g$2, _v$8, _g$, _v$11, _v$12, _v$13, _v$4;
+				return _v$3 = ssrHydrationKey(), _v$5 = () => {
+					return ssrAttribute("checked", escape(allDay() || void 0, true));
+				}, _g$2 = ssrGroup(() => {
+					return [ssrAttribute("value", escape(toDateInput(item().startDate), true)), ssrAttribute("value", escape(toDateInput(item().endDate), true))];
+				}, 2), _v$8 = scope((() => {
+					var _c$ = memo(() => {
+						return !allDay();
+					});
+					return () => {
+						var _v$14, _g$3;
+						return _c$() ? (_v$14 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+							return [
+								ssrAttribute("required", escape(!allDay() || void 0, true)),
+								ssrAttribute("value", escape(item().startTime || "", true)),
+								ssrAttribute("required", escape(!allDay() || void 0, true)),
+								ssrAttribute("value", escape(item().endTime || "", true))
+							];
+						}, 4), ssr(_tmpl$4, _v$14, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, _g$3, _g$3)) : void 0;
+					};
+				})()), _g$ = ssrGroup(() => {
+					return [ssrAttribute("value", escape(item().reason || "", true)), ssrAttribute("value", escape(item().notes || "", true))];
+				}, 2), _v$11 = scope((() => {
+					var _c$2 = memo(() => {
+						return submission.result instanceof Error;
+					});
+					return () => {
+						var _v$19, _v$20;
+						return _c$2() ? (_v$19 = ssrHydrationKey(), _v$20 = scope(() => {
+							return escape(submission.result.message);
+						}), ssr(_tmpl$5, _v$19, _v$20)) : void 0;
+					};
+				})()), _v$12 = () => {
+					return ssrAttribute("disabled", escape(submission.pending || void 0, true));
+				}, _v$13 = () => {
+					return submission.pending ? "Saving..." : "Save Changes";
+				}, _v$4 = () => {
+					return ssrAttribute("value", escape(item().id, true));
+				}, ssr(_tmpl$3, _v$3, ssrAttribute("action", escape(updateUnavailability, true)), _v$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$5, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _v$8, _g$, _g$, _v$11, ssrStyleProperty("justify-content:", "flex-end"), _v$12, _v$13);
+			}))
+		];
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2$1(_p3, _p4, _p5) {
+	this[_m$$1] = _p3;
+	this[_m$2] = _p4;
+	this[_m$3] = _p5;
+	Object.defineProperty(this, "children", _d$3$1);
+}
+_P$2$1.prototype = Object.prototype;
+var route = { preload({ params }) {
 	return getUnavailability(params.id);
 } };
-//#endregion
-//#region src/routes/families/[id]/children/[childId]/edit.tsx?pick=route&lang.tsx
-var route$4 = { preload({ params }) {
-	if (params.childId) getChild(params.childId);
-} };
-//#endregion
-//#region src/routes/families/[id]/children/[childId]/index.tsx?pick=route&lang.tsx
-var route$3 = { preload({ params }) {
-	if (params.childId) getChild(params.childId);
-} };
-//#endregion
-//#region src/routes/families/[id]/members/[memberId]/edit.tsx?pick=route&lang.tsx
-var route$2 = { preload({ params }) {
-	return getFamilyMember(params.memberId);
-} };
-//#endregion
-//#region src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=route&lang.tsx
-var route$1 = { preload({ params }) {
-	if (params.id && params.sessionId) {
-		getCareSession(params.sessionId);
-		getChildren(params.id);
-	}
-} };
-//#endregion
-//#region src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=route&lang.tsx
-var route = {
-	preload({ params }) {
-		if (params.sessionId) {
-			getCareSession(params.sessionId);
-			getSessionReports(params.sessionId);
-			getSessionExpenses(params.sessionId);
-			getSessionExpenseTotal(params.sessionId);
-			if (params.id) getFamilyMembers(params.id);
-		}
-	},
-	info: { ssr: false }
-};
+function toDateInput(value) {
+	return new Date(value).toISOString().split("T")[0];
+}
 //#endregion
 //#region virtual:file-routes
 var route0 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\account.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/account-CTeS-E0Y.js"),
-		"import": () => import("./assets/account-CTeS-E0Y.js")
+		"src": "src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/_.404_-sWpv_e5B.js"),
+		"import": () => import("./assets/_.404_-sWpv_e5B.js")
 	},
-	"$$route": { "require": () => ({ "route": route$23 }) },
-	"path": "/account"
+	"path": "/*404"
 };
 var route1 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-1dK5ssDp.js"),
-		"import": () => import("./assets/index-1dK5ssDp.js")
+		"src": "src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/account-C4ky_Tas.js"),
+		"import": () => import("./assets/account-C4ky_Tas.js")
 	},
-	"$$route": { "require": () => ({ "route": route$22 }) },
-	"path": "/"
+	"$$route": { "require": () => ({ "route": route$24 }) },
+	"path": "/account"
 };
 var route2 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\login.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/login-BNrR0GfE.js"),
-		"import": () => import("./assets/login-BNrR0GfE.js")
+		"src": "src/routes/children/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/edit-D43wAp-F.js"),
+		"import": () => import("./assets/edit-D43wAp-F.js")
 	},
-	"path": "/login"
+	"$$route": { "require": () => ({ "route": route$23 }) },
+	"path": "/children/:id/edit"
 };
 var route3 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\[...404].tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/_...404_-ChYy6FXX.js"),
-		"import": () => import("./assets/_...404_-ChYy6FXX.js")
+		"src": "src/routes/children/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-BSAeRIG6.js"),
+		"import": () => import("./assets/index-BSAeRIG6.js")
 	},
-	"path": "/*404"
+	"$$route": { "require": () => ({ "route": route$22 }) },
+	"path": "/children/:id/"
 };
 var route4 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\children\\index.tsx?pick=default&pick=$css&lang.tsx",
+		"src": "src/routes/children/index.tsx?pick=default&pick=$css&lang.tsx",
 		"build": () => import("./assets/index-uXTpvTTx.js"),
 		"import": () => import("./assets/index-uXTpvTTx.js")
 	},
@@ -5228,9 +15983,9 @@ var route4 = {
 var route5 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\expenses\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-CtumVXmR.js"),
-		"import": () => import("./assets/index-CtumVXmR.js")
+		"src": "src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-D8jkOWNw.js"),
+		"import": () => import("./assets/index-D8jkOWNw.js")
 	},
 	"$$route": { "require": () => ({ "route": route$20 }) },
 	"path": "/expenses/"
@@ -5238,265 +15993,274 @@ var route5 = {
 var route6 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BV8q2Vp4.js"),
-		"import": () => import("./assets/index-BV8q2Vp4.js")
+		"src": "src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/edit-DQS6Y1Ho.js"),
+		"import": () => import("./assets/edit-DQS6Y1Ho.js")
 	},
 	"$$route": { "require": () => ({ "route": route$19 }) },
-	"path": "/families/"
+	"path": "/families/:id/children/:childId/edit"
 };
 var route7 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-D6eAS0GU.js"),
-		"import": () => import("./assets/new-D6eAS0GU.js")
+		"src": "src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-BXfelLFc.js"),
+		"import": () => import("./assets/index-BXfelLFc.js")
 	},
-	"path": "/families/new"
+	"$$route": { "require": () => ({ "route": route$18 }) },
+	"path": "/families/:id/children/:childId/"
 };
 var route8 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\payments\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BpRYzeuB.js"),
-		"import": () => import("./assets/index-BpRYzeuB.js")
+		"src": "src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/new-eYy4GJey.js"),
+		"import": () => import("./assets/new-eYy4GJey.js")
 	},
-	"$$route": { "require": () => ({ "route": route$18 }) },
-	"path": "/payments/"
+	"path": "/families/:id/children/new"
 };
 var route9 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\portal\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BWvVHL-r.js"),
-		"import": () => import("./assets/index-BWvVHL-r.js")
+		"src": "src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/edit-D0lIaBGM.js"),
+		"import": () => import("./assets/edit-D0lIaBGM.js")
 	},
 	"$$route": { "require": () => ({ "route": route$17 }) },
-	"path": "/portal/"
+	"path": "/families/:id/edit"
 };
 var route10 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\portal\\today.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/today-DpEk8VAn.js"),
-		"import": () => import("./assets/today-DpEk8VAn.js")
+		"src": "src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-yUKk2tJk.js"),
+		"import": () => import("./assets/index-yUKk2tJk.js")
 	},
 	"$$route": { "require": () => ({ "route": route$16 }) },
-	"path": "/portal/today"
+	"path": "/families/:id/"
 };
 var route11 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\reports\\calendar.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/calendar-DEi6C8R8.js"),
-		"import": () => import("./assets/calendar-DEi6C8R8.js")
+		"src": "src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/edit-B5y8MaIe.js"),
+		"import": () => import("./assets/edit-B5y8MaIe.js")
 	},
 	"$$route": { "require": () => ({ "route": route$15 }) },
-	"path": "/reports/calendar"
+	"path": "/families/:id/members/:memberId/edit"
 };
 var route12 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\reports\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-Bk04nycj.js"),
-		"import": () => import("./assets/index-Bk04nycj.js")
+		"src": "src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/new-8qzuIeLY.js"),
+		"import": () => import("./assets/new-8qzuIeLY.js")
 	},
-	"$$route": { "require": () => ({ "route": route$14 }) },
-	"path": "/reports/"
+	"path": "/families/:id/members/new"
 };
 var route13 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\reports\\tax-summary.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/tax-summary-BETXaqFr.js"),
-		"import": () => import("./assets/tax-summary-BETXaqFr.js")
+		"src": "src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/new-CUTKpewe.js"),
+		"import": () => import("./assets/new-CUTKpewe.js")
 	},
-	"$$route": { "require": () => ({ "route": route$13 }) },
-	"path": "/reports/tax-summary"
+	"path": "/families/:id/schedules/new"
 };
 var route14 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\reports\\year-end.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/year-end-C_yW1B33.js"),
-		"import": () => import("./assets/year-end-C_yW1B33.js")
+		"src": "src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/edit-Dc4wE7oX.js"),
+		"import": () => import("./assets/edit-Dc4wE7oX.js")
 	},
-	"$$route": { "require": () => ({ "route": route$12 }) },
-	"path": "/reports/year-end"
+	"$$route": { "require": () => ({ "route": route$14 }) },
+	"path": "/families/:id/sessions/:sessionId/edit"
 };
 var route15 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\schedule\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-Do8I7zCK.js"),
-		"import": () => import("./assets/index-Do8I7zCK.js")
+		"src": "src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-BXYS7rBY.js"),
+		"import": () => import("./assets/index-BXYS7rBY.js")
 	},
-	"$$route": { "require": () => ({ "route": route$11 }) },
-	"path": "/schedule/"
+	"$$route": { "require": () => ({ "route": route$13 }) },
+	"path": "/families/:id/sessions/:sessionId/"
 };
 var route16 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\services\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-tchxf5fe.js"),
-		"import": () => import("./assets/index-tchxf5fe.js")
+		"src": "src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/new-BXhXeb9h.js"),
+		"import": () => import("./assets/new-BXhXeb9h.js")
 	},
-	"$$route": { "require": () => ({ "route": route$10 }) },
-	"path": "/services/"
+	"path": "/families/:id/sessions/:sessionId/reports/new"
 };
 var route17 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\unavailability\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-D0aagq8t.js"),
-		"import": () => import("./assets/index-D0aagq8t.js")
+		"src": "src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-BNFxT_kK.js"),
+		"import": () => import("./assets/index-BNFxT_kK.js")
 	},
-	"path": "/unavailability/"
+	"$$route": { "require": () => ({ "route": route$12 }) },
+	"path": "/families/"
 };
 var route18 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\unavailability\\new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-CIcp4vnK.js"),
-		"import": () => import("./assets/new-CIcp4vnK.js")
+		"src": "src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/new-i3k5gZIf.js"),
+		"import": () => import("./assets/new-i3k5gZIf.js")
 	},
-	"path": "/unavailability/new"
+	"path": "/families/new"
 };
 var route19 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\children\\[id]\\edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-D43wAp-F.js"),
-		"import": () => import("./assets/edit-D43wAp-F.js")
+		"src": "src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-CS9Fvd5p.js"),
+		"import": () => import("./assets/index-CS9Fvd5p.js")
 	},
-	"$$route": { "require": () => ({ "route": route$9 }) },
-	"path": "/children/:id/edit"
+	"$$route": { "require": () => ({ "route": route$11 }) },
+	"path": "/"
 };
 var route20 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\children\\[id]\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BSAeRIG6.js"),
-		"import": () => import("./assets/index-BSAeRIG6.js")
+		"src": "src/routes/login.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/login-CksfnCVP.js"),
+		"import": () => import("./assets/login-CksfnCVP.js")
 	},
-	"$$route": { "require": () => ({ "route": route$8 }) },
-	"path": "/children/:id/"
+	"path": "/login"
 };
 var route21 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-Bs0Xf6ws.js"),
-		"import": () => import("./assets/edit-Bs0Xf6ws.js")
+		"src": "src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-BnYR2HBb.js"),
+		"import": () => import("./assets/index-BnYR2HBb.js")
 	},
-	"$$route": { "require": () => ({ "route": route$7 }) },
-	"path": "/families/:id/edit"
+	"$$route": { "require": () => ({ "route": route$10 }) },
+	"path": "/payments/"
 };
 var route22 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-Bn-QKSMk.js"),
-		"import": () => import("./assets/index-Bn-QKSMk.js")
+		"src": "src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-CrLrKyr5.js"),
+		"import": () => import("./assets/index-CrLrKyr5.js")
 	},
-	"$$route": { "require": () => ({ "route": route$6 }) },
-	"path": "/families/:id/"
+	"$$route": { "require": () => ({ "route": route$9 }) },
+	"path": "/portal/"
 };
 var route23 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\unavailability\\[id]\\edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-BoWi0K_6.js"),
-		"import": () => import("./assets/edit-BoWi0K_6.js")
+		"src": "src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/today-BiOHWyug.js"),
+		"import": () => import("./assets/today-BiOHWyug.js")
 	},
-	"$$route": { "require": () => ({ "route": route$5 }) },
-	"path": "/unavailability/:id/edit"
+	"$$route": { "require": () => ({ "route": route$8 }) },
+	"path": "/portal/today"
 };
 var route24 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\children\\new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-D6g8vDEl.js"),
-		"import": () => import("./assets/new-D6g8vDEl.js")
+		"src": "src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/activity-Padf6CA1.js"),
+		"import": () => import("./assets/activity-Padf6CA1.js")
 	},
-	"path": "/families/:id/children/new"
+	"$$route": { "require": () => ({ "route": route$7 }) },
+	"path": "/reports/activity"
 };
 var route25 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\members\\new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-BBBkUTHs.js"),
-		"import": () => import("./assets/new-BBBkUTHs.js")
+		"src": "src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/calendar-ASkgqB1Y.js"),
+		"import": () => import("./assets/calendar-ASkgqB1Y.js")
 	},
-	"path": "/families/:id/members/new"
+	"$$route": { "require": () => ({ "route": route$6 }) },
+	"path": "/reports/calendar"
 };
 var route26 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\schedules\\new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-Bte_K_qu.js"),
-		"import": () => import("./assets/new-Bte_K_qu.js")
+		"src": "src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-DPKUADbm.js"),
+		"import": () => import("./assets/index-DPKUADbm.js")
 	},
-	"path": "/families/:id/schedules/new"
+	"$$route": { "require": () => ({ "route": route$5 }) },
+	"path": "/reports/"
 };
 var route27 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\children\\[childId]\\edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-CjdBIuV-.js"),
-		"import": () => import("./assets/edit-CjdBIuV-.js")
+		"src": "src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/tax-summary-BWPXdq3l.js"),
+		"import": () => import("./assets/tax-summary-BWPXdq3l.js")
 	},
 	"$$route": { "require": () => ({ "route": route$4 }) },
-	"path": "/families/:id/children/:childId/edit"
+	"path": "/reports/tax-summary"
 };
 var route28 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\children\\[childId]\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-C4DXjzym.js"),
-		"import": () => import("./assets/index-C4DXjzym.js")
+		"src": "src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/year-end-5ewfOM93.js"),
+		"import": () => import("./assets/year-end-5ewfOM93.js")
 	},
 	"$$route": { "require": () => ({ "route": route$3 }) },
-	"path": "/families/:id/children/:childId/"
+	"path": "/reports/year-end"
 };
 var route29 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\members\\[memberId]\\edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-CXva6EyF.js"),
-		"import": () => import("./assets/edit-CXva6EyF.js")
+		"src": "src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-B3LrDHoi.js"),
+		"import": () => import("./assets/index-B3LrDHoi.js")
 	},
 	"$$route": { "require": () => ({ "route": route$2 }) },
-	"path": "/families/:id/members/:memberId/edit"
+	"path": "/schedule/"
 };
 var route30 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\sessions\\[sessionId]\\edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-rvAgrYzT.js"),
-		"import": () => import("./assets/edit-rvAgrYzT.js")
+		"src": "src/routes/services/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-tchxf5fe.js"),
+		"import": () => import("./assets/index-tchxf5fe.js")
 	},
 	"$$route": { "require": () => ({ "route": route$1 }) },
-	"path": "/families/:id/sessions/:sessionId/edit"
+	"path": "/services/"
 };
 var route31 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\sessions\\[sessionId]\\index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-DCxxpPPs.js"),
-		"import": () => import("./assets/index-DCxxpPPs.js")
+		"src": "src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/edit-DcZzTwTg.js"),
+		"import": () => import("./assets/edit-DcZzTwTg.js")
 	},
 	"$$route": { "require": () => ({ "route": route }) },
-	"path": "/families/:id/sessions/:sessionId/"
+	"path": "/unavailability/:id/edit"
 };
 var route32 = {
 	"page": true,
 	"$component": {
-		"src": "src\\routes\\families\\[id]\\sessions\\[sessionId]\\reports\\new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-BznnmXws.js"),
-		"import": () => import("./assets/new-BznnmXws.js")
+		"src": "src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/index-KV6HgrhU.js"),
+		"import": () => import("./assets/index-KV6HgrhU.js")
 	},
-	"path": "/families/:id/sessions/:sessionId/reports/new"
+	"path": "/unavailability/"
+};
+var route33 = {
+	"page": true,
+	"$component": {
+		"src": "src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx",
+		"build": () => import("./assets/new-yEgIJjjz.js"),
+		"import": () => import("./assets/new-yEgIJjjz.js")
+	},
+	"path": "/unavailability/new"
 };
 var routes = [
 	route0,
@@ -5531,36 +16295,37 @@ var routes = [
 	route29,
 	route30,
 	route31,
-	route32
+	route32,
+	route33
 ];
 var pageRoutes = [
 	{
-		...route1,
+		...route19,
 		id: "/",
 		path: "/"
 	},
 	{
-		...route3,
+		...route0,
 		id: "/*404",
 		path: "/*404"
 	},
 	{
-		...route2,
+		...route20,
 		id: "/login",
 		path: "/login"
 	},
 	{
-		...route0,
+		...route1,
 		id: "/account",
 		path: "/account"
 	},
 	{
-		...route9,
+		...route22,
 		id: "/portal/",
 		path: "/portal/"
 	},
 	{
-		...route12,
+		...route26,
 		id: "/reports/",
 		path: "/reports/"
 	},
@@ -5575,133 +16340,138 @@ var pageRoutes = [
 		path: "/expenses/"
 	},
 	{
-		...route6,
+		...route17,
 		id: "/families/",
 		path: "/families/"
 	},
 	{
-		...route8,
+		...route21,
 		id: "/payments/",
 		path: "/payments/"
 	},
 	{
-		...route15,
+		...route29,
 		id: "/schedule/",
 		path: "/schedule/"
 	},
 	{
-		...route16,
+		...route30,
 		id: "/services/",
 		path: "/services/"
 	},
 	{
-		...route7,
+		...route18,
 		id: "/families/new",
 		path: "/families/new"
 	},
 	{
-		...route10,
+		...route23,
 		id: "/portal/today",
 		path: "/portal/today"
 	},
 	{
-		...route20,
+		...route3,
 		id: "/children/:id/",
 		path: "/children/:id/"
 	},
 	{
-		...route22,
+		...route10,
 		id: "/families/:id/",
 		path: "/families/:id/"
 	},
 	{
-		...route17,
+		...route32,
 		id: "/unavailability/",
 		path: "/unavailability/"
 	},
 	{
-		...route11,
+		...route24,
+		id: "/reports/activity",
+		path: "/reports/activity"
+	},
+	{
+		...route25,
 		id: "/reports/calendar",
 		path: "/reports/calendar"
 	},
 	{
-		...route14,
+		...route28,
 		id: "/reports/year-end",
 		path: "/reports/year-end"
 	},
 	{
-		...route19,
+		...route2,
 		id: "/children/:id/edit",
 		path: "/children/:id/edit"
 	},
 	{
-		...route21,
+		...route9,
 		id: "/families/:id/edit",
 		path: "/families/:id/edit"
 	},
 	{
-		...route18,
+		...route33,
 		id: "/unavailability/new",
 		path: "/unavailability/new"
 	},
 	{
-		...route13,
+		...route27,
 		id: "/reports/tax-summary",
 		path: "/reports/tax-summary"
 	},
 	{
-		...route23,
+		...route31,
 		id: "/unavailability/:id/edit",
 		path: "/unavailability/:id/edit"
 	},
 	{
-		...route25,
+		...route12,
 		id: "/families/:id/members/new",
 		path: "/families/:id/members/new"
 	},
 	{
-		...route24,
+		...route8,
 		id: "/families/:id/children/new",
 		path: "/families/:id/children/new"
 	},
 	{
-		...route26,
+		...route13,
 		id: "/families/:id/schedules/new",
 		path: "/families/:id/schedules/new"
 	},
 	{
-		...route28,
+		...route7,
 		id: "/families/:id/children/:childId/",
 		path: "/families/:id/children/:childId/"
 	},
 	{
-		...route31,
+		...route15,
 		id: "/families/:id/sessions/:sessionId/",
 		path: "/families/:id/sessions/:sessionId/"
 	},
 	{
-		...route27,
+		...route6,
 		id: "/families/:id/children/:childId/edit",
 		path: "/families/:id/children/:childId/edit"
 	},
 	{
-		...route29,
+		...route11,
 		id: "/families/:id/members/:memberId/edit",
 		path: "/families/:id/members/:memberId/edit"
 	},
 	{
-		...route30,
+		...route14,
 		id: "/families/:id/sessions/:sessionId/edit",
 		path: "/families/:id/sessions/:sessionId/edit"
 	},
 	{
-		...route32,
+		...route16,
 		id: "/families/:id/sessions/:sessionId/reports/new",
 		path: "/families/:id/sessions/:sessionId/reports/new"
 	}
 ];
 //#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/fs.js
+//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/fs.js
 /**
 * Converts the nested page entries of a file-system route manifest into
 * route definitions: code-split `$component` refs become `lazy` components
@@ -5713,11 +16483,15 @@ var pageRoutes = [
 */
 function fileRoutes(entries) {
 	const components = /* @__PURE__ */ new Map();
-	const componentOf = (ref) => {
+	const componentOf = (entry, config) => {
+		const ref = entry.$component;
 		if ("require" in ref) return ref.require().default;
 		let component = components.get(ref.src);
 		if (!component) {
-			component = lazy(ref.import, void 0, ref.src);
+			component = lazy(DEV ? () => ref.import().then((mod) => {
+				if (isServerFunction(mod.default)) throw new Error(`Route module "${ref.src}" exports a server function as its page, but it was delivered as a client page. Enable \`serverComponents: true\` on the file-routes plugin and make the \`"use server"\` directive the first statement of the inline default export.`);
+				return mod;
+			}) : ref.import, void 0, ref.src);
 			components.set(ref.src, component);
 		}
 		return component;
@@ -5727,7 +16501,7 @@ function fileRoutes(entries) {
 		return {
 			...config,
 			path: entry.path,
-			component: entry.$component ? componentOf(entry.$component) : void 0,
+			component: entry.$component ? componentOf(entry, config) : void 0,
 			info: {
 				...config.info,
 				filesystem: true
@@ -5742,8 +16516,106 @@ function fileRoutes(entries) {
 var Router = createRouter({ routes: fileRoutes(pageRoutes) });
 var { paths } = Router;
 //#endregion
-//#region src/App.tsx
+//#region src/app.tsx
 var _tmpl$ = ["<div", " class=\"page-loading\">Loading...</div>"];
+var _m$ = Symbol();
+var _d$$1 = {
+	get() {
+		var _v$ = ssrHydrationKey();
+		return ssr(_tmpl$, _v$);
+	},
+	enumerable: true,
+	configurable: true
+};
+var _d$2 = {
+	get() {
+		return this[_m$].children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$$1(_p) {
+	this[_m$] = _p;
+	Object.defineProperty(this, "fallback", _d$$1);
+	Object.defineProperty(this, "children", _d$2);
+}
+_P$$1.prototype = Object.prototype;
+var _d$3 = {
+	get() {
+		const props = this[_m$];
+		return Loading(new _P$$1(props));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$2(_p2) {
+	this[_m$] = _p2;
+	Object.defineProperty(this, "children", _d$3);
+}
+_P$2.prototype = Object.prototype;
+var _d$4 = {
+	get() {
+		const props = this[_m$];
+		return AppErrorBoundary(new _P$2(props));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$3(_p3) {
+	this[_m$] = _p3;
+	Object.defineProperty(this, "children", _d$4);
+}
+_P$3.prototype = Object.prototype;
+var _d$5 = {
+	get() {
+		const props = this[_m$];
+		return AppShell(new _P$3(props));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$4(_p4) {
+	this[_m$] = _p4;
+	Object.defineProperty(this, "children", _d$5);
+}
+_P$4.prototype = Object.prototype;
+var _d$6 = {
+	get() {
+		return this[_m$].children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$5(_p5) {
+	this[_m$] = _p5;
+	Object.defineProperty(this, "children", _d$6);
+}
+_P$5.prototype = Object.prototype;
+var _d$7 = {
+	get() {
+		const props = this[_m$];
+		return Loading(new _P$5(props));
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$6(_p6) {
+	this[_m$] = _p6;
+	Object.defineProperty(this, "children", _d$7);
+}
+_P$6.prototype = Object.prototype;
+var _d$8 = {
+	get() {
+		return this[_m$].children;
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$7(_p7) {
+	this[_m$] = _p7;
+	Object.defineProperty(this, "children", _d$8);
+}
+_P$7.prototype = Object.prototype;
 if (typeof document !== "undefined") initTheme();
 function isLoginPath(pathname) {
 	return pathname === "/login" || pathname.startsWith("/login?");
@@ -5757,58 +16629,35 @@ function AppRoot(props) {
 		} catch {}
 		return isLoginPath(location.pathname);
 	};
-	return Show({
-		get when() {
+	return memo(() => {
+		return memo(() => {
 			return !onLogin();
-		},
-		get fallback() {
-			return AppErrorBoundary({ get children() {
-				return Loading({ get children() {
-					return props.children;
-				} });
-			} });
-		},
-		get children() {
-			return ConfirmProvider({ get children() {
-				return AppShell({ get children() {
-					return AppErrorBoundary({ get children() {
-						return Loading({
-							get fallback() {
-								var _v$ = ssrHydrationKey();
-								return ssr(_tmpl$, _v$);
-							},
-							get children() {
-								return props.children;
-							}
-						});
-					} });
-				} });
-			} });
-		}
+		})() ? ConfirmProvider(new _P$4(props)) : AppErrorBoundary(new _P$6(props));
 	});
 }
 function App() {
-	return Router({ children: (props) => AppRoot({ get children() {
-		return props.children;
-	} }) });
+	return Router({ children: (props) => AppRoot(new _P$7(props)) });
 }
 //#endregion
 //#region src/entry-server.tsx
-function render(request, context) {
-	return renderToStream(() => Document({ get children() {
+var _d$ = {
+	get() {
 		return App({});
-	} }), { manifest: _virtual_solid_manifest_default });
+	},
+	enumerable: true,
+	configurable: true
+};
+function _P$() {
+	Object.defineProperty(this, "children", _d$);
+}
+_P$.prototype = Object.prototype;
+function render(request, context) {
+	return renderToStream(() => Document(new _P$()), { manifest });
 }
 //#endregion
 //#region src/middleware/index.ts
 async function resolveSessionProfile(userId) {
-	const user = await db.user.findUnique({
-		where: { id: userId },
-		select: {
-			isOwner: true,
-			familyMember: { select: { familyId: true } }
-		}
-	});
+	const user = await db.user.where({ id: userId }).select("isOwner").include("familyMember", (member) => member.select("familyId")).first();
 	if (!user) return null;
 	return {
 		isOwner: user.isOwner,
@@ -5820,12 +16669,13 @@ function redirectResponse(location, request, cookieHeaders = []) {
 	for (const cookie of cookieHeaders) headers.append("Set-Cookie", cookie);
 	return Response.redirect(new URL(location, request.url), 302);
 }
-async function authMiddleware(request, next) {
+async function authMiddleware(event, next) {
+	const request = event.request;
 	const pathname = new URL(request.url).pathname;
-	if (shouldSkipRouteGuard(pathname, request.method)) return next(request);
+	if (shouldSkipRouteGuard(pathname, request.method)) return next();
 	const userId = (await readSessionData(request)).userId;
 	if (isPublicRoute(pathname)) {
-		if (!userId) return next(request);
+		if (!userId) return next();
 		const profile = await resolveSessionProfile(userId);
 		if (profile === null) return redirectResponse("/login", request, [await destroySessionCookie(), await serializeClearRoleCookie()]);
 		return redirectResponse(authenticatedHomePath(profile.isOwner, profile.familyId), request, [await serializeRoleCookie(roleCookieValue(profile.isOwner))]);
@@ -5836,15 +16686,15 @@ async function authMiddleware(request, next) {
 	const parentHome = authenticatedHomePath(false, profile.familyId);
 	if (isOwnerRoute(pathname) && !profile.isOwner) return redirectResponse(parentHome, request);
 	if (pathname === "/portal" && profile.isOwner) return redirectResponse("/", request);
-	if (isAuthRoute(pathname)) return next(request);
+	if (isAuthRoute(pathname)) return next();
 	if (!isOwnerRoute(pathname) && !isAuthRoute(pathname) && pathname !== "/login") {
 		if (!profile.isOwner) return redirectResponse(parentHome, request);
 	}
-	return next(request);
+	return next();
 }
 var middleware_default = [createAPIHandler(routes), authMiddleware];
 //#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._27046e0036d50d02ac1150ad5eda5559/node_modules/@solidjs/router/dist/server.js
+//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/server.js
 function isRouterInstance(options) {
 	return typeof options === "function";
 }
@@ -5935,6 +16785,8 @@ function runPreloads(event, branches, url, previousUrl, rootPreload) {
 	for (let match = 0; match < matches.length; match++) {
 		if (!prevMatches[match] || matches[match].route !== prevMatches[match].route) event.router.dataOnly = true;
 		const { route, params } = matches[match];
+		const server = serverRouteOf(route.component);
+		server && server.call(serverRouteArgs(route, params, location.query));
 		route.preload && route.preload({
 			params,
 			location,
@@ -5947,6 +16799,7 @@ function runPreloads(event, branches, url, previousUrl, rootPreload) {
 configureServerFunctionsServer$1({ collectFlightData: createFlightDataCollector(Router) });
 //#endregion
 //#region virtual:solid-server-function-handler
+globalThis.__SOLID_SECRET__ ??= "718c23455082518477457807589968b454c1d280d916c08c854c819836e44f15";
 configureServerFunctionsServer({
 	provideEvent: provideRequestEvent,
 	endpoint: "/_server"
@@ -5974,10 +16827,12 @@ var clientEntryUrl;
 function resolveClientEntry() {
 	if (clientEntryUrl !== void 0) return clientEntryUrl;
 	clientEntryUrl = null;
-	for (const key in _virtual_solid_manifest_default) {
-		const chunk = _virtual_solid_manifest_default[key];
+	const stamped = manifest._entry && manifest[manifest._entry];
+	if (stamped && stamped.file) return clientEntryUrl = joinAssetPath(manifest._base, stamped.file);
+	for (const key in manifest) {
+		const chunk = manifest[key];
 		if (chunk && chunk.isEntry && chunk.file) {
-			clientEntryUrl = joinAssetPath(_virtual_solid_manifest_default._base, chunk.file);
+			clientEntryUrl = joinAssetPath(manifest._base, chunk.file);
 			break;
 		}
 	}
@@ -5985,17 +16840,56 @@ function resolveClientEntry() {
 }
 var middlewares = Array.isArray(middleware_default) ? middleware_default : [middleware_default];
 for (const mw of middlewares) if (typeof mw !== "function") throw new Error("[@solidjs/vite-plugin] start.middleware must default-export a function or an array of functions: C:\\Websites\\new-lil-sprouts\\src\\middleware\\index.ts");
-var runMiddleware = composeMiddleware(middlewares);
+function runMiddleware(event, last) {
+	let index = -1;
+	function dispatch(i) {
+		if (i <= index) return Promise.reject(/* @__PURE__ */ new Error("[@solidjs/vite-plugin] next() called multiple times in start.middleware"));
+		index = i;
+		if (i === middlewares.length) return Promise.resolve(last());
+		return Promise.resolve(middlewares[i](event, function next() {
+			if (arguments.length && arguments[0] !== void 0) return Promise.reject(/* @__PURE__ */ new TypeError("[@solidjs/vite-plugin] start.middleware: next() takes no arguments. Middleware receives the request event — (event, next) — so to substitute the request, assign event.request = newRequest before calling next()."));
+			return dispatch(i + 1);
+		}));
+	}
+	return dispatch(0);
+}
+function assertRenderMode(mode, source) {
+	if (mode !== "stream" && mode !== "async") throw new Error("[@solidjs/vite-plugin] " + source + " must be 'stream' or 'async', got " + JSON.stringify(mode));
+	return mode;
+}
+function assertNonce(nonce, source) {
+	if (nonce == null || typeof nonce === "string") return nonce || void 0;
+	const prototype = typeof nonce === "object" ? Object.getPrototypeOf(nonce) : void 0;
+	const destination = (value) => value === false || typeof value === "string" && value !== "";
+	if ((prototype === Object.prototype || prototype === null) && Object.keys(nonce).every((key) => key === "script" || key === "style") && destination(nonce.script) && destination(nonce.style)) return nonce;
+	const got = Array.isArray(nonce) ? "an array" : prototype ? "an object with keys " + JSON.stringify(Object.keys(nonce)) : typeof nonce;
+	throw new Error("[@solidjs/vite-plugin] " + source + " must be a string, a { script, style } object (each a non-empty string or false), or undefined; got " + got);
+}
+function assertHostOptions(options) {
+	if (options.renderMode !== void 0) assertRenderMode(options.renderMode, "handleRequest options.renderMode");
+	assertNonce(options.nonce, "handleRequest options.nonce");
+}
 function escapeAttribute(value) {
 	return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
+function nonceAttribute(value) {
+	return value ? " nonce=\"" + escapeAttribute(value) + "\"" : "";
+}
+function destinationNonce(nonce, destination) {
+	const value = typeof nonce === "string" ? nonce : nonce && nonce[destination];
+	return typeof value === "string" && value ? value : void 0;
+}
 function createHtmlChunkTransform(clientEntry, extraHead, nonce) {
-	nonce && "" + escapeAttribute(nonce);
+	nonceAttribute(destinationNonce(nonce, "script"));
+	const styleAttr = nonceAttribute(destinationNonce(nonce, "style"));
 	let first = true;
 	let injected = false;
 	return (chunk) => {
 		if (clientEntry && chunk.includes("/src/entry-client.tsx")) chunk = chunk.split("/src/entry-client.tsx").join(clientEntry);
-		if (!injected && chunk.includes("</head>")) injected = true;
+		if (!injected && chunk.includes("</head>")) {
+			injected = true;
+			chunk = chunk.replace("</head>", (styleAttr ? "<meta property=\"csp-nonce\"" + styleAttr + ">" : "") + "</head>");
+		}
 		if (first) {
 			first = false;
 			chunk = "<!DOCTYPE html>" + chunk;
@@ -6003,31 +16897,61 @@ function createHtmlChunkTransform(clientEntry, extraHead, nonce) {
 		return chunk;
 	};
 }
-async function dispatchRequest(request, event, options) {
-	if (new URL(request.url).pathname === "/_server") return handleServerFunctionRequest$1(request, {
+async function dispatchRequest(event, options, consumed) {
+	const request = event.request;
+	const requestPath = new URL(request.url).pathname;
+	if (requestPath === "/_server" || requestPath.startsWith("/_server/")) return handleServerFunctionRequest$1(request, {
 		createEvent: () => event,
 		...options.serverFunctions
 	});
 	const clientEntry = options.clientEntry || resolveClientEntry();
-	let result = render(request, {
+	if (options.renderMode !== void 0) event.renderMode = options.renderMode;
+	if (options.nonce !== void 0) event.nonce = options.nonce;
+	const renderMode = event.renderMode === void 0 || event.renderMode === null ? "stream" : assertRenderMode(event.renderMode, "event.renderMode");
+	const nonce = assertNonce(event.nonce, "event.nonce");
+	consumed.rendered = true;
+	consumed.nonce = event.nonce;
+	consumed.renderMode = event.renderMode;
+	const renderContext = {
 		clientEntry,
 		...options.context
-	});
+	};
+	if (nonce !== void 0) renderContext.nonce = nonce;
+	let result = render(request, renderContext);
 	if (result && typeof result.pipe !== "function" && typeof result.then === "function") result = await result;
+	if (renderMode === "async" && result && typeof result.then === "function") result = await result;
 	if (result instanceof Response) return result;
 	return createSSRResponse(result, event, {
 		responseInit: options.responseInit,
-		nonce: options.nonce,
-		transformChunk: createHtmlChunkTransform(clientEntry, options.devHead, options.nonce)
+		nonce: destinationNonce(nonce, "script") || null,
+		transformChunk: createHtmlChunkTransform(clientEntry, options.devHead, nonce)
 	});
 }
+function containFailure(error, event) {
+	try {
+		const thrown = isResponseEnvelope(error) ? error.response : error;
+		if (thrown instanceof Response && thrown.status !== 0) return thrown;
+	} catch {}
+	reportRequestFailure(error, event);
+	return new Response(null, { status: 500 });
+}
 async function handleRequest(request, options = {}) {
+	assertHostOptions(options);
 	const event = createRequestEvent(request, options.event);
-	const response = await provideRequestEvent(event, () => runMiddleware(request, (req) => dispatchRequest(req || request, event, options)));
+	if (options.nonce !== void 0) event.nonce = options.nonce;
+	if (options.renderMode !== void 0) event.renderMode = options.renderMode;
+	const consumed = { rendered: false };
+	const response = await provideRequestEvent(event, async () => {
+		try {
+			return await runMiddleware(event, () => dispatchRequest(event, options, consumed));
+		} catch (error) {
+			return containFailure(error, event);
+		}
+	});
 	return commitEventResponse(response, event);
 }
 var virtual_solid_ssr_handler_default = { fetch(request) {
 	return handleRequest(request);
 } };
 //#endregion
-export { updateFamily as $, createPayment as A, deleteExpense as B, getServices as C, updatePassword as Ct, getMyDailyDigest as D, getMyChildReports as E, getChild as F, updateStandaloneExpense as G, getSessionExpenseTotal as H, getChildren as I, getWeeklyStats as J, getDashboardStats as K, updateChild as L, getUnpaidSessions as M, createChild as N, getMyFamily as O, getAllChildren as P, getFamily as Q, createExpense as R, getService as S, loginOrRegister as St, confirmMySession as T, useSubmission as Tt, getSessionExpenses as U, getExpenses as V, updateExpense as W, formatParentNames as X, createFamily as Y, getFamilies as Z, getAllYearEndReports as _, getDefaultPianoLessonRate as _t, createCareSchedule as a, getCareSessionsForRange as at, createService as b, Dialog as bt, getCareSchedules as c, getUpcomingSessions as ct, updateCareSchedule as d, virtual_solid_ssr_handler_default as default, formatDateLocal as dt, createSessionReport as et, createFamilyMember as f, formatDateTimeLocal as ft, getAllFamiliesForReports as g, getDefaultHourlyRate as gt, updateFamilyMember as h, handleRequest, utcToDatetimeLocal as ht, updateUnavailability as i, getCareSession as it, getPayments as j, getMyUpcomingSessions as k, recordDropOff as l, updateCareSession as lt, getFamilyMembers as m, isSameDay as mt, getUnavailability as n, getSessionReports as nt, deleteCareSchedule as o, getSessionsForDay as ot, getFamilyMember as p, formatTimeLocal as pt, getStatsForPeriod as q, getUpcomingUnavailabilities as r, editCareSessionFull as rt, generateSessionsFromSchedule as s, getUnavailabilitiesForRange as st, createUnavailability as t, getRecentReports as tt, recordPickUp as u, ensureDate as ut, getAnnualTaxSummary as v, setSetting as vt, updateService as w, updateUser as wt, getAllServices as x, getUser as xt, getYearEndFamilyReport as y, useConfirm as yt, createStandaloneExpense as z };
+export { EXPENSE_CATEGORY_OPTIONS as $, getUser as $t, getUnavailabilitiesForRange as A, formatDateTimeLocal as At, createService as B, EmptyState as Bt, getRecentReports as C, getExpenses as Ct, getCareSession as D, updateStandaloneExpense as Dt, editCareSessionFull as E, updateExpense as Et, generateSessionsFromSchedule as F, formatParentNames as Ft, createFamilyMember as G, updateChild as Gt, getService as H, getAllChildren as Ht, getCareSchedules as I, getFamilies as It, updateFamilyMember as J, setSetting as Jt, getFamilyMember as K, getDefaultHourlyRate as Kt, recordDropOff as L, getFamily as Lt, updateCareSession as M, isSameDay as Mt, createCareSchedule as N, utcToDatetimeLocal as Nt, getCareSessionsForRange as O, ensureDate as Ot, deleteCareSchedule as P, createFamily as Pt, SessionStatusBadge as Q, Dialog as Qt, recordPickUp as R, updateFamily as Rt, createSessionReport as S, deleteExpense as St, getSessionReports as T, getSessionExpenses as Tt, getServices as U, getChild as Ut, getAllServices as V, createChild as Vt, updateService as W, getChildren as Wt, ReportSeverityBadge as X, PageHeader as Xt, PaymentStatusBadge as Y, PageContent as Yt, ReportTypeBadge as Z, useConfirm as Zt, getUnpaidQueue as _, moneyDisplay as _t, ClientTime as a, compareStatus as at, getStatsForPeriod as b, createExpense as bt, getAnnualTaxSummary as c, matchesQuery as ct, getMyChildReports as d, virtual_solid_ssr_handler_default as default, parseDateParam as dt, loginOrRegister as en, REPORT_SEVERITY_OPTIONS as et, getMyDailyDigest as f, paymentSearchParts as ft, getPayments as g, hoursDisplay as gt, createPayment as h, handleRequest, formatMoneyDisplay as ht, updateUnavailability as i, compareSort as it, getUpcomingSessions as j, formatTimeLocal as jt, getSessionsForDay as k, formatDateLocal as kt, getYearEndFamilyReport as l, moneyNumber as lt, getMyUpcomingSessions as m, sessionSearchParts as mt, getUnavailability as n, updateUser as nn, SESSION_STATUS_OPTIONS as nt, getAllFamiliesForReports as o, formatDateInput as ot, getMyFamily as p, reportSearchParts as pt, getFamilyMembers as q, getDefaultPianoLessonRate as qt, getUpcomingUnavailabilities as r, useSubmission as rn, SESSION_STATUS_ORDER as rt, getAllYearEndReports as s, inDateRange as st, createUnavailability as t, updatePassword as tn, REPORT_TYPE_OPTIONS as tt, confirmMySession as u, optionLabel as ut, getUnpaidSessions as v, allergyLabel as vt, getReportLog as w, getSessionExpenseTotal as wt, getWeeklyStats as x, createStandaloneExpense as xt, getDashboardStats as y, formatCaregiverName as yt, updateCareSchedule as z, ListToolbar as zt };

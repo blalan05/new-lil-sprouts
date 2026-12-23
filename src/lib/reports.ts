@@ -1,5 +1,6 @@
 import { query } from "@solidjs/router";
-import { db, dbIncludingDeleted } from "./db";
+import { and, or } from "@prisma/orm-postgres/orm-client";
+import { dbIncludingDeleted } from "./db";
 import { requireOwner, assertFamilyExists } from "./auth";
 import { formatParentNames } from "./families";
 import {
@@ -66,117 +67,53 @@ export const getYearEndFamilyReport = query(async (familyId: string, year: numbe
   "use server";
   await requireOwner();
   return generateYearEndReport(familyId, year);
-});
+}, "year-end-family-report");
 
 // Get all families for year-end reports
 export const getAllFamiliesForReports = query(async () => {
   "use server";
   await requireOwner();
-  const families = await dbIncludingDeleted.family.findMany({
-    select: {
-      id: true,
-      familyName: true,
-      parentFirstName: true,
-      parentLastName: true,
-      familyMembers: {
-        where: {
-          relationship: "PARENT",
-        },
-        select: {
-          firstName: true,
-          lastName: true,
-          relationship: true,
-        },
-      },
-    },
-    orderBy: {
-      familyName: "asc",
-    },
-  });
+  const families = await dbIncludingDeleted.family
+    .select("id", "familyName", "parentFirstName", "parentLastName")
+    .include("familyMembers", (members) =>
+      members.where({ relationship: "PARENT" }).select("firstName", "lastName", "relationship"),
+    )
+    .orderBy((family) => family.familyName.asc())
+    .all();
   return families;
-});
+}, "all-families-for-reports");
 
 // Helper function to generate a report (not a query, used internally)
 async function generateYearEndReport(familyId: string, year: number): Promise<YearEndFamilyReport> {
   const startDate = new Date(year, 0, 1);
   const endDate = new Date(year, 11, 31, 23, 59, 59, 999);
 
-  const family = await dbIncludingDeleted.family.findUnique({
-    where: { id: familyId },
-    include: {
-      children: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          dateOfBirth: true,
-        },
-        orderBy: {
-          firstName: "asc",
-        },
-      },
-      familyMembers: {
-        where: {
-          relationship: "PARENT",
-        },
-        select: {
-          firstName: true,
-          lastName: true,
-          relationship: true,
-        },
-      },
-    },
-  });
+  const family = await dbIncludingDeleted.family
+    .where({ id: familyId })
+    .include("children", (children) =>
+      children.select("id", "firstName", "lastName", "dateOfBirth").orderBy((child) => child.firstName.asc()),
+    )
+    .include("familyMembers", (members) =>
+      members.where({ relationship: "PARENT" }).select("firstName", "lastName", "relationship"),
+    )
+    .first();
 
   if (!family) {
     throw new Error("Family not found");
   }
 
   // Get all sessions for the year
-  const sessions = await dbIncludingDeleted.careSession.findMany({
-    where: {
-      familyId,
-      scheduledStart: {
-        gte: startDate,
-        lte: endDate,
-      },
-      status: {
-        in: ["COMPLETED", "IN_PROGRESS", "SCHEDULED"],
-      },
-    },
-    include: {
-      service: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-      children: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-      expenses: {
-        select: {
-          amount: true,
-        },
-      },
-      payments: {
-        where: {
-          status: "PAID",
-        },
-        select: {
-          amount: true,
-          paidDate: true,
-        },
-      },
-    },
-    orderBy: {
-      scheduledStart: "asc",
-    },
-  });
+  const sessions = await dbIncludingDeleted.careSession
+    .where({ familyId })
+    .where((session) => session.scheduledStart.gte(startDate))
+    .where((session) => session.scheduledStart.lte(endDate))
+    .where((session) => session.status.in(["COMPLETED", "IN_PROGRESS", "SCHEDULED"]))
+    .include("service", (service) => service.select("id", "name"))
+    .include("children", (children) => children.select("id", "firstName", "lastName"))
+    .include("expenses", (expenses) => expenses.select("amount"))
+    .include("payments", (payments) => payments.where({ status: "PAID" }).select("amount", "paidDate"))
+    .orderBy((session) => session.scheduledStart.asc())
+    .all();
 
   let totalHours = 0;
   let totalAmount = sumMoney([]);
@@ -199,7 +136,7 @@ async function generateYearEndReport(familyId: string, year: number): Promise<Ye
       date: session.scheduledStart,
       startTime: session.scheduledStart,
       endTime: session.scheduledEnd,
-      serviceName: session.service.name,
+      serviceName: session.service?.name ?? "Unknown",
       children: session.children,
       hours,
       hourlyRate: session.hourlyRate != null ? moneyToString(session.hourlyRate) : null,
@@ -210,40 +147,24 @@ async function generateYearEndReport(familyId: string, year: number): Promise<Ye
     };
   });
 
-  const allPayments = await dbIncludingDeleted.payment.findMany({
-    where: {
-      familyId,
-      paidDate: {
-        gte: startDate,
-        lte: endDate,
-      },
-      status: "PAID",
-    },
-    select: {
-      amount: true,
-    },
-  });
+  const allPayments = await dbIncludingDeleted.payment
+    .where({ familyId, status: "PAID" })
+    .where((payment) => payment.paidDate.gte(startDate))
+    .where((payment) => payment.paidDate.lte(endDate))
+    .select("amount")
+    .all();
 
   const totalPaidFromPayments = sumMoney(allPayments.map((pay) => pay.amount));
   if (compareMoney(totalPaidFromPayments, totalPaid) > 0) {
     totalPaid = totalPaidFromPayments;
   }
 
-  const standaloneExpenses = await dbIncludingDeleted.expense.findMany({
-    where: {
-      familyId: family.id,
-      expenseDate: {
-        gte: startDate,
-        lte: endDate,
-      },
-    },
-    select: {
-      amount: true,
-      description: true,
-      category: true,
-      expenseDate: true,
-    },
-  });
+  const standaloneExpenses = await dbIncludingDeleted.expense
+    .where({ familyId: family.id })
+    .where((expense) => expense.expenseDate.gte(startDate))
+    .where((expense) => expense.expenseDate.lte(endDate))
+    .select("amount", "description", "category", "expenseDate")
+    .all();
   
   const totalStandaloneExpenses = sumMoney(standaloneExpenses.map((exp) => exp.amount));
   const totalOutstanding = subtractMoney(totalAmount, totalPaid);
@@ -271,28 +192,24 @@ async function generateYearEndReport(familyId: string, year: number): Promise<Ye
     totalPaid: moneyToString(totalPaid),
     totalOutstanding: moneyToString(totalOutstanding),
     totalStandaloneExpenses: moneyToString(totalStandaloneExpenses),
-  }) as YearEndFamilyReport;
+  }) as unknown as YearEndFamilyReport;
 }
 
 // Get year-end report for all families
 export const getAllYearEndReports = query(async (year: number) => {
   "use server";
   await requireOwner();
-  const families = await dbIncludingDeleted.family.findMany({
-    select: {
-      id: true,
-    },
-    orderBy: {
-      familyName: "asc",
-    },
-  });
+  const families = await dbIncludingDeleted.family
+    .select("id")
+    .orderBy((family) => family.familyName.asc())
+    .all();
 
   const reports = await Promise.all(
     families.map((family) => generateYearEndReport(family.id, year))
   );
 
   return reports;
-});
+}, "all-year-end-reports");
 
 export interface IncomeReport {
   period: string; // e.g., "2024" or "2024-01"
@@ -339,49 +256,27 @@ export const getIncomeReport = query(async (year: number, month?: number) => {
   }
 
   // Get all paid payments in the period
-  const payments = await dbIncludingDeleted.payment.findMany({
-    where: {
-      status: "PAID",
-      paidDate: {
-        gte: startDate,
-        lte: endDate,
-      },
-    },
-    include: {
-      family: {
-        select: {
-          id: true,
-          familyName: true,
-        },
-      },
-    },
-  });
+  const payments = await dbIncludingDeleted.payment
+    .where({ status: "PAID" })
+    .where((payment) => payment.paidDate.gte(startDate))
+    .where((payment) => payment.paidDate.lte(endDate))
+    .include("family", (family) => family.select("id", "familyName"))
+    .all();
 
   // Calculate gross income
   const grossIncome = sumMoney(payments.map((payment) => payment.amount));
 
-  const sessions = await dbIncludingDeleted.careSession.findMany({
-    where: {
-      scheduledStart: {
-        gte: startDate,
-        lte: endDate,
-      },
-    },
-    select: {
-      id: true,
-      scheduledStart: true,
-    },
-  });
+  const sessions = await dbIncludingDeleted.careSession
+    .where((session) => session.scheduledStart.gte(startDate))
+    .where((session) => session.scheduledStart.lte(endDate))
+    .select("id", "scheduledStart")
+    .all();
 
   const sessionIds = sessions.map((s) => s.id);
 
-  const expenses = await dbIncludingDeleted.sessionExpense.findMany({
-    where: {
-      sessionId: {
-        in: sessionIds,
-      },
-    },
-  });
+  const expenses = sessionIds.length
+    ? await dbIncludingDeleted.sessionExpense.where((expense) => expense.sessionId.in(sessionIds)).all()
+    : [];
 
   const totalExpenses = sumMoney(expenses.map((exp) => exp.amount));
   const netIncome = subtractMoney(grossIncome, totalExpenses);
@@ -474,7 +369,7 @@ export const getIncomeReport = query(async (year: number, month?: number) => {
     byFamily: byFamily.sort((a, b) => compareMoney(b.amount, a.amount)),
     byMonth,
   } as IncomeReport;
-});
+}, "income-report");
 
 export interface ExpenseCategorySummary {
   category: string;
@@ -495,26 +390,29 @@ async function getExpenseCategoriesForYear(year: number, familyId?: string): Pro
   const startDate = new Date(year, 0, 1);
   const endDate = new Date(year, 11, 31, 23, 59, 59, 999);
 
-  const standalone = await dbIncludingDeleted.expense.findMany({
-    where: {
-      expenseDate: { gte: startDate, lte: endDate },
-      ...(familyId ? { familyId } : {}),
-    },
-    select: { amount: true, category: true },
-  });
+  let standaloneQuery = dbIncludingDeleted.expense
+    .where((expense) => expense.expenseDate.gte(startDate))
+    .where((expense) => expense.expenseDate.lte(endDate));
+  if (familyId) {
+    standaloneQuery = standaloneQuery.where({ familyId });
+  }
+  const standalone = await standaloneQuery.select("amount", "category").all();
 
-  const sessions = await dbIncludingDeleted.careSession.findMany({
-    where: {
-      scheduledStart: { gte: startDate, lte: endDate },
-      ...(familyId ? { familyId } : {}),
-    },
-    select: { id: true },
-  });
+  let sessionsQuery = dbIncludingDeleted.careSession
+    .where((session) => session.scheduledStart.gte(startDate))
+    .where((session) => session.scheduledStart.lte(endDate));
+  if (familyId) {
+    sessionsQuery = sessionsQuery.where({ familyId });
+  }
+  const sessions = await sessionsQuery.select("id").all();
+  const sessionIds = sessions.map((s) => s.id);
 
-  const sessionExpenses = await dbIncludingDeleted.sessionExpense.findMany({
-    where: { sessionId: { in: sessions.map((s) => s.id) } },
-    select: { amount: true, category: true },
-  });
+  const sessionExpenses = sessionIds.length
+    ? await dbIncludingDeleted.sessionExpense
+        .where((expense) => expense.sessionId.in(sessionIds))
+        .select("amount", "category")
+        .all()
+    : [];
 
   const categoryMap = new Map<string, { total: ReturnType<typeof sumMoney>; count: number }>();
 
@@ -546,17 +444,18 @@ export const getAnnualTaxSummary = query(async (year: number, familyId?: string)
   const startDate = new Date(year, 0, 1);
   const endDate = new Date(year, 11, 31, 23, 59, 59, 999);
 
-  const payments = await dbIncludingDeleted.payment.findMany({
-    where: {
-      status: "PAID",
-      OR: [
-        { taxYear: year },
-        { paidDate: { gte: startDate, lte: endDate } },
-      ],
-      ...(familyId ? { familyId } : {}),
-    },
-    select: { amount: true },
-  });
+  let paymentsQuery = dbIncludingDeleted.payment
+    .where({ status: "PAID" })
+    .where((payment) =>
+      or(
+        payment.taxYear.eq(year),
+        and(payment.paidDate.gte(startDate), payment.paidDate.lte(endDate)),
+      ),
+    );
+  if (familyId) {
+    paymentsQuery = paymentsQuery.where({ familyId });
+  }
+  const payments = await paymentsQuery.select("amount").all();
 
   const grossIncome = sumMoney(payments.map((p) => p.amount));
   const byCategory = await getExpenseCategoriesForYear(year, familyId);
@@ -629,22 +528,19 @@ export const exportYearEndCsv = query(async (year: number, familyId?: string) =>
   if (familyId) {
     const report = await generateYearEndReport(familyId, year);
     const taxSummary = await getExpenseCategoriesForYear(year, familyId).then(async (byCategory) => {
-      const payments = await dbIncludingDeleted.payment.findMany({
-        where: {
-          status: "PAID",
-          familyId,
-          OR: [
-            { taxYear: year },
-            {
-              paidDate: {
-                gte: new Date(year, 0, 1),
-                lte: new Date(year, 11, 31, 23, 59, 59, 999),
-              },
-            },
-          ],
-        },
-        select: { amount: true },
-      });
+      const payments = await dbIncludingDeleted.payment
+        .where({ status: "PAID", familyId })
+        .where((payment) =>
+          or(
+            payment.taxYear.eq(year),
+            and(
+              payment.paidDate.gte(new Date(year, 0, 1)),
+              payment.paidDate.lte(new Date(year, 11, 31, 23, 59, 59, 999)),
+            ),
+          ),
+        )
+        .select("amount")
+        .all();
       const grossIncome = sumMoney(payments.map((p) => p.amount));
       const totalExpenses = sumMoney(byCategory.map((c) => c.amount));
       return {
@@ -663,7 +559,7 @@ export const exportYearEndCsv = query(async (year: number, familyId?: string) =>
     };
   }
 
-  const families = await dbIncludingDeleted.family.findMany({ select: { id: true } });
+  const families = await dbIncludingDeleted.family.select("id").all();
   const sections: string[] = [];
   for (const family of families) {
     const report = await generateYearEndReport(family.id, year);
