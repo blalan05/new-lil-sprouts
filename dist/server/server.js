@@ -1,54 +1,75 @@
-import { $ as setInPreloadFn, A as serverRedirect, B as revalidate, C as serializeClearRoleCookie, D as roleCookieValue, E as readRoleCookie, F as softDelete, G as createRouteContext, H as RouteContextObj, I as action$1, J as getRouteMatches, K as createRouterContext, M as db, N as dbIncludingDeleted, O as hashPassword, P as live, Q as resolveLocationWrite, R as useSubmissions, S as readSessionData, T as setRoleCookie, U as RouterContextObj, V as setupFlightDataConsumer, W as createBranches, X as peekLazySubtrees, Y as mergeParams, Z as resolveLazySubtree, _ as validateEmail, a as getCurrentFamilyId, b as destroySessionCookie, c as requireFamilyAccess, ct as serverRouteArgs, d as requireParent, dt as createPathsProxy, et as trackLazySubtrees, f as requireSessionFamilyAccess, ft as setupNativeEvents, g as register, gt as mockBase, h as logout$1, ht as extractSearchParams, i as assertScheduleInFamily, it as useOptionalContext, j as countRows, k as verifyPassword, l as requireFamilyMemberAccess, lt as serverRouteOf, m as login, mt as setupServerLinkClaims, n as assertFamilyExists, nt as useLocation, o as requireCareScheduleAccess, p as requireUser, pt as setupLinkClaims, q as getIntent, r as assertFamilyMemberInFamily, s as requireChildAccess, t as assertChildInFamily, tt as unresolvedLazyMatches, u as requireOwner, ut as HREF, v as validatePassword, w as serializeRoleCookie, x as getSession, y as validateUsername, z as query } from "./assets/auth-CBj-FR_V.js";
-import { a as isPositiveMoney, c as parseMoney, d as subtractMoney, f as sumMoney, i as compareMoney, l as roundMoney, n as calculateHours, o as moneyToString, p as toDecimal, r as calculateSessionCost, s as multiplyMoney, t as addMoney, u as serializeMoneyDeep } from "./assets/money-DqQ4xDmu.js";
-import { HydrationScript, commitEventResponse, createRequestEvent, createSSRResponse, escape, getRequestEvent, isResponseEnvelope, isServer, isServerFunction, memo, reload, renderToStream, reportRequestFailure, scope, ssr, ssrAttribute, ssrClassName, ssrGroup, ssrHydrationKey, ssrIn, ssrLinkClaim, ssrOption, ssrSelect, ssrStyle, ssrStyleProperties, ssrStyleProperty } from "@solidjs/web";
+import { HydrationScript, REVALIDATE_HEADER, clearFlashCookie, commitEventResponse, createRequestEvent, createSSRResponse, delegateEvents, dispatchAsInteraction, escape, getHydrationWriter, getRequestEvent, getServerFunctionMetadata, getServerFunctionRPC, hasFlashCookie, hasServerLinkState, isResponseEnvelope, isServer, isServerFunction, memo, redirect, registerElementClaim, reload, renderToStream, reportRequestFailure, scope, setLinkClaim, ssr, ssrAttribute, ssrClassName, ssrGroup, ssrHydrationKey, ssrIn, ssrLinkClaim, ssrOption, ssrSelect, ssrStyle, ssrStyleProperties, ssrStyleProperty, takeHydrationValue } from "@solidjs/web";
 import { provideRequestEvent } from "@solidjs/web/storage";
-import { DEV, Errored, For, Loading, OBSERVE, Show, createContext, createEffect, createMemo, createOwner, createRoot, createSignal, getOwner, isHydrating, lazy, onCleanup, onSettled, runWithOwner, untrack, useContext } from "solid-js";
-import { configureServerFunctionsServer, createServerReference, handleServerFunctionRequest, registerServerReference } from "@solidjs/web/server-functions";
+import { $TRACK, DEV, Errored, For, Loading, NotReadyError, OBSERVE, Show, action as action$1, createComponent, createContext, createEffect, createMemo, createRenderEffect, createRoot, createSignal, getObserver, getOwner, isHydratable, isHydrating, lazy, onCleanup, onSettled, runWithOwner, untrack, useContext } from "solid-js";
+import { REDIRECT_HEADER, configureServerFunctionsServer, createServerReference, decodeRedirectHeaderValue, decodeResponsePayload, handleServerFunctionRequest as handleServerFunctionRequest$1, parseServerFunctionActionUrl, registerServerReference, subscribeFlightData } from "@solidjs/web/server-functions";
+import { config } from "dotenv";
+import { resolve } from "path";
+import postgres, { BigNumber } from "@prisma/orm-postgres/runtime";
+import { contractFromJson } from "@prisma/orm-postgres/static";
+import { Pool } from "pg";
+import { existsSync } from "fs";
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createCookie } from "@remix-run/cookie";
+import * as v from "valibot";
 import { all, and, or } from "@prisma/orm-postgres/orm-client";
 import { createAPIHandler } from "filesystem-routing/api";
 import { configureServerFunctionsServer as configureServerFunctionsServer$1 } from "@solidjs/web/server-functions/server";
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) __defProp(target, name, {
 		get: all[name],
 		enumerable: true
 	});
-	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return target;
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
-//#endregion
-//#region \0virtual:solid-manifest
+// \0virtual:solid-manifest
 var manifest = {
 	"src/entry-client.tsx": {
-		"file": "assets/entry-client-CBAu5ePn.js",
+		"file": "assets/entry-client-DHfQ0_mZ.js",
 		"name": "entry-client",
 		"src": "src/entry-client.tsx",
 		"isEntry": true,
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_deprecated-BDxpwAIp.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_lib-6mWAshO1.js",
-			"_ConfirmProvider-BlwOjNNq.js",
-			"_settings-glx11ALA.js",
-			"_children-C2hfXS_f.js",
-			"_families-CfL57Lzf.js",
-			"_expenses-CLggGova.js",
-			"_family-members-pODcpPXR.js",
-			"_care-schedules-BjInE-iz.js",
-			"_services-BCgYP1ia.js",
-			"_schedule-lXN7DVcu.js",
-			"_session-reports-Du-Zbdyh.js",
-			"_stats-DWZ5sjJL.js",
-			"_payments-CtY-SDDN.js",
-			"_portal-vo4p5-_0.js",
-			"_reports-EzbcnG3H.js",
-			"_unavailability-DqYLb6ic.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_lib-CDZIXLx_.js",
+			"_deprecated-D0fVc7tz.js",
+			"_ConfirmProvider-D0RBD3WS.js",
+			"_settings-D9bwRV2n.js",
+			"_children-CP6BbBkp.js",
+			"_families-DVk0yY2t.js",
+			"_expenses-BD8lOUgO.js",
+			"_family-members-GVzeIMSg.js",
+			"_care-schedules-Dou7L551.js",
+			"_services-8JNBQUoE.js",
+			"_schedule-CDSYtr6k.js",
+			"_session-reports-fNfeXOdb.js",
+			"_stats-DH_X3jpg.js",
+			"_payments-BNpkgI2W.js",
+			"_portal-Be-TM7Um.js",
+			"_reports-CDYZYrec.js",
+			"_unavailability-DboNaiII.js"
 		],
 		"dynamicImports": [
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.regular.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.light.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.thin.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-solid.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-regular.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-light.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-thin.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-regular.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-light.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-thin.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-solid.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-regular.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-light.js",
+			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-thin.js",
 			"node_modules/.pnpm/workbox-window@7.4.1/node_modules/workbox-window/build/workbox-window.prod.es5.mjs",
 			"src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
 			"src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
@@ -85,158 +106,247 @@ var manifest = {
 			"src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
 			"src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx"
 		],
-		"css": ["assets/entry-client-BUHI12L4.css"]
+		"css": ["assets/entry-client-DviIkYZM.css"]
 	},
-	"_ConfirmProvider-BlwOjNNq.js": {
-		"file": "assets/ConfirmProvider-BlwOjNNq.js",
+	"_ConfirmProvider-D0RBD3WS.js": {
+		"file": "assets/ConfirmProvider-D0RBD3WS.js",
 		"name": "ConfirmProvider",
-		"imports": ["_web-BKygQrWf.js", "_Dialog-oZsXujHO.js"]
+		"imports": ["_web-Bag6IgjX.js", "_Dialog-CEASP8mo.js"]
 	},
-	"_Dialog-oZsXujHO.js": {
-		"file": "assets/Dialog-oZsXujHO.js",
+	"_Dialog-CEASP8mo.js": {
+		"file": "assets/Dialog-CEASP8mo.js",
 		"name": "Dialog",
-		"imports": ["_web-BKygQrWf.js"]
+		"imports": ["_web-Bag6IgjX.js"]
 	},
-	"_PageContent-BFsyzYLL.js": {
-		"file": "assets/PageContent-BFsyzYLL.js",
+	"_PageContent-CSylmAES.js": {
+		"file": "assets/PageContent-CSylmAES.js",
 		"name": "PageContent",
-		"imports": ["_web-BKygQrWf.js"]
+		"imports": ["_web-Bag6IgjX.js"]
 	},
-	"_StatusBadge-DGmnfIb2.js": {
-		"file": "assets/StatusBadge-DGmnfIb2.js",
+	"_StatusBadge-BrZvxExd.js": {
+		"file": "assets/StatusBadge-BrZvxExd.js",
 		"name": "StatusBadge",
-		"imports": ["_web-BKygQrWf.js", "_display-BhQtk1-J.js"]
+		"imports": ["_web-Bag6IgjX.js", "_display-BhQtk1-J.js"]
 	},
-	"_care-schedules-BjInE-iz.js": {
-		"file": "assets/care-schedules-BjInE-iz.js",
+	"_care-schedules-Dou7L551.js": {
+		"file": "assets/care-schedules-Dou7L551.js",
 		"name": "care-schedules",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_children-C2hfXS_f.js": {
-		"file": "assets/children-C2hfXS_f.js",
+	"_children-CP6BbBkp.js": {
+		"file": "assets/children-CP6BbBkp.js",
 		"name": "children",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
 	"_datetime-BmoZ_SHX.js": {
 		"file": "assets/datetime-BmoZ_SHX.js",
 		"name": "datetime"
 	},
-	"_deprecated-BDxpwAIp.js": {
-		"file": "assets/deprecated-BDxpwAIp.js",
+	"_deprecated-D0fVc7tz.js": {
+		"file": "assets/deprecated-D0fVc7tz.js",
 		"name": "deprecated",
-		"imports": ["_web-BKygQrWf.js", "_query-BJBvU92u.js"],
-		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/server-functions/dist/server.js"]
+		"imports": ["_web-Bag6IgjX.js", "_query-Fx3rtksU.js"],
+		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/server-functions/dist/server.js"]
 	},
 	"_display-BhQtk1-J.js": {
 		"file": "assets/display-BhQtk1-J.js",
 		"name": "display"
 	},
-	"_expenses-CLggGova.js": {
-		"file": "assets/expenses-CLggGova.js",
+	"_expenses-BD8lOUgO.js": {
+		"file": "assets/expenses-BD8lOUgO.js",
 		"name": "expenses",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_families-CfL57Lzf.js": {
-		"file": "assets/families-CfL57Lzf.js",
+	"_families-DVk0yY2t.js": {
+		"file": "assets/families-DVk0yY2t.js",
 		"name": "families",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_family-members-pODcpPXR.js": {
-		"file": "assets/family-members-pODcpPXR.js",
+	"_family-members-GVzeIMSg.js": {
+		"file": "assets/family-members-GVzeIMSg.js",
 		"name": "family-members",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_lib-6mWAshO1.js": {
-		"file": "assets/lib-6mWAshO1.js",
+	"_lib-CDZIXLx_.js": {
+		"file": "assets/lib-CDZIXLx_.js",
 		"name": "lib",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
 	"_money-display-BdSv_jQN.js": {
 		"file": "assets/money-display-BdSv_jQN.js",
 		"name": "money-display"
 	},
-	"_payments-CtY-SDDN.js": {
-		"file": "assets/payments-CtY-SDDN.js",
+	"_payments-BNpkgI2W.js": {
+		"file": "assets/payments-BNpkgI2W.js",
 		"name": "payments",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_portal-vo4p5-_0.js": {
-		"file": "assets/portal-vo4p5-_0.js",
+	"_portal-Be-TM7Um.js": {
+		"file": "assets/portal-Be-TM7Um.js",
 		"name": "portal",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_query-BJBvU92u.js": {
-		"file": "assets/query-BJBvU92u.js",
+	"_query-Fx3rtksU.js": {
+		"file": "assets/query-Fx3rtksU.js",
 		"name": "query",
-		"imports": ["_web-BKygQrWf.js"],
-		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js"]
+		"imports": ["_web-Bag6IgjX.js"],
+		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/serialization/dist/decode.js"]
 	},
-	"_reports-EzbcnG3H.js": {
-		"file": "assets/reports-EzbcnG3H.js",
+	"_reports-CDYZYrec.js": {
+		"file": "assets/reports-CDYZYrec.js",
 		"name": "reports",
-		"imports": ["_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js"]
 	},
-	"_schedule-lXN7DVcu.js": {
-		"file": "assets/schedule-lXN7DVcu.js",
+	"_schedule-CDSYtr6k.js": {
+		"file": "assets/schedule-CDSYtr6k.js",
 		"name": "schedule",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_services-BCgYP1ia.js": {
-		"file": "assets/services-BCgYP1ia.js",
+	"_services-8JNBQUoE.js": {
+		"file": "assets/services-8JNBQUoE.js",
 		"name": "services",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_session-reports-Du-Zbdyh.js": {
-		"file": "assets/session-reports-Du-Zbdyh.js",
+	"_session-reports-fNfeXOdb.js": {
+		"file": "assets/session-reports-fNfeXOdb.js",
 		"name": "session-reports",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_settings-glx11ALA.js": {
-		"file": "assets/settings-glx11ALA.js",
+	"_settings-D9bwRV2n.js": {
+		"file": "assets/settings-D9bwRV2n.js",
 		"name": "settings",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_stats-DWZ5sjJL.js": {
-		"file": "assets/stats-DWZ5sjJL.js",
+	"_stats-DH_X3jpg.js": {
+		"file": "assets/stats-DH_X3jpg.js",
 		"name": "stats",
-		"imports": ["_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js"]
 	},
-	"_unavailability-DqYLb6ic.js": {
-		"file": "assets/unavailability-DqYLb6ic.js",
+	"_unavailability-DboNaiII.js": {
+		"file": "assets/unavailability-DboNaiII.js",
 		"name": "unavailability",
-		"imports": ["_deprecated-BDxpwAIp.js", "_query-BJBvU92u.js"]
+		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
 	},
-	"_use-list-query-BWGQj6Ha.js": {
-		"file": "assets/use-list-query-BWGQj6Ha.js",
+	"_use-list-query-Bf2BvFaj.js": {
+		"file": "assets/use-list-query-Bf2BvFaj.js",
 		"name": "use-list-query",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
 			"_display-BhQtk1-J.js",
 			"_money-display-BdSv_jQN.js"
 		]
 	},
-	"_use-submission-BtqZRnZh.js": {
-		"file": "assets/use-submission-BtqZRnZh.js",
+	"_use-submission-CMWm59Hy.js": {
+		"file": "assets/use-submission-CMWm59Hy.js",
 		"name": "use-submission",
-		"imports": ["_web-BKygQrWf.js", "_deprecated-BDxpwAIp.js"]
+		"imports": ["_deprecated-D0fVc7tz.js", "_web-Bag6IgjX.js"]
 	},
-	"_web-BKygQrWf.js": {
-		"file": "assets/web-BKygQrWf.js",
+	"_web-Bag6IgjX.js": {
+		"file": "assets/web-Bag6IgjX.js",
 		"name": "web"
 	},
-	"node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js": {
-		"file": "assets/decode-CnGaW7Yj.js",
+	"node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/serialization/dist/decode.js": {
+		"file": "assets/decode-BAwVZRRh.js",
 		"name": "decode",
-		"src": "node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js",
+		"src": "node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/serialization/dist/decode.js",
 		"isDynamicEntry": true
 	},
-	"node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/server-functions/dist/server.js": {
-		"file": "assets/server-pbVCT9E_.js",
+	"node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/server-functions/dist/server.js": {
+		"file": "assets/server-CGBv8-Nx.js",
 		"name": "server",
-		"src": "node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/server-functions/dist/server.js",
-		"isDynamicEntry": true,
-		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.0-rc.23_solid-js@2.0.0-rc.23/node_modules/@solidjs/web/serialization/dist/decode.js"]
+		"src": "node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/server-functions/dist/server.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-light.js": {
+		"file": "assets/library.system.duotone-light-CRf_rsUx.js",
+		"name": "library.system.duotone-light",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-light.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-regular.js": {
+		"file": "assets/library.system.duotone-regular-CKBAjxUf.js",
+		"name": "library.system.duotone-regular",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-regular.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-thin.js": {
+		"file": "assets/library.system.duotone-thin-BSEhgPnL.js",
+		"name": "library.system.duotone-thin",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone-thin.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone.js": {
+		"file": "assets/library.system.duotone-BmM1QGS2.js",
+		"name": "library.system.duotone",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.duotone.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.light.js": {
+		"file": "assets/library.system.light-D29ZPQ5Z.js",
+		"name": "library.system.light",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.light.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.regular.js": {
+		"file": "assets/library.system.regular-DKahvja8.js",
+		"name": "library.system.regular",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.regular.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-light.js": {
+		"file": "assets/library.system.sharp-duotone-light-B8tlRO0_.js",
+		"name": "library.system.sharp-duotone-light",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-light.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-regular.js": {
+		"file": "assets/library.system.sharp-duotone-regular-D6bS_yjn.js",
+		"name": "library.system.sharp-duotone-regular",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-regular.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-solid.js": {
+		"file": "assets/library.system.sharp-duotone-solid-DzEe2lHO.js",
+		"name": "library.system.sharp-duotone-solid",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-solid.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-thin.js": {
+		"file": "assets/library.system.sharp-duotone-thin-jhp4lRBD.js",
+		"name": "library.system.sharp-duotone-thin",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-duotone-thin.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-light.js": {
+		"file": "assets/library.system.sharp-light-8CpFdErd.js",
+		"name": "library.system.sharp-light",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-light.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-regular.js": {
+		"file": "assets/library.system.sharp-regular-7M1KPIju.js",
+		"name": "library.system.sharp-regular",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-regular.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-solid.js": {
+		"file": "assets/library.system.sharp-solid-CPID6DiH.js",
+		"name": "library.system.sharp-solid",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-solid.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-thin.js": {
+		"file": "assets/library.system.sharp-thin-rztXG5ue.js",
+		"name": "library.system.sharp-thin",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.sharp-thin.js",
+		"isDynamicEntry": true
+	},
+	"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.thin.js": {
+		"file": "assets/library.system.thin-BC2ZVxIT.js",
+		"name": "library.system.thin",
+		"src": "node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.thin.js",
+		"isDynamicEntry": true
 	},
 	"node_modules/.pnpm/workbox-window@7.4.1/node_modules/workbox-window/build/workbox-window.prod.es5.mjs": {
 		"file": "assets/workbox-window.prod.es5-Bd17z0YL.js",
@@ -245,29 +355,29 @@ var manifest = {
 		"isDynamicEntry": true
 	},
 	"src/lib/schedule.ts": {
-		"file": "assets/schedule-CAFW5nra.js",
+		"file": "assets/schedule-Cecz-iQg.js",
 		"name": "schedule",
 		"src": "src/lib/schedule.ts",
-		"imports": ["_schedule-lXN7DVcu.js"],
+		"imports": ["_schedule-CDSYtr6k.js"],
 		"isDynamicEntry": true
 	},
 	"src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/_.404_-DLymROUt.js",
+		"file": "assets/_.404_-D_nuuBbL.js",
 		"name": "_.404_",
 		"src": "src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
-		"imports": ["_web-BKygQrWf.js", "_PageContent-BFsyzYLL.js"],
+		"imports": ["_web-Bag6IgjX.js", "_PageContent-CSylmAES.js"],
 		"isDynamicEntry": true
 	},
 	"src/routes/account.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/account-H3UQFgyf.js",
+		"file": "assets/account-DNj3HSlx.js",
 		"name": "account",
 		"src": "src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_lib-6mWAshO1.js",
-			"_settings-glx11ALA.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_lib-CDZIXLx_.js",
+			"_settings-D9bwRV2n.js"
 		],
 		"isDynamicEntry": true
 	},
@@ -290,379 +400,379 @@ var manifest = {
 		"isDynamicEntry": true
 	},
 	"src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-jG2yIcZT.js",
+		"file": "assets/index-jajqELeX.js",
 		"name": "index",
 		"src": "src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_ConfirmProvider-BlwOjNNq.js",
-			"_families-CfL57Lzf.js",
-			"_expenses-CLggGova.js",
-			"_PageContent-BFsyzYLL.js",
-			"_use-list-query-BWGQj6Ha.js",
+			"_web-Bag6IgjX.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_use-list-query-Bf2BvFaj.js",
+			"_ConfirmProvider-D0RBD3WS.js",
+			"_families-DVk0yY2t.js",
+			"_expenses-BD8lOUgO.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-B2hDKVCc.js",
+		"file": "assets/edit-DGmfZ7KR.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_children-C2hfXS_f.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_children-CP6BbBkp.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-7Jnf-OGo.js",
+		"file": "assets/index-XkoGTv3L.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_children-C2hfXS_f.js",
-			"_PageContent-BFsyzYLL.js",
-			"_StatusBadge-DGmnfIb2.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_PageContent-CSylmAES.js",
+			"_StatusBadge-BrZvxExd.js",
+			"_children-CP6BbBkp.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-DixROnb6.js",
+		"file": "assets/new-DadI9j0E.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_children-C2hfXS_f.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_children-CP6BbBkp.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-B0Kn5Ivw.js",
+		"file": "assets/edit-Dm9WIKtX.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_families-CfL57Lzf.js",
-			"_services-BCgYP1ia.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_families-DVk0yY2t.js",
+			"_services-8JNBQUoE.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-C8xllep-.js",
+		"file": "assets/index-nxh3_4_1.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_lib-6mWAshO1.js",
-			"_Dialog-oZsXujHO.js",
-			"_ConfirmProvider-BlwOjNNq.js",
-			"_children-C2hfXS_f.js",
-			"_families-CfL57Lzf.js",
-			"_family-members-pODcpPXR.js",
-			"_care-schedules-BjInE-iz.js",
-			"_services-BCgYP1ia.js",
-			"_PageContent-BFsyzYLL.js",
-			"_use-list-query-BWGQj6Ha.js",
-			"_datetime-BmoZ_SHX.js",
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_Dialog-CEASP8mo.js",
+			"_PageContent-CSylmAES.js",
+			"_use-list-query-Bf2BvFaj.js",
+			"_ConfirmProvider-D0RBD3WS.js",
+			"_StatusBadge-BrZvxExd.js",
+			"_families-DVk0yY2t.js",
+			"_lib-CDZIXLx_.js",
 			"_display-BhQtk1-J.js",
 			"_money-display-BdSv_jQN.js",
-			"_StatusBadge-DGmnfIb2.js"
+			"_family-members-GVzeIMSg.js",
+			"_care-schedules-Dou7L551.js",
+			"_children-CP6BbBkp.js",
+			"_services-8JNBQUoE.js",
+			"_datetime-BmoZ_SHX.js"
 		],
 		"dynamicImports": ["src/lib/schedule.ts"],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-BJeG0W1r.js",
+		"file": "assets/edit-fSbUejW4.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_family-members-pODcpPXR.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_family-members-GVzeIMSg.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-9BK-Edx4.js",
+		"file": "assets/new-Bcdo_xXn.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_family-members-pODcpPXR.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_family-members-GVzeIMSg.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-DqQ7A4jP.js",
+		"file": "assets/new-BGs-wTEe.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_families-CfL57Lzf.js",
-			"_care-schedules-BjInE-iz.js",
-			"_services-BCgYP1ia.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_care-schedules-Dou7L551.js",
+			"_families-DVk0yY2t.js",
+			"_services-8JNBQUoE.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-DS1x1XSP.js",
+		"file": "assets/edit-D44etB99.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_children-C2hfXS_f.js",
-			"_schedule-lXN7DVcu.js",
-			"_PageContent-BFsyzYLL.js",
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_schedule-CDSYtr6k.js",
+			"_children-CP6BbBkp.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-Gr3GH7BX.js",
+		"file": "assets/index-CNVMYOv7.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_ConfirmProvider-BlwOjNNq.js",
-			"_expenses-CLggGova.js",
-			"_family-members-pODcpPXR.js",
-			"_care-schedules-BjInE-iz.js",
-			"_schedule-lXN7DVcu.js",
-			"_session-reports-Du-Zbdyh.js",
-			"_PageContent-BFsyzYLL.js",
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_ConfirmProvider-D0RBD3WS.js",
+			"_StatusBadge-BrZvxExd.js",
+			"_schedule-CDSYtr6k.js",
 			"_datetime-BmoZ_SHX.js",
-			"_money-display-BdSv_jQN.js",
-			"_StatusBadge-DGmnfIb2.js"
+			"_care-schedules-Dou7L551.js",
+			"_session-reports-fNfeXOdb.js",
+			"_family-members-GVzeIMSg.js",
+			"_expenses-BD8lOUgO.js",
+			"_money-display-BdSv_jQN.js"
 		],
 		"dynamicImports": ["src/lib/schedule.ts"],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-DBksCKfF.js",
+		"file": "assets/new-BI8qqY8C.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_families-CfL57Lzf.js",
-			"_session-reports-Du-Zbdyh.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_session-reports-fNfeXOdb.js",
+			"_families-DVk0yY2t.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-Cu5qDmmB.js",
+		"file": "assets/index-DeX4zr0f.js",
 		"name": "index",
 		"src": "src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_ConfirmProvider-BlwOjNNq.js",
-			"_children-C2hfXS_f.js",
-			"_families-CfL57Lzf.js",
-			"_PageContent-BFsyzYLL.js",
-			"_use-list-query-BWGQj6Ha.js",
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_PageContent-CSylmAES.js",
+			"_use-list-query-Bf2BvFaj.js",
+			"_ConfirmProvider-D0RBD3WS.js",
+			"_families-DVk0yY2t.js",
+			"_children-CP6BbBkp.js",
 			"_display-BhQtk1-J.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-C6xj5jWX.js",
+		"file": "assets/new-BUIkhmu8.js",
 		"name": "new",
 		"src": "src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_families-CfL57Lzf.js",
-			"_services-BCgYP1ia.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_families-DVk0yY2t.js",
+			"_services-8JNBQUoE.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-D-QRvus8.js",
+		"file": "assets/index-DzlxVRoi.js",
 		"name": "index",
 		"src": "src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_lib-6mWAshO1.js",
-			"_Dialog-oZsXujHO.js",
-			"_families-CfL57Lzf.js",
-			"_care-schedules-BjInE-iz.js",
-			"_services-BCgYP1ia.js",
-			"_schedule-lXN7DVcu.js",
-			"_session-reports-Du-Zbdyh.js",
-			"_stats-DWZ5sjJL.js",
-			"_PageContent-BFsyzYLL.js",
+			"_web-Bag6IgjX.js",
+			"_use-submission-CMWm59Hy.js",
+			"_Dialog-CEASP8mo.js",
+			"_PageContent-CSylmAES.js",
+			"_StatusBadge-BrZvxExd.js",
+			"_lib-CDZIXLx_.js",
+			"_schedule-CDSYtr6k.js",
+			"_session-reports-fNfeXOdb.js",
+			"_families-DVk0yY2t.js",
+			"_care-schedules-Dou7L551.js",
+			"_services-8JNBQUoE.js",
+			"_stats-DH_X3jpg.js",
 			"_datetime-BmoZ_SHX.js",
-			"_money-display-BdSv_jQN.js",
-			"_StatusBadge-DGmnfIb2.js"
+			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/login.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/login-CBDOZtn5.js",
+		"file": "assets/login-Csqnr3wv.js",
 		"name": "login",
 		"src": "src/routes/login.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_lib-6mWAshO1.js"
+			"_web-Bag6IgjX.js",
+			"_use-submission-CMWm59Hy.js",
+			"_lib-CDZIXLx_.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-DP4-ogQh.js",
+		"file": "assets/index-FV7clXFm.js",
 		"name": "index",
 		"src": "src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_Dialog-oZsXujHO.js",
-			"_families-CfL57Lzf.js",
-			"_payments-CtY-SDDN.js",
-			"_PageContent-BFsyzYLL.js",
-			"_use-list-query-BWGQj6Ha.js",
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_Dialog-CEASP8mo.js",
+			"_PageContent-CSylmAES.js",
+			"_use-list-query-Bf2BvFaj.js",
+			"_StatusBadge-BrZvxExd.js",
+			"_families-DVk0yY2t.js",
+			"_payments-BNpkgI2W.js",
 			"_datetime-BmoZ_SHX.js",
-			"_money-display-BdSv_jQN.js",
-			"_StatusBadge-DGmnfIb2.js"
+			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-CRul_JPY.js",
+		"file": "assets/index-D6mqmsb2.js",
 		"name": "index",
 		"src": "src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_deprecated-BDxpwAIp.js",
-			"_query-BJBvU92u.js",
-			"_lib-6mWAshO1.js",
-			"_portal-vo4p5-_0.js",
+			"_web-Bag6IgjX.js",
+			"_deprecated-D0fVc7tz.js",
+			"_query-Fx3rtksU.js",
+			"_lib-CDZIXLx_.js",
+			"_portal-Be-TM7Um.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/today-BuefUkwt.js",
+		"file": "assets/today-CMu8_89z.js",
 		"name": "today",
 		"src": "src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_lib-6mWAshO1.js",
-			"_portal-vo4p5-_0.js",
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_lib-CDZIXLx_.js",
+			"_portal-Be-TM7Um.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/activity-DAjiXVgV.js",
+		"file": "assets/activity-fBslkr_b.js",
 		"name": "activity",
 		"src": "src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_session-reports-Du-Zbdyh.js",
-			"_PageContent-BFsyzYLL.js",
-			"_use-list-query-BWGQj6Ha.js",
-			"_StatusBadge-DGmnfIb2.js"
+			"_web-Bag6IgjX.js",
+			"_PageContent-CSylmAES.js",
+			"_use-list-query-Bf2BvFaj.js",
+			"_StatusBadge-BrZvxExd.js",
+			"_session-reports-fNfeXOdb.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/calendar-BB7bo4IP.js",
+		"file": "assets/calendar-CnKPe5XO.js",
 		"name": "calendar",
 		"src": "src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_schedule-lXN7DVcu.js",
-			"_PageContent-BFsyzYLL.js",
+			"_web-Bag6IgjX.js",
+			"_PageContent-CSylmAES.js",
+			"_schedule-CDSYtr6k.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-B-8vMWiX.js",
+		"file": "assets/index-MMn5MLo4.js",
 		"name": "index",
 		"src": "src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_services-BCgYP1ia.js",
-			"_PageContent-BFsyzYLL.js",
+			"_web-Bag6IgjX.js",
+			"_PageContent-CSylmAES.js",
+			"_services-8JNBQUoE.js",
+			"_use-submission-CMWm59Hy.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/tax-summary-DlmSrsat.js",
+		"file": "assets/tax-summary-DYwu5o2U.js",
 		"name": "tax-summary",
 		"src": "src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
-		"imports": ["_web-BKygQrWf.js", "_reports-EzbcnG3H.js"],
+		"imports": ["_web-Bag6IgjX.js", "_reports-CDYZYrec.js"],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/year-end-BTIk_Y_6.js",
+		"file": "assets/year-end-G3sz0_oz.js",
 		"name": "year-end",
 		"src": "src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_families-CfL57Lzf.js",
-			"_reports-EzbcnG3H.js",
-			"_PageContent-BFsyzYLL.js",
+			"_web-Bag6IgjX.js",
+			"_PageContent-CSylmAES.js",
+			"_reports-CDYZYrec.js",
+			"_families-DVk0yY2t.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-Cdh_g__O.js",
+		"file": "assets/index-DAGL-M_o.js",
 		"name": "index",
 		"src": "src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_Dialog-oZsXujHO.js",
-			"_ConfirmProvider-BlwOjNNq.js",
-			"_families-CfL57Lzf.js",
-			"_care-schedules-BjInE-iz.js",
-			"_services-BCgYP1ia.js",
-			"_schedule-lXN7DVcu.js",
-			"_unavailability-DqYLb6ic.js",
-			"_PageContent-BFsyzYLL.js",
-			"_use-list-query-BWGQj6Ha.js",
-			"_datetime-BmoZ_SHX.js",
-			"_StatusBadge-DGmnfIb2.js"
+			"_web-Bag6IgjX.js",
+			"_use-submission-CMWm59Hy.js",
+			"_Dialog-CEASP8mo.js",
+			"_PageContent-CSylmAES.js",
+			"_use-list-query-Bf2BvFaj.js",
+			"_ConfirmProvider-D0RBD3WS.js",
+			"_StatusBadge-BrZvxExd.js",
+			"_schedule-CDSYtr6k.js",
+			"_unavailability-DboNaiII.js",
+			"_services-8JNBQUoE.js",
+			"_care-schedules-Dou7L551.js",
+			"_families-DVk0yY2t.js",
+			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
@@ -673,39 +783,39 @@ var manifest = {
 		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-CYUAUGpO.js",
+		"file": "assets/edit-BeBu3ZpG.js",
 		"name": "edit",
 		"src": "src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_query-BJBvU92u.js",
-			"_use-submission-BtqZRnZh.js",
-			"_unavailability-DqYLb6ic.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_query-Fx3rtksU.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_unavailability-DboNaiII.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-CZPF1hFU.js",
+		"file": "assets/index-C86ZvFxX.js",
 		"name": "index",
 		"src": "src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_ConfirmProvider-BlwOjNNq.js",
-			"_unavailability-DqYLb6ic.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_PageContent-CSylmAES.js",
+			"_ConfirmProvider-D0RBD3WS.js",
+			"_unavailability-DboNaiII.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-BDVbyjhm.js",
+		"file": "assets/new-Bi2Nbi7t.js",
 		"name": "new",
 		"src": "src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
-			"_web-BKygQrWf.js",
-			"_use-submission-BtqZRnZh.js",
-			"_unavailability-DqYLb6ic.js",
-			"_PageContent-BFsyzYLL.js"
+			"_web-Bag6IgjX.js",
+			"_use-submission-CMWm59Hy.js",
+			"_PageContent-CSylmAES.js",
+			"_unavailability-DboNaiII.js"
 		],
 		"isDynamicEntry": true
 	},
@@ -713,8 +823,7 @@ var manifest = {
 	"_entry": "src/entry-client.tsx"
 };
 for (const key of Object.keys(manifest)) if (key[0] !== "/" && typeof manifest[key] === "object") Object.defineProperty(manifest, "/" + key, { value: manifest[key] });
-//#endregion
-//#region src/lib/theme.ts
+// src/lib/theme.ts
 var STORAGE_KEY$1 = "lilsprouts-theme";
 function getStoredTheme() {
 	if (typeof localStorage === "undefined") return "system";
@@ -740,8 +849,7 @@ function initTheme() {
 }
 /** Inline script to prevent flash of wrong theme — inject in document head */
 var themeInitScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY$1}")||"system";var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.classList.toggle("wa-dark",d);r.classList.toggle("wa-light",!d);}catch(e){}})();`;
-//#endregion
-//#region src/Document.tsx
+// src/Document.tsx
 var _tmpl$$28 = [
 	"<html",
 	" lang=\"en\" class=\"wa-theme-matter wa-palette-mild wa-brand-green\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossOrigin=\"anonymous\"><link href=\"https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap\" rel=\"stylesheet\"><!--$-->",
@@ -756,14 +864,1453 @@ function Document(props) {
 	});
 	return ssr(_tmpl$$28, _v$, _v$2, _v$3, _v$4);
 }
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/components.jsx
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/utils.js
+var hasSchemeRegex = /^(?:[a-z0-9]+:)?\/\//i;
+var trimPathRegex = /^\/+|(\/)\/+$/g;
+var mockBase = "http://sr";
+function normalizePath(path, omitSlash = false) {
+	const s = path.replace(trimPathRegex, "$1");
+	return s ? omitSlash || /^[?#]/.test(s) ? s : "/" + s : "";
+}
+/**
+* Pathname stripped of search/hash and trailing slash, percent-encoded the
+* way `URL` (and so `location.pathname`) reports it, lowercased — the form
+* link matching compares. Raw and encoded spellings (`/café`, `/caf%C3%A9`)
+* meet; escapes are never decoded, so `%2F` is not a path separator.
+*/
+var comparablePath = (path) => {
+	const p = normalizePath(path.split(/[?#]/, 1)[0]);
+	return (isServer && isPlainPath(p) ? p : new URL(mockBase + p).pathname).toLowerCase().replace(/\/$/, "");
+};
+var plainPathRegex = /^[\w\-.~!$&'()*+,;=:@/]*$/;
+var dotSegmentRegex = /(?:^|\/)\.\.?(?:\/|$)/;
+var plainHrefRegex = /^(\/(?![/\\])[\w\-.~!$&'()*+,;=:@/]*)(?:\?([\w\-.~!$&()*+,;=:@/?]*))?(?:#|$)/;
+var hasDotSegment = (path) => path.includes("/.") && dotSegmentRegex.test(path);
+/** Whether `URL` would report this pathname unchanged, so it can skip the parse. */
+var isPlainPath = (path) => plainPathRegex.test(path) && !hasDotSegment(path);
+/** A root-relative href's pathname, search and comparable path, or `undefined` if `URL` would change them. */
+function plainHref(href) {
+	const m = plainHrefRegex.exec(href);
+	if (!m || hasDotSegment(m[1])) return;
+	const pathname = m[1];
+	const comparable = (pathname.endsWith("/") ? pathname.replace(/\/+$/, "") : pathname).toLowerCase();
+	return {
+		pathname,
+		search: m[2] ? "?" + m[2] : "",
+		comparable
+	};
+}
+/**
+* Whether a URL path (query and hash ignored) is the router's base path or under it, on a segment
+* boundary: base `/app` covers `/app`, `/app/` and `/app/x`, not `/apple`.
+* Case-insensitive; no base (`""` or `/`) covers every path.
+*/
+function isUnderBase(pathname, base) {
+	const b = base.toLowerCase().replace(/\/+$/, "");
+	const p = pathname.split(/[?#]/, 1)[0].toLowerCase();
+	return !b || !p || p === b || p.startsWith(b + "/");
+}
+/** A query string as an order-independent comparable string. */
+var comparableQuery = (search) => {
+	const params = new URLSearchParams(search);
+	params.sort();
+	return params.toString();
+};
+/**
+* The link-state rule shared by claimed anchors and `useLinkState`, bound to
+* a location so links matched against the same one share its parse. The
+* returned matcher takes a link's already-resolved target (path, optional
+* query and hash):
+*
+* - `current` — same pathname and same query (parameter order and hash aside)
+* - `active` — same pathname or one under it; the router's root (`base`, or
+*   `/` without one) only matches exactly, since it is a prefix of every
+*   page. `end` makes every link exact-only.
+*/
+function linkMatcher({ pathname, search }, base, end) {
+	const loc = comparablePath(pathname);
+	const root = comparablePath(base);
+	return (target, path = target === void 0 ? "" : comparablePath(target)) => {
+		if (target === void 0) return {
+			active: false,
+			current: false
+		};
+		if (loc !== path) return {
+			active: !end && path !== "" && path !== root && loc.startsWith(path + "/"),
+			current: false
+		};
+		const hashless = target.split("#", 1)[0];
+		const q = hashless.indexOf("?");
+		return {
+			active: true,
+			current: comparableQuery(search) === comparableQuery(q < 0 ? "" : hashless.slice(q))
+		};
+	};
+}
+function resolvePath(base, path, from) {
+	if (hasSchemeRegex.test(path)) return;
+	const basePath = normalizePath(base);
+	const fromPath = from && normalizePath(from);
+	const result = path.startsWith("/") ? "" : !fromPath ? basePath : fromPath.toLowerCase().indexOf(basePath.toLowerCase()) !== 0 ? basePath + fromPath : fromPath;
+	return (result || "/") + normalizePath(path, !result);
+}
+function invariant(value, message) {
+	if (value == null) throw new Error(message);
+	return value;
+}
+function joinPaths(from, to) {
+	return normalizePath(from).replace(/\/*(\*.*)?$/g, "") + normalizePath(to);
+}
+/** Run a Standard Schema synchronously — the only mode search params support. */
+function validateSearch(schema, raw) {
+	const outcome = schema["~standard"].validate(raw);
+	if (outcome instanceof Promise) throw new Error("Async Standard Schema validation is not supported for search params");
+	return outcome;
+}
+function extractSearchParams(url) {
+	const params = Object.create(null);
+	url.searchParams.forEach((value, key) => {
+		if (key in params) {
+			if (Array.isArray(params[key])) params[key].push(value);
+			else params[key] = [params[key], value];
+		} else params[key] = value;
+	});
+	return { ...params };
+}
+function createMatcher(path, partial, matchFilters) {
+	const [pattern, splat] = path.split("/*", 2);
+	const segments = pattern.split("/").filter(Boolean);
+	const len = segments.length;
+	return (location) => {
+		const locSegments = location.split("/");
+		if (locSegments[0] === "") locSegments.shift();
+		if (locSegments.length && locSegments[locSegments.length - 1] === "") locSegments.pop();
+		if (locSegments.includes("")) return null;
+		const lenDiff = locSegments.length - len;
+		if (lenDiff < 0 || lenDiff > 0 && splat === void 0 && !partial) return null;
+		const match = {
+			path: len ? "" : "/",
+			params: {}
+		};
+		const filters = matchFilters;
+		for (let i = 0; i < len; i++) {
+			const segment = segments[i];
+			const dynamic = segment[0] === ":";
+			const locSegment = dynamic ? locSegments[i] : locSegments[i].toLowerCase();
+			const key = dynamic ? segment.slice(1) : segment.toLowerCase();
+			let value;
+			if (dynamic && matchSegment(value = decodeParam(locSegment), filters?.[key])) match.params[key] = value;
+			else if (dynamic || !matchSegment(locSegment, key)) return null;
+			match.path += `/${locSegment}`;
+		}
+		if (splat) {
+			const remainder = lenDiff ? locSegments.slice(-lenDiff).map(decodeParam).join("/") : "";
+			if (matchSegment(remainder, filters?.[splat])) match.params[splat] = remainder;
+			else return null;
+		}
+		return match;
+	};
+}
+var decodeParam = (segment) => {
+	try {
+		return decodeURIComponent(segment);
+	} catch {
+		return segment;
+	}
+};
+var matchSegment = (input, filter) => filter === void 0 || (typeof filter === "function" ? filter(input) : Array.isArray(filter) ? filter.includes(input) : filter instanceof RegExp ? filter.test(input) : filter === input);
+function scoreRoute(route) {
+	const [pattern, splat] = route.pattern.split("/*", 2);
+	const segments = pattern.split("/").filter(Boolean);
+	return segments.reduce((score, segment) => score + (segment.startsWith(":") ? 2 : 3), segments.length - (splat === void 0 ? 0 : 1));
+}
+function createMemoObject(fn) {
+	const map = /* @__PURE__ */ new Map();
+	const owner = getOwner();
+	return new Proxy({}, {
+		get(_, property) {
+			if (!map.has(property)) runWithOwner(owner, () => map.set(property, createMemo(() => fn()[property])));
+			return map.get(property)();
+		},
+		getOwnPropertyDescriptor() {
+			return {
+				enumerable: true,
+				configurable: true
+			};
+		},
+		ownKeys() {
+			return Reflect.ownKeys(fn());
+		},
+		has(_, property) {
+			return property in fn();
+		}
+	});
+}
+function mergeSearchString(search, params) {
+	const merged = new URLSearchParams(search);
+	Object.entries(params).forEach(([key, value]) => {
+		if (value == null || value === "" || value instanceof Array && !value.length) merged.delete(key);
+		else if (value instanceof Array) {
+			merged.delete(key);
+			value.forEach((v) => {
+				merged.append(key, String(v));
+			});
+		} else merged.set(key, String(value));
+	});
+	const s = merged.toString();
+	return s ? `?${s}` : "";
+}
+function expandOptionals(pattern) {
+	let match = /(\/?\:[^\/]+)\?/.exec(pattern);
+	if (!match) return [pattern];
+	let prefix = pattern.slice(0, match.index);
+	let suffix = pattern.slice(match.index + match[0].length);
+	const prefixes = [prefix, prefix += match[1]];
+	while (match = /^(\/\:[^\/]+)\?/.exec(suffix)) {
+		prefixes.push(prefix += match[1]);
+		suffix = suffix.slice(match[0].length);
+	}
+	return expandOptionals(suffix).reduce((results, expansion) => [...results, ...prefixes.map((p) => p + expansion)], []);
+}
+function setFunctionName(obj, value) {
+	Object.defineProperty(obj, "name", {
+		value,
+		writable: false,
+		configurable: false
+	});
+	return obj;
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/claims.js
+/**
+* Claimed forms are handed to this slot instead of the claims importing the
+* action module: the action side installs it on first action creation (see
+* data/action.ts), where form `aria-busy` state lives, so an app that never
+* creates an action never pulls the data layer in through its claims.
+*/
+var formClaim;
+function setFormClaimHandler(handler) {
+	formClaim = handler;
+}
+/**
+* The compiler claims every `a[href]` and `form[action]` at creation, and the
+* runtime re-claims on `href`/`action` writes and after a server-component
+* morph changes the element. Forms go to the action layer's slot above, which
+* re-applies `aria-busy` while their action is in flight. This consumer gives each router-managed anchor the link-state
+* vocabulary without a wrapper component:
+*
+* - `aria-current="page"` — the location matches the link exactly, query
+*   included (parameter order aside)
+* - `data-active` — pathname exact or prefix match (the router's root, its
+*   base path, exact only)
+* - `data-pending` — the link is the target of an in-flight navigation;
+*   opt-in through `createRouter({ links: pendingLinks })`. Without the
+*   plugin, claims never read pending state and the sweep does not track it.
+*
+* The matching rule is `linkMatcher`, shared with `useLinkState`. The router
+* only touches an `aria-current` it wrote itself: one the author set (a
+* stepper's `"step"`, a static `"page"`) is left in place, current or not.
+*
+* Elements are claimed at creation, so late mounts (`<Show>`, `<For>`,
+* portals) are correct immediately. One render effect (owned by the router)
+* subscribes to the location and sweeps a registry of claimed anchors —
+* anchors themselves carry no reactive machinery, just a registry entry
+* removed by their creating owner's cleanup. State is applied once at claim
+* so it is correct before the next navigation; re-claims (an `href` write)
+* are the same one-shot untracked refresh, reading the element's current
+* `href` from the DOM.
+*/
+function setupLinkClaims(router, explicitLinks, links) {
+	const basePath = router.base.path();
+	const plugin = links && links(router, basePath);
+	const serverState = hasServerLinkState();
+	const claimed = /* @__PURE__ */ new WeakMap();
+	const registry = /* @__PURE__ */ new Set();
+	function isSvg(el) {
+		return el.namespaceURI === "http://www.w3.org/2000/svg";
+	}
+	/** The anchor's resolved URL when the router manages it, else `undefined`. */
+	function managedUrl(a) {
+		if (explicitLinks && !a.hasAttribute("link")) return;
+		const svg = isSvg(a);
+		return managedLinkUrl({
+			href: svg ? a.href.baseVal : a.getAttribute("href"),
+			target: svg ? a.target.baseVal : a.target,
+			rel: a.getAttribute("rel"),
+			download: a.hasAttribute("download"),
+			link: true
+		}, false, document.baseURI, window.location.origin, basePath);
+	}
+	const match = locationMatcher(router, basePath);
+	function linkState(a) {
+		router.location;
+		const routing = plugin && plugin.track();
+		const url = managedUrl(a);
+		const target = url && url.pathname + url.search;
+		const { active, current } = match(target);
+		return {
+			active,
+			pending: !!routing && plugin.pending(target),
+			current
+		};
+	}
+	function apply(a, rec, { active, pending, current }) {
+		active ? a.setAttribute("data-active", "") : a.removeAttribute("data-active");
+		if (plugin) pending ? a.setAttribute("data-pending", "") : a.removeAttribute("data-pending");
+		const value = a.getAttribute("aria-current");
+		if (rec.owned && value !== null && value !== "page") rec.owned = false;
+		else if (current) {
+			if (value === null) {
+				a.setAttribute("aria-current", "page");
+				rec.owned = true;
+			}
+		} else if (rec.owned) {
+			if (value !== null) a.removeAttribute("aria-current");
+			rec.owned = false;
+		}
+	}
+	const refresh = (a, rec) => untrack(() => apply(a, rec, linkState(a)));
+	createRenderEffect(() => (router.location.pathname, router.location.search, plugin && plugin.track()), () => registry.forEach((a) => refresh(a, claimed.get(a))), { transparent: true });
+	onCleanup(registerElementClaim((node) => {
+		const name = node.nodeName.toUpperCase();
+		if (name === "FORM") return formClaim && formClaim(node);
+		if (name !== "A") return;
+		const a = node;
+		const existing = claimed.get(a);
+		if (existing) return refresh(a, existing);
+		const hydrating = serverState && isHydrating();
+		const rec = { owned: (hydrating || serverState && a.isConnected) && a.getAttribute("aria-current") === "page" && a.hasAttribute("data-active") };
+		claimed.set(a, rec);
+		if (getOwner()) {
+			registry.add(a);
+			onCleanup(() => registry.delete(a));
+		}
+		if (!hydrating || !rec.owned && a.getAttribute("aria-current") !== null) refresh(a, rec);
+	}));
+}
+/** A link's resolved URL when the router manages it, else `undefined`. */
+function managedLinkUrl(a, explicitLinks, page, origin, basePath) {
+	if (explicitLinks && !a.link || a.target || !a.href || a.download) return;
+	if (a.rel && a.rel.split(/\s+/).includes("external")) return;
+	let url = isServer ? plainHref(a.href) : void 0;
+	if (!url) {
+		let parsed;
+		try {
+			parsed = new URL(a.href, page);
+		} catch {
+			return;
+		}
+		if (parsed.origin !== origin) return;
+		url = parsed;
+	}
+	if (!isUnderBase(url.pathname, basePath)) return;
+	return url;
+}
+/** Matches targets against the router's location, sharing its parse until it changes. */
+function locationMatcher(router, basePath) {
+	let matched;
+	let match;
+	return (target, comparable) => {
+		const location = router.location;
+		const key = location.pathname + location.search;
+		if (key !== matched) {
+			matched = key;
+			match = linkMatcher(location, basePath);
+		}
+		return match(target, comparable);
+	};
+}
+var attr = (v) => v == null || v === false ? null : v === true ? "" : String(v);
+/** Server link handler: marks anchors by the client's rule, resolved against `page`. */
+function setupServerLinkClaims(router, explicitLinks, page) {
+	const basePath = router.base.path();
+	const origin = page.origin;
+	const match = locationMatcher(router, basePath);
+	setLinkClaim((attrs) => {
+		const url = managedLinkUrl({
+			href: attr(attrs.href),
+			target: attr(attrs.target) || "",
+			rel: attr(attrs.rel),
+			download: attr(attrs.download) !== null,
+			link: attr(attrs.link) !== null
+		}, explicitLinks, page, origin, basePath);
+		if (!url) return "";
+		const { active, current } = match(url.pathname + url.search, url.comparable);
+		return current ? " data-active aria-current=\"page\"" : active ? " data-active" : "";
+	});
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/data/events.js
+var formHandler;
+function setRouterFormHandler(handler) {
+	formHandler = handler;
+}
+/**
+* Link preload strategies reach route preloading through this slot instead
+* of the event wiring importing it: a strategy installs it when it runs (see
+* preload.ts), so an app with no strategy and no `usePreloadRoute` never
+* ships route preloading.
+*/
+var linkPreloader;
+function setupNativeEvents({ preload, explicitLinks = false, actionBase = "/_server" } = {}) {
+	return (router) => {
+		const basePath = router.base.path();
+		const navigateFromRoute = router.navigatorFactory(router.base);
+		function isSvg(el) {
+			return el.namespaceURI === "http://www.w3.org/2000/svg";
+		}
+		function handleAnchor(evt) {
+			if (evt.defaultPrevented || evt.button !== 0 || evt.metaKey || evt.altKey || evt.ctrlKey || evt.shiftKey) return;
+			return findAnchor(evt);
+		}
+		function findAnchor(evt) {
+			const a = evt.composedPath().find((el) => el instanceof Node && el.nodeName.toUpperCase() === "A");
+			const url = a && anchorUrl(a);
+			return url && [a, url];
+		}
+		/** The anchor's URL when the router manages it, else `undefined`. */
+		function anchorUrl(a) {
+			if (explicitLinks && !a.hasAttribute("link")) return;
+			const svg = isSvg(a);
+			const href = svg ? a.href.baseVal : a.href;
+			if ((svg ? a.target.baseVal : a.target) || !href && !a.hasAttribute("state")) return;
+			const rel = (a.getAttribute("rel") || "").split(/\s+/);
+			if (a.hasAttribute("download") || rel.includes("external")) return;
+			const url = new URL(href, document.baseURI);
+			if (url.protocol !== "https:" && url.protocol !== "http:") return;
+			if (url.origin !== window.location.origin || !isUnderBase(url.pathname, basePath)) return;
+			return url;
+		}
+		function handleAnchorClick(evt) {
+			const res = handleAnchor(evt);
+			if (!res) return;
+			const [a, url] = res;
+			const to = router.parsePath(url.pathname + url.search + url.hash);
+			const state = a.getAttribute("state");
+			evt.preventDefault();
+			dispatchAsInteraction(evt, () => navigateFromRoute(to, {
+				resolve: false,
+				replace: a.hasAttribute("replace"),
+				scroll: !a.hasAttribute("noscroll"),
+				state: state ? JSON.parse(state) : void 0
+			}));
+		}
+		function handleFormSubmit(evt) {
+			if (formHandler) return formHandler(evt, router, actionBase);
+			if (evt.defaultPrevented) return;
+			const form = evt.target;
+			const ref = evt.submitter && evt.submitter.hasAttribute("formaction") ? evt.submitter.getAttribute("formaction") : form.getAttribute("action");
+			if (!ref || ref.startsWith("https://action/")) return;
+			const url = new URL(ref, document.baseURI);
+			if (!router.parsePath(url.pathname + url.search).startsWith(actionBase) || form.method.toUpperCase() !== "POST") return;
+		}
+		const handleSubmit = (evt) => dispatchAsInteraction(evt, () => handleFormSubmit(evt));
+		delegateEvents(["click", "submit"]);
+		document.addEventListener("click", handleAnchorClick);
+		document.addEventListener("submit", handleSubmit);
+		onCleanup(() => {
+			document.removeEventListener("click", handleAnchorClick);
+			document.removeEventListener("submit", handleSubmit);
+		});
+		if (preload && preload !== true) [].concat(preload).forEach((strategy) => strategy({
+			anchor: findAnchor,
+			url: anchorUrl,
+			preload: (url, data) => linkPreloader(router, url, data)
+		}));
+	};
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/paths.js
+var encodeParam = (value) => String(value).split("/").map(encodeURIComponent).join("/");
+/**
+* The global Href brand (`@solidjs/web` reads the same registry symbol).
+* On a paths node it holds the logical path — the routable pathname before
+* `renderPath` decorates it for display (eg. hash mode's `#` prefix) — so
+* `navigate()` and `redirect()` can route the node while `toString()` keeps
+* yielding the display href for the DOM.
+*/
+var HREF = Symbol.for("solid.Href");
+/**
+* Creates the runtime path proxy. It is instance-scoped: `renderPath` comes
+* from the router's history adapter (eg. hash routing prefixes `#`), and
+* `base` is baked into every produced path.
+*/
+function createPathsProxy(renderPath = (p) => p, base = "") {
+	const toHref = (pathname, suffix = "") => renderPath(pathname || "/") + suffix;
+	function node(pathname) {
+		const build = (...args) => {
+			let path = pathname;
+			for (let i = 0; i < args.length; i++) {
+				const arg = args[i];
+				if (typeof arg === "object" && arg !== null) {
+					const hash = typeof args[i + 1] === "string" ? `#${args[i + 1]}` : "";
+					return toHref(path, mergeSearchString("", arg) + hash);
+				}
+				path += `/${encodeParam(arg)}`;
+			}
+			return args.length ? node(path) : toHref(path);
+		};
+		return new Proxy(build, { get(_, prop) {
+			if (prop === "toString" || prop === Symbol.toPrimitive) return () => toHref(pathname);
+			if (typeof prop === "symbol") return prop === HREF ? pathname || "/" : void 0;
+			return node(`${pathname}/${prop}`);
+		} });
+	}
+	return node(normalizePath(base));
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/serverRouteShared.js
+var SERVER_ROUTE = Symbol("solid-router.serverRoute");
+/** The brand carried by a route component built with `serverRouteComponent()`, if any. */
+function serverRouteOf(component) {
+	return component?.[SERVER_ROUTE];
+}
+/**
+* Derive a server route's call arguments from a match: the match's params
+* (this route's pattern and its ancestors' — never a child's) and the route's
+* `search` schema output when one is declared. Reads `query` only when a
+* schema exists, so a search-agnostic route never tracks the query string.
+*/
+function serverRouteArgs(route, params, query) {
+	const schema = route.key?.search;
+	if (schema) {
+		const raw = { ...query };
+		const outcome = validateSearch(schema, raw);
+		return {
+			params: { ...params },
+			search: outcome.issues ? raw : outcome.value
+		};
+	}
+	return { params: { ...params } };
+}
+var shallowEqual = (a, b) => a === b || !!a && !!b && typeof a === "object" && typeof b === "object" && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
+/**
+* Structural equality for the args memo: a navigation produces fresh match
+* objects even when this level's params are unchanged, and an equal call
+* must not re-enter the source (and refetch).
+*/
+function serverRouteArgsEqual(a, b) {
+	return shallowEqual(a.params, b.params) && shallowEqual(a.search, b.search);
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/routing.js
+var MAX_REDIRECTS = 100;
+/**
+* Resolves a write against `headed`, the location the router is heading to
+* — the integration's current value as its functional updater serves it, an
+* unflushed write of this same tick included. `undefined` means nothing to
+* write: the composer declined, or the router is already heading there (same
+* `value` and `state`). The one place the no-op rule lives, for every
+* integration (see `LocationWrite`).
+*/
+function resolveLocationWrite(headed, next) {
+	const value = typeof next.value === "function" ? next.value(headed) : next.value;
+	if (value === void 0 || value === headed.value && next.state === headed.state) return;
+	return {
+		...next,
+		value
+	};
+}
+/** Consider this API opaque and internal. It is likely to change in the future. */
+var RouterContextObj = createContext();
+var RouteContextObj = createContext();
+function useOptionalContext(context) {
+	try {
+		return useContext(context);
+	} catch {
+		return;
+	}
+}
+var useRouter = () => invariant(useContext(RouterContextObj), "<A> and 'use' router primitives can be only used inside a Route.");
+var useRoute = () => useOptionalContext(RouteContextObj) || useRouter().base;
+/**
+* Retrieves method to do navigation. The method accepts a path to navigate to and an optional object with the following options:
+*
+* - resolve (*boolean*, default `true`): resolve the path against the current route
+* - replace (*boolean*, default `false`): replace the history entry
+* - scroll (*boolean*, default `true`): scroll to top after navigation
+* - state (*any*, default `undefined`): pass custom state to `location.state`
+*
+* **Note**: The state is serialized using the structured clone algorithm which does not support all object types.
+*
+* @example
+* ```js
+* const navigate = useNavigate();
+*
+* if (unauthorized) {
+*   navigate("/login", { replace: true });
+* }
+* ```
+*/
+var useNavigate = () => useRouter().navigatorFactory();
+/**
+* Retrieves reactive `location` object useful for getting things like `pathname`.
+*
+* @example
+* ```js
+* const location = useLocation();
+*
+* const pathname = createMemo(() => parsePath(location.pathname));
+* ```
+*/
+var useLocation = () => useRouter().location;
+function useParams(_path) {
+	return useRoute().params;
+}
+function useSearchParams(path) {
+	const router = useRouter();
+	const location = router.location;
+	const navigate = useNavigate();
+	const setSearchParams = (params, options) => {
+		navigate((headed) => {
+			const url = new URL(headed.value[0] === "/" ? mockBase + headed.value : headed.value, mockBase);
+			return url.pathname + mergeSearchString(url.search, params) + url.hash;
+		}, {
+			scroll: false,
+			resolve: false,
+			...options
+		});
+	};
+	return [path ? createMemoObject(createMemo(() => {
+		const raw = { ...location.query };
+		let result;
+		for (const match of router.matches()) {
+			const schema = match.route.key.search;
+			if (!schema) continue;
+			const outcome = validateSearch(schema, raw);
+			if (!outcome.issues) result = Object.assign(result || { ...raw }, outcome.value);
+		}
+		return result || raw;
+	})) : location.query, setSearchParams];
+}
+var encodeSegment = (s) => encodeURIComponent(s).replace(/%(2B|40|3A|24|26|2C|3B|3D)/g, (m) => decodeURIComponent(m));
+var lazyBoundaries = /* @__PURE__ */ new WeakMap();
+var lazyTreeCounter = 0;
+var [lazyTreeVersion, setLazyTreeVersion] = createSignal(0);
+/** Reactive read of the lazy-subtree version — recompile compiled branches when it changes. */
+function trackLazySubtrees() {
+	return isServer ? lazyTreeCounter : lazyTreeVersion();
+}
+/** Non-reactive read, for cache-busting outside the reactive graph (server collectors). */
+function peekLazySubtrees() {
+	return lazyTreeCounter;
+}
+function getLazyBoundary(thunk) {
+	let record = lazyBoundaries.get(thunk);
+	if (!record) lazyBoundaries.set(thunk, record = { thunk });
+	return record;
+}
+/**
+* Kicks (or joins) a boundary's resolution. Returns the resolved routes
+* synchronously once available, the in-flight promise otherwise.
+*
+* Failure contract (same as solid's lazy(), 2.0.0-rc.1: the platform
+* re-fetches a failed dynamic import): each client router's async boundary
+* reader retains the rejection as reactive error status, so the destination
+* error boundary receives it without refiring the import. The shared record
+* holds that rejection through the current turn for concurrent readers, then
+* clears so a later tracked retry — boundary reset() or a new navigation —
+* starts a fresh import. Server records are shared across requests and hold
+* nothing, so each request retries. Commit is always async — even for thunks
+* returning arrays — so the version bump never writes a signal from inside a
+* render computation.
+*/
+function resolveLazySubtree(record) {
+	if (record.resolved) return record.resolved;
+	if (record.error !== void 0) {
+		if (!record.sweep) {
+			record.sweep = true;
+			queueMicrotask(() => record.error = record.sweep = void 0);
+		}
+		throw record.error;
+	}
+	return record.promise ||= Promise.resolve(record.thunk()).then((m) => {
+		record.resolved = Array.isArray(m) ? m : m.default || m.routes || [];
+		lazyTreeCounter++;
+		isServer || setLazyTreeVersion(lazyTreeCounter);
+		return record.resolved;
+	}, (e) => {
+		if (!isServer) {
+			record.error = e ?? /* @__PURE__ */ new Error();
+			record.sweep = true;
+			queueMicrotask(() => record.error = record.sweep = void 0);
+		}
+		record.promise = void 0;
+		throw e;
+	});
+}
+/**
+* The unresolved boundaries in a match chain. Rendering gates on these (the
+* route-states memo suspends until they land — see routers/components.tsx)
+* and the server's flight collector awaits them before its preload pass.
+*/
+function unresolvedLazyMatches(matches) {
+	const pending = [];
+	for (const match of matches) if (match.route.lazy && !match.route.lazy.resolved) pending.push(match.route.lazy);
+	return pending;
+}
+function createLazyPlaceholder(pattern, record) {
+	const placeholderPattern = pattern + "/*";
+	return {
+		key: record,
+		originalPath: "*",
+		pattern: placeholderPattern,
+		matcher: createMatcher(placeholderPattern),
+		lazy: record
+	};
+}
+function createRoutes(routeDef, base = "") {
+	const { component, preload, children, info } = routeDef;
+	const isLeaf = !children || Array.isArray(children) && !children.length;
+	const shared = {
+		key: routeDef,
+		component,
+		preload,
+		info
+	};
+	return asArray(routeDef.path).reduce((acc, originalPath) => {
+		for (const expandedPath of expandOptionals(originalPath)) {
+			const path = joinPaths(base, expandedPath);
+			let pattern = isLeaf ? path : path.split("/*", 1)[0];
+			pattern = pattern.split("/").map((s) => /^[:*]/.test(s) ? s : encodeSegment(s)).join("/");
+			acc.push({
+				...shared,
+				originalPath,
+				pattern,
+				matcher: createMatcher(pattern, !isLeaf, routeDef.matchFilters)
+			});
+		}
+		return acc;
+	}, []);
+}
+function createBranch(routes, index = 0) {
+	return {
+		routes,
+		score: scoreRoute(routes[routes.length - 1]) * 1e4 - index,
+		matcher(location) {
+			const matches = [];
+			for (let i = routes.length - 1; i >= 0; i--) {
+				const route = routes[i];
+				const match = route.matcher(location);
+				if (!match) return null;
+				matches.unshift({
+					...match,
+					route
+				});
+			}
+			return matches;
+		}
+	};
+}
+function asArray(value) {
+	return Array.isArray(value) ? value : [value];
+}
+function createBranches(routeDef, base = "", stack = [], branches = []) {
+	const routeDefs = asArray(routeDef);
+	for (let i = 0, len = routeDefs.length; i < len; i++) {
+		const def = routeDefs[i];
+		if (def && typeof def === "object") {
+			if (def.path === void 0) def.path = "";
+			const routes = createRoutes(def, base);
+			for (const route of routes) {
+				stack.push(route);
+				let children = def.children;
+				if (typeof children === "function") {
+					const record = getLazyBoundary(children);
+					if (record.resolved) children = record.resolved;
+					else {
+						stack.push(createLazyPlaceholder(route.pattern, record));
+						branches.push(createBranch([...stack], branches.length));
+						stack.pop();
+						stack.pop();
+						continue;
+					}
+				}
+				const isEmptyArray = Array.isArray(children) && children.length === 0;
+				if (children && !isEmptyArray) createBranches(children, route.pattern, stack, branches);
+				else {
+					const branch = createBranch([...stack], branches.length);
+					branches.push(branch);
+				}
+				stack.pop();
+			}
+		}
+	}
+	return stack.length ? branches : branches.sort((a, b) => b.score - a.score);
+}
+function getRouteMatches(branches, location) {
+	for (let i = 0, len = branches.length; i < len; i++) {
+		const match = branches[i].matcher(location);
+		if (match) return match;
+	}
+	return [];
+}
+function mergeParams(matches) {
+	const params = {};
+	for (let i = 0; i < matches.length; i++) Object.assign(params, matches[i].params);
+	return params;
+}
+function createLocation(path, state, queryWrapper) {
+	const url = createMemo((prev = new URL(mockBase)) => {
+		const path_ = path();
+		try {
+			return new URL(path_[0] === "/" ? mockBase + path_ : path_, mockBase);
+		} catch (err) {
+			DEV && console.error(`Invalid path ${path_}`);
+			return prev;
+		}
+	}, {
+		equals: (a, b) => a.href === b.href,
+		...DEV && { name: "router.url" }
+	});
+	const pathname = createMemo(() => url().pathname);
+	const search = createMemo(() => url().search);
+	const hash = createMemo(() => url().hash);
+	const queryFn = createMemo(() => extractSearchParams(new URL(search(), mockBase)));
+	return {
+		get pathname() {
+			return pathname();
+		},
+		get search() {
+			return search();
+		},
+		get hash() {
+			return hash();
+		},
+		get state() {
+			return state();
+		},
+		get key() {
+			return "";
+		},
+		query: queryWrapper ? queryWrapper(queryFn) : createMemoObject(queryFn)
+	};
+}
+var flashDecoder;
+function provideFlashDecoder(decoder) {
+	flashDecoder || (flashDecoder = decoder);
+}
+var flashStates = /* @__PURE__ */ new WeakMap();
+function getIntent() {
+	return useOptionalContext(RouterContextObj)?.intent?.();
+}
+var inPreloadFn = false;
+function getInPreloadFn() {
+	return inPreloadFn;
+}
+function setInPreloadFn(value) {
+	inPreloadFn = value;
+}
+function createRouterContext(integration, branches, getContext, options = {}) {
+	let submissions;
+	if (!isServer) {
+		const write = integration.signal[1];
+		integration.signal[1] = (next) => (submissions && submissions[1]([]), write(next));
+	}
+	const { signal: [source, setSource], utils = {} } = integration;
+	const parsePath = utils.parsePath || ((p) => p);
+	const renderPath = utils.renderPath || ((p) => p);
+	const beforeLeave = utils.beforeLeave || {};
+	const basePath = resolvePath("", options.base || "");
+	const initialSource = untrack(source);
+	if (basePath === void 0) throw new Error(`${basePath} is not a valid base path`);
+	else if (basePath && !initialSource.value) setSource({
+		value: basePath,
+		replace: true,
+		scroll: false,
+		_navigation: isServer ? void 0 : 1
+	});
+	let flushed = initialSource;
+	const location = createLocation(() => (flushed = source()).value, () => source().state, utils.queryWrapper);
+	let flash;
+	if (isServer) {
+		const e = getRequestEvent();
+		if (e && !(e.router && e.router.submission)) {
+			flash = flashStates.get(e);
+			if (!flash) {
+				const cookieHeader = e.request.headers.get("cookie");
+				if (hasFlashCookie(cookieHeader)) {
+					flashStates.set(e, flash = { cookieHeader });
+					if (e.response && e.response.headers) e.response.headers.append("Set-Cookie", clearFlashCookie());
+				}
+			}
+		}
+	}
+	const flashSubmission = flash !== void 0 ? createMemo(() => {
+		const state = flash;
+		if (!flashDecoder) return void 0;
+		if (!state.decode) state.decode = {
+			done: false,
+			promise: flashDecoder(state.cookieHeader).then((value) => {
+				state.decode = {
+					done: true,
+					value
+				};
+			}, () => {
+				state.decode = {
+					done: true,
+					value: void 0
+				};
+			})
+		};
+		if (!state.decode.done) throw new NotReadyError(state.decode.promise);
+		return state.decode.value;
+	}, {
+		lazy: true,
+		transparent: true
+	}) : void 0;
+	const routerOwner = getOwner();
+	const lazyReaders = /* @__PURE__ */ new WeakMap();
+	const readLazySubtree = (record) => {
+		let read = lazyReaders.get(record);
+		if (!read) {
+			read = runWithOwner(routerOwner, () => createMemo(() => {
+				const result = resolveLazySubtree(record);
+				return result instanceof Promise ? result.then(() => void 0) : void 0;
+			}, {
+				transparent: true,
+				...DEV && { name: "lazyRoutes" }
+			}));
+			lazyReaders.set(record, read);
+		}
+		return read();
+	};
+	const matchPath = (pathname) => getRouteMatches(branches(), options.transformUrl ? options.transformUrl(pathname) : pathname);
+	const matches = createMemo(() => {
+		const m = matchPath(location.pathname);
+		const pending = unresolvedLazyMatches(m);
+		if (pending.length) {
+			if (isServer) {
+				const all = Promise.all(pending.map(resolveLazySubtree));
+				all.catch(() => {});
+				throw new NotReadyError(all);
+			} else for (const boundary of pending) readLazySubtree(boundary);
+		}
+		return m;
+	}, DEV && { name: "matches" });
+	const headedLocation = () => isServer ? untrack(source) : flushed;
+	const unsettled = (change) => change._navigation !== void 0 && !!integration.settled && !integration.settled(change);
+	const transitionIntent = () => {
+		const head = headedLocation();
+		if (!unsettled(head)) return;
+		const navigation = head._navigation;
+		return navigation === -1 ? "native" : navigation && navigation > 0 ? "navigate" : void 0;
+	};
+	const buildParams = () => mergeParams(matches());
+	const wrapParams = utils.paramsWrapper ? (getParams) => utils.paramsWrapper(getParams, branches) : (getParams) => createMemoObject(getParams);
+	const params = wrapParams(buildParams);
+	const baseRoute = {
+		pattern: basePath,
+		params,
+		path: () => basePath,
+		outlet: () => null,
+		resolvePath(to) {
+			return resolvePath(basePath, to);
+		}
+	};
+	return {
+		base: baseRoute,
+		location,
+		params,
+		wrapParams,
+		intent: transitionIntent,
+		_source: source,
+		_owner: routerOwner,
+		_routeOwner: getContext,
+		_match: matchPath,
+		renderPath,
+		parsePath,
+		navigatorFactory,
+		matches,
+		beforeLeave,
+		singleFlight: options.singleFlight === void 0 ? true : options.singleFlight,
+		get submissions() {
+			return submissions ||= createSignal(isServer ? initSubmissions() : [], { ownedWrite: true });
+		}
+	};
+	function navigateFromRoute(route, to, options) {
+		untrack(() => {
+			if (typeof to === "number") {
+				if (!to) {} else if (utils.go) utils.go(to);
+				else DEV && console.warn("Router integration does not support relative routing");
+				return;
+			}
+			const { replace, resolve, scroll, state: nextState } = {
+				replace: false,
+				resolve: true,
+				scroll: true,
+				...options
+			};
+			const resolveTarget = (to) => {
+				if (to[0] === "#") to = parsePath(to);
+				if (!resolve) return resolvePath((!to || to[0] === "?") && location.pathname || "", to);
+				if (to[0] === "/") return route.resolvePath(to);
+				const url = new URL(to, mockBase + location.pathname + location.search + location.hash);
+				return url.origin === "http://sr" ? url.pathname + url.search + url.hash : void 0;
+			};
+			const unroutable = (to) => /* @__PURE__ */ new Error(`Path '${to}' is not a routable path`);
+			const headed = headedLocation();
+			let compose;
+			let resolvedTo;
+			const href = typeof to !== "string" ? to[HREF] : void 0;
+			if (href === void 0 && typeof to === "function") {
+				const build = to;
+				compose = (headed) => {
+					const raw = build(headed);
+					const resolved = resolveTarget(raw);
+					if (resolved === void 0) throw unroutable(raw);
+					return resolved;
+				};
+				resolvedTo = compose(headed);
+			} else {
+				if (typeof to !== "string") to = href || to.toString();
+				resolvedTo = resolveTarget(to);
+				if (resolvedTo === void 0) throw unroutable(to);
+			}
+			const navigationDepth = !isServer && headed._navigation !== void 0 && headed._navigation > 0 && unsettled(headed) ? headed._navigation : 0;
+			if (navigationDepth >= MAX_REDIRECTS) throw new Error("Too many redirects");
+			if (isServer) {
+				if (resolvedTo === headed.value && nextState === headed.state) return;
+				const e = getRequestEvent();
+				const head = e && (e.response || (e.response = { headers: new Headers() }));
+				if (head && !head.committed) {
+					head.status = 302;
+					head.statusText = void 0;
+					head.headers.set("Location", resolvedTo);
+				}
+				setSource({
+					value: resolvedTo,
+					replace,
+					scroll,
+					state: nextState
+				});
+			} else if (!isUnderBase(resolvedTo, basePath)) window.location.href = resolvedTo;
+			else if (!beforeLeave.current || beforeLeave.current.confirm(resolvedTo, options)) runWithOwner(null, () => setSource({
+				value: compose || resolvedTo,
+				state: nextState,
+				replace: navigationDepth ? headed.replace : replace,
+				scroll: navigationDepth ? headed.scroll : scroll,
+				_navigation: navigationDepth + 1
+			}));
+		});
+	}
+	function navigatorFactory(route) {
+		route = route || useOptionalContext(RouteContextObj) || baseRoute;
+		return ((to, options) => navigateFromRoute(route, to, options));
+	}
+	function initSubmissions() {
+		const e = getRequestEvent();
+		const submission = e && e.router && e.router.submission || flashSubmission && flashSubmission();
+		if (!submission) return [];
+		return [{
+			...submission,
+			clear() {},
+			retry() {}
+		}];
+	}
+}
+function createRouteContext(router, parent, outlet, match, matches = () => [match()]) {
+	const { base, location, wrapParams } = router;
+	const { pattern, component, preload } = match().route;
+	const path = createMemo(() => match().path);
+	const params = wrapParams(() => mergeParams(matches()));
+	component?.preload?.();
+	const prevInPreloadFn = inPreloadFn;
+	inPreloadFn = true;
+	let data;
+	try {
+		data = preload ? preload({
+			params,
+			location,
+			intent: router.intent?.() || "initial"
+		}) : void 0;
+	} finally {
+		inPreloadFn = prevInPreloadFn;
+	}
+	return {
+		parent,
+		pattern,
+		params,
+		path,
+		outlet: () => {
+			if (!component) return outlet();
+			const routeProps = {
+				params,
+				location,
+				data,
+				get children() {
+					return outlet();
+				}
+			};
+			const server = serverRouteOf(component);
+			if (server) {
+				const args = createMemo(() => serverRouteArgs(match().route, match().params, location.query), { equals: serverRouteArgsEqual });
+				return server.render(args, routeProps);
+			}
+			return createComponent(component, routeProps);
+		},
+		resolvePath(to) {
+			return resolvePath(base.path(), to, path());
+		}
+	};
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/data/query.js
+/**
+* Observe: stamps a promise this cache hands out with when its fetch started
+* (`from`'s start, or now). Each read gets a fresh wrapper, so without the
+* stamp a reader that meets it after a preload (a lazy route a render pass
+* later) looks like work that only started then, and the waterfall checks
+* read parallel work as a chain (solid #4105). Callers gate on `OBSERVE`,
+* which folds out of shipped bundles.
+*/
+function stampFlight(flight, from) {
+	const slot = OBSERVE.attribution;
+	slot.markFlight?.(flight, from && slot.flightOrigin?.(from));
+}
+var LocationHeader = "Location";
+var REDIRECT_STATUSES = /* #__PURE__ */ new Set([
+	301,
+	302,
+	303,
+	307,
+	308
+]);
+var PRELOAD_TIMEOUT = 5e3;
+var CACHE_TIMEOUT = 18e4;
+var responseBodyHeaders = /* #__PURE__ */ new Set([
+	"content-type",
+	"content-length",
+	"content-encoding",
+	"transfer-encoding",
+	"content-disposition",
+	"content-language",
+	"content-location",
+	"content-range",
+	"accept-ranges",
+	"etag",
+	"last-modified",
+	"x-revalidate"
+]);
+var forwardedCookies = /* #__PURE__ */ new WeakMap();
+var bootTime = Date.now();
+var NativePromise = Promise;
+function serializeForHydration(key, res) {
+	const writer = getHydrationWriter();
+	if (!writer || !writer.async || !isHydratable()) return;
+	const e = getRequestEvent();
+	(!e || !e.serverOnly) && writer.write(key, res);
+}
+var cacheMap = /* @__PURE__ */ new Map();
+if (!isServer) setInterval(() => {
+	const now = Date.now();
+	for (let [k, v] of cacheMap.entries()) if (!v[4].count && now - v[0] > CACHE_TIMEOUT) cacheMap.delete(k);
+}, 3e5);
+function getCache() {
+	if (!isServer) return cacheMap;
+	const req = getRequestEvent();
+	if (!req) throw new Error("Cannot find cache context");
+	return (req.router || (req.router = {})).cache || (req.router.cache = /* @__PURE__ */ new Map());
+}
+var revalidateHooks = [];
+var flightHooks = [];
+/** Fans a single-flight payload out to registered keyed stores (the query
+* cache itself is seeded by the caller via query.set). */
+function deliverFlightData(data) {
+	for (const hook of flightHooks) hook(data);
+}
+/**
+* Revalidates the given cache entry/entries.
+*/
+function revalidate(key, force = true) {
+	const now = Date.now();
+	cacheKeyOp(key, (entry) => {
+		force && (entry[0] = 0);
+		entry[4][1]((v) => v === now ? now + 1 : now);
+	});
+	const keys = key === void 0 ? void 0 : Array.isArray(key) ? key : [key];
+	for (const hook of revalidateHooks) hook(keys, force);
+}
+function cacheKeyOp(key, fn) {
+	key && !Array.isArray(key) && (key = [key]);
+	for (let k of cacheMap.keys()) if (key === void 0 || matchKey(k, key)) fn(cacheMap.get(k));
+}
+function query(fn, name) {
+	if (isServerFunction(fn) && !getServerFunctionMetadata(fn)?.method) {
+		const rpc = getServerFunctionRPC();
+		if (rpc) fn = rpc.GET(fn);
+	}
+	const cachedFn = ((...args) => {
+		const cache = getCache();
+		const intent = untrack(getIntent);
+		const inPreloadFn = getInPreloadFn();
+		const router = getOwner() ? useRouter() : void 0;
+		const navigate = router && router.navigatorFactory();
+		const now = Date.now();
+		const key = name + hashKey(args);
+		let cached = cache.get(key);
+		let tracking;
+		if (isServer) {
+			const e = getRequestEvent();
+			if (e) {
+				const dataOnly = (e.router || (e.router = {})).dataOnly;
+				if (dataOnly) {
+					const data = e && (e.router.data || (e.router.data = {}));
+					if (data && key in data) return data[key];
+					if (Array.isArray(dataOnly) && !matchKey(key, dataOnly)) {
+						data[key] = void 0;
+						return Promise.resolve();
+					}
+				}
+			}
+		}
+		if (getObserver() && !isServer) {
+			tracking = true;
+			onCleanup(() => cached[4].count--);
+		}
+		if (cached && cached[0] && (isServer || !intent && isHydrating() || cached[0] > 0 && (intent === "native" || cached[4].count || Date.now() - cached[0] < PRELOAD_TIMEOUT))) {
+			const handed = cached[3] === "preload" && intent !== "preload";
+			if (handed) {
+				cached[0] = now;
+				cached[3] = intent;
+				!isServer && intent === "navigate" && cached[4][1](cached[0]);
+			}
+			if (tracking) {
+				cached[4].count++;
+				cached[4][0]();
+			}
+			let res = cached[1];
+			if (intent !== "preload") {
+				res = settle(res);
+				if (!handed) !isServer && intent === "navigate" && cached[4][1](cached[0]);
+			}
+			inPreloadFn && "then" in res && res.catch(() => {});
+			isServer && serializeForHydration(key, res);
+			return res;
+		}
+		let res;
+		let adopted = false;
+		if (!isServer && (!intent || now - bootTime < (intent === "native" ? CACHE_TIMEOUT : PRELOAD_TIMEOUT))) {
+			const entry = takeHydrationValue(key);
+			if (entry) {
+				adopted = true;
+				res = entry.status === "pending" ? entry.promise : entry.status === "resolved" ? NativePromise.resolve(entry.value) : NativePromise.reject(entry.error);
+			}
+		}
+		if (!adopted) res = fn(...args);
+		OBSERVE && res && typeof res.then === "function" && stampFlight(res);
+		const stamp = adopted ? bootTime : now;
+		if (cached) {
+			isServer && forwardedCookies.delete(cached);
+			cached[0] = stamp;
+			cached[1] = res;
+			cached[3] = intent;
+			!isServer && intent === "navigate" && cached[4][1](cached[0]);
+		} else {
+			cache.set(key, cached = [
+				stamp,
+				res,
+				,
+				intent,
+				createSignal(stamp, {
+					ownedWrite: true,
+					...DEV && { name: `query:${key}` }
+				})
+			]);
+			cached[4].count = 0;
+		}
+		if (tracking) {
+			cached[4].count++;
+			cached[4][0]();
+		}
+		if (isServer) {
+			const e = getRequestEvent();
+			if (e && e.router.dataOnly) return e.router.data[key] = res;
+		}
+		if (intent !== "preload") res = settle(res);
+		inPreloadFn && "then" in res && res.catch(() => {});
+		isServer && serializeForHydration(key, res);
+		return res;
+		function settle(v) {
+			let cookies = isServer ? forwardedCookies.get(cached) : void 0;
+			if (isServer && !cookies) forwardedCookies.set(cached, cookies = /* @__PURE__ */ new WeakSet());
+			if (!("then" in v)) return handleResponse(false, v, cookies)(v);
+			const read = v.then(handleResponse(false, v, cookies), handleResponse(true, v, cookies));
+			OBSERVE && stampFlight(read, v);
+			return read;
+		}
+		function handleResponse(error, source, cookies) {
+			return async (v) => {
+				let enveloped;
+				let hasEnveloped = false;
+				if (isResponseEnvelope(v)) {
+					enveloped = v.value;
+					hasEnveloped = true;
+					v = v.response;
+				}
+				if (v instanceof Response) {
+					const e = getRequestEvent();
+					if (e) {
+						const headers = e.response.headers;
+						const skipCookies = cookies?.has(headers);
+						for (const [key, value] of v.headers) {
+							if (responseBodyHeaders.has(key)) continue;
+							if (key === "set-cookie") {
+								if (!skipCookies) headers.append(key, value);
+							} else if (headers.get(key) !== value) headers.set(key, value);
+						}
+						if (!skipCookies && v.headers.has("set-cookie")) cookies?.add(headers);
+					}
+					if (applyServerResponse(v, router, navigate, false, e)) return isServer ? void 0 : new Promise(() => {});
+					if (hasEnveloped) v = enveloped;
+					else if (v.body) {
+						const rpc = getServerFunctionRPC();
+						if (rpc) {
+							const decoded = await rpc.decodeResponse(v);
+							if (decoded !== void 0) v = decoded;
+						}
+					}
+				}
+				if (error) {
+					if (!isServer && cached[1] === source) cached[0] = -1;
+					throw v;
+				}
+				if (cached[1] === source) cached[2] = v;
+				return v;
+			};
+		}
+	});
+	cachedFn.keyFor = (...args) => name + hashKey(args);
+	cachedFn.key = name;
+	return cachedFn;
+}
+query.get = (key) => {
+	return getCache().get(key)[2];
+};
+query.set = (key, value) => {
+	const cache = getCache();
+	const now = Date.now();
+	let cached = cache.get(key);
+	if (cached) {
+		isServer && forwardedCookies.delete(cached);
+		cached[0] = now;
+		cached[1] = Promise.resolve(value);
+		cached[2] = value;
+		cached[3] = "preload";
+	} else {
+		cache.set(key, cached = [
+			now,
+			Promise.resolve(value),
+			value,
+			"preload",
+			createSignal(now, {
+				ownedWrite: true,
+				...DEV && { name: `query:${key}` }
+			})
+		]);
+		cached[4].count = 0;
+	}
+};
+query.delete = (key) => getCache().delete(key);
+query.clear = () => getCache().clear();
+/**
+* The reserved `X-Revalidate` key meaning every entry — `revalidate: "*"`
+* on `@solidjs/web`'s response helpers (`REVALIDATE_ALL` there). The
+* host-independent spelling of "all", for hosts whose default is narrower
+* than this router's.
+*/
+/**
+* Applies a server function response's routing metadata, shared by query
+* reads and the single-flight consumer. The redirect carrier (or a real
+* redirect status's `Location`) navigates — softly within the router base,
+* otherwise as a document load — and `X-Revalidate` keys are invalidated
+* before the navigation (so the destination's preloads miss and fetch
+* fresh) and swept after it, inside the same transition, so surviving
+* consumers refetch and hold the commit. Flight data, when delivered, seeds
+* the cache between the two. A read declares nothing by default; a mutation
+* (`mutation`) with no header revalidates everything. Returns whether the
+* response redirected.
+*/
+function applyServerResponse(v, router, navigate, mutation, e, flightData) {
+	let url = v ? v.headers.get(LocationHeader) : null;
+	let carried;
+	let declared = null;
+	if (v && !isServer) {
+		carried = decodeRedirectHeaderValue(v.headers.get(REDIRECT_HEADER));
+		url = carried?.url ?? (REDIRECT_STATUSES.has(v.status) ? url : null);
+		declared = v.headers.get(REVALIDATE_HEADER);
+	}
+	if (url === null && !mutation) return false;
+	const sweep = mutation || declared !== null;
+	const keys = declared !== null ? readRevalidateKeys(declared) : void 0;
+	sweep && cacheKeyOp(keys, (entry) => entry[0] = 0);
+	if (url !== null) {
+		if (!isServer) {
+			const target = new URL(url, window.location.href);
+			if (navigate && target.origin === window.location.origin) {
+				const local = !!carried || url[0] === "/" && url[1] !== "/";
+				const resolved = target.pathname + target.search + target.hash;
+				const path = local ? resolved : router.parsePath(resolved);
+				if (isUnderBase(path, router.base.path()) && (local || new URL(router.renderPath(path), window.location.href).href === target.href)) navigate(path, {
+					replace: true,
+					resolve: false
+				});
+				else window.location.href = target.href;
+			} else window.location.href = target.href;
+		} else if (navigate && url.startsWith("/")) navigate(url, { replace: true });
+		else if (e) e.response.status = 302;
+	}
+	if (flightData) {
+		Object.keys(flightData).forEach((k) => query.set(k, flightData[k]));
+		deliverFlightData(flightData);
+	}
+	sweep && revalidate(keys, false);
+	return url !== null;
+}
+var flightApplications = 0;
+/**
+* Registers the router as the single-flight consumer of the server function
+* transport. Subscribing is the opt-in: while registered, the transport
+* sends the `X-Single-Flight` request header on mutations and delivers the
+* folded payload here — fresh route data is seeded into the `query` cache
+* and the envelope metadata (redirect, `X-Revalidate` keys) is applied
+* before the caller sees its plain return value, whether the call came from
+* an action or straight from an event handler. The Router subscribes at
+* mount on the client unless `singleFlight={false}`. Returns the
+* unsubscribe function.
+*/
+function setupFlightDataConsumer(router) {
+	return subscribeFlightData((data, { response }) => {
+		flightApplications++;
+		applyServerResponse(response, router, router.navigatorFactory(), true, void 0, data);
+	});
+}
+/**
+* Reads an `X-Revalidate` header value into the keys the cache ops take.
+* Named keys are prefix-matched; an empty declaration (`revalidate: []`)
+* yields `[""]`, which `matchKey` matches to nothing; the reserved `*`
+* yields `undefined` — this router's own spelling of everything, the same
+* scope an action with no declaration gets, so an author who wrote "all"
+* explicitly lands on the same path as the default.
+*/
+function readRevalidateKeys(value) {
+	const keys = value.split(",");
+	return keys.includes("*") ? void 0 : keys;
+}
+function matchKey(key, keys) {
+	for (let k of keys) if (k && key.startsWith(k)) return true;
+	return false;
+}
+function hashKey(args) {
+	return JSON.stringify(args, (_, val) => isPlainObject(val) ? Object.keys(val).sort().reduce((result, key) => {
+		result[key] = val[key];
+		return result;
+	}, Object.create(null)) : val);
+}
+function isPlainObject(obj) {
+	let proto;
+	return obj != null && typeof obj === "object" && (!(proto = Object.getPrototypeOf(obj)) || proto === Object.prototype);
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/routers/components.jsx
 var _m$$27 = Symbol();
 var _m$2$19 = Symbol();
 var _d$$28 = {
 	get() {
-		const data = this[_m$$27];
-		return data();
+		return (0, this[_m$$27])();
 	},
 	enumerable: true,
 	configurable: true
@@ -799,8 +2346,7 @@ function _P$2$25(_p5, _p6) {
 _P$2$25.prototype = Object.prototype;
 var _d$4$17 = {
 	get() {
-		const child = this[_m$$27];
-		return child();
+		return (0, this[_m$$27])();
 	},
 	enumerable: true,
 	configurable: true
@@ -813,6 +2359,7 @@ function _P$3$17(_p7, _p8, _p9) {
 }
 _P$3$17.prototype = Object.prototype;
 function Root(props) {
+	isServer && props.routerState.submissions[0]();
 	const location = props.routerState.location;
 	const params = props.routerState.params;
 	const data = createMemo(() => props.preload && untrack(() => {
@@ -854,7 +2401,7 @@ function Routes(props) {
 	let root;
 	let prevMatches;
 	onCleanup(() => disposers.forEach((dispose) => dispose()));
-	const owner = createOwner();
+	const owner = createRoot(() => getOwner());
 	const routeStates = createMemo((prev) => {
 		const nextMatches = props.routerState.matches();
 		const previousMatches = prevMatches;
@@ -911,8 +2458,7 @@ function dataOnly(event, routerState, branches) {
 		});
 	}
 }
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/history.js
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/routers/history.js
 function bindEvent(target, type, handler) {
 	target.addEventListener(type, handler);
 	return () => target.removeEventListener(type, handler);
@@ -920,16 +2466,26 @@ function bindEvent(target, type, handler) {
 var depth;
 function saveCurrentDepth() {
 	const h = window.history;
-	if (!h.state || h.state._depth == null) h.replaceState({
-		...h.state,
-		_depth: h.length - 1
-	}, "");
-	depth = h.state?._depth ?? h.length - 1;
+	let d = h.state?._depth;
+	if (d == null) {
+		d = depth == null ? h.length - 1 : depth + 1;
+		h.replaceState({
+			...h.state,
+			_depth: d
+		}, "");
+	}
+	depth = h.state?._depth ?? d;
 }
 function keepDepth(state) {
 	return {
 		...state,
 		_depth: window.history.state && window.history.state._depth
+	};
+}
+function nextDepth(state) {
+	return {
+		...state,
+		_depth: (depth ?? window.history.length - 1) + 1
 	};
 }
 function notifyIfNotBlocked(notify, block) {
@@ -967,7 +2523,7 @@ function browserHistory() {
 		get: getSource,
 		set({ value, replace, scroll, state }) {
 			if (replace) window.history.replaceState(keepDepth(state), "", value);
-			else window.history.pushState(state, "", value);
+			else window.history.pushState(nextDepth(state), "", value);
 			scrollToHash(decodeURIComponent(window.location.hash.slice(1)), scroll);
 			saveCurrentDepth();
 		},
@@ -986,8 +2542,7 @@ function browserHistory() {
 		}
 	};
 }
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/scrollRestoration.js
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/routers/scrollRestoration.js
 var STORAGE_KEY = "solid-router:scroll";
 var AUTO_KEY = "solid-router:scroll-auto";
 /**
@@ -1141,8 +2696,7 @@ function withScrollRestoration(history, restoration) {
 		}))
 	};
 }
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/routers/factory.jsx
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/routers/factory.jsx
 /**
 * What one location write is, for solid's observe tier: the parametrized
 * route it heads to, the params, where it came from, and — when the write is
@@ -1294,7 +2848,7 @@ function staticIntegration(page, utils) {
 }
 function createRouter(config) {
 	if (DEV && typeof config.preloadLinks === "boolean") console.warn("`preloadLinks` takes preload strategies, not a boolean, and preloads nothing by default. Use `preloadLinks: intentPreload()` for hover/focus preloading.");
-	const basePath = config.base || "";
+	const basePath = (config.base || "").replace(/\/+$/, "");
 	let compiled;
 	let compiledVersion = -1;
 	const branches = () => {
@@ -1383,8 +2937,379 @@ function createRouter(config) {
 	Object.defineProperty(instance, "paths", { get: () => paths || (paths = createPathsProxy(renderPath, basePath)) });
 	return instance;
 }
-//#endregion
-//#region src/lib/use-submission.ts
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/data/action.js
+var submitHooksSymbol = Symbol("routerActionSubmitHooks");
+var settledHooksSymbol = Symbol("routerActionSettledHooks");
+var invokeSymbol = Symbol("routerActionInvoke");
+var busyForms = /* #__PURE__ */ new Map();
+var ownedBusy = /* #__PURE__ */ new WeakSet();
+function busyKey(form) {
+	const action = form.getAttribute("action");
+	if (action) try {
+		return new URL(action, document.baseURI).href;
+	} catch {}
+	return form;
+}
+function showBusy(form) {
+	const busy = busyForms.has(busyKey(form));
+	const value = form.getAttribute("aria-busy");
+	const owned = ownedBusy.has(form);
+	if (owned && value !== null && value !== "true") ownedBusy.delete(form);
+	else if (busy) {
+		if (value === null) {
+			form.setAttribute("aria-busy", "true");
+			ownedBusy.add(form);
+		}
+	} else if (owned) {
+		if (value !== null) form.removeAttribute("aria-busy");
+		ownedBusy.delete(form);
+	}
+}
+/** Marks the form busy; the returned release is one-shot. */
+function markFormBusy(form) {
+	const key = busyKey(form);
+	let entry = busyForms.get(key);
+	if (!entry) busyForms.set(key, entry = {
+		count: 0,
+		forms: /* @__PURE__ */ new Set()
+	});
+	entry.count++;
+	entry.forms.add(form);
+	showBusy(form);
+	let released = false;
+	return () => {
+		if (released) return;
+		released = true;
+		if (--entry.count > 0) return;
+		busyForms.delete(key);
+		entry.forms.forEach(showBusy);
+	};
+}
+/** The claims' form slot: a (re-)claimed form whose action is busy shows it. */
+function claimBusyForm(form) {
+	const entry = busyForms.get(busyKey(form));
+	if (entry) entry.forms.add(form);
+	showBusy(form);
+}
+var actions = /* #__PURE__ */ new Map();
+/**
+* The document-delegation submit handler for router actions. Lives here —
+* not in events.ts — so the router's event wiring holds no static reference
+* to the action module; `installRouterIntegrations` slots it in when the
+* first action is created on the client.
+*/
+function handleFormAction(evt, router, actionBase) {
+	if (evt.defaultPrevented) return;
+	const form = evt.target;
+	let actionRef = evt.submitter && evt.submitter.hasAttribute("formaction") ? evt.submitter.getAttribute("formaction") : form.getAttribute("action");
+	if (!actionRef) return;
+	const serverAction = !actionRef.startsWith("https://action/");
+	if (serverAction) {
+		const url = new URL(actionRef, mockBase);
+		actionRef = router.parsePath(url.pathname + url.search);
+		if (!actionRef.startsWith(actionBase)) return;
+	}
+	if (form.method.toUpperCase() !== "POST") throw new Error("Only POST forms are supported for Actions");
+	const handler = findAction(actionRef) || serverAction && createServerFormAction(actionRef);
+	if (handler) {
+		evt.preventDefault();
+		const data = new FormData(form, evt.submitter);
+		handler.call({
+			r: router,
+			f: form
+		}, form.enctype === "multipart/form-data" ? data : new URLSearchParams(data));
+	}
+}
+/**
+* Looks a rendered action url up in the registry. A server-rendered
+* `.with()` url is only registered if this client made the same binding
+* itself; otherwise its base action (the url without `?args`) is rebound to
+* the rendered arguments, so the submission runs through that action's
+* submit and settled hooks and is recorded under its base.
+*/
+function findAction(url) {
+	const handler = actions.get(url);
+	if (handler) return handler;
+	const query = url.indexOf("?");
+	if (query < 0) return void 0;
+	const base = actions.get(url.slice(0, query));
+	const args = new URLSearchParams(url.slice(query)).get("args");
+	if (!base || args === null) return void 0;
+	let bound;
+	try {
+		bound = JSON.parse(args);
+	} catch {
+		return;
+	}
+	return Array.isArray(bound) ? base.with(...bound) : void 0;
+}
+/**
+* Synthesizes a router action for a server-rendered action url. The url
+* carries everything an invocation needs — the function id in the path
+* (`<endpoint>/<id>`) and any bound `.with()` arguments (plain JSON in
+* `?args`, which the server prepends for natural-encoding bodies exactly as
+* it does for no-JS posts) — so the FormData is posted through the
+* server-function transport, which addresses its own scripted calls at the
+* url's data sibling (`<endpoint>/data/<id>`, solidjs/solid#3094) with the
+* bound query intact: submissions, `aria-busy`, redirects, revalidation,
+* and single-flight all flow through the normal action machinery.
+* Registered under the rendered url, so repeat submits reuse it (and a
+* later real registration overrides it).
+*/
+function createServerFormAction(url) {
+	const id = parseServerFunctionActionUrl(url);
+	if (!id) return void 0;
+	const stub = createServerReference(id, void 0, url);
+	return actionImpl(Object.assign((form) => stub(form), { url }));
+}
+var integrationsInstalled = false;
+function installRouterIntegrations() {
+	if (integrationsInstalled) return;
+	integrationsInstalled = true;
+	if (isServer) provideFlashDecoder((cookieHeader) => import("@solidjs/web/server-functions/server").then((m) => m.decodeFlashCookie(cookieHeader)));
+	else {
+		setRouterFormHandler(handleFormAction);
+		setFormClaimHandler(claimBusyForm);
+	}
+}
+function useSubmissions(fn, filter) {
+	const router = useRouter();
+	const subs = createMemo(() => router.submissions[0]().filter((s) => s.url === fn.base && (!filter || filter(s.input))), {
+		equals: (a, b) => a.length === b.length && a.every((s, i) => s === b[i]),
+		...DEV && { name: "router.submissions" }
+	});
+	return new Proxy([], {
+		get(_, property) {
+			if (property === $TRACK) return subs();
+			return subs()[property];
+		},
+		has(_, property) {
+			return property in subs();
+		}
+	});
+}
+/**
+* @deprecated Call the server function (or a core `action`) directly: the
+* router applies a server function's revalidation and redirect on any call,
+* and a form action is meant to be bound to a form. Will be removed in the
+* next major.
+*/
+function useAction(action) {
+	DEV && warnUseAction();
+	const r = useRouter();
+	return (...args) => action.apply({ r }, args);
+}
+function actionImpl(fn, options = {}) {
+	async function invoke(variables, current) {
+		const router = this.r;
+		const form = this.f;
+		const submitHooks = current[submitHooksSymbol];
+		const settledHooks = current[settledHooksSymbol];
+		const runMutation = () => fn(...variables);
+		let outcome;
+		let committed = false;
+		let settled = false;
+		const settle = () => {
+			if (settled || !committed || !outcome) return;
+			settled = true;
+			const response = outcome.response;
+			release && release();
+			let submission;
+			submission = {
+				input: variables,
+				url,
+				result: response?.data,
+				error: response?.error,
+				clear() {
+					router.submissions[1]((entries) => entries.filter((entry) => entry !== submission));
+				},
+				retry() {
+					submission.clear();
+					return current[invokeSymbol].call({
+						r: router,
+						f: form
+					}, variables, current);
+				}
+			};
+			response && router.submissions[1]((entries) => [...entries, submission]);
+			for (const hook of outcome.hooks) try {
+				hook(submission);
+			} catch (e) {
+				queueMicrotask(() => {
+					throw e;
+				});
+			}
+		};
+		const finish = (response) => {
+			outcome || (outcome = {
+				response,
+				hooks: [...settledHooks.values()]
+			});
+			settle();
+		};
+		const run = action$1(async function* (context) {
+			try {
+				context.optimistic?.();
+				let value;
+				let error = false;
+				try {
+					value = await context.call();
+				} catch (e) {
+					value = e;
+					error = true;
+				}
+				const read = await readResponse(value, error);
+				yield;
+				const response = applyResponse(read, router, flightApplications !== flightApplicationsBefore);
+				finish(response);
+				return response;
+			} catch (e) {
+				finish({ error: e });
+				throw e;
+			}
+		});
+		const release = form && markFormBusy(form);
+		const flightApplicationsBefore = flightApplications;
+		let pending;
+		try {
+			pending = run({
+				call: runMutation,
+				optimistic: submitHooks.size ? () => {
+					for (const hook of submitHooks.values()) hook(...variables);
+				} : void 0
+			});
+		} catch (e) {
+			release && release();
+			throw e;
+		}
+		onSettled(() => {
+			committed = true;
+			settle();
+		});
+		try {
+			await settleActionResult(pending);
+		} catch (e) {
+			finish({ error: e });
+		}
+		const response = outcome.response;
+		if (response) {
+			if (response.error && !form) throw response.error;
+			return response.data;
+		}
+	}
+	const name = (typeof options === "string" ? { name: options } : options).name || (!isServer ? String(hashString(fn.toString())) : void 0);
+	const url = fn.url || name && `https://action/${name}` || "";
+	const wrapped = toAction(invoke, url);
+	if (name) setFunctionName(wrapped, name);
+	return wrapped;
+}
+/**
+* Creates a form action from a mutation (a server function or any async
+* function). See {@link FormAction}.
+*/
+var formAction = actionImpl;
+var useActionWarned = false;
+function warnUseAction() {
+	if (useActionWarned) return;
+	useActionWarned = true;
+	console.warn("[@solidjs/router] `useAction` is deprecated and will be removed in the next major; call the server function or a core `action` directly, and bind form actions to forms.");
+}
+function toAction(invoke, url, boundArgs = [], base = url, submitHooks = /* @__PURE__ */ new Map(), settledHooks = /* @__PURE__ */ new Map()) {
+	const fn = function(...args) {
+		return invoke.call(this, [...boundArgs, ...args], fn);
+	};
+	fn.toString = () => {
+		if (!url) throw new Error("Client Actions need explicit names if server rendered");
+		return url;
+	};
+	fn.with = function(...args) {
+		const bound = [...boundArgs, ...args];
+		const uri = new URL(url, mockBase);
+		uri.searchParams.set("args", hashKey(bound));
+		return toAction(invoke, (uri.origin === "https://action" ? uri.origin : "") + uri.pathname + uri.search, bound, base, submitHooks, settledHooks);
+	};
+	fn.onSubmit = function(hook) {
+		const id = Symbol("actionOnSubmitHook");
+		submitHooks.set(id, hook);
+		getOwner() && onCleanup(() => submitHooks.delete(id));
+		return this;
+	};
+	fn.onSettled = function(hook) {
+		const id = Symbol("actionOnSettledHook");
+		settledHooks.set(id, hook);
+		getOwner() && onCleanup(() => settledHooks.delete(id));
+		return this;
+	};
+	fn.url = url;
+	fn.base = base;
+	fn[submitHooksSymbol] = submitHooks;
+	fn[settledHooksSymbol] = settledHooks;
+	fn[invokeSymbol] = invoke;
+	installRouterIntegrations();
+	if (!isServer) {
+		actions.set(url, fn);
+		getOwner() && onCleanup(() => actions.get(url) === fn && actions.delete(url));
+	}
+	return fn;
+}
+var hashString = (s) => s.split("").reduce((a, b) => (a << 5) - a + b.charCodeAt(0) | 0, 0);
+async function settleActionResult(result) {
+	const value = result;
+	if (value && typeof value.then === "function") return result.then((value) => value);
+	if (value && typeof value.next === "function") {
+		const iterator = value;
+		let next = await iterator.next();
+		while (!next.done) next = await iterator.next();
+		return next.value;
+	}
+	return result;
+}
+async function readResponse(response, error) {
+	let data;
+	let flightData;
+	let metadata;
+	if (isResponseEnvelope(response)) {
+		data = response.value;
+		metadata = response.response;
+	} else if (response instanceof Response) {
+		metadata = response;
+		if (response.body) {
+			const payload = await decodeResponsePayload(response);
+			data = payload.value;
+			flightData = payload.flightData;
+		}
+	} else if (error) return { error: response };
+	else data = response;
+	return {
+		data,
+		flightData,
+		metadata
+	};
+}
+function applyResponse(read, router, metadataHandled) {
+	if ("error" in read) return read;
+	const { data, flightData, metadata } = read;
+	if (!metadataHandled || metadata || flightData) applyServerResponse(metadata, router, router.navigatorFactory(), true, void 0, flightData);
+	return data != null ? { data } : void 0;
+}
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/data/deprecated.js
+/**
+* @deprecated Renamed to `formAction` (the router's action is the form layer;
+* `action` is solid-js's own primitive). Will be removed in the next major.
+*/
+var action = /* #__PURE__ */ (() => {
+	if (!DEV) return formAction;
+	let warned = false;
+	const wrapped = function(...args) {
+		if (!warned) {
+			warned = true;
+			console.warn("[@solidjs/router] `action` is deprecated and will be removed in the next major; use `formAction` instead.");
+		}
+		return formAction.apply(this, args);
+	};
+	return wrapped;
+})();
+// src/lib/use-submission.ts
 /** Router 2 compatibility shim for the removed useSubmission hook. */
 function useSubmission(fn) {
 	const submissions = useSubmissions(fn);
@@ -1408,8 +3333,1148 @@ function useSubmission(fn) {
 		}
 	};
 }
-//#endregion
-//#region src/lib/route-access.ts
+var contract_default = {
+	formatVersion: 1,
+	targetFamily: "sql",
+	target: "postgres",
+	profileHash: "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
+	roots: {
+		"CareSchedule": {
+			"model": "CareSchedule",
+			"namespace": "public"
+		},
+		"CareSession": {
+			"model": "CareSession",
+			"namespace": "public"
+		},
+		"Child": {
+			"model": "Child",
+			"namespace": "public"
+		},
+		"Document": {
+			"model": "Document",
+			"namespace": "public"
+		},
+		"Expense": {
+			"model": "Expense",
+			"namespace": "public"
+		},
+		"Family": {
+			"model": "Family",
+			"namespace": "public"
+		},
+		"FamilyMember": {
+			"model": "FamilyMember",
+			"namespace": "public"
+		},
+		"FamilyService": {
+			"model": "FamilyService",
+			"namespace": "public"
+		},
+		"Notification": {
+			"model": "Notification",
+			"namespace": "public"
+		},
+		"Payment": {
+			"model": "Payment",
+			"namespace": "public"
+		},
+		"Service": {
+			"model": "Service",
+			"namespace": "public"
+		},
+		"SessionExpense": {
+			"model": "SessionExpense",
+			"namespace": "public"
+		},
+		"SessionReport": {
+			"model": "SessionReport",
+			"namespace": "public"
+		},
+		"Setting": {
+			"model": "Setting",
+			"namespace": "public"
+		},
+		"Unavailability": {
+			"model": "Unavailability",
+			"namespace": "public"
+		},
+		"User": {
+			"model": "User",
+			"namespace": "public"
+		},
+		"_CareScheduleChildren": {
+			"model": "CareScheduleChildren",
+			"namespace": "public"
+		},
+		"_CareSessionToChild": {
+			"model": "CareSessionToChild",
+			"namespace": "public"
+		}
+	},
+	domain: /* @__PURE__ */ JSON.parse("{\"namespaces\":{\"public\":{\"models\":{\"CareSchedule\":{\"fields\":{\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"daysOfWeek\":{\"many\":{\"elementNullable\":true},\"nullable\":true,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"DayOfWeek\"}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"endDate\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"endTime\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"familyId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"hourlyRate\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/numeric-bignumber@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":10,\"scale\":2}}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"isActive\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"name\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"recurrence\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"RecurrencePattern\"}}},\"serviceId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"startDate\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"startTime\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"careSessions\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"scheduleId\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}},\"children\":{\"cardinality\":\"N:M\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"A\"]},\"through\":{\"childColumns\":[\"B\"],\"namespaceId\":\"public\",\"parentColumns\":[\"A\"],\"table\":\"_CareScheduleChildren\",\"targetColumns\":[\"id\"]},\"to\":{\"model\":\"Child\",\"namespace\":\"public\"}},\"family\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}},\"service\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"serviceId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Service\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"createdAt\":{\"column\":\"createdAt\"},\"daysOfWeek\":{\"column\":\"daysOfWeek\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"endDate\":{\"column\":\"endDate\"},\"endTime\":{\"column\":\"endTime\"},\"familyId\":{\"column\":\"familyId\"},\"hourlyRate\":{\"column\":\"hourlyRate\"},\"id\":{\"column\":\"id\"},\"isActive\":{\"column\":\"isActive\"},\"name\":{\"column\":\"name\"},\"notes\":{\"column\":\"notes\"},\"recurrence\":{\"column\":\"recurrence\"},\"serviceId\":{\"column\":\"serviceId\"},\"startDate\":{\"column\":\"startDate\"},\"startTime\":{\"column\":\"startTime\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"CareSchedule\"}},\"CareScheduleChildren\":{\"fields\":{\"A\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"B\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"careSchedule\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"A\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"CareSchedule\",\"namespace\":\"public\"}},\"child\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"B\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Child\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"A\":{\"column\":\"A\"},\"B\":{\"column\":\"B\"}},\"namespaceId\":\"public\",\"table\":\"_CareScheduleChildren\"}},\"CareSession\":{\"fields\":{\"actualEnd\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"actualStart\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"afternoonSnackCount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/int4@1\",\"kind\":\"scalar\"}},\"breakfastCount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/int4@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"dinnerCount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/int4@1\",\"kind\":\"scalar\"}},\"dropOffBy\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"dropOffById\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"dropOffTime\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"familyId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"hourlyRate\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/numeric-bignumber@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":10,\"scale\":2}}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"isConfirmed\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"lunchCount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/int4@1\",\"kind\":\"scalar\"}},\"morningSnackCount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/int4@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"pickUpBy\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"pickUpById\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"pickUpTime\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"scheduleId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"scheduledEnd\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"scheduledStart\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"serviceId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"status\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"SessionStatus\"}}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"children\":{\"cardinality\":\"N:M\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"A\"]},\"through\":{\"childColumns\":[\"B\"],\"namespaceId\":\"public\",\"parentColumns\":[\"A\"],\"table\":\"_CareSessionToChild\",\"targetColumns\":[\"id\"]},\"to\":{\"model\":\"Child\",\"namespace\":\"public\"}},\"expenses\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"sessionId\"]},\"to\":{\"model\":\"SessionExpense\",\"namespace\":\"public\"}},\"family\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}},\"payments\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"careSessionId\"]},\"to\":{\"model\":\"Payment\",\"namespace\":\"public\"}},\"reports\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"careSessionId\"]},\"to\":{\"model\":\"SessionReport\",\"namespace\":\"public\"}},\"schedule\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"scheduleId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"CareSchedule\",\"namespace\":\"public\"}},\"service\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"serviceId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Service\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"actualEnd\":{\"column\":\"actualEnd\"},\"actualStart\":{\"column\":\"actualStart\"},\"afternoonSnackCount\":{\"column\":\"afternoonSnackCount\"},\"breakfastCount\":{\"column\":\"breakfastCount\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"dinnerCount\":{\"column\":\"dinnerCount\"},\"dropOffBy\":{\"column\":\"dropOffBy\"},\"dropOffById\":{\"column\":\"dropOffById\"},\"dropOffTime\":{\"column\":\"dropOffTime\"},\"familyId\":{\"column\":\"familyId\"},\"hourlyRate\":{\"column\":\"hourlyRate\"},\"id\":{\"column\":\"id\"},\"isConfirmed\":{\"column\":\"isConfirmed\"},\"lunchCount\":{\"column\":\"lunchCount\"},\"morningSnackCount\":{\"column\":\"morningSnackCount\"},\"notes\":{\"column\":\"notes\"},\"pickUpBy\":{\"column\":\"pickUpBy\"},\"pickUpById\":{\"column\":\"pickUpById\"},\"pickUpTime\":{\"column\":\"pickUpTime\"},\"scheduleId\":{\"column\":\"scheduleId\"},\"scheduledEnd\":{\"column\":\"scheduledEnd\"},\"scheduledStart\":{\"column\":\"scheduledStart\"},\"serviceId\":{\"column\":\"serviceId\"},\"status\":{\"column\":\"status\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"CareSession\"}},\"CareSessionToChild\":{\"fields\":{\"A\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"B\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"careSession\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"A\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}},\"child\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"B\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Child\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"A\":{\"column\":\"A\"},\"B\":{\"column\":\"B\"}},\"namespaceId\":\"public\",\"table\":\"_CareSessionToChild\"}},\"Child\":{\"fields\":{\"allergies\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"dateOfBirth\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"familyId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"firstName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"gender\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"Gender\"}}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"lastName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"medications\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"schoolGrade\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"schoolName\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"schoolTeacher\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"specialNeeds\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"careSchedules\":{\"cardinality\":\"N:M\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"B\"]},\"through\":{\"childColumns\":[\"A\"],\"namespaceId\":\"public\",\"parentColumns\":[\"B\"],\"table\":\"_CareScheduleChildren\",\"targetColumns\":[\"id\"]},\"to\":{\"model\":\"CareSchedule\",\"namespace\":\"public\"}},\"careSessions\":{\"cardinality\":\"N:M\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"B\"]},\"through\":{\"childColumns\":[\"A\"],\"namespaceId\":\"public\",\"parentColumns\":[\"B\"],\"table\":\"_CareSessionToChild\",\"targetColumns\":[\"id\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}},\"family\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}},\"reports\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"childId\"]},\"to\":{\"model\":\"SessionReport\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"allergies\":{\"column\":\"allergies\"},\"createdAt\":{\"column\":\"createdAt\"},\"dateOfBirth\":{\"column\":\"dateOfBirth\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"familyId\":{\"column\":\"familyId\"},\"firstName\":{\"column\":\"firstName\"},\"gender\":{\"column\":\"gender\"},\"id\":{\"column\":\"id\"},\"lastName\":{\"column\":\"lastName\"},\"medications\":{\"column\":\"medications\"},\"notes\":{\"column\":\"notes\"},\"schoolGrade\":{\"column\":\"schoolGrade\"},\"schoolName\":{\"column\":\"schoolName\"},\"schoolTeacher\":{\"column\":\"schoolTeacher\"},\"specialNeeds\":{\"column\":\"specialNeeds\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"Child\"}},\"Document\":{\"fields\":{\"category\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"description\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"familyId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"fileName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"filePath\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"fileSize\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/int4@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"mimeType\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"family\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"category\":{\"column\":\"category\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"description\":{\"column\":\"description\"},\"familyId\":{\"column\":\"familyId\"},\"fileName\":{\"column\":\"fileName\"},\"filePath\":{\"column\":\"filePath\"},\"fileSize\":{\"column\":\"fileSize\"},\"id\":{\"column\":\"id\"},\"mimeType\":{\"column\":\"mimeType\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"Document\"}},\"Expense\":{\"fields\":{\"amount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/numeric-bignumber@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":10,\"scale\":2}}},\"category\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"description\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"expenseDate\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"familyId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"family\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"amount\":{\"column\":\"amount\"},\"category\":{\"column\":\"category\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"description\":{\"column\":\"description\"},\"expenseDate\":{\"column\":\"expenseDate\"},\"familyId\":{\"column\":\"familyId\"},\"id\":{\"column\":\"id\"},\"notes\":{\"column\":\"notes\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"Expense\"}},\"Family\":{\"fields\":{\"address\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"city\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"email\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"emergencyContact\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"emergencyPhone\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"familyName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"parentFirstName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"parentLastName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"phone\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"state\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"zipCode\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"careSchedules\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"CareSchedule\",\"namespace\":\"public\"}},\"careSessions\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}},\"children\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"Child\",\"namespace\":\"public\"}},\"documents\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"Document\",\"namespace\":\"public\"}},\"expenses\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"Expense\",\"namespace\":\"public\"}},\"familyMembers\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"FamilyMember\",\"namespace\":\"public\"}},\"payments\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"Payment\",\"namespace\":\"public\"}},\"services\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"familyId\"]},\"to\":{\"model\":\"FamilyService\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"address\":{\"column\":\"address\"},\"city\":{\"column\":\"city\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"email\":{\"column\":\"email\"},\"emergencyContact\":{\"column\":\"emergencyContact\"},\"emergencyPhone\":{\"column\":\"emergencyPhone\"},\"familyName\":{\"column\":\"familyName\"},\"id\":{\"column\":\"id\"},\"notes\":{\"column\":\"notes\"},\"parentFirstName\":{\"column\":\"parentFirstName\"},\"parentLastName\":{\"column\":\"parentLastName\"},\"phone\":{\"column\":\"phone\"},\"state\":{\"column\":\"state\"},\"updatedAt\":{\"column\":\"updatedAt\"},\"zipCode\":{\"column\":\"zipCode\"}},\"namespaceId\":\"public\",\"table\":\"Family\"}},\"FamilyMember\":{\"fields\":{\"allergies\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"canPickup\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"email\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"familyId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"firstName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"lastName\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"phone\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"relationship\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"MemberRelationship\"}}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"userId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"family\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}},\"user\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"userId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"User\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"allergies\":{\"column\":\"allergies\"},\"canPickup\":{\"column\":\"canPickup\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"email\":{\"column\":\"email\"},\"familyId\":{\"column\":\"familyId\"},\"firstName\":{\"column\":\"firstName\"},\"id\":{\"column\":\"id\"},\"lastName\":{\"column\":\"lastName\"},\"notes\":{\"column\":\"notes\"},\"phone\":{\"column\":\"phone\"},\"relationship\":{\"column\":\"relationship\"},\"updatedAt\":{\"column\":\"updatedAt\"},\"userId\":{\"column\":\"userId\"}},\"namespaceId\":\"public\",\"table\":\"FamilyMember\"}},\"FamilyService\":{\"fields\":{\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"familyId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"serviceId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"family\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}},\"service\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"serviceId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Service\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"familyId\":{\"column\":\"familyId\"},\"id\":{\"column\":\"id\"},\"serviceId\":{\"column\":\"serviceId\"}},\"namespaceId\":\"public\",\"table\":\"FamilyService\"}},\"Notification\":{\"fields\":{\"body\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"careSessionId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"familyId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"read\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"title\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"type\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"userId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"user\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"userId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"User\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"body\":{\"column\":\"body\"},\"careSessionId\":{\"column\":\"careSessionId\"},\"createdAt\":{\"column\":\"createdAt\"},\"familyId\":{\"column\":\"familyId\"},\"id\":{\"column\":\"id\"},\"read\":{\"column\":\"read\"},\"title\":{\"column\":\"title\"},\"type\":{\"column\":\"type\"},\"userId\":{\"column\":\"userId\"}},\"namespaceId\":\"public\",\"table\":\"Notification\"}},\"Payment\":{\"fields\":{\"amount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/numeric-bignumber@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":10,\"scale\":2}}},\"careSessionId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"dueDate\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"familyId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"invoiceNumber\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"method\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"paidDate\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"status\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"PaymentStatus\"}}},\"taxYear\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/int4@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"careSession\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"careSessionId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}},\"family\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"familyId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Family\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"amount\":{\"column\":\"amount\"},\"careSessionId\":{\"column\":\"careSessionId\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"dueDate\":{\"column\":\"dueDate\"},\"familyId\":{\"column\":\"familyId\"},\"id\":{\"column\":\"id\"},\"invoiceNumber\":{\"column\":\"invoiceNumber\"},\"method\":{\"column\":\"method\"},\"notes\":{\"column\":\"notes\"},\"paidDate\":{\"column\":\"paidDate\"},\"status\":{\"column\":\"status\"},\"taxYear\":{\"column\":\"taxYear\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"Payment\"}},\"Service\":{\"fields\":{\"code\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"defaultHourlyRate\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/numeric-bignumber@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":10,\"scale\":2}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"description\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"isActive\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"name\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"pricingType\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"requiresChildren\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"careSchedules\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"serviceId\"]},\"to\":{\"model\":\"CareSchedule\",\"namespace\":\"public\"}},\"careSessions\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"serviceId\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}},\"familyServices\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"serviceId\"]},\"to\":{\"model\":\"FamilyService\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"code\":{\"column\":\"code\"},\"createdAt\":{\"column\":\"createdAt\"},\"defaultHourlyRate\":{\"column\":\"defaultHourlyRate\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"description\":{\"column\":\"description\"},\"id\":{\"column\":\"id\"},\"isActive\":{\"column\":\"isActive\"},\"name\":{\"column\":\"name\"},\"pricingType\":{\"column\":\"pricingType\"},\"requiresChildren\":{\"column\":\"requiresChildren\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"Service\"}},\"SessionExpense\":{\"fields\":{\"amount\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/numeric-bignumber@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":10,\"scale\":2}}},\"category\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"description\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"sessionId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"session\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"sessionId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"amount\":{\"column\":\"amount\"},\"category\":{\"column\":\"category\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"description\":{\"column\":\"description\"},\"id\":{\"column\":\"id\"},\"notes\":{\"column\":\"notes\"},\"sessionId\":{\"column\":\"sessionId\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"SessionExpense\"}},\"SessionReport\":{\"fields\":{\"actionTaken\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"careSessionId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"childId\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"description\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"followUpNeeded\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"reportedById\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"severity\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"ReportSeverity\"}}},\"timestamp\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"title\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"type\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/enum@1\",\"kind\":\"scalar\",\"typeParams\":{\"typeName\":\"ReportType\"}}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}}},\"relations\":{\"careSession\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"careSessionId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"CareSession\",\"namespace\":\"public\"}},\"child\":{\"cardinality\":\"N:1\",\"nullable\":false,\"on\":{\"localFields\":[\"childId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"Child\",\"namespace\":\"public\"}},\"reportedBy\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"reportedById\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"User\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"actionTaken\":{\"column\":\"actionTaken\"},\"careSessionId\":{\"column\":\"careSessionId\"},\"childId\":{\"column\":\"childId\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"description\":{\"column\":\"description\"},\"followUpNeeded\":{\"column\":\"followUpNeeded\"},\"id\":{\"column\":\"id\"},\"reportedById\":{\"column\":\"reportedById\"},\"severity\":{\"column\":\"severity\"},\"timestamp\":{\"column\":\"timestamp\"},\"title\":{\"column\":\"title\"},\"type\":{\"column\":\"type\"},\"updatedAt\":{\"column\":\"updatedAt\"}},\"namespaceId\":\"public\",\"table\":\"SessionReport\"}},\"Setting\":{\"fields\":{\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"key\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"type\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"value\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{},\"storage\":{\"fields\":{\"createdAt\":{\"column\":\"createdAt\"},\"id\":{\"column\":\"id\"},\"key\":{\"column\":\"key\"},\"type\":{\"column\":\"type\"},\"updatedAt\":{\"column\":\"updatedAt\"},\"value\":{\"column\":\"value\"}},\"namespaceId\":\"public\",\"table\":\"Setting\"}},\"Unavailability\":{\"fields\":{\"allDay\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"deletedAt\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"endDate\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"endTime\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"notes\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"reason\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"startDate\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"startTime\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"userId\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"user\":{\"cardinality\":\"N:1\",\"nullable\":true,\"on\":{\"localFields\":[\"userId\"],\"targetFields\":[\"id\"]},\"to\":{\"model\":\"User\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"allDay\":{\"column\":\"allDay\"},\"createdAt\":{\"column\":\"createdAt\"},\"deletedAt\":{\"column\":\"deletedAt\"},\"endDate\":{\"column\":\"endDate\"},\"endTime\":{\"column\":\"endTime\"},\"id\":{\"column\":\"id\"},\"notes\":{\"column\":\"notes\"},\"reason\":{\"column\":\"reason\"},\"startDate\":{\"column\":\"startDate\"},\"startTime\":{\"column\":\"startTime\"},\"updatedAt\":{\"column\":\"updatedAt\"},\"userId\":{\"column\":\"userId\"}},\"namespaceId\":\"public\",\"table\":\"Unavailability\"}},\"User\":{\"fields\":{\"createdAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"email\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"firstName\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"id\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"isOwner\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/bool@1\",\"kind\":\"scalar\"}},\"lastName\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"password\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"phone\":{\"nullable\":true,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}},\"updatedAt\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/timestamptz-date@1\",\"kind\":\"scalar\",\"typeParams\":{\"precision\":3}}},\"username\":{\"nullable\":false,\"type\":{\"codecId\":\"pg/text@1\",\"kind\":\"scalar\"}}},\"relations\":{\"familyMember\":{\"cardinality\":\"1:1\",\"nullable\":true,\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"userId\"]},\"to\":{\"model\":\"FamilyMember\",\"namespace\":\"public\"}},\"notifications\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"userId\"]},\"to\":{\"model\":\"Notification\",\"namespace\":\"public\"}},\"reports\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"reportedById\"]},\"to\":{\"model\":\"SessionReport\",\"namespace\":\"public\"}},\"unavailabilities\":{\"cardinality\":\"1:N\",\"on\":{\"localFields\":[\"id\"],\"targetFields\":[\"userId\"]},\"to\":{\"model\":\"Unavailability\",\"namespace\":\"public\"}}},\"storage\":{\"fields\":{\"createdAt\":{\"column\":\"createdAt\"},\"email\":{\"column\":\"email\"},\"firstName\":{\"column\":\"firstName\"},\"id\":{\"column\":\"id\"},\"isOwner\":{\"column\":\"isOwner\"},\"lastName\":{\"column\":\"lastName\"},\"password\":{\"column\":\"password\"},\"phone\":{\"column\":\"phone\"},\"updatedAt\":{\"column\":\"updatedAt\"},\"username\":{\"column\":\"username\"}},\"namespaceId\":\"public\",\"table\":\"User\"}}}}}}"),
+	storage: /* @__PURE__ */ JSON.parse("{\"namespaces\":{\"public\":{\"entries\":{\"native_enum\":{\"DayOfWeek\":{\"kind\":\"postgres-enum\",\"members\":[\"SUNDAY\",\"MONDAY\",\"TUESDAY\",\"WEDNESDAY\",\"THURSDAY\",\"FRIDAY\",\"SATURDAY\"],\"typeName\":\"DayOfWeek\"},\"Gender\":{\"kind\":\"postgres-enum\",\"members\":[\"MALE\",\"FEMALE\",\"OTHER\",\"PREFER_NOT_TO_SAY\"],\"typeName\":\"Gender\"},\"MemberRelationship\":{\"kind\":\"postgres-enum\",\"members\":[\"PARENT\",\"GRANDPARENT\",\"AUNT_UNCLE\",\"SIBLING\",\"BABYSITTER\",\"NANNY\",\"OTHER\"],\"typeName\":\"MemberRelationship\"},\"PaymentStatus\":{\"kind\":\"postgres-enum\",\"members\":[\"PENDING\",\"PAID\",\"OVERDUE\",\"CANCELLED\"],\"typeName\":\"PaymentStatus\"},\"RecurrencePattern\":{\"kind\":\"postgres-enum\",\"members\":[\"ONCE\",\"WEEKLY\",\"BIWEEKLY\",\"MONTHLY\"],\"typeName\":\"RecurrencePattern\"},\"ReportSeverity\":{\"kind\":\"postgres-enum\",\"members\":[\"INFO\",\"MINOR\",\"MODERATE\",\"SEVERE\"],\"typeName\":\"ReportSeverity\"},\"ReportType\":{\"kind\":\"postgres-enum\",\"members\":[\"INCIDENT\",\"ACCIDENT\",\"BEHAVIOR\",\"MEAL\",\"NAP\",\"ACTIVITY\",\"MEDICATION\",\"MILESTONE\",\"GENERAL\"],\"typeName\":\"ReportType\"},\"SessionStatus\":{\"kind\":\"postgres-enum\",\"members\":[\"SCHEDULED\",\"IN_PROGRESS\",\"COMPLETED\",\"CANCELLED\"],\"typeName\":\"SessionStatus\"}},\"table\":{\"CareSchedule\":{\"columns\":{\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"daysOfWeek\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"many\":{\"elementNullable\":true},\"nullable\":true,\"typeParams\":{\"typeName\":\"DayOfWeek\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"DayOfWeek\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"endDate\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"endTime\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"hourlyRate\":{\"codecId\":\"pg/numeric-bignumber@1\",\"dataType\":\"pg/numeric\",\"nullable\":true,\"typeParams\":{\"precision\":10,\"scale\":2}},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"isActive\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":true},\"nullable\":false},\"name\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"recurrence\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"default\":{\"kind\":\"literal\",\"value\":\"WEEKLY\"},\"nullable\":false,\"typeParams\":{\"typeName\":\"RecurrencePattern\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"RecurrencePattern\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"serviceId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"startDate\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"startTime\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"CareSchedule_familyId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"CareSchedule\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}},{\"index\":{\"name\":\"CareSchedule_serviceId_idx\"},\"onDelete\":\"restrict\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"serviceId\"],\"namespaceId\":\"public\",\"tableName\":\"CareSchedule\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Service\"}}],\"indexes\":[{\"columns\":[\"deletedAt\"],\"name\":\"CareSchedule_deletedAt_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"CareSchedule_familyId_idx\",\"unique\":false},{\"columns\":[\"isActive\"],\"name\":\"CareSchedule_isActive_idx\",\"unique\":false},{\"columns\":[\"serviceId\"],\"name\":\"CareSchedule_serviceId_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"CareSession\":{\"columns\":{\"actualEnd\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"actualStart\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"afternoonSnackCount\":{\"codecId\":\"pg/int4@1\",\"dataType\":\"pg/int4\",\"default\":{\"kind\":\"literal\",\"value\":0},\"nullable\":false},\"breakfastCount\":{\"codecId\":\"pg/int4@1\",\"dataType\":\"pg/int4\",\"default\":{\"kind\":\"literal\",\"value\":0},\"nullable\":false},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"dinnerCount\":{\"codecId\":\"pg/int4@1\",\"dataType\":\"pg/int4\",\"default\":{\"kind\":\"literal\",\"value\":0},\"nullable\":false},\"dropOffBy\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"dropOffById\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"dropOffTime\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"hourlyRate\":{\"codecId\":\"pg/numeric-bignumber@1\",\"dataType\":\"pg/numeric\",\"nullable\":true,\"typeParams\":{\"precision\":10,\"scale\":2}},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"isConfirmed\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":false},\"nullable\":false},\"lunchCount\":{\"codecId\":\"pg/int4@1\",\"dataType\":\"pg/int4\",\"default\":{\"kind\":\"literal\",\"value\":0},\"nullable\":false},\"morningSnackCount\":{\"codecId\":\"pg/int4@1\",\"dataType\":\"pg/int4\",\"default\":{\"kind\":\"literal\",\"value\":0},\"nullable\":false},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"pickUpBy\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"pickUpById\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"pickUpTime\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"scheduleId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"scheduledEnd\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"scheduledStart\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"serviceId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"status\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"default\":{\"kind\":\"literal\",\"value\":\"SCHEDULED\"},\"nullable\":false,\"typeParams\":{\"typeName\":\"SessionStatus\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"SessionStatus\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"CareSession_familyId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"CareSession\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}},{\"index\":{\"name\":\"CareSession_scheduleId_idx\"},\"onDelete\":\"setNull\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"scheduleId\"],\"namespaceId\":\"public\",\"tableName\":\"CareSession\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"CareSchedule\"}},{\"index\":{\"name\":\"CareSession_serviceId_idx\"},\"onDelete\":\"restrict\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"serviceId\"],\"namespaceId\":\"public\",\"tableName\":\"CareSession\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Service\"}}],\"indexes\":[{\"columns\":[\"deletedAt\"],\"name\":\"CareSession_deletedAt_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"CareSession_familyId_idx\",\"unique\":false},{\"columns\":[\"isConfirmed\"],\"name\":\"CareSession_isConfirmed_idx\",\"unique\":false},{\"columns\":[\"scheduleId\"],\"name\":\"CareSession_scheduleId_idx\",\"unique\":false},{\"columns\":[\"scheduledStart\"],\"name\":\"CareSession_scheduledStart_idx\",\"unique\":false},{\"columns\":[\"serviceId\"],\"name\":\"CareSession_serviceId_idx\",\"unique\":false},{\"columns\":[\"status\"],\"name\":\"CareSession_status_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Child\":{\"columns\":{\"allergies\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"dateOfBirth\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"firstName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"gender\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"nullable\":true,\"typeParams\":{\"typeName\":\"Gender\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"Gender\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"lastName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"medications\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"schoolGrade\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"schoolName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"schoolTeacher\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"specialNeeds\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"Child_familyId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"Child\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}}],\"indexes\":[{\"columns\":[\"deletedAt\"],\"name\":\"Child_deletedAt_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"Child_familyId_idx\",\"unique\":false},{\"columns\":[\"lastName\",\"firstName\"],\"name\":\"Child_lastName_firstName_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Document\":{\"columns\":{\"category\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"description\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"fileName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"filePath\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"fileSize\":{\"codecId\":\"pg/int4@1\",\"dataType\":\"pg/int4\",\"nullable\":true},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"mimeType\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"Document_familyId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"Document\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}}],\"indexes\":[{\"columns\":[\"category\"],\"name\":\"Document_category_idx\",\"unique\":false},{\"columns\":[\"deletedAt\"],\"name\":\"Document_deletedAt_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"Document_familyId_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Expense\":{\"columns\":{\"amount\":{\"codecId\":\"pg/numeric-bignumber@1\",\"dataType\":\"pg/numeric\",\"nullable\":false,\"typeParams\":{\"precision\":10,\"scale\":2}},\"category\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"description\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"expenseDate\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"Expense_familyId_idx\"},\"onDelete\":\"setNull\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"Expense\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}}],\"indexes\":[{\"columns\":[\"category\"],\"name\":\"Expense_category_idx\",\"unique\":false},{\"columns\":[\"deletedAt\"],\"name\":\"Expense_deletedAt_idx\",\"unique\":false},{\"columns\":[\"expenseDate\"],\"name\":\"Expense_expenseDate_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"Expense_familyId_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Family\":{\"columns\":{\"address\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"city\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"email\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"emergencyContact\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"emergencyPhone\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"familyName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"parentFirstName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"parentLastName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"phone\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"state\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"zipCode\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true}},\"foreignKeys\":[],\"indexes\":[{\"columns\":[\"deletedAt\"],\"name\":\"Family_deletedAt_idx\",\"unique\":false},{\"columns\":[\"email\"],\"name\":\"Family_email_idx\",\"unique\":false},{\"columns\":[\"familyName\"],\"name\":\"Family_familyName_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"FamilyMember\":{\"columns\":{\"allergies\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"canPickup\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":false},\"nullable\":false},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"email\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"firstName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"lastName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"phone\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"relationship\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"nullable\":false,\"typeParams\":{\"typeName\":\"MemberRelationship\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"MemberRelationship\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"userId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true}},\"foreignKeys\":[{\"index\":{\"name\":\"FamilyMember_familyId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"FamilyMember\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}},{\"index\":{\"name\":\"FamilyMember_userId_key\"},\"onDelete\":\"setNull\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"userId\"],\"namespaceId\":\"public\",\"tableName\":\"FamilyMember\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"User\"}}],\"indexes\":[{\"columns\":[\"canPickup\"],\"name\":\"FamilyMember_canPickup_idx\",\"unique\":false},{\"columns\":[\"deletedAt\"],\"name\":\"FamilyMember_deletedAt_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"FamilyMember_familyId_idx\",\"unique\":false},{\"columns\":[\"userId\"],\"name\":\"FamilyMember_userId_key\",\"unique\":true}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"FamilyService\":{\"columns\":{\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"serviceId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false}},\"foreignKeys\":[{\"index\":{\"name\":\"FamilyService_familyId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"FamilyService\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}},{\"index\":{\"name\":\"FamilyService_serviceId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"serviceId\"],\"namespaceId\":\"public\",\"tableName\":\"FamilyService\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Service\"}}],\"indexes\":[{\"columns\":[\"deletedAt\"],\"name\":\"FamilyService_deletedAt_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"FamilyService_familyId_idx\",\"unique\":false},{\"columns\":[\"familyId\",\"serviceId\"],\"name\":\"FamilyService_familyId_serviceId_key\",\"unique\":true},{\"columns\":[\"serviceId\"],\"name\":\"FamilyService_serviceId_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Notification\":{\"columns\":{\"body\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"careSessionId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"read\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":false},\"nullable\":false},\"title\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"type\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"userId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false}},\"foreignKeys\":[{\"index\":{\"name\":\"Notification_userId_read_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"userId\"],\"namespaceId\":\"public\",\"tableName\":\"Notification\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"User\"}}],\"indexes\":[{\"columns\":[\"userId\",\"createdAt\"],\"name\":\"Notification_userId_createdAt_idx\",\"unique\":false},{\"columns\":[\"userId\",\"read\"],\"name\":\"Notification_userId_read_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Payment\":{\"columns\":{\"amount\":{\"codecId\":\"pg/numeric-bignumber@1\",\"dataType\":\"pg/numeric\",\"nullable\":false,\"typeParams\":{\"precision\":10,\"scale\":2}},\"careSessionId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"dueDate\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"familyId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"invoiceNumber\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"method\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"paidDate\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"status\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"default\":{\"kind\":\"literal\",\"value\":\"PENDING\"},\"nullable\":false,\"typeParams\":{\"typeName\":\"PaymentStatus\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"PaymentStatus\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"taxYear\":{\"codecId\":\"pg/int4@1\",\"dataType\":\"pg/int4\",\"nullable\":true},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"Payment_familyId_idx\"},\"onDelete\":\"restrict\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"familyId\"],\"namespaceId\":\"public\",\"tableName\":\"Payment\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Family\"}},{\"onDelete\":\"setNull\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"careSessionId\"],\"namespaceId\":\"public\",\"tableName\":\"Payment\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"CareSession\"}}],\"indexes\":[{\"columns\":[\"deletedAt\"],\"name\":\"Payment_deletedAt_idx\",\"unique\":false},{\"columns\":[\"dueDate\"],\"name\":\"Payment_dueDate_idx\",\"unique\":false},{\"columns\":[\"familyId\"],\"name\":\"Payment_familyId_idx\",\"unique\":false},{\"columns\":[\"invoiceNumber\"],\"name\":\"Payment_invoiceNumber_key\",\"unique\":true},{\"columns\":[\"paidDate\"],\"name\":\"Payment_paidDate_idx\",\"unique\":false},{\"columns\":[\"status\"],\"name\":\"Payment_status_idx\",\"unique\":false},{\"columns\":[\"taxYear\"],\"name\":\"Payment_taxYear_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Service\":{\"columns\":{\"code\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"defaultHourlyRate\":{\"codecId\":\"pg/numeric-bignumber@1\",\"dataType\":\"pg/numeric\",\"nullable\":true,\"typeParams\":{\"precision\":10,\"scale\":2}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"description\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"isActive\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":true},\"nullable\":false},\"name\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"pricingType\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"default\":{\"kind\":\"literal\",\"value\":\"FLAT\"},\"nullable\":false},\"requiresChildren\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":false},\"nullable\":false},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[],\"indexes\":[{\"columns\":[\"code\"],\"name\":\"Service_code_idx\",\"unique\":false},{\"columns\":[\"code\"],\"name\":\"Service_code_key\",\"unique\":true},{\"columns\":[\"deletedAt\"],\"name\":\"Service_deletedAt_idx\",\"unique\":false},{\"columns\":[\"isActive\"],\"name\":\"Service_isActive_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"SessionExpense\":{\"columns\":{\"amount\":{\"codecId\":\"pg/numeric-bignumber@1\",\"dataType\":\"pg/numeric\",\"nullable\":false,\"typeParams\":{\"precision\":10,\"scale\":2}},\"category\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"description\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"sessionId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"SessionExpense_sessionId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"sessionId\"],\"namespaceId\":\"public\",\"tableName\":\"SessionExpense\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"CareSession\"}}],\"indexes\":[{\"columns\":[\"category\"],\"name\":\"SessionExpense_category_idx\",\"unique\":false},{\"columns\":[\"deletedAt\"],\"name\":\"SessionExpense_deletedAt_idx\",\"unique\":false},{\"columns\":[\"sessionId\"],\"name\":\"SessionExpense_sessionId_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"SessionReport\":{\"columns\":{\"actionTaken\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"careSessionId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"childId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"description\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"followUpNeeded\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":false},\"nullable\":false},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"reportedById\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"severity\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"default\":{\"kind\":\"literal\",\"value\":\"INFO\"},\"nullable\":false,\"typeParams\":{\"typeName\":\"ReportSeverity\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"ReportSeverity\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"timestamp\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"title\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"type\":{\"codecId\":\"pg/enum@1\",\"dataType\":\"pg/enum\",\"nullable\":false,\"typeParams\":{\"typeName\":\"ReportType\"},\"valueSet\":{\"entityKind\":\"valueSet\",\"entityName\":\"ReportType\",\"namespaceId\":\"public\",\"plane\":\"storage\"}},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}}},\"foreignKeys\":[{\"index\":{\"name\":\"SessionReport_careSessionId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"careSessionId\"],\"namespaceId\":\"public\",\"tableName\":\"SessionReport\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"CareSession\"}},{\"index\":{\"name\":\"SessionReport_childId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"childId\"],\"namespaceId\":\"public\",\"tableName\":\"SessionReport\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Child\"}},{\"onDelete\":\"setNull\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"reportedById\"],\"namespaceId\":\"public\",\"tableName\":\"SessionReport\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"User\"}}],\"indexes\":[{\"columns\":[\"careSessionId\"],\"name\":\"SessionReport_careSessionId_idx\",\"unique\":false},{\"columns\":[\"childId\"],\"name\":\"SessionReport_childId_idx\",\"unique\":false},{\"columns\":[\"deletedAt\"],\"name\":\"SessionReport_deletedAt_idx\",\"unique\":false},{\"columns\":[\"severity\"],\"name\":\"SessionReport_severity_idx\",\"unique\":false},{\"columns\":[\"timestamp\"],\"name\":\"SessionReport_timestamp_idx\",\"unique\":false},{\"columns\":[\"type\"],\"name\":\"SessionReport_type_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Setting\":{\"columns\":{\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"key\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"type\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"default\":{\"kind\":\"literal\",\"value\":\"string\"},\"nullable\":false},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"value\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false}},\"foreignKeys\":[],\"indexes\":[{\"columns\":[\"key\"],\"name\":\"Setting_key_idx\",\"unique\":false},{\"columns\":[\"key\"],\"name\":\"Setting_key_key\",\"unique\":true}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"Unavailability\":{\"columns\":{\"allDay\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":true},\"nullable\":false},\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"deletedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":true,\"typeParams\":{\"precision\":3}},\"endDate\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"endTime\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"notes\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"reason\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"startDate\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"startTime\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"userId\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true}},\"foreignKeys\":[{\"index\":{\"name\":\"Unavailability_userId_idx\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"userId\"],\"namespaceId\":\"public\",\"tableName\":\"Unavailability\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"User\"}}],\"indexes\":[{\"columns\":[\"deletedAt\"],\"name\":\"Unavailability_deletedAt_idx\",\"unique\":false},{\"columns\":[\"endDate\"],\"name\":\"Unavailability_endDate_idx\",\"unique\":false},{\"columns\":[\"startDate\"],\"name\":\"Unavailability_startDate_idx\",\"unique\":false},{\"columns\":[\"userId\"],\"name\":\"Unavailability_userId_idx\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"User\":{\"columns\":{\"createdAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"default\":{\"expression\":\"now()\",\"kind\":\"function\"},\"nullable\":false,\"typeParams\":{\"precision\":3}},\"email\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"firstName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"id\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"isOwner\":{\"codecId\":\"pg/bool@1\",\"dataType\":\"pg/bool\",\"default\":{\"kind\":\"literal\",\"value\":false},\"nullable\":false},\"lastName\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"password\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"phone\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":true},\"updatedAt\":{\"codecId\":\"pg/timestamptz-date@1\",\"dataType\":\"pg/timestamptz\",\"nullable\":false,\"typeParams\":{\"precision\":3}},\"username\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false}},\"foreignKeys\":[],\"indexes\":[{\"columns\":[\"email\"],\"name\":\"User_email_idx\",\"unique\":false},{\"columns\":[\"email\"],\"name\":\"User_email_key\",\"unique\":true},{\"columns\":[\"isOwner\"],\"name\":\"User_isOwner_idx\",\"unique\":false},{\"columns\":[\"username\"],\"name\":\"User_username_key\",\"unique\":true}],\"primaryKey\":{\"columns\":[\"id\"]},\"uniques\":[]},\"_CareScheduleChildren\":{\"columns\":{\"A\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"B\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false}},\"foreignKeys\":[{\"index\":{\"name\":\"_CareScheduleChildren_B_index\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"B\"],\"namespaceId\":\"public\",\"tableName\":\"_CareScheduleChildren\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Child\"}},{\"index\":{\"primaryKey\":true},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"A\"],\"namespaceId\":\"public\",\"tableName\":\"_CareScheduleChildren\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"CareSchedule\"}}],\"indexes\":[{\"columns\":[\"B\"],\"name\":\"_CareScheduleChildren_B_index\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"A\",\"B\"],\"name\":\"_CareScheduleChildren_AB_pkey\"},\"uniques\":[]},\"_CareSessionToChild\":{\"columns\":{\"A\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false},\"B\":{\"codecId\":\"pg/text@1\",\"dataType\":\"pg/text\",\"nullable\":false}},\"foreignKeys\":[{\"index\":{\"name\":\"_CareSessionToChild_B_index\"},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"B\"],\"namespaceId\":\"public\",\"tableName\":\"_CareSessionToChild\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"Child\"}},{\"index\":{\"primaryKey\":true},\"onDelete\":\"cascade\",\"onUpdate\":\"cascade\",\"source\":{\"columns\":[\"A\"],\"namespaceId\":\"public\",\"tableName\":\"_CareSessionToChild\"},\"target\":{\"columns\":[\"id\"],\"namespaceId\":\"public\",\"tableName\":\"CareSession\"}}],\"indexes\":[{\"columns\":[\"B\"],\"name\":\"_CareSessionToChild_B_index\",\"unique\":false}],\"primaryKey\":{\"columns\":[\"A\",\"B\"],\"name\":\"_CareSessionToChild_AB_pkey\"},\"uniques\":[]}},\"valueSet\":{\"DayOfWeek\":{\"kind\":\"valueSet\",\"values\":[\"SUNDAY\",\"MONDAY\",\"TUESDAY\",\"WEDNESDAY\",\"THURSDAY\",\"FRIDAY\",\"SATURDAY\"]},\"Gender\":{\"kind\":\"valueSet\",\"values\":[\"MALE\",\"FEMALE\",\"OTHER\",\"PREFER_NOT_TO_SAY\"]},\"MemberRelationship\":{\"kind\":\"valueSet\",\"values\":[\"PARENT\",\"GRANDPARENT\",\"AUNT_UNCLE\",\"SIBLING\",\"BABYSITTER\",\"NANNY\",\"OTHER\"]},\"PaymentStatus\":{\"kind\":\"valueSet\",\"values\":[\"PENDING\",\"PAID\",\"OVERDUE\",\"CANCELLED\"]},\"RecurrencePattern\":{\"kind\":\"valueSet\",\"values\":[\"ONCE\",\"WEEKLY\",\"BIWEEKLY\",\"MONTHLY\"]},\"ReportSeverity\":{\"kind\":\"valueSet\",\"values\":[\"INFO\",\"MINOR\",\"MODERATE\",\"SEVERE\"]},\"ReportType\":{\"kind\":\"valueSet\",\"values\":[\"INCIDENT\",\"ACCIDENT\",\"BEHAVIOR\",\"MEAL\",\"NAP\",\"ACTIVITY\",\"MEDICATION\",\"MILESTONE\",\"GENERAL\"]},\"SessionStatus\":{\"kind\":\"valueSet\",\"values\":[\"SCHEDULED\",\"IN_PROGRESS\",\"COMPLETED\",\"CANCELLED\"]}}},\"id\":\"public\",\"kind\":\"postgres-schema\"}},\"storageHash\":\"6357f6ecb2c66a292b17355408d7ba87d9e8c016329f988467b7d6dbeaf547b2\"}"),
+	execution: {
+		"executionHash": "f0697fc6cae865df4f655c335f025b3f183cfe08087525655020c52284fb61f6",
+		"mutations": { "defaults": [
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "CareSchedule",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "CareSchedule",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "CareSchedule",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "CareSession",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "CareSession",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "CareSession",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Child",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Child",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Child",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Document",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Document",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Document",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Expense",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Expense",
+					"field": "expenseDate",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Expense",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Expense",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Family",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Family",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Family",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "FamilyMember",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "FamilyMember",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "FamilyMember",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "FamilyService",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "FamilyService",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Notification",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Notification",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Payment",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Payment",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Payment",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Service",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Service",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Service",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "SessionExpense",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "SessionExpense",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "SessionExpense",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "SessionReport",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "SessionReport",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "SessionReport",
+					"field": "timestamp",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "SessionReport",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Setting",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Setting",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Setting",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Unavailability",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "Unavailability",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "Unavailability",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "User",
+					"field": "createdAt",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "uuidv4",
+					"kind": "generator"
+				},
+				"ref": {
+					"entry": "User",
+					"field": "id",
+					"namespace": "public"
+				}
+			},
+			{
+				"onCreate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"onUpdate": {
+					"id": "timestampNow",
+					"kind": "generator",
+					"params": { "precision": 3 }
+				},
+				"ref": {
+					"entry": "User",
+					"field": "updatedAt",
+					"namespace": "public"
+				}
+			}
+		] }
+	},
+	requiredCapabilities: [
+		"conn.interactiveTransactions",
+		"db.checkConstraint",
+		"db.defaultInInsert",
+		"db.distinctOn",
+		"db.forKeyShare",
+		"db.forNoKeyUpdate",
+		"db.forShare",
+		"db.forUpdate",
+		"db.fullJoin",
+		"db.indexNullsOrder",
+		"db.insertOnConflictSkip",
+		"db.insertOnConflictTarget",
+		"db.insertOnConflictWithoutTarget",
+		"db.jsonAgg",
+		"db.jsonAggWithoutTruncation",
+		"db.lateral",
+		"db.lockNowait",
+		"db.lockOf",
+		"db.lockSkipLocked",
+		"db.outerReferencesInDerivedTables",
+		"db.returning",
+		"db.rightJoin",
+		"db.scalarList"
+	],
+	extensions: {},
+	meta: {},
+	_generated: {
+		"warning": "⚠️  GENERATED FILE - DO NOT EDIT",
+		"message": "This file is automatically generated by \"prisma contract emit\".",
+		"regenerate": "To regenerate, run: prisma contract emit"
+	}
+};
+// src/lib/db.ts
+if (process.env.NODE_ENV === "production") {
+	const envPath = resolve(process.cwd(), ".env");
+	const result = config({ path: envPath });
+	if (result.error) console.warn(`[DB] Warning: Could not load .env file: ${result.error.message}`);
+	else console.log(`[DB] Loaded .env from: ${envPath}`);
+}
+function resolveDatabaseUrl() {
+	const dbUrl = process.env.DATABASE_URL;
+	console.log(`[DB] Initial DATABASE_URL check - contains slcert: ${dbUrl?.includes("slcert=")}`);
+	if (!dbUrl?.includes("slcert=")) return dbUrl;
+	const certPathMatch = dbUrl.match(/slcert=([^&]+)/);
+	if (!certPathMatch) {
+		console.error(`[DB] ❌ Could not extract certificate path from DATABASE_URL`);
+		return dbUrl;
+	}
+	let certPath = decodeURIComponent(certPathMatch[1]);
+	const originalCertPath = certPath;
+	const cwd = process.cwd();
+	console.log(`[DB] Original certificate path from env: ${originalCertPath}`);
+	console.log(`[DB] Current working directory: ${cwd}`);
+	const pathsToTry = [];
+	if (certPath.startsWith("/")) pathsToTry.push(certPath);
+	else {
+		if (certPath.startsWith("../")) pathsToTry.push(resolve(cwd, certPath));
+		else pathsToTry.push(resolve(cwd, certPath));
+		pathsToTry.push(resolve(cwd, "lnpg-cert.crt"), resolve(cwd, "certs", "lnpg-cert.crt"), resolve(cwd, "..", "lnpg-cert.crt"), resolve(cwd, "..", "..", "lnpg-cert.crt"), "/etc/ssl/certs/lnpg-cert.crt", "/root/lnpg-cert.crt");
+	}
+	console.log(`[DB] Trying certificate paths:`, pathsToTry);
+	for (const testPath of pathsToTry) if (existsSync(testPath)) {
+		console.log(`[DB] ✅ SSL certificate found at: ${testPath}`);
+		const urlPath = testPath.replace(/\\/g, "/");
+		const updatedUrl = dbUrl.replace(/slcert=[^&]+/, `slcert=${encodeURIComponent(urlPath)}`);
+		console.log(`[DB] ✅ Updated DATABASE_URL with resolved certificate path`);
+		return updatedUrl;
+	}
+	console.error(`[DB] ❌ SSL certificate not found!`);
+	console.error(`[DB] ❌ Original path: ${originalCertPath}`);
+	console.error(`[DB] ❌ Current working directory: ${cwd}`);
+	console.error(`[DB] ❌ Tried ${pathsToTry.length} locations:`, pathsToTry);
+	console.error(`[DB] ❌ Please ensure lnpg-cert.crt is deployed to your production server.`);
+	console.error(`[DB] ❌ Recommended: Place certificate at ${resolve(cwd, "lnpg-cert.crt")}`);
+	return dbUrl;
+}
+console.log(`[DB] ===== Database Connection Initialization =====`);
+console.log(`[DB] NODE_ENV: ${process.env.NODE_ENV || "not set"}`);
+console.log(`[DB] DATABASE_URL is set: ${!!process.env.DATABASE_URL}`);
+var resolvedDatabaseUrl = resolveDatabaseUrl();
+if (resolvedDatabaseUrl && resolvedDatabaseUrl !== process.env.DATABASE_URL) {
+	process.env.DATABASE_URL = resolvedDatabaseUrl;
+	console.log(`[DB] ✅ DATABASE_URL updated with resolved certificate path`);
+} else console.log(`[DB] DATABASE_URL unchanged (no certificate path resolution needed or failed)`);
+var contract = contractFromJson(contract_default);
+function createPrismaClient() {
+	const dbUrl = process.env.DATABASE_URL || "";
+	if (!dbUrl) {
+		console.error(`[DB] ❌ FATAL: DATABASE_URL is not set!`);
+		throw new Error("DATABASE_URL environment variable is not set");
+	}
+	const maskedUrl = dbUrl.replace(/:([^:@]+)@/, ":****@");
+	console.log(`[DB] Connecting to database: ${maskedUrl.split("?")[0]}...`);
+	const pool = new Pool({
+		connectionString: dbUrl,
+		ssl: dbUrl.includes("sslcert=") ? { rejectUnauthorized: false } : false
+	});
+	return postgres({
+		contract,
+		pg: pool
+	});
+}
+var globalForPrisma = globalThis;
+var prisma = globalForPrisma.prismaGlobal ?? createPrismaClient();
+if (process.env.NODE_ENV !== "production") globalForPrisma.prismaGlobal = prisma;
+var models = prisma.orm.public;
+/** Unfiltered collections, including soft-deleted rows. */
+var dbIncludingDeleted = {
+	family: models.Family,
+	child: models.Child,
+	familyMember: models.FamilyMember,
+	familyService: models.FamilyService,
+	careSchedule: models.CareSchedule,
+	careSession: models.CareSession,
+	service: models.Service,
+	payment: models.Payment,
+	sessionReport: models.SessionReport,
+	expense: models.Expense,
+	sessionExpense: models.SessionExpense,
+	document: models.Document,
+	unavailability: models.Unavailability,
+	user: models.User,
+	notification: models.Notification,
+	setting: models.Setting,
+	transaction: prisma.transaction.bind(prisma)
+};
+/** Restrict a soft-delete model to rows that have not been deleted. */
+function live(collection) {
+	return collection.where((row) => row.deletedAt.isNull());
+}
+/** Default model collections. Soft-delete reads should go through live(). */
+var db = {
+	family: models.Family,
+	child: models.Child,
+	familyMember: models.FamilyMember,
+	familyService: models.FamilyService,
+	careSchedule: models.CareSchedule,
+	careSession: models.CareSession,
+	service: models.Service,
+	payment: models.Payment,
+	sessionReport: models.SessionReport,
+	expense: models.Expense,
+	sessionExpense: models.SessionExpense,
+	document: models.Document,
+	unavailability: models.Unavailability,
+	user: models.User,
+	notification: models.Notification,
+	setting: models.Setting,
+	transaction: prisma.transaction.bind(prisma)
+};
+async function countRows(collection) {
+	const { total } = await collection.aggregate((agg) => ({ total: agg.count() }));
+	return Number(total);
+}
+async function softDelete(collection, id) {
+	await collection.where({ id }).updateFirst({ deletedAt: /* @__PURE__ */ new Date() });
+}
+// src/lib/server-redirect.ts
+function serverRedirect(location, init) {
+	const target = /^https?:\/\//i.test(location) ? location : location.startsWith("/") ? location : `/${location}`;
+	return redirect(target, init);
+}
+// src/lib/password.ts
+var SCRYPT_PREFIX = "scrypt$";
+var KEY_LEN = 64;
+function parseStoredHash(stored) {
+	if (!stored.startsWith(SCRYPT_PREFIX)) return null;
+	const parts = stored.split("$");
+	if (parts.length !== 3 || parts[0] !== "scrypt") return null;
+	const salt = Buffer.from(parts[1], "hex");
+	const hash = Buffer.from(parts[2], "hex");
+	if (salt.length === 0 || hash.length === 0) return null;
+	return {
+		salt,
+		hash
+	};
+}
+function hashPassword(plain) {
+	const salt = randomBytes(16);
+	const hash = scryptSync(plain, salt, KEY_LEN);
+	return `${SCRYPT_PREFIX}${salt.toString("hex")}$${hash.toString("hex")}`;
+}
+function verifyPassword(plain, stored) {
+	const parsed = parseStoredHash(stored);
+	if (parsed) {
+		const derived = scryptSync(plain, parsed.salt, parsed.hash.length);
+		if (derived.length !== parsed.hash.length) return false;
+		return timingSafeEqual(derived, parsed.hash);
+	}
+	return stored === plain;
+}
+function needsRehash(stored) {
+	return !stored.startsWith(SCRYPT_PREFIX);
+}
+// src/lib/role-cookie.ts
+/** Cookie synced from middleware on every request — source of truth for nav role on the client. */
+var ROLE_COOKIE = "ls-role";
+function roleCookieValue(isOwner) {
+	return isOwner ? "owner" : "parent";
+}
+function readRoleCookie() {
+	if (typeof document === "undefined") return null;
+	const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${ROLE_COOKIE}=([^;]+)`));
+	const value = decodeURIComponent(match?.[1] ?? "");
+	return value === "owner" || value === "parent" ? value : null;
+}
+// src/server/role-cookie.ts
+var roleCookie = createCookie(ROLE_COOKIE, {
+	path: "/",
+	sameSite: "lax",
+	maxAge: 31536e3
+});
+async function serializeRoleCookie(value) {
+	return roleCookie.serialize(value);
+}
+async function serializeClearRoleCookie() {
+	return roleCookie.serialize("", { maxAge: 0 });
+}
+async function setRoleCookie(value) {
+	const event = getRequestEvent();
+	const serialized = await serializeRoleCookie(value);
+	event?.response.headers.append("Set-Cookie", serialized);
+}
+async function clearRoleCookie() {
+	const event = getRequestEvent();
+	const serialized = await serializeClearRoleCookie();
+	event?.response.headers.append("Set-Cookie", serialized);
+}
+// env.ts
+var DEV_SESSION_SECRET = "dev-only-session-secret-do-not-use-in-prod!";
+var env_default = {
+	server: {
+		SESSION_SECRET: v.pipe(v.optional(v.string(), ""), v.transform((value) => {
+			const trimmed = value.trim();
+			if (trimmed) return trimmed;
+			if (process.env.NODE_ENV === "production") return "";
+			return DEV_SESSION_SECRET;
+		}), v.pipe(v.string(), v.minLength(32))),
+		DATABASE_URL: v.pipe(v.string(), v.minLength(1)),
+		PUBLIC_ORIGIN: v.optional(v.string())
+	},
+	client: {}
+};
+// \0virtual:solid-env/server
+var __env = {};
+var __issues = [];
+for (const __key of [
+	"SESSION_SECRET",
+	"DATABASE_URL",
+	"PUBLIC_ORIGIN"
+]) {
+	const __result = env_default.server[__key]["~standard"].validate(process.env[__key]);
+	if (__result && typeof __result.then === "function") __issues.push("  ✗ " + __key + ": validator returned a Promise — async validators are not supported for server keys (boot validation is synchronous so the server bundle carries no top-level await); make this validator synchronous");
+	else if (__result.issues && __result.issues.length) for (const __issue of __result.issues) __issues.push("  ✗ " + __key + ": " + __issue.message);
+	else __env[__key] = __result.value;
+}
+if (__issues.length) throw new Error("[@solidjs/vite-plugin] server env validation failed at boot (" + __issues.length + " issue" + (__issues.length === 1 ? "" : "s") + ") — schema: env.ts\n\n" + __issues.join("\n") + "\n\nServer env is read from process.env at boot, not baked at build time: set the variables in the server process environment.");
+var env = Object.freeze(__env);
+// src/server/session.ts
+var sessionCookie = createCookie("lilsprouts_session", {
+	secrets: [env.SESSION_SECRET],
+	sameSite: "lax",
+	path: "/",
+	httpOnly: true,
+	maxAge: 2592e3
+});
+async function readSessionData(request) {
+	const event = getRequestEvent();
+	const cookieHeader = (request ?? event?.request)?.headers.get("Cookie") ?? "";
+	return await sessionCookie.parse(cookieHeader) ?? {};
+}
+async function getSession(request) {
+	const event = getRequestEvent();
+	let data = await readSessionData(request);
+	return {
+		get data() {
+			return data;
+		},
+		async update(updater) {
+			const next = { ...data };
+			updater(next);
+			data = next;
+			const serialized = await sessionCookie.serialize(next);
+			event?.response.headers.append("Set-Cookie", serialized);
+		},
+		async destroy() {
+			data = {};
+			const serialized = await sessionCookie.serialize("", { maxAge: 0 });
+			event?.response.headers.append("Set-Cookie", serialized);
+		}
+	};
+}
+async function destroySessionCookie() {
+	return sessionCookie.serialize("", { maxAge: 0 });
+}
+// src/lib/server.ts
+function validateUsername(username) {
+	if (typeof username !== "string" || username.length < 3) return `Usernames must be at least 3 characters long`;
+}
+function validateEmail(email) {
+	if (typeof email !== "string" || !email.includes("@")) return `Please enter a valid email address`;
+}
+function validatePassword(password) {
+	if (typeof password !== "string" || password.length < 6) return `Passwords must be at least 6 characters long`;
+}
+async function login(usernameOrEmail, password) {
+	const loginId = usernameOrEmail.trim();
+	let user = await db.user.where({ username: loginId }).first();
+	if (!user && loginId.includes("@")) user = await db.user.where({ email: loginId }).first();
+	if (!user || !verifyPassword(password, user.password)) throw new Error("Invalid login");
+	if (needsRehash(user.password)) await db.user.where({ id: user.id }).updateFirst({ password: hashPassword(password) });
+	return user;
+}
+async function logout$1() {
+	await (await getSession()).destroy();
+	await clearRoleCookie();
+}
+async function register(username, email, password) {
+	if (await db.user.where({ username }).first()) throw new Error("Username already exists");
+	if (await db.user.where({ email }).first()) throw new Error("Email already exists");
+	const isFirstUser = await countRows(db.user) === 0;
+	return db.user.create({
+		username,
+		email,
+		password: hashPassword(password),
+		isOwner: isFirstUser
+	});
+}
+// src/lib/auth.ts
+async function loadSessionUser(userId) {
+	const user = await db.user.where({ id: userId }).include("familyMember", (member) => member.select("familyId")).first();
+	if (!user) return null;
+	return {
+		id: user.id,
+		username: user.username,
+		email: user.email,
+		firstName: user.firstName,
+		lastName: user.lastName,
+		phone: user.phone,
+		isOwner: user.isOwner,
+		role: user.isOwner ? "owner" : "parent",
+		familyId: user.familyMember?.familyId ?? null
+	};
+}
+async function requireUser() {
+	const userId = (await getSession()).data?.userId;
+	if (userId === void 0) throw serverRedirect("/login");
+	const user = await loadSessionUser(userId);
+	if (!user) throw serverRedirect("/login");
+	return user;
+}
+async function requireOwner() {
+	const user = await requireUser();
+	if (!user.isOwner) throw serverRedirect("/portal");
+	return user;
+}
+async function getCurrentFamilyId(user) {
+	const sessionUser = user ?? await requireUser();
+	if (sessionUser.isOwner) return null;
+	return sessionUser.familyId;
+}
+async function requireFamilyAccess(familyId) {
+	const user = await requireUser();
+	if (user.isOwner) return user;
+	if (user.familyId !== familyId) throw serverRedirect("/portal");
+	return user;
+}
+async function requireParent() {
+	const user = await requireUser();
+	if (user.isOwner) throw serverRedirect("/");
+	if (!user.familyId) throw serverRedirect("/account");
+	return {
+		...user,
+		familyId: user.familyId
+	};
+}
+async function requireSessionFamilyAccess(sessionId) {
+	const session = await live(db.careSession).where({ id: sessionId }).select("familyId").first();
+	if (!session) throw new Error("Session not found");
+	return requireFamilyAccess(session.familyId);
+}
+async function assertFamilyExists(familyId) {
+	if (!await live(db.family).where({ id: familyId }).select("id").first()) throw new Error("Family not found");
+}
+async function requireChildAccess(childId) {
+	const child = await live(db.child).where({ id: childId }).select("familyId").first();
+	if (!child) throw new Error("Child not found");
+	return {
+		...await requireFamilyAccess(child.familyId),
+		familyId: child.familyId
+	};
+}
+async function requireFamilyMemberAccess(memberId) {
+	const member = await live(db.familyMember).where({ id: memberId }).select("familyId").first();
+	if (!member) throw new Error("Family member not found");
+	return {
+		...await requireFamilyAccess(member.familyId),
+		familyId: member.familyId
+	};
+}
+async function requireCareScheduleAccess(scheduleId) {
+	const schedule = await live(db.careSchedule).where({ id: scheduleId }).select("familyId").first();
+	if (!schedule) throw new Error("Care schedule not found");
+	return {
+		...await requireFamilyAccess(schedule.familyId),
+		familyId: schedule.familyId
+	};
+}
+/** Owner routes: verify a resource belongs to the claimed family. */
+async function assertChildInFamily(childId, familyId) {
+	const child = await live(db.child).where({ id: childId }).select("familyId").first();
+	if (!child) throw new Error("Child not found");
+	if (child.familyId !== familyId) throw new Error("Child does not belong to this family");
+}
+async function assertFamilyMemberInFamily(memberId, familyId) {
+	const member = await live(db.familyMember).where({ id: memberId }).select("familyId").first();
+	if (!member) throw new Error("Family member not found");
+	if (member.familyId !== familyId) throw new Error("Family member does not belong to this family");
+}
+async function assertScheduleInFamily(scheduleId, familyId) {
+	const schedule = await live(db.careSchedule).where({ id: scheduleId }).select("familyId").first();
+	if (!schedule) throw new Error("Care schedule not found");
+	if (schedule.familyId !== familyId) throw new Error("Care schedule does not belong to this family");
+}
+// src/lib/route-access.ts
 /** Owner-only URL prefixes (dashboard is exactly `/`). */
 var OWNER_ROUTE_PREFIXES = [
 	"/families",
@@ -1453,8 +4518,7 @@ function authenticatedHomePath(isOwner, familyId) {
 	if (isOwner) return "/";
 	return familyId ? "/portal" : "/account";
 }
-//#endregion
-//#region src/lib/index.ts
+// src/lib/index.ts
 var serverFunction_1$16 = registerServerReference("getUser-734af9b4", async () => {
 	const userId = (await getSession()).data?.userId;
 	if (userId === void 0) return null;
@@ -1495,7 +4559,7 @@ var serverFunction_2$16 = registerServerReference("updateUser-734af9b4", async (
 		return new Error(err instanceof Error ? err.message : "Failed to update user");
 	}
 });
-var updateUser = action$1(createServerReference(serverFunction_2$16), "update-user");
+var updateUser = action(createServerReference(serverFunction_2$16), "update-user");
 var serverFunction_3$16 = registerServerReference("updatePassword-734af9b4", async (formData) => {
 	const userId = (await requireUser()).id;
 	try {
@@ -1515,7 +4579,7 @@ var serverFunction_3$16 = registerServerReference("updatePassword-734af9b4", asy
 		return new Error(err instanceof Error ? err.message : "Failed to update password");
 	}
 });
-var updatePassword = action$1(createServerReference(serverFunction_3$16), "update-password");
+var updatePassword = action(createServerReference(serverFunction_3$16), "update-password");
 var serverFunction_4$14 = registerServerReference("loginOrRegister-734af9b4", async (formData) => {
 	const username = String(formData.get("username")).trim();
 	const email = String(formData.get("email") || "").trim();
@@ -1535,24 +4599,20 @@ var serverFunction_4$14 = registerServerReference("loginOrRegister-734af9b4", as
 		});
 		await setRoleCookie(roleCookieValue(user.isOwner));
 		revalidate(getUser.key);
-		if (!user.isOwner) {
-			const member = await live(db.familyMember).where({ userId: user.id }).select("familyId").first();
-			return serverRedirect(authenticatedHomePath(false, member?.familyId ?? null));
-		}
+		if (!user.isOwner) return serverRedirect(authenticatedHomePath(false, (await live(db.familyMember).where({ userId: user.id }).select("familyId").first())?.familyId ?? null));
 	} catch (err) {
 		return err;
 	}
 	return serverRedirect("/");
 });
-var loginOrRegister = action$1(createServerReference(serverFunction_4$14), "login-or-register");
+var loginOrRegister = action(createServerReference(serverFunction_4$14), "login-or-register");
 var serverFunction_5$12 = registerServerReference("logout-734af9b4", async () => {
 	await logout$1();
 	revalidate(getUser.key);
 	return serverRedirect("/login");
 });
-var logout = action$1(createServerReference(serverFunction_5$12), "logout");
-//#endregion
-//#region src/lib/notifications.ts
+var logout = action(createServerReference(serverFunction_5$12), "logout");
+// src/lib/notifications.ts
 var currentUserId = async function currentUserId() {
 	return (await getSession()).data?.userId ?? null;
 };
@@ -1579,7 +4639,7 @@ var serverFunction_3$15 = registerServerReference("markNotificationRead-ce7c325e
 	}).updateAndCount({ read: true });
 	return reload();
 });
-action$1(createServerReference(serverFunction_3$15));
+action(createServerReference(serverFunction_3$15));
 var serverFunction_4$13 = registerServerReference("markAllNotificationsRead-ce7c325e", async () => {
 	const user = await requireUser();
 	await db.notification.where({
@@ -1588,9 +4648,8 @@ var serverFunction_4$13 = registerServerReference("markAllNotificationsRead-ce7c
 	}).updateAndCount({ read: true });
 	return reload();
 });
-action$1(createServerReference(serverFunction_4$13));
-//#endregion
-//#region src/components/AppShell.tsx
+action(createServerReference(serverFunction_4$13));
+// src/components/AppShell.tsx
 var _tmpl$$27 = [
 	"<a",
 	"",
@@ -1685,8 +4744,7 @@ function _P$$27(_p) {
 _P$$27.prototype = Object.prototype;
 var _d$3$21 = {
 	get() {
-		const navLinks = this[_m$$26];
-		return navLinks();
+		return (0, this[_m$$26])();
 	},
 	enumerable: true,
 	configurable: true
@@ -1699,8 +4757,7 @@ function _P$2$24(_p2, _p3) {
 _P$2$24.prototype = Object.prototype;
 var _d$4$16 = {
 	get() {
-		const notifications = this[_m$$26];
-		return notifications() ?? [];
+		return (0, this[_m$$26])() ?? [];
 	},
 	enumerable: true,
 	configurable: true
@@ -1733,8 +4790,7 @@ function _P$4$13(_p6) {
 _P$4$13.prototype = Object.prototype;
 var _d$7$12 = {
 	get() {
-		const navLinks = this[_m$$26];
-		return navLinks();
+		return (0, this[_m$$26])();
 	},
 	enumerable: true,
 	configurable: true
@@ -1903,14 +4959,14 @@ function AppShell(props) {
 				return () => {
 					var _v$35;
 					return _c$8() ? escape(For(new _P$3$16(notifications, (n) => {
-						var _v$36, _v$38, _v$39, _v$40;
-						return _v$36 = ssrHydrationKey(), _v$38 = () => {
+						var _v$36 = ssrHydrationKey(), _v$38 = () => {
 							return ((_v$37) => _v$37 == null ? "" : ssrAttribute("class", ssrClassName(_v$37)))(["notif-item", { unread: !n.read }]);
 						}, _v$39 = scope(() => {
 							return escape(n.title);
 						}), _v$40 = scope(() => {
 							return escape(n.body);
-						}), ssr(_tmpl$9$12, _v$36, _v$38, _v$39, _v$40);
+						});
+						return ssr(_tmpl$9$12, _v$36, _v$38, _v$39, _v$40);
 					}))) : (_v$35 = ssrHydrationKey(), ssr(_tmpl$8$12, _v$35));
 				};
 			})()), ssr(_tmpl$7$14, _v$33, _v$34)) : void 0;
@@ -1954,8 +5010,7 @@ function AppShell(props) {
 	});
 	return ssr(_tmpl$2$25, _v$8, _v$9, _v$10, _g$2, _g$2, _g$2, ssrStyleProperty("position:", "relative"), _v$14, _v$15, _v$16, ssrAttribute("action", escape(logout, true)), _v$17, _v$18, _v$19, _v$20, _v$21, ssrAttribute("action", escape(logout, true)), _v$22, ssrStyleProperty("width:", "100%"), _v$23, _v$24);
 }
-//#endregion
-//#region src/components/ErrorBoundary.tsx
+// src/components/ErrorBoundary.tsx
 var _tmpl$$26 = [
 	"<div",
 	" class=\"error-boundary\"><h1>Something went wrong</h1><p>",
@@ -1979,14 +5034,13 @@ function _P$$26(_p, _p2) {
 _P$$26.prototype = Object.prototype;
 function AppErrorBoundary(props) {
 	return Errored(new _P$$26(props, (error) => {
-		var _v$, _v$2;
-		return _v$ = ssrHydrationKey(), _v$2 = scope(() => {
+		var _v$ = ssrHydrationKey(), _v$2 = scope(() => {
 			return escape(error()?.message ?? "An unexpected error occurred.");
-		}), ssr(_tmpl$$26, _v$, _v$2, ssrLinkClaim(_lk$$5));
+		});
+		return ssr(_tmpl$$26, _v$, _v$2, ssrLinkClaim(_lk$$5));
 	}));
 }
-//#endregion
-//#region src/components/wa/Dialog.tsx
+// src/components/wa/Dialog.tsx
 var _tmpl$$25 = [
 	"<wa-dialog",
 	" open",
@@ -2032,8 +5086,7 @@ function Dialog(props) {
 		})()), ssr(_tmpl$$25, _v$, _g$, _g$, _v$4, _v$5)) : void 0;
 	});
 }
-//#endregion
-//#region src/components/wa/ConfirmDialog.tsx
+// src/components/wa/ConfirmDialog.tsx
 var _tmpl$$24 = [
 	"<p",
 	">",
@@ -2086,10 +5139,10 @@ var _d$4$15 = {
 var _d$5$14 = {
 	get() {
 		const props = this[_m$$24];
-		var _v$, _v$2;
-		return _v$ = ssrHydrationKey(), _v$2 = scope(() => {
+		var _v$ = ssrHydrationKey(), _v$2 = scope(() => {
 			return escape(props.message);
-		}), ssr(_tmpl$$24, _v$, _v$2);
+		});
+		return ssr(_tmpl$$24, _v$, _v$2);
 	},
 	enumerable: true,
 	configurable: true
@@ -2107,56 +5160,49 @@ _P$$25.prototype = Object.prototype;
 function ConfirmDialog(props) {
 	return Dialog(new _P$$25(props, "420px"));
 }
-//#endregion
-//#region src/components/wa/ConfirmProvider.tsx
+// src/components/wa/ConfirmProvider.tsx
 var _m$$23 = Symbol();
 var _m$2$18 = Symbol();
 var _m$3$18 = Symbol();
 var _m$4$16 = Symbol();
 var _d$$24 = {
 	get() {
-		const open = this[_m$$23];
-		return open();
+		return (0, this[_m$$23])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$2$23 = {
 	get() {
-		const options = this[_m$2$18];
-		return options().title ?? "Confirm";
+		return (0, this[_m$2$18])().title ?? "Confirm";
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$3$19 = {
 	get() {
-		const options = this[_m$2$18];
-		return options().message;
+		return (0, this[_m$2$18])().message;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$4$14 = {
 	get() {
-		const options = this[_m$2$18];
-		return options().confirmLabel;
+		return (0, this[_m$2$18])().confirmLabel;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$5$13 = {
 	get() {
-		const options = this[_m$2$18];
-		return options().cancelLabel;
+		return (0, this[_m$2$18])().cancelLabel;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$6$11 = {
 	get() {
-		const options = this[_m$2$18];
-		return options().variant;
+		return (0, this[_m$2$18])().variant;
 	},
 	enumerable: true,
 	configurable: true
@@ -2220,8 +5266,7 @@ function ConfirmProvider(props) {
 	};
 	return ConfirmContext(new _P$2$23(props, open, options, close, { confirm }));
 }
-//#endregion
-//#region src/components/wa/PageContent.tsx
+// src/components/wa/PageContent.tsx
 var _tmpl$$23 = [
 	"<main",
 	"",
@@ -2279,8 +5324,7 @@ function PageHeader(props) {
 	})());
 	return ssr(_tmpl$2$22, _v$5, _v$6, _v$7, _v$8);
 }
-//#endregion
-//#region src/lib/settings.ts
+// src/lib/settings.ts
 var upsertNumberSetting = async function upsertNumberSetting(key, rawValue) {
 	const value = rawValue.trim();
 	if (!value) throw new Error(`${key} is required`);
@@ -2353,7 +5397,7 @@ var serverFunction_4$12 = registerServerReference("setSetting-af6506e8", async (
 		return new Error(err instanceof Error ? err.message : "Failed to set setting");
 	}
 });
-var setSetting = action$1(createServerReference(serverFunction_4$12));
+var setSetting = action(createServerReference(serverFunction_4$12));
 var serverFunction_5$11 = registerServerReference("saveBusinessSettings-af6506e8", async (formData) => {
 	await requireOwner();
 	try {
@@ -2369,7 +5413,7 @@ var serverFunction_5$11 = registerServerReference("saveBusinessSettings-af6506e8
 		return new Error(err instanceof Error ? err.message : "Failed to save business settings");
 	}
 });
-action$1(createServerReference(serverFunction_5$11));
+action(createServerReference(serverFunction_5$11));
 var serverFunction_6$10 = registerServerReference("getDefaultHourlyRate-af6506e8", async () => {
 	await requireOwner();
 	return getSettingValue("defaultHourlyRate", null);
@@ -2380,8 +5424,7 @@ var serverFunction_7$8 = registerServerReference("getDefaultPianoLessonRate-af65
 	return getSettingValue("defaultPianoLessonRate", null);
 });
 var getDefaultPianoLessonRate = query(createServerReference(serverFunction_7$8), "defaultPianoLessonRate");
-//#endregion
-//#region src/routes/account.tsx?pick=route&lang.tsx
+// src/routes/account.tsx?pick=route&lang.tsx
 var _tmpl$$22 = [
 	"<div",
 	" style=\"",
@@ -2433,8 +5476,7 @@ var _m$5$12 = Symbol();
 var _m$6$10 = Symbol();
 var _d$$23 = {
 	get() {
-		const user = this[_m$$22];
-		return user();
+		return (0, this[_m$$22])();
 	},
 	enumerable: true,
 	configurable: true
@@ -2466,8 +5508,7 @@ var _d$3$18 = {
 			title: "Account Settings",
 			description: "Manage your account information and password"
 		}), Show(new _P$$23(user, (userData) => {
-			var _v$2, _g$, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$13, _v$14;
-			return _v$2 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+			var _v$2 = ssrHydrationKey(), _g$ = ssrGroup(() => {
 				return [
 					ssrAttribute("value", escape(userData().firstName || "", true)),
 					ssrAttribute("value", escape(userData().lastName || "", true)),
@@ -2549,7 +5590,8 @@ var _d$3$18 = {
 				return ssrAttribute("disabled", escape(passwordSubmission.pending || void 0, true));
 			}, _v$14 = () => {
 				return passwordSubmission.pending ? "Updating..." : "Update Password";
-			}, ssr(_tmpl$2$21, _v$2, ssrAttribute("action", escape(updateUser, true)), ssrStyleProperty("--min-column-size:", "200px"), _g$, _g$, _g$, _g$, _v$7, _v$8, _v$9, ssrStyleProperty("justify-content:", "flex-end"), _v$10, _v$11, ssrAttribute("action", escape(updatePassword, true)), ssrStyleProperty("--min-column-size:", "200px"), _v$12, ssrStyleProperty("justify-content:", "flex-end"), _v$13, _v$14);
+			};
+			return ssr(_tmpl$2$21, _v$2, ssrAttribute("action", escape(updateUser, true)), ssrStyleProperty("--min-column-size:", "200px"), _g$, _g$, _g$, _g$, _v$7, _v$8, _v$9, ssrStyleProperty("justify-content:", "flex-end"), _v$10, _v$11, ssrAttribute("action", escape(updatePassword, true)), ssrStyleProperty("--min-column-size:", "200px"), _v$12, ssrStyleProperty("justify-content:", "flex-end"), _v$13, _v$14);
 		}))];
 	},
 	enumerable: true,
@@ -2570,8 +5612,7 @@ var route$24 = { preload() {
 	getDefaultHourlyRate();
 	getDefaultPianoLessonRate();
 } };
-//#endregion
-//#region src/lib/children.ts
+// src/lib/children.ts
 var serverFunction_1$13 = registerServerReference("getChildren-b12af1cb", async (familyId) => {
 	await requireOwner();
 	await assertFamilyExists(familyId);
@@ -2629,7 +5670,7 @@ var serverFunction_4$11 = registerServerReference("createChild-b12af1cb", async 
 		return new Error(err instanceof Error ? err.message : "Failed to create child");
 	}
 });
-var createChild = action$1(createServerReference(serverFunction_4$11));
+var createChild = action(createServerReference(serverFunction_4$11));
 var serverFunction_5$10 = registerServerReference("updateChild-b12af1cb", async (formData) => {
 	await requireOwner();
 	try {
@@ -2668,7 +5709,7 @@ var serverFunction_5$10 = registerServerReference("updateChild-b12af1cb", async 
 		return new Error(err instanceof Error ? err.message : "Failed to update child");
 	}
 });
-var updateChild = action$1(createServerReference(serverFunction_5$10));
+var updateChild = action(createServerReference(serverFunction_5$10));
 var serverFunction_6$9 = registerServerReference("deleteChild-b12af1cb", async (id) => {
 	await requireOwner();
 	try {
@@ -2680,28 +5721,24 @@ var serverFunction_6$9 = registerServerReference("deleteChild-b12af1cb", async (
 		return new Error(err instanceof Error ? err.message : "Failed to delete child");
 	}
 });
-action$1(createServerReference(serverFunction_6$9));
-//#endregion
-//#region src/routes/children/[id]/edit.tsx?pick=route&lang.tsx
+action(createServerReference(serverFunction_6$9));
+// src/routes/children/[id]/edit.tsx?pick=route&lang.tsx
 var route$23 = { preload({ params }) {
 	return getChild(params.id).then((child) => {
 		throw serverRedirect(`/families/${child.familyId}/children/${params.id}/edit`);
 	});
 } };
-//#endregion
-//#region src/routes/children/[id]/index.tsx?pick=route&lang.tsx
+// src/routes/children/[id]/index.tsx?pick=route&lang.tsx
 var route$22 = { preload({ params }) {
 	return getChild(params.id).then((child) => {
 		throw serverRedirect(`/families/${child.familyId}/children/${params.id}`);
 	});
 } };
-//#endregion
-//#region src/routes/children/index.tsx?pick=route&lang.tsx
+// src/routes/children/index.tsx?pick=route&lang.tsx
 var route$21 = { preload() {
 	throw serverRedirect("/families");
 } };
-//#endregion
-//#region src/components/EmptyState.tsx
+// src/components/EmptyState.tsx
 var _tmpl$$21 = [
 	"<div",
 	" class=\"wa-stack wa-gap-s\" style=\"",
@@ -2751,8 +5788,7 @@ function EmptyState(props) {
 	})());
 	return ssr(_tmpl$$21, _v$, ssrStyleProperties("text-align:", "center", "padding:", "2rem"), ssrStyleProperty("margin:", 0), _v$2, _v$3, _v$4);
 }
-//#endregion
-//#region src/components/ListToolbar.tsx
+// src/components/ListToolbar.tsx
 var _tmpl$$20 = [
 	"<wa-card",
 	"><div class=\"wa-stack wa-gap-m\"><div class=\"wa-grid wa-gap-m\" style=\"",
@@ -2903,12 +5939,12 @@ function ListToolbar(props) {
 			return _c$() ? (_v$14 = ssrHydrationKey(), _v$15 = () => {
 				return ssrAttribute("value", escape(props.query.family(), true));
 			}, _v$16 = escape(For(new _P$$22(props, (family) => {
-				var _v$17, _v$18, _v$19;
-				return _v$17 = ssrHydrationKey(), _v$18 = () => {
+				var _v$17 = ssrHydrationKey(), _v$18 = () => {
 					return ssrAttribute("value", escape(family.id, true));
 				}, _v$19 = scope(() => {
 					return escape(family.familyName);
-				}), ssr(_tmpl$3$18, _v$17, _v$18, _v$19);
+				});
+				return ssr(_tmpl$3$18, _v$17, _v$18, _v$19);
 			}))), ssr(_tmpl$2$19, _v$14, _v$15, _v$16)) : void 0;
 		};
 	})()), _v$5 = scope((() => {
@@ -2920,12 +5956,12 @@ function ListToolbar(props) {
 			return _c$2() ? (_v$20 = ssrHydrationKey(), _v$21 = () => {
 				return ssrAttribute("value", escape(props.query.service(), true));
 			}, _v$22 = escape(For(new _P$2$21(props, (service) => {
-				var _v$23, _v$24, _v$25;
-				return _v$23 = ssrHydrationKey(), _v$24 = () => {
+				var _v$23 = ssrHydrationKey(), _v$24 = () => {
 					return ssrAttribute("value", escape(service.id, true));
 				}, _v$25 = scope(() => {
 					return escape(service.name);
-				}), ssr(_tmpl$3$18, _v$23, _v$24, _v$25);
+				});
+				return ssr(_tmpl$3$18, _v$23, _v$24, _v$25);
 			}))), ssr(_tmpl$4$16, _v$20, _v$21, _v$22)) : void 0;
 		};
 	})()), _v$6 = scope((() => {
@@ -2949,12 +5985,12 @@ function ListToolbar(props) {
 			return _c$4() ? (_v$30 = ssrHydrationKey(), _v$31 = () => {
 				return ssrAttribute("value", escape(props.sortValue ?? props.query.sort(), true));
 			}, _v$32 = escape(For(new _P$3$15(props, (option) => {
-				var _v$33, _v$34, _v$35;
-				return _v$33 = ssrHydrationKey(), _v$34 = () => {
+				var _v$33 = ssrHydrationKey(), _v$34 = () => {
 					return ssrAttribute("value", escape(option.value, true));
 				}, _v$35 = scope(() => {
 					return escape(option.label);
-				}), ssr(_tmpl$3$18, _v$33, _v$34, _v$35);
+				});
+				return ssr(_tmpl$3$18, _v$33, _v$34, _v$35);
 			}))), ssr(_tmpl$7$13, _v$30, _v$31, _v$32)) : void 0;
 		};
 	})()), _v$8 = scope((() => {
@@ -2970,17 +6006,17 @@ function ListToolbar(props) {
 	})()), _v$9 = scope(() => {
 		return escape(props.children);
 	}), _v$10 = escape(For(new _P$5$11(props, (group) => {
-		var _v$38, _v$39, _v$40;
-		return _v$38 = ssrHydrationKey(), _v$39 = scope(() => {
+		var _v$38 = ssrHydrationKey(), _v$39 = scope(() => {
 			return escape(group.label);
 		}), _v$40 = escape(For(new _P$4$12(group, (option) => {
-			var _v$41, _g$2, _v$44;
-			return _v$41 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+			var _v$41 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
 				return [ssrAttribute("appearance", props.query.param(group.param) === option.value ? "filled" : "outlined"), ssrAttribute("variant", props.query.param(group.param) === option.value ? "brand" : "neutral")];
 			}, 2), _v$44 = scope(() => {
 				return escape(option.label);
-			}), ssr(_tmpl$10$11, _v$41, _g$2, _g$2, _v$44);
-		}))), ssr(_tmpl$9$11, _v$38, _v$39, _v$40);
+			});
+			return ssr(_tmpl$10$11, _v$41, _g$2, _g$2, _v$44);
+		})));
+		return ssr(_tmpl$9$11, _v$38, _v$39, _v$40);
 	}))), _v$11 = scope(() => {
 		return escape(props.visible);
 	}), _v$12 = scope(() => {
@@ -2996,8 +6032,87 @@ function ListToolbar(props) {
 	})());
 	return ssr(_tmpl$$20, _v$, ssrStyleProperty("--min-column-size:", "14rem"), _g$, _g$, _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, ssrStyleProperty("margin:", 0), _v$11, _v$12, _v$13);
 }
-//#endregion
-//#region src/lib/soft-delete.ts
+// src/lib/money.ts
+/**
+* Money utilities using Prisma BigNumber for precise currency math.
+* Serialize amounts as strings at query boundaries (SolidStart wire format).
+*/
+function toDecimal(value) {
+	if (value == null) return new BigNumber(0);
+	if (BigNumber.isBigNumber(value)) return value;
+	if (typeof value === "number") {
+		if (isNaN(value) || !isFinite(value)) return new BigNumber(0);
+		return new BigNumber(value.toFixed(2));
+	}
+	const cleaned = String(value).replace(/[$,\s]/g, "");
+	if (!cleaned) return new BigNumber(0);
+	try {
+		return new BigNumber(cleaned);
+	} catch {
+		return new BigNumber(0);
+	}
+}
+/** Serialize a money value for API responses and form display. */
+function moneyToString(value) {
+	return toDecimal(value).decimalPlaces(2).toFixed(2);
+}
+function parseMoney(moneyString) {
+	return toDecimal(moneyString);
+}
+function addMoney(amount1, amount2) {
+	return toDecimal(amount1).plus(toDecimal(amount2));
+}
+function subtractMoney(amount1, amount2) {
+	return toDecimal(amount1).minus(toDecimal(amount2));
+}
+function multiplyMoney(amount, multiplier) {
+	return toDecimal(amount).times(multiplier).decimalPlaces(2);
+}
+function sumMoney(amounts) {
+	return amounts.reduce((total, amount) => total.plus(toDecimal(amount)), new BigNumber(0));
+}
+function calculateSessionCost(hours, hourlyRate) {
+	return toDecimal(hourlyRate).times(hours).decimalPlaces(2);
+}
+function calculateHours(startTime, endTime) {
+	const startMs = typeof startTime === "number" ? startTime : startTime.getTime();
+	const hours = ((typeof endTime === "number" ? endTime : endTime.getTime()) - startMs) / 36e5;
+	return Math.round(hours * 100) / 100;
+}
+function compareMoney(amount1, amount2) {
+	return toDecimal(amount1).comparedTo(toDecimal(amount2)) ?? 0;
+}
+function isPositiveMoney(amount) {
+	return toDecimal(amount).gt(0);
+}
+/** Round to cents and return as a serialized string. */
+function roundMoney(amount) {
+	return moneyToString(amount);
+}
+var MONEY_FIELD_NAMES = /* @__PURE__ */ new Set([
+	"amount",
+	"hourlyRate",
+	"defaultHourlyRate",
+	"amountOwed"
+]);
+function isDecimalLike(value) {
+	return value != null && typeof value === "object" && "toFixed" in value && typeof value.toFixed === "function";
+}
+/** Recursively convert Prisma Decimal money fields to strings for SolidStart wire format. */
+function serializeMoneyDeep(value) {
+	if (value == null) return value;
+	if (Array.isArray(value)) return value.map((item) => serializeMoneyDeep(item));
+	if (value instanceof Date) return value;
+	if (isDecimalLike(value)) return value.toFixed(2);
+	if (typeof value === "object") {
+		const result = {};
+		for (const [key, nestedValue] of Object.entries(value)) if (MONEY_FIELD_NAMES.has(key) && nestedValue != null) result[key] = moneyToString(nestedValue);
+		else result[key] = serializeMoneyDeep(nestedValue);
+		return result;
+	}
+	return value;
+}
+// src/lib/soft-delete.ts
 /** Soft-delete a family and all related records (preserves payment history). */
 async function cascadeSoftDeleteFamily(familyId) {
 	const now = /* @__PURE__ */ new Date();
@@ -3019,8 +6134,7 @@ async function cascadeSoftDeleteFamily(familyId) {
 		await tx.orm.public.Family.where({ id: familyId }).updateFirst({ deletedAt: now });
 	});
 }
-//#endregion
-//#region src/lib/families.ts
+// src/lib/families.ts
 var formatParentNames = function formatParentNames(parentFirstName, parentLastName, familyMembers) {
 	const spouse = familyMembers?.find((member) => member.relationship === "PARENT");
 	if (spouse && spouse.lastName === parentLastName) return `${parentFirstName} & ${spouse.firstName} ${parentLastName}`;
@@ -3033,8 +6147,7 @@ var serverFunction_1$12 = registerServerReference("getFamilies-943a915d", async 
 	const unpaidSessions = await live(db.careSession).where({ isConfirmed: true }).where((session) => session.status.in(["SCHEDULED", "COMPLETED"])).where((session) => session.payments.none({ status: "PAID" })).select("familyId", "scheduledStart", "scheduledEnd", "hourlyRate").all();
 	const owedByFamily = /* @__PURE__ */ new Map();
 	for (const session of unpaidSessions) {
-		const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
-		const sessionCost = calculateSessionCost(hours, session.hourlyRate);
+		const sessionCost = calculateSessionCost(calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd)), session.hourlyRate);
 		const existing = owedByFamily.get(session.familyId) ?? {
 			total: sumMoney([]),
 			count: 0
@@ -3044,12 +6157,11 @@ var serverFunction_1$12 = registerServerReference("getFamilies-943a915d", async 
 			count: existing.count + 1
 		});
 	}
-	const familiesWithAmountOwed = families.map((family) => ({
+	return serializeMoneyDeep(families.map((family) => ({
 		...family,
 		amountOwed: roundMoney(owedByFamily.get(family.id)?.total ?? 0),
 		unpaidSessionCount: owedByFamily.get(family.id)?.count ?? 0
-	}));
-	return serializeMoneyDeep(familiesWithAmountOwed);
+	})));
 });
 var getFamilies = query(createServerReference(serverFunction_1$12), "families");
 var serverFunction_2$12 = registerServerReference("getFamily-943a915d", async (id) => {
@@ -3135,7 +6247,7 @@ var serverFunction_3$12 = registerServerReference("createFamily-943a915d", async
 		return new Error(err instanceof Error ? err.message : "Failed to create family");
 	}
 });
-var createFamily = action$1(createServerReference(serverFunction_3$12));
+var createFamily = action(createServerReference(serverFunction_3$12));
 var serverFunction_4$10 = registerServerReference("updateFamily-943a915d", async (formData) => {
 	await requireOwner();
 	try {
@@ -3178,7 +6290,7 @@ var serverFunction_4$10 = registerServerReference("updateFamily-943a915d", async
 		return new Error(err instanceof Error ? err.message : "Failed to update family");
 	}
 });
-var updateFamily = action$1(createServerReference(serverFunction_4$10));
+var updateFamily = action(createServerReference(serverFunction_4$10));
 var serverFunction_5$9 = registerServerReference("deleteFamily-943a915d", async (id) => {
 	await requireOwner();
 	try {
@@ -3189,22 +6301,9 @@ var serverFunction_5$9 = registerServerReference("deleteFamily-943a915d", async 
 		return new Error(err instanceof Error ? err.message : "Failed to delete family");
 	}
 });
-action$1(createServerReference(serverFunction_5$9));
-//#endregion
-//#region src/lib/datetime.ts
-var datetime_exports = /* @__PURE__ */ __exportAll({
-	$$moduleUrl: () => $$moduleUrl,
-	datetimeLocalToUTC: () => datetimeLocalToUTC,
-	endOfDayUTC: () => endOfDayUTC,
-	ensureDate: () => ensureDate,
-	formatDateLocal: () => formatDateLocal,
-	formatDateTimeLocal: () => formatDateTimeLocal,
-	formatTimeLocal: () => formatTimeLocal,
-	isSameDay: () => isSameDay,
-	parseFormDate: () => parseFormDate,
-	startOfDayUTC: () => startOfDayUTC,
-	utcToDatetimeLocal: () => utcToDatetimeLocal
-});
+action(createServerReference(serverFunction_5$9));
+// src/lib/datetime.ts
+var datetime_exports = /* @__PURE__ */ __exportAll({ datetimeLocalToUTC: () => datetimeLocalToUTC });
 /**
 * Utility functions for handling dates and times with proper timezone support
 *
@@ -3346,13 +6445,11 @@ function isSameDay(date1, date2) {
 	const d2 = ensureDate(date2);
 	return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
 }
-//#endregion
-//#region src/lib/expenses.ts
+// src/lib/expenses.ts
 var serverFunction_1$11 = registerServerReference("getSessionExpenses-7a48fd69", async (sessionId) => {
 	await requireOwner();
 	await requireSessionFamilyAccess(sessionId);
-	const expenses = await live(db.sessionExpense).where({ sessionId }).orderBy((expense) => expense.createdAt.desc()).all();
-	return serializeMoneyDeep(expenses);
+	return serializeMoneyDeep(await live(db.sessionExpense).where({ sessionId }).orderBy((expense) => expense.createdAt.desc()).all());
 });
 var getSessionExpenses = query(createServerReference(serverFunction_1$11), "session-expenses");
 var serverFunction_2$11 = registerServerReference("createExpense-7a48fd69", async (formData) => {
@@ -3380,7 +6477,7 @@ var serverFunction_2$11 = registerServerReference("createExpense-7a48fd69", asyn
 		return new Error(err instanceof Error ? err.message : "Failed to create expense");
 	}
 });
-var createExpense = action$1(createServerReference(serverFunction_2$11));
+var createExpense = action(createServerReference(serverFunction_2$11));
 var serverFunction_3$11 = registerServerReference("updateExpense-7a48fd69", async (formData) => {
 	await requireOwner();
 	try {
@@ -3405,7 +6502,7 @@ var serverFunction_3$11 = registerServerReference("updateExpense-7a48fd69", asyn
 		return new Error(err instanceof Error ? err.message : "Failed to update expense");
 	}
 });
-var updateExpense = action$1(createServerReference(serverFunction_3$11));
+var updateExpense = action(createServerReference(serverFunction_3$11));
 var serverFunction_4$9 = registerServerReference("deleteExpense-7a48fd69", async (formData) => {
 	await requireOwner();
 	try {
@@ -3420,12 +6517,11 @@ var serverFunction_4$9 = registerServerReference("deleteExpense-7a48fd69", async
 		return new Error(err instanceof Error ? err.message : "Failed to delete expense");
 	}
 });
-var deleteExpense = action$1(createServerReference(serverFunction_4$9));
+var deleteExpense = action(createServerReference(serverFunction_4$9));
 var serverFunction_5$8 = registerServerReference("getSessionExpenseTotal-7a48fd69", async (sessionId) => {
 	await requireOwner();
 	await requireSessionFamilyAccess(sessionId);
-	const expenses = await live(db.sessionExpense).where({ sessionId }).select("amount").all();
-	return roundMoney(sumMoney(expenses.map((expense) => expense.amount)));
+	return roundMoney(sumMoney((await live(db.sessionExpense).where({ sessionId }).select("amount").all()).map((expense) => expense.amount)));
 });
 var getSessionExpenseTotal = query(createServerReference(serverFunction_5$8), "session-expense-total");
 var serverFunction_6$8 = registerServerReference("getExpenses-7a48fd69", async (familyId) => {
@@ -3433,8 +6529,7 @@ var serverFunction_6$8 = registerServerReference("getExpenses-7a48fd69", async (
 	if (familyId) await assertFamilyExists(familyId);
 	let queryBuilder = live(db.expense);
 	if (familyId) queryBuilder = queryBuilder.where({ familyId });
-	const expenses = await queryBuilder.include("family", (family) => family.select("id", "familyName")).orderBy((expense) => expense.expenseDate.desc()).all();
-	return serializeMoneyDeep(expenses);
+	return serializeMoneyDeep(await queryBuilder.include("family", (family) => family.select("id", "familyName")).orderBy((expense) => expense.expenseDate.desc()).all());
 });
 var getExpenses = query(createServerReference(serverFunction_6$8), "expenses");
 var serverFunction_7$7 = registerServerReference("getExpensesByDateRange-7a48fd69", async (startDate, endDate, familyId) => {
@@ -3442,8 +6537,7 @@ var serverFunction_7$7 = registerServerReference("getExpensesByDateRange-7a48fd6
 	if (familyId) await assertFamilyExists(familyId);
 	let queryBuilder = live(db.expense).where((expense) => expense.expenseDate.gte(startDate)).where((expense) => expense.expenseDate.lte(endDate));
 	if (familyId) queryBuilder = queryBuilder.where({ familyId });
-	const expenses = await queryBuilder.include("family", (family) => family.select("id", "familyName")).orderBy((expense) => expense.expenseDate.desc()).all();
-	return serializeMoneyDeep(expenses);
+	return serializeMoneyDeep(await queryBuilder.include("family", (family) => family.select("id", "familyName")).orderBy((expense) => expense.expenseDate.desc()).all());
 });
 query(createServerReference(serverFunction_7$7), "expenses-by-date-range");
 var serverFunction_8$3 = registerServerReference("createStandaloneExpense-7a48fd69", async (formData) => {
@@ -3471,7 +6565,7 @@ var serverFunction_8$3 = registerServerReference("createStandaloneExpense-7a48fd
 		return new Error(err instanceof Error ? err.message : "Failed to create expense");
 	}
 });
-var createStandaloneExpense = action$1(createServerReference(serverFunction_8$3));
+var createStandaloneExpense = action(createServerReference(serverFunction_8$3));
 var serverFunction_9$1 = registerServerReference("updateStandaloneExpense-7a48fd69", async (formData) => {
 	await requireOwner();
 	try {
@@ -3497,7 +6591,7 @@ var serverFunction_9$1 = registerServerReference("updateStandaloneExpense-7a48fd
 		return new Error(err instanceof Error ? err.message : "Failed to update expense");
 	}
 });
-var updateStandaloneExpense = action$1(createServerReference(serverFunction_9$1));
+var updateStandaloneExpense = action(createServerReference(serverFunction_9$1));
 var serverFunction_10$1 = registerServerReference("deleteStandaloneExpense-7a48fd69", async (formData) => {
 	await requireOwner();
 	try {
@@ -3510,9 +6604,8 @@ var serverFunction_10$1 = registerServerReference("deleteStandaloneExpense-7a48f
 		return new Error(err instanceof Error ? err.message : "Failed to delete expense");
 	}
 });
-action$1(createServerReference(serverFunction_10$1));
-//#endregion
-//#region src/lib/display.ts
+action(createServerReference(serverFunction_10$1));
+// src/lib/display.ts
 function formatSessionStatus(status) {
 	switch (status) {
 		case "SCHEDULED": return "Scheduled";
@@ -3561,8 +6654,7 @@ function allergyLabel(allergies) {
 	if (!allergies) return "";
 	return `Allergy: ${allergies}`;
 }
-//#endregion
-//#region src/lib/money-display.ts
+// src/lib/money-display.ts
 function toNumber(value) {
 	if (value == null) return 0;
 	if (typeof value === "number") return isNaN(value) || !isFinite(value) ? 0 : value;
@@ -3584,8 +6676,7 @@ function formatMoneyDisplay(amount, options = {}) {
 	const formatted = moneyDisplay(amount, decimalPlaces);
 	return includeCurrencySymbol ? `$${formatted}` : formatted;
 }
-//#endregion
-//#region src/lib/list-query.ts
+// src/lib/list-query.ts
 var SESSION_STATUS_OPTIONS = [
 	{
 		value: "SCHEDULED",
@@ -3782,8 +6873,7 @@ function reportSearchParts(report) {
 		report.careSession?.family?.familyName
 	].filter((part) => !!part);
 }
-//#endregion
-//#region src/routes/expenses/index.tsx?pick=route&lang.tsx
+// src/routes/expenses/index.tsx?pick=route&lang.tsx
 var _tmpl$$19 = [
 	"<wa-card",
 	"><div class=\"wa-cluster wa-gap-xl\"><div class=\"wa-stack wa-gap-xs\"><div class=\"wa-body-s wa-color-text-quiet\">Total Expenses</div><div class=\"wa-heading-xl\">",
@@ -3915,24 +7005,21 @@ function _P$$21(_p, _p2) {
 _P$$21.prototype = Object.prototype;
 var _d$2$20 = {
 	get() {
-		const families = this[_m$$20];
-		return families() ?? [];
+		return (0, this[_m$$20])() ?? [];
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$3$16 = {
 	get() {
-		const expenses = this[_m$2$16];
-		return expenses()?.length ?? 0;
+		return (0, this[_m$2$16])()?.length ?? 0;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$4$12 = {
 	get() {
-		const filteredExpenses = this[_m$3$16];
-		return filteredExpenses().length;
+		return (0, this[_m$3$16])().length;
 	},
 	enumerable: true,
 	configurable: true
@@ -3953,8 +7040,7 @@ function _P$2$20(_p3, _p4, _p5, _p6, _p7, _p8, _p9, _p0) {
 _P$2$20.prototype = Object.prototype;
 var _d$5$11 = {
 	get() {
-		const filteredExpenses = this[_m$$20];
-		return filteredExpenses();
+		return (0, this[_m$$20])();
 	},
 	enumerable: true,
 	configurable: true
@@ -3967,8 +7053,7 @@ function _P$3$14(_p1, _p10) {
 _P$3$14.prototype = Object.prototype;
 var _d$6$10 = {
 	get() {
-		const expenses = this[_m$$20];
-		return (expenses()?.length ?? 0) === 0 ? "No standalone expenses yet." : "No expenses match these filters.";
+		return ((0, this[_m$$20])()?.length ?? 0) === 0 ? "No standalone expenses yet." : "No expenses match these filters.";
 	},
 	enumerable: true,
 	configurable: true
@@ -3992,8 +7077,7 @@ function _P$4$11(_p11, _p12, _p13) {
 _P$4$11.prototype = Object.prototype;
 var _d$8$10 = {
 	get() {
-		const families = this[_m$$20];
-		return families();
+		return (0, this[_m$$20])();
 	},
 	enumerable: true,
 	configurable: true
@@ -4006,8 +7090,7 @@ function _P$5$10(_p14, _p15) {
 _P$5$10.prototype = Object.prototype;
 var _d$9$9 = {
 	get() {
-		const showNewExpense = this[_m$$20];
-		return showNewExpense();
+		return (0, this[_m$$20])();
 	},
 	enumerable: true,
 	configurable: true
@@ -4016,29 +7099,29 @@ var _d$10$9 = {
 	get() {
 		const families = this[_m$2$16];
 		const createSubmission = this[_m$3$16];
-		var _v$11, _v$12, _v$13, _v$14, _v$15;
-		return _v$11 = ssrHydrationKey(), _v$12 = escape(For({
+		var _v$11 = ssrHydrationKey(), _v$12 = escape(For({
 			each: EXPENSE_CATEGORY_OPTIONS,
 			children: (cat) => {
-				var _v$33, _v$34, _v$35;
-				return _v$33 = ssrHydrationKey(), _v$34 = () => {
+				var _v$33 = ssrHydrationKey(), _v$34 = () => {
 					return ssrAttribute("value", escape(cat.value, true));
 				}, _v$35 = scope(() => {
 					return escape(cat.label);
-				}), ssr(_tmpl$10$10, _v$33, _v$34, _v$35);
+				});
+				return ssr(_tmpl$10$10, _v$33, _v$34, _v$35);
 			}
 		})), _v$13 = () => {
 			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).toISOString().split("T")[0], true));
 		}, _v$14 = escape(For(new _P$5$10(families, (family) => {
-			var _v$36, _v$37, _v$38;
-			return _v$36 = ssrHydrationKey(), _v$37 = () => {
+			var _v$36 = ssrHydrationKey(), _v$37 = () => {
 				return ssrAttribute("value", escape(family.id, true));
 			}, _v$38 = scope(() => {
 				return escape(family.familyName);
-			}), ssr(_tmpl$10$10, _v$36, _v$37, _v$38);
+			});
+			return ssr(_tmpl$10$10, _v$36, _v$37, _v$38);
 		}))), _v$15 = () => {
 			return ssrAttribute("disabled", escape(createSubmission.pending || void 0, true));
-		}, ssr(_tmpl$3$17, _v$11, ssrStyleProperties("position:", "fixed", "inset:", 0, "background-color:", "rgba(0, 0, 0, 0.5)", "display:", "flex", "align-items:", "center", "justify-content:", "center", "z-index:", 1e3, "padding:", "1.5rem"), ssrStyleProperties("max-width:", "500px", "width:", "90%", "max-height:", "90vh", "overflow:", "auto"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), ssrAttribute("action", escape(createStandaloneExpense, true)), _v$12, _v$13, _v$14, ssrStyleProperty("justify-content:", "flex-end"), _v$15);
+		};
+		return ssr(_tmpl$3$17, _v$11, ssrStyleProperties("position:", "fixed", "inset:", 0, "background-color:", "rgba(0, 0, 0, 0.5)", "display:", "flex", "align-items:", "center", "justify-content:", "center", "z-index:", 1e3, "padding:", "1.5rem"), ssrStyleProperties("max-width:", "500px", "width:", "90%", "max-height:", "90vh", "overflow:", "auto"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), ssrAttribute("action", escape(createStandaloneExpense, true)), _v$12, _v$13, _v$14, ssrStyleProperty("justify-content:", "flex-end"), _v$15);
 	},
 	enumerable: true,
 	configurable: true
@@ -4053,8 +7136,7 @@ function _P$6$10(_p16, _p17, _p18) {
 _P$6$10.prototype = Object.prototype;
 var _d$11$8 = {
 	get() {
-		const families = this[_m$$20];
-		return families();
+		return (0, this[_m$$20])();
 	},
 	enumerable: true,
 	configurable: true
@@ -4067,8 +7149,7 @@ function _P$7$10(_p19, _p20) {
 _P$7$10.prototype = Object.prototype;
 var _d$12$7 = {
 	get() {
-		const editingExpense = this[_m$$20];
-		return editingExpense();
+		return (0, this[_m$$20])();
 	},
 	enumerable: true,
 	configurable: true
@@ -4144,8 +7225,7 @@ var _d$13$6 = {
 				return () => {
 					var _v$17, _v$18;
 					return _c$() ? escape(For(new _P$3$14(filteredExpenses, (expense) => {
-						var _v$19, _v$20, _v$21, _v$22, _v$23, _v$24, _v$25;
-						return _v$19 = ssrHydrationKey(), _v$20 = scope(() => {
+						var _v$19 = ssrHydrationKey(), _v$20 = scope(() => {
 							return escape(formatDate(expense.expenseDate));
 						}), _v$21 = scope(() => {
 							return escape(expense.description);
@@ -4175,7 +7255,8 @@ var _d$13$6 = {
 							};
 						})()), _v$25 = scope(() => {
 							return escape(formatCurrency(expense.amount));
-						}), ssr(_tmpl$6$13, _v$19, ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperty("padding:", "1rem"), _v$20, ssrStyleProperty("padding:", "1rem"), _v$21, _v$22, ssrStyleProperty("padding:", "1rem"), _v$23, ssrStyleProperty("padding:", "1rem"), _v$24, ssrStyleProperties("padding:", "1rem", "text-align:", "right", "font-weight:", "600"), _v$25, ssrStyleProperties("padding:", "1rem", "text-align:", "center"), ssrStyleProperty("justify-content:", "center"));
+						});
+						return ssr(_tmpl$6$13, _v$19, ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperty("padding:", "1rem"), _v$20, ssrStyleProperty("padding:", "1rem"), _v$21, _v$22, ssrStyleProperty("padding:", "1rem"), _v$23, ssrStyleProperty("padding:", "1rem"), _v$24, ssrStyleProperties("padding:", "1rem", "text-align:", "right", "font-weight:", "600"), _v$25, ssrStyleProperties("padding:", "1rem", "text-align:", "center"), ssrStyleProperty("justify-content:", "center"));
 					}))) : (_v$17 = ssrHydrationKey(), _v$18 = escape(EmptyState(new _P$4$11(expenses, list, () => list.clearFilters()))), ssr(_tmpl$5$14, _v$17, ssrStyleProperty("padding:", 0), _v$18));
 				};
 			})()), ssr(_tmpl$2$18, _v$4, ssrStyleProperties("overflow:", "hidden", "padding:", 0), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--wa-color-neutral-95)", "border-bottom:", "2px solid var(--wa-color-neutral-90)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$5, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$6, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$7, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "cursor:", "pointer"), _v$8, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "cursor:", "pointer"), _v$9, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), _v$10)),
@@ -4192,22 +7273,22 @@ var _d$13$6 = {
 				}, 3), _v$44 = escape(For({
 					each: EXPENSE_CATEGORY_OPTIONS,
 					children: (cat) => {
-						var _v$50, _v$51, _v$52;
-						return _v$50 = ssrHydrationKey(), _v$51 = () => {
+						var _v$50 = ssrHydrationKey(), _v$51 = () => {
 							return ssrAttribute("value", escape(cat.value, true));
 						}, _v$52 = scope(() => {
 							return escape(cat.label);
-						}), ssr(_tmpl$10$10, _v$50, _v$51, _v$52);
+						});
+						return ssr(_tmpl$10$10, _v$50, _v$51, _v$52);
 					}
 				})), _g$2 = ssrGroup(() => {
 					return [ssrAttribute("value", escape(new Date(expense.expenseDate).toISOString().split("T")[0], true)), ssrAttribute("value", escape(expense.familyId || "", true))];
 				}, 2), _v$47 = escape(For(new _P$7$10(families, (family) => {
-					var _v$53, _v$54, _v$55;
-					return _v$53 = ssrHydrationKey(), _v$54 = () => {
+					var _v$53 = ssrHydrationKey(), _v$54 = () => {
 						return ssrAttribute("value", escape(family.id, true));
 					}, _v$55 = scope(() => {
 						return escape(family.familyName);
-					}), ssr(_tmpl$10$10, _v$53, _v$54, _v$55);
+					});
+					return ssr(_tmpl$10$10, _v$53, _v$54, _v$55);
 				}))), _v$48 = () => {
 					return ssrAttribute("value", escape(expense.notes || "", true));
 				}, _v$49 = () => {
@@ -4242,8 +7323,7 @@ var route$20 = { preload() {
 	getFamilies();
 	getExpenses();
 } };
-//#endregion
-//#region src/routes/families/[id]/children/[childId]/edit.tsx?pick=route&lang.tsx
+// src/routes/families/[id]/children/[childId]/edit.tsx?pick=route&lang.tsx
 var _tmpl$$18 = [
 	"<wa-button",
 	" href=\"",
@@ -4288,8 +7368,7 @@ var _m$3$15 = Symbol();
 var _m$4$13 = Symbol();
 var _d$$20 = {
 	get() {
-		const child = this[_m$$19];
-		return child();
+		return (0, this[_m$$19])();
 	},
 	enumerable: true,
 	configurable: true
@@ -4313,8 +7392,7 @@ var _d$2$19 = {
 			}, ssr(_tmpl$$18, _v$, _v$2)),
 			PageHeader({ title: "Edit Child" }),
 			Show(new _P$$20(child, (childData) => {
-				var _v$3, _g$4, _v$10, _g$3, _g$2, _v$17, _g$, _v$20, _v$4, _v$5;
-				return _v$3 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+				var _v$3 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
 					return [
 						ssrAttribute("value", escape(childData().firstName, true)),
 						ssrAttribute("value", escape(childData().lastName, true)),
@@ -4350,7 +7428,8 @@ var _d$2$19 = {
 					return ssrAttribute("value", escape(childData().id, true));
 				}, _v$5 = () => {
 					return ssrAttribute("value", escape(childData().familyId, true));
-				}, ssr(_tmpl$2$17, _v$3, ssrAttribute("action", escape(updateChild, true)), _v$4, _v$5, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), ssrStyleProperty("--min-column-size:", "200px"), _g$4, _g$4, _g$4, _g$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$10, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _g$2, _g$2, _g$2, _g$2, _v$17, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$20);
+				};
+				return ssr(_tmpl$2$17, _v$3, ssrAttribute("action", escape(updateChild, true)), _v$4, _v$5, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), ssrStyleProperty("--min-column-size:", "200px"), _g$4, _g$4, _g$4, _g$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$10, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _g$2, _g$2, _g$2, _g$2, _v$17, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$20);
 			}))
 		];
 	},
@@ -4368,8 +7447,7 @@ _P$2$19.prototype = Object.prototype;
 var route$19 = { preload({ params }) {
 	if (params.childId) getChild(params.childId);
 } };
-//#endregion
-//#region src/components/wa/StatusBadge.tsx
+// src/components/wa/StatusBadge.tsx
 var _tmpl$$17 = [
 	"<wa-badge",
 	"",
@@ -4437,8 +7515,7 @@ function ReportSeverityBadge(props) {
 	});
 	return ssr(_tmpl$$17, _v$9, _v$10, _v$11);
 }
-//#endregion
-//#region src/routes/families/[id]/children/[childId]/index.tsx?pick=route&lang.tsx
+// src/routes/families/[id]/children/[childId]/index.tsx?pick=route&lang.tsx
 var _tmpl$$16 = [
 	"<wa-button",
 	" href=\"",
@@ -4592,8 +7669,7 @@ var _d$3$15 = {
 var _d$4$11 = {
 	get() {
 		const child = this[_m$$18];
-		var _v$7, _v$8, _v$9, _v$10;
-		return _v$7 = ssrHydrationKey(), _v$8 = scope((() => {
+		var _v$7 = ssrHydrationKey(), _v$8 = scope((() => {
 			var _c$4 = memo(() => {
 				return !!child()?.schoolName;
 			});
@@ -4623,7 +7699,8 @@ var _d$4$11 = {
 					return escape(child()?.schoolTeacher);
 				}), ssr(_tmpl$12$9, _v$29, _v$30)) : void 0;
 			};
-		})()), ssr(_tmpl$3$15, _v$7, ssrStyleProperty("--min-column-size:", "200px"), _v$8, _v$9, _v$10);
+		})());
+		return ssr(_tmpl$3$15, _v$7, ssrStyleProperty("--min-column-size:", "200px"), _v$8, _v$9, _v$10);
 	},
 	enumerable: true,
 	configurable: true
@@ -4645,8 +7722,7 @@ var _d$5$10 = {
 var _d$6$9 = {
 	get() {
 		const child = this[_m$$18];
-		var _v$11, _v$12, _v$13, _v$14;
-		return _v$11 = ssrHydrationKey(), _v$12 = scope((() => {
+		var _v$11 = ssrHydrationKey(), _v$12 = scope((() => {
 			var _c$7 = memo(() => {
 				return !!child()?.allergies;
 			});
@@ -4676,7 +7752,8 @@ var _d$6$9 = {
 					return escape(child()?.specialNeeds);
 				}), ssr(_tmpl$15$7, _v$35, _v$36)) : void 0;
 			};
-		})()), ssr(_tmpl$4$14, _v$11, _v$12, _v$13, _v$14);
+		})());
+		return ssr(_tmpl$4$14, _v$11, _v$12, _v$13, _v$14);
 	},
 	enumerable: true,
 	configurable: true
@@ -4689,8 +7766,7 @@ function _P$3$13(_p4) {
 _P$3$13.prototype = Object.prototype;
 var _d$7$9 = {
 	get() {
-		const child = this[_m$$18];
-		return child()?.notes;
+		return (0, this[_m$$18])()?.notes;
 	},
 	enumerable: true,
 	configurable: true
@@ -4698,10 +7774,10 @@ var _d$7$9 = {
 var _d$8$9 = {
 	get() {
 		const child = this[_m$$18];
-		var _v$15, _v$16;
-		return _v$15 = ssrHydrationKey(), _v$16 = scope(() => {
+		var _v$15 = ssrHydrationKey(), _v$16 = scope(() => {
 			return escape(child()?.notes);
-		}), ssr(_tmpl$5$13, _v$15, _v$16);
+		});
+		return ssr(_tmpl$5$13, _v$15, _v$16);
 	},
 	enumerable: true,
 	configurable: true
@@ -4726,8 +7802,7 @@ function _P$5$9(_p6) {
 _P$5$9.prototype = Object.prototype;
 var _d$10$8 = {
 	get() {
-		const child = this[_m$$18];
-		return child()?.careSessions;
+		return (0, this[_m$$18])()?.careSessions;
 	},
 	enumerable: true,
 	configurable: true
@@ -4791,8 +7866,7 @@ var _d$11$7 = {
 					return () => {
 						var _v$37, _v$38, _v$39;
 						return _c$10() ? (_v$37 = ssrHydrationKey(), _v$38 = escape(For(new _P$6$9(child, (session) => {
-							var _v$40, _v$41, _v$42, _v$43;
-							return _v$40 = ssrHydrationKey(), _v$41 = scope(() => {
+							var _v$40 = ssrHydrationKey(), _v$41 = scope(() => {
 								return escape(formatDateTime(session.scheduledStart));
 							}), _v$42 = (() => {
 								var _c$11 = memo(() => {
@@ -4801,7 +7875,8 @@ var _d$11$7 = {
 								return () => {
 									return _c$11() ? `${escape(Math.round((new Date(session.scheduledEnd).getTime() - new Date(session.scheduledStart).getTime()) / 36e5))} hours` : "N/A";
 								};
-							})(), _v$43 = escape(SessionStatusBadge(new _P$5$9(session))), ssr(_tmpl$18$5, _v$40, ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$41, ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$42, ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$43);
+							})(), _v$43 = escape(SessionStatusBadge(new _P$5$9(session)));
+							return ssr(_tmpl$18$5, _v$40, ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$41, ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$42, ssrStyleProperty("padding:", "var(--wa-space-s)"), _v$43);
 						}))), ssr(_tmpl$16$7, _v$37, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("border-bottom:", "1px solid var(--wa-color-neutral-90)"), ssrStyleProperties("padding:", "var(--wa-space-s)", "text-align:", "left"), ssrStyleProperties("padding:", "var(--wa-space-s)", "text-align:", "left"), ssrStyleProperties("padding:", "var(--wa-space-s)", "text-align:", "left"), _v$38)) : (_v$39 = ssrHydrationKey(), ssr(_tmpl$17$6, _v$39, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-xl)")));
 					};
 				})()), ssr(_tmpl$6$12, _v$17, _v$18, _v$19))
@@ -4823,8 +7898,7 @@ _P$7$9.prototype = Object.prototype;
 var route$18 = { preload({ params }) {
 	if (params.childId) getChild(params.childId);
 } };
-//#endregion
-//#region src/routes/families/[id]/edit.tsx?pick=route&lang.tsx
+// src/routes/families/[id]/edit.tsx?pick=route&lang.tsx
 var _tmpl$$15 = [
 	"<wa-button",
 	" href=\"",
@@ -4903,8 +7977,7 @@ var _m$3$13 = Symbol();
 var _m$4$11 = Symbol();
 var _d$$18 = {
 	get() {
-		const services = this[_m$$17];
-		return services();
+		return (0, this[_m$$17])();
 	},
 	enumerable: true,
 	configurable: true
@@ -4917,8 +7990,7 @@ function _P$$18(_p, _p2) {
 _P$$18.prototype = Object.prototype;
 var _d$2$17 = {
 	get() {
-		const family = this[_m$$17];
-		return family();
+		return (0, this[_m$$17])();
 	},
 	enumerable: true,
 	configurable: true
@@ -4942,8 +8014,7 @@ var _d$3$14 = {
 			}, ssr(_tmpl$$15, _v$, _v$2)),
 			PageHeader({ title: "Edit Family" }),
 			Show(new _P$2$17(family, (familyData) => {
-				var _v$3, _v$5, _g$4, _v$10, _g$3, _g$2, _v$16, _v$17, _v$18, _g$, _v$21, _v$4;
-				return _v$3 = ssrHydrationKey(), _v$5 = () => {
+				var _v$3 = ssrHydrationKey(), _v$5 = () => {
 					return ssrAttribute("value", escape(familyData().familyName, true));
 				}, _g$4 = ssrGroup(() => {
 					return [
@@ -5008,7 +8079,8 @@ var _d$3$14 = {
 					return submission.pending ? "Saving..." : "Save Changes";
 				}, _v$4 = () => {
 					return ssrAttribute("value", escape(familyData().id, true));
-				}, ssr(_tmpl$2$14, _v$3, ssrAttribute("action", escape(updateFamily, true)), _v$4, _v$5, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), ssrStyleProperty("--min-column-size:", "200px"), _g$4, _g$4, _g$4, _g$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$10, ssrStyleProperty("--min-column-size:", "140px"), _g$3, _g$3, _g$3, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _g$2, _g$2, ssrStyleProperties("border:", "1px solid var(--color-border)", "border-radius:", "4px", "padding:", "1.5rem", "margin-bottom:", "1.5rem"), ssrStyleProperties("padding:", "0 0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("margin-bottom:", "1rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$16, _v$17, _v$18, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$21);
+				};
+				return ssr(_tmpl$2$14, _v$3, ssrAttribute("action", escape(updateFamily, true)), _v$4, _v$5, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), ssrStyleProperty("--min-column-size:", "200px"), _g$4, _g$4, _g$4, _g$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$10, ssrStyleProperty("--min-column-size:", "140px"), _g$3, _g$3, _g$3, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _g$2, _g$2, ssrStyleProperties("border:", "1px solid var(--color-border)", "border-radius:", "4px", "padding:", "1.5rem", "margin-bottom:", "1.5rem"), ssrStyleProperties("padding:", "0 0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("margin-bottom:", "1rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$16, _v$17, _v$18, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$21);
 			}))
 		];
 	},
@@ -5026,8 +8098,7 @@ _P$3$12.prototype = Object.prototype;
 var route$17 = { preload({ params }) {
 	if (params.id) getFamily(params.id);
 } };
-//#endregion
-//#region src/lib/family-members.ts
+// src/lib/family-members.ts
 var serverFunction_1$10 = registerServerReference("getFamilyMembers-d2bd027d", async (familyId) => {
 	await requireOwner();
 	await assertFamilyExists(familyId);
@@ -5074,7 +8145,7 @@ var serverFunction_3$10 = registerServerReference("createFamilyMember-d2bd027d",
 		return new Error(err instanceof Error ? err.message : "Failed to create family member");
 	}
 });
-var createFamilyMember = action$1(createServerReference(serverFunction_3$10));
+var createFamilyMember = action(createServerReference(serverFunction_3$10));
 var serverFunction_4$8 = registerServerReference("updateFamilyMember-d2bd027d", async (formData) => {
 	await requireOwner();
 	try {
@@ -5107,7 +8178,7 @@ var serverFunction_4$8 = registerServerReference("updateFamilyMember-d2bd027d", 
 		return new Error(err instanceof Error ? err.message : "Failed to update family member");
 	}
 });
-var updateFamilyMember = action$1(createServerReference(serverFunction_4$8));
+var updateFamilyMember = action(createServerReference(serverFunction_4$8));
 var serverFunction_5$7 = registerServerReference("deleteFamilyMember-d2bd027d", async (id) => {
 	await requireOwner();
 	try {
@@ -5119,7 +8190,7 @@ var serverFunction_5$7 = registerServerReference("deleteFamilyMember-d2bd027d", 
 		return new Error(err instanceof Error ? err.message : "Failed to delete family member");
 	}
 });
-action$1(createServerReference(serverFunction_5$7));
+action(createServerReference(serverFunction_5$7));
 var serverFunction_6$7 = registerServerReference("inviteFamilyMember-d2bd027d", async (formData) => {
 	await requireOwner();
 	try {
@@ -5151,7 +8222,7 @@ var serverFunction_6$7 = registerServerReference("inviteFamilyMember-d2bd027d", 
 		return new Error(err instanceof Error ? err.message : "Failed to invite family member");
 	}
 });
-action$1(createServerReference(serverFunction_6$7));
+action(createServerReference(serverFunction_6$7));
 var serverFunction_7$6 = registerServerReference("revokeAccess-d2bd027d", async (memberId) => {
 	await requireOwner();
 	try {
@@ -5165,19 +8236,16 @@ var serverFunction_7$6 = registerServerReference("revokeAccess-d2bd027d", async 
 		return new Error(err instanceof Error ? err.message : "Failed to revoke access");
 	}
 });
-action$1(createServerReference(serverFunction_7$6));
-//#endregion
-//#region src/lib/services.ts
+action(createServerReference(serverFunction_7$6));
+// src/lib/services.ts
 var serverFunction_1$9 = registerServerReference("getServices-b7fcc162", async () => {
 	await requireOwner();
-	const services = await live(db.service).where({ isActive: true }).orderBy((service) => service.name.asc()).all();
-	return serializeMoneyDeep(services);
+	return serializeMoneyDeep(await live(db.service).where({ isActive: true }).orderBy((service) => service.name.asc()).all());
 });
 var getServices = query(createServerReference(serverFunction_1$9), "services");
 var serverFunction_2$9 = registerServerReference("getAllServices-b7fcc162", async () => {
 	await requireOwner();
-	const services = await live(db.service).orderBy((service) => service.name.asc()).all();
-	return serializeMoneyDeep(services);
+	return serializeMoneyDeep(await live(db.service).orderBy((service) => service.name.asc()).all());
 });
 var getAllServices = query(createServerReference(serverFunction_2$9), "all-services");
 var serverFunction_3$9 = registerServerReference("getService-b7fcc162", async (id) => {
@@ -5220,7 +8288,7 @@ var serverFunction_5$6 = registerServerReference("createService-b7fcc162", async
 		return new Error(err instanceof Error ? err.message : "Failed to create service");
 	}
 });
-var createService = action$1(createServerReference(serverFunction_5$6));
+var createService = action(createServerReference(serverFunction_5$6));
 var serverFunction_6$6 = registerServerReference("updateService-b7fcc162", async (formData) => {
 	await requireOwner();
 	try {
@@ -5246,7 +8314,7 @@ var serverFunction_6$6 = registerServerReference("updateService-b7fcc162", async
 		return new Error(err instanceof Error ? err.message : "Failed to update service");
 	}
 });
-var updateService = action$1(createServerReference(serverFunction_6$6));
+var updateService = action(createServerReference(serverFunction_6$6));
 var serverFunction_7$5 = registerServerReference("calculateServiceRate-b7fcc162", async (serviceId, childCount = 0) => {
 	await requireOwner();
 	const service = await live(db.service).where({ id: serviceId }).first();
@@ -5255,8 +8323,7 @@ var serverFunction_7$5 = registerServerReference("calculateServiceRate-b7fcc162"
 	return service.defaultHourlyRate;
 });
 var calculateServiceRate = createServerReference(serverFunction_7$5);
-//#endregion
-//#region src/lib/care-schedules.ts
+// src/lib/care-schedules.ts
 var serverFunction_1$8 = registerServerReference("getCareSchedules-f6ec08ad", async (familyId) => {
 	await requireOwner();
 	await assertFamilyExists(familyId);
@@ -5350,7 +8417,7 @@ var serverFunction_3$8 = registerServerReference("createCareSchedule-f6ec08ad", 
 		return new Error(err instanceof Error ? err.message : "Failed to create care schedule");
 	}
 });
-var createCareSchedule = action$1(createServerReference(serverFunction_3$8));
+var createCareSchedule = action(createServerReference(serverFunction_3$8));
 var serverFunction_4$6 = registerServerReference("updateCareSchedule-f6ec08ad", async (formData) => {
 	await requireOwner();
 	try {
@@ -5409,7 +8476,7 @@ var serverFunction_4$6 = registerServerReference("updateCareSchedule-f6ec08ad", 
 		return new Error(err instanceof Error ? err.message : "Failed to update care schedule");
 	}
 });
-var updateCareSchedule = action$1(createServerReference(serverFunction_4$6));
+var updateCareSchedule = action(createServerReference(serverFunction_4$6));
 var serverFunction_5$5 = registerServerReference("deleteCareSchedule-f6ec08ad", async (formData) => {
 	await requireOwner();
 	try {
@@ -5423,7 +8490,7 @@ var serverFunction_5$5 = registerServerReference("deleteCareSchedule-f6ec08ad", 
 		return new Error(err instanceof Error ? err.message : "Failed to delete care schedule");
 	}
 });
-var deleteCareSchedule = action$1(createServerReference(serverFunction_5$5));
+var deleteCareSchedule = action(createServerReference(serverFunction_5$5));
 var serverFunction_6$5 = registerServerReference("generateSessionsFromSchedule-f6ec08ad", async (formData) => {
 	await requireOwner();
 	try {
@@ -5494,7 +8561,7 @@ var serverFunction_6$5 = registerServerReference("generateSessionsFromSchedule-f
 		return new Error(err instanceof Error ? err.message : "Failed to generate sessions");
 	}
 });
-var generateSessionsFromSchedule = action$1(createServerReference(serverFunction_6$5));
+var generateSessionsFromSchedule = action(createServerReference(serverFunction_6$5));
 var serverFunction_7$4 = registerServerReference("recordDropOff-f6ec08ad", async (formData) => {
 	await requireOwner();
 	try {
@@ -5518,7 +8585,7 @@ var serverFunction_7$4 = registerServerReference("recordDropOff-f6ec08ad", async
 		return new Error(err instanceof Error ? err.message : "Failed to record drop-off");
 	}
 });
-var recordDropOff = action$1(createServerReference(serverFunction_7$4));
+var recordDropOff = action(createServerReference(serverFunction_7$4));
 var serverFunction_8$2 = registerServerReference("recordPickUp-f6ec08ad", async (formData) => {
 	await requireOwner();
 	try {
@@ -5542,9 +8609,8 @@ var serverFunction_8$2 = registerServerReference("recordPickUp-f6ec08ad", async 
 		return new Error(err instanceof Error ? err.message : "Failed to record pick-up");
 	}
 });
-var recordPickUp = action$1(createServerReference(serverFunction_8$2));
-//#endregion
-//#region src/routes/families/[id]/index.tsx?pick=route&lang.tsx
+var recordPickUp = action(createServerReference(serverFunction_8$2));
+// src/routes/families/[id]/index.tsx?pick=route&lang.tsx
 var _tmpl$$14 = [
 	"<div",
 	" class=\"wa-stack wa-gap-l\"><a href=\"/families\" class=\"wa-body-s wa-color-text-quiet\"",
@@ -6190,8 +9256,7 @@ var _m$29 = Symbol();
 var _m$30 = Symbol();
 var _d$$17 = {
 	get() {
-		const family = this[_m$$16];
-		return family().familyName;
+		return (0, this[_m$$16])().familyName;
 	},
 	enumerable: true,
 	configurable: true
@@ -6217,8 +9282,7 @@ function _P$$17(_p, _p2) {
 _P$$17.prototype = Object.prototype;
 var _d$3$13 = {
 	get() {
-		const family = this[_m$$16];
-		return family()?.children;
+		return (0, this[_m$$16])()?.children;
 	},
 	enumerable: true,
 	configurable: true
@@ -6243,8 +9307,7 @@ function _P$3$11(_p5) {
 _P$3$11.prototype = Object.prototype;
 var _d$5$9 = {
 	get() {
-		const upcomingSessions = this[_m$$16];
-		return upcomingSessions();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -6257,8 +9320,7 @@ function _P$4$9(_p6, _p7) {
 _P$4$9.prototype = Object.prototype;
 var _d$6$8 = {
 	get() {
-		const allSessions = this[_m$$16];
-		return allSessions().length ? "No upcoming sessions. Earlier sessions are in the full list below." : "No care sessions scheduled yet. Create one-time or recurring sessions.";
+		return (0, this[_m$$16])().length ? "No upcoming sessions. Earlier sessions are in the full list below." : "No care sessions scheduled yet. Create one-time or recurring sessions.";
 	},
 	enumerable: true,
 	configurable: true
@@ -6270,8 +9332,7 @@ function _P$5$8(_p8) {
 _P$5$8.prototype = Object.prototype;
 var _d$7$8 = {
 	get() {
-		const schedules = this[_m$$16];
-		return schedules();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -6291,8 +9352,8 @@ var _d$8$8 = {
 };
 var _d$9$7 = {
 	get() {
-		var _v$171;
-		return _v$171 = ssrHydrationKey(), ssr(_tmpl$36$2, _v$171, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#feebc8", "color:", "#7c2d12", "border:", "1px solid #f6ad55", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"));
+		var _v$171 = ssrHydrationKey();
+		return ssr(_tmpl$36$2, _v$171, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#feebc8", "color:", "#7c2d12", "border:", "1px solid #f6ad55", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"));
 	},
 	enumerable: true,
 	configurable: true
@@ -6305,8 +9366,7 @@ function _P$7$8(_p1) {
 _P$7$8.prototype = Object.prototype;
 var _d$10$7 = {
 	get() {
-		const familyMembers = this[_m$$16];
-		return familyMembers();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -6319,8 +9379,7 @@ function _P$8$7(_p10, _p11) {
 _P$8$7.prototype = Object.prototype;
 var _d$11$6 = {
 	get() {
-		const family = this[_m$$16];
-		return family()?.children;
+		return (0, this[_m$$16])()?.children;
 	},
 	enumerable: true,
 	configurable: true
@@ -6333,16 +9392,14 @@ function _P$9$6(_p12, _p13) {
 _P$9$6.prototype = Object.prototype;
 var _d$12$6 = {
 	get() {
-		const allSessions = this[_m$$16];
-		return allSessions().length;
+		return (0, this[_m$$16])().length;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$13$5 = {
 	get() {
-		const filteredSessions = this[_m$2$12];
-		return filteredSessions().length;
+		return (0, this[_m$2$12])().length;
 	},
 	enumerable: true,
 	configurable: true
@@ -6372,8 +9429,7 @@ function _P$11$4(_p20) {
 _P$11$4.prototype = Object.prototype;
 var _d$15$4 = {
 	get() {
-		const filteredSessions = this[_m$$16];
-		return filteredSessions();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -6386,16 +9442,14 @@ function _P$12$4(_p21, _p22) {
 _P$12$4.prototype = Object.prototype;
 var _d$16$4 = {
 	get() {
-		const allSessions = this[_m$$16];
-		return allSessions().length === 0 ? "No care sessions scheduled yet." : "No sessions match these filters.";
+		return (0, this[_m$$16])().length === 0 ? "No care sessions scheduled yet." : "No sessions match these filters.";
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$17$4 = {
 	get() {
-		const allSessions = this[_m$$16];
-		return allSessions().length > 0 ? "Clear filters" : void 0;
+		return (0, this[_m$$16])().length > 0 ? "Clear filters" : void 0;
 	},
 	enumerable: true,
 	configurable: true
@@ -6409,16 +9463,14 @@ function _P$13$4(_p23, _p24) {
 _P$13$4.prototype = Object.prototype;
 var _d$18$4 = {
 	get() {
-		const allPayments = this[_m$$16];
-		return allPayments().length;
+		return (0, this[_m$$16])().length;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$19$4 = {
 	get() {
-		const filteredPayments = this[_m$2$12];
-		return filteredPayments().length;
+		return (0, this[_m$2$12])().length;
 	},
 	enumerable: true,
 	configurable: true
@@ -6447,8 +9499,7 @@ function _P$15$2(_p30) {
 _P$15$2.prototype = Object.prototype;
 var _d$21$4 = {
 	get() {
-		const filteredPayments = this[_m$$16];
-		return filteredPayments();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -6461,16 +9512,14 @@ function _P$16$2(_p31, _p32) {
 _P$16$2.prototype = Object.prototype;
 var _d$22$4 = {
 	get() {
-		const allPayments = this[_m$$16];
-		return allPayments().length === 0 ? "No payment records yet." : "No payments match these filters.";
+		return (0, this[_m$$16])().length === 0 ? "No payment records yet." : "No payments match these filters.";
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$23$4 = {
 	get() {
-		const allPayments = this[_m$$16];
-		return allPayments().length > 0 ? "Clear filters" : void 0;
+		return (0, this[_m$$16])().length > 0 ? "Clear filters" : void 0;
 	},
 	enumerable: true,
 	configurable: true
@@ -6484,8 +9533,7 @@ function _P$17$2(_p33, _p34) {
 _P$17$2.prototype = Object.prototype;
 var _d$24$3 = {
 	get() {
-		const family = this[_m$$16];
-		return family();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -6515,8 +9563,7 @@ var _d$26$2 = {
 		const filteredPayments = this[_m$13$4];
 		const allPayments = this[_m$14$4];
 		const paymentList = this[_m$15$4];
-		var _v$, _v$2, _v$3, _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _lv$, _v$11, _v$12, _v$13, _g$, _lv$2, _v$16, _v$17, _v$18, _v$19, _v$20, _lv$3, _v$21, _v$22, _v$23, _v$24, _lv$4, _v$25, _v$26, _v$27, _v$28, _lv$5, _v$29, _v$30, _v$31, _v$32, _v$33, _lv$6, _v$34, _v$35, _v$36;
-		return _v$ = ssrHydrationKey(), _v$2 = escape(PageHeader(new _P$$17(family, params))), _v$3 = scope((() => {
+		var _v$ = ssrHydrationKey(), _v$2 = escape(PageHeader(new _P$$17(family, params))), _v$3 = scope((() => {
 			var _c$ = memo(() => {
 				return !!family();
 			});
@@ -6597,7 +9644,7 @@ var _d$26$2 = {
 			return escape(family()?.children?.length || 0);
 		}), _v$10 = () => {
 			return escape(_lv$ = `/families/${params.id}/children/new`, true);
-		}, _v$11 = () => {
+		}, _lv$, _v$11 = () => {
 			return ssrLinkClaim({ href: _lv$ });
 		}, _v$12 = scope((() => {
 			var _c$6 = memo(() => {
@@ -6606,8 +9653,7 @@ var _d$26$2 = {
 			return () => {
 				var _v$94, _v$95, _v$96;
 				return _c$6() ? (_v$94 = ssrHydrationKey(), _v$95 = escape(For(new _P$2$16(family, (child) => {
-					var _lv$8, _lv$9, _v$97, _v$98, _v$99, _v$100, _v$101, _v$102, _v$103, _v$104, _v$105, _v$106, _g$5, _v$109;
-					return _v$97 = ssrHydrationKey(), _v$98 = scope(() => {
+					var _lv$8, _lv$9, _v$97 = ssrHydrationKey(), _v$98 = scope(() => {
 						return escape(child.firstName);
 					}), _v$99 = scope(() => {
 						return escape(child.lastName);
@@ -6667,22 +9713,22 @@ var _d$26$2 = {
 						return [ssrLinkClaim({ href: _lv$8 }), escape(_lv$9 = `/families/${params.id}/children/${child.id}/edit`, true)];
 					}, 2), _v$109 = () => {
 						return ssrLinkClaim({ href: _lv$9 });
-					}, ssr(_tmpl$16$6, _v$97, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", "0"), _v$98, _v$99, _v$100, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "0.5rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$101, _v$102, _v$103, _v$104, _v$105, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem", "margin-left:", "1rem"), _v$106, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _g$5, _g$5, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _v$109);
+					};
+					return ssr(_tmpl$16$6, _v$97, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", "0"), _v$98, _v$99, _v$100, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "0.5rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$101, _v$102, _v$103, _v$104, _v$105, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem", "margin-left:", "1rem"), _v$106, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _g$5, _g$5, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _v$109);
 				}))), ssr(_tmpl$14$7, _v$94, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$95)) : (_v$96 = ssrHydrationKey(), ssr(_tmpl$15$6, _v$96, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
 			};
 		})()), _v$13 = scope(() => {
 			return escape(upcomingSessions().length);
 		}), _g$ = ssrGroup(() => {
 			return [escape(_lv$2 = `/schedule?view=list&family=${params.id}`, true), ssrLinkClaim({ href: _lv$2 })];
-		}, 2), _v$16 = scope((() => {
+		}, 2), _lv$2, _v$16 = scope((() => {
 			var _c$7 = memo(() => {
 				return !!upcomingSessions().length;
 			});
 			return () => {
 				var _v$119, _v$120;
 				return _c$7() ? (_v$119 = ssrHydrationKey(), _v$120 = escape(For(new _P$4$9(upcomingSessions, (session) => {
-					var _lv$10, _lv$11, _v$121, _v$122, _v$123, _v$124, _v$125, _v$126, _g$6, _v$129;
-					return _v$121 = ssrHydrationKey(), _v$122 = scope(() => {
+					var _lv$10, _lv$11, _v$121 = ssrHydrationKey(), _v$122 = scope(() => {
 						return escape(formatDateTime(session.scheduledStart));
 					}), _v$123 = scope(() => {
 						return escape(session.children?.map((c) => c.firstName).join(", ") || "N/A");
@@ -6700,7 +9746,8 @@ var _d$26$2 = {
 						return [ssrLinkClaim({ href: _lv$10 }), escape(_lv$11 = `/families/${params.id}/sessions/${session.id}/edit`, true)];
 					}, 2), _v$129 = () => {
 						return ssrLinkClaim({ href: _lv$11 });
-					}, ssr(_tmpl$23$3, _v$121, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$122, ssrStyleProperty("padding:", "0.75rem"), _v$123, ssrStyleProperty("padding:", "0.75rem"), _v$124, ssrStyleProperty("padding:", "0.75rem"), _v$125, ssrStyleProperty("padding:", "0.75rem"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _v$126, ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "var(--color-primary)", "color:", "#fff", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _g$6, _g$6, ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#805ad5", "color:", "#fff", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$129);
+					};
+					return ssr(_tmpl$23$3, _v$121, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$122, ssrStyleProperty("padding:", "0.75rem"), _v$123, ssrStyleProperty("padding:", "0.75rem"), _v$124, ssrStyleProperty("padding:", "0.75rem"), _v$125, ssrStyleProperty("padding:", "0.75rem"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _v$126, ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "var(--color-primary)", "color:", "#fff", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _g$6, _g$6, ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#805ad5", "color:", "#fff", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$129);
 				}))), ssr(_tmpl$22$3, _v$119, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "1px solid var(--color-border)"), _v$120)) : escape(EmptyState(new _P$5$8(allSessions)));
 			};
 		})()), _v$17 = scope(() => {
@@ -6712,8 +9759,7 @@ var _d$26$2 = {
 			return () => {
 				var _v$132, _v$133, _v$134;
 				return _c$8() ? (_v$132 = ssrHydrationKey(), _v$133 = escape(For(new _P$6$8(schedules, (schedule) => {
-					var _v$135, _v$136, _v$137, _v$138, _v$139, _v$140, _v$141, _v$142, _v$143, _v$144, _v$145, _v$146;
-					return _v$135 = ssrHydrationKey(), _v$136 = scope(() => {
+					var _v$135 = ssrHydrationKey(), _v$136 = scope(() => {
 						return escape(schedule.name);
 					}), _v$137 = () => {
 						return ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", schedule.isActive ? "#c6f6d5" : "var(--wa-color-danger-fill-normal)", "color:", schedule.isActive ? "#276749" : "#c53030", "font-size:", "0.75rem", "font-weight:", "600");
@@ -6735,14 +9781,15 @@ var _d$26$2 = {
 						return escape(schedule.careSessions);
 					}), _v$146 = () => {
 						return ssrAttribute("value", escape(schedule.id, true));
-					}, ssr(_tmpl$27$3, _v$135, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0), _v$136, _v$137, _v$138, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$139, _v$140, _v$141, _v$142, _v$143, _v$144, _v$145, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "var(--color-primary)", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#805ad5", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#48bb78", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), ssrStyleProperty("display:", "inline"), _v$146);
+					};
+					return ssr(_tmpl$27$3, _v$135, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0), _v$136, _v$137, _v$138, ssrStyleProperties("color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$139, _v$140, _v$141, _v$142, _v$143, _v$144, _v$145, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "var(--color-primary)", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#805ad5", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.25rem 0.75rem", "background-color:", "#48bb78", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), ssrStyleProperty("display:", "inline"), _v$146);
 				}))), ssr(_tmpl$14$7, _v$132, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$133)) : (_v$134 = ssrHydrationKey(), ssr(_tmpl$26$3, _v$134, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
 			};
 		})()), _v$19 = scope(() => {
 			return escape(familyMembers()?.length || 0);
 		}), _v$20 = () => {
 			return escape(_lv$3 = `/families/${params.id}/members/new`, true);
-		}, _v$21 = () => {
+		}, _lv$3, _v$21 = () => {
 			return ssrLinkClaim({ href: _lv$3 });
 		}, _v$22 = scope((() => {
 			var _c$9 = memo(() => {
@@ -6751,8 +9798,7 @@ var _d$26$2 = {
 			return () => {
 				var _v$147, _v$148, _v$149;
 				return _c$9() ? (_v$147 = ssrHydrationKey(), _v$148 = escape(For(new _P$8$7(familyMembers, (member) => {
-					var _lv$12, _v$150, _v$151, _v$152, _v$153, _v$154, _v$155, _v$156, _v$157, _v$158, _v$159, _v$160, _v$161;
-					return _v$150 = ssrHydrationKey(), _v$151 = scope(() => {
+					var _lv$12, _v$150 = ssrHydrationKey(), _v$151 = scope(() => {
 						return escape(member.firstName);
 					}), _v$152 = scope(() => {
 						return escape(member.lastName);
@@ -6816,14 +9862,15 @@ var _d$26$2 = {
 							var _v$170;
 							return _c$34() ? (_v$170 = ssrHydrationKey(), ssr(_tmpl$35$3, _v$170, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#c6f6d5", "color:", "#276749", "border:", "1px solid #9ae6b4", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem"))) : escape(Show(new _P$7$8(member)));
 						};
-					})()), ssr(_tmpl$29$3, _v$150, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0), _v$151, _v$152, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", "#e6fffa", "color:", "#234e52", "font-size:", "0.75rem", "font-weight:", "600"), _v$153, _v$154, _v$155, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "0.5rem", "font-size:", "0.875rem"), _v$156, _v$157, _v$158, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem", "margin-left:", "1rem"), _v$159, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _v$160, _v$161);
+					})());
+					return ssr(_tmpl$29$3, _v$150, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", 1), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0), _v$151, _v$152, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "4px", "background-color:", "#e6fffa", "color:", "#234e52", "font-size:", "0.75rem", "font-weight:", "600"), _v$153, _v$154, _v$155, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "0.5rem", "font-size:", "0.875rem"), _v$156, _v$157, _v$158, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem", "margin-left:", "1rem"), _v$159, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "text-align:", "center"), _v$160, _v$161);
 				}))), ssr(_tmpl$14$7, _v$147, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$148)) : (_v$149 = ssrHydrationKey(), ssr(_tmpl$28$3, _v$149, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
 			};
 		})()), _v$23 = scope(() => {
 			return escape(family()?.children?.length || 0);
 		}), _v$24 = () => {
 			return escape(_lv$4 = `/families/${params.id}/children/new`, true);
-		}, _v$25 = () => {
+		}, _lv$4, _v$25 = () => {
 			return ssrLinkClaim({ href: _lv$4 });
 		}, _v$26 = scope((() => {
 			var _c$10 = memo(() => {
@@ -6832,8 +9879,7 @@ var _d$26$2 = {
 			return () => {
 				var _v$172, _v$173, _v$174;
 				return _c$10() ? (_v$172 = ssrHydrationKey(), _v$173 = escape(For(new _P$9$6(family, (child) => {
-					var _lv$13, _v$175, _v$176, _v$177, _v$178, _v$179, _v$180, _v$181, _v$182, _v$183;
-					return _v$175 = ssrHydrationKey(), _v$176 = scope(() => {
+					var _lv$13, _v$175 = ssrHydrationKey(), _v$176 = scope(() => {
 						return escape(child.firstName);
 					}), _v$177 = scope(() => {
 						return escape(child.lastName);
@@ -6873,14 +9919,15 @@ var _d$26$2 = {
 						return escape(_lv$13 = `/families/${params.id}/children/${child.id}/edit`, true);
 					}, _v$183 = () => {
 						return ssrLinkClaim({ href: _lv$13 });
-					}, ssr(_tmpl$38, _v$175, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between"), ssrStyleProperties("margin-bottom:", "0.5rem", "color:", "var(--color-text)"), _v$176, _v$177, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$178, _v$179, _v$180, _v$181, _v$182, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "height:", "fit-content"), _v$183);
+					};
+					return ssr(_tmpl$38, _v$175, ssrStyleProperties("padding:", "1rem", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "background-color:", "var(--color-surface-muted)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between"), ssrStyleProperties("margin-bottom:", "0.5rem", "color:", "var(--color-text)"), _v$176, _v$177, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$178, _v$179, _v$180, _v$181, _v$182, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem", "height:", "fit-content"), _v$183);
 				}))), ssr(_tmpl$14$7, _v$172, ssrStyleProperties("display:", "grid", "gap:", "1rem"), _v$173)) : (_v$174 = ssrHydrationKey(), ssr(_tmpl$37$1, _v$174, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
 			};
 		})()), _v$27 = scope(() => {
 			return escape(filteredSessions().length);
 		}), _v$28 = () => {
 			return escape(_lv$5 = `/families/${params.id}/schedules/new`, true);
-		}, _v$29 = () => {
+		}, _lv$5, _v$29 = () => {
 			return ssrLinkClaim({ href: _lv$5 });
 		}, _v$30 = escape(ListToolbar(new _P$10$4(allSessions, filteredSessions, sessionList, "Search child, service, or status", [{
 			param: "status",
@@ -6899,8 +9946,7 @@ var _d$26$2 = {
 			return () => {
 				var _v$190, _v$191;
 				return _c$11() ? (_v$190 = ssrHydrationKey(), _v$191 = escape(For(new _P$12$4(filteredSessions, (session) => {
-					var _v$192, _v$193, _v$194, _v$195, _v$196;
-					return _v$192 = ssrHydrationKey(), _v$193 = scope(() => {
+					var _v$192 = ssrHydrationKey(), _v$193 = scope(() => {
 						return escape(formatDateTime(session.scheduledStart));
 					}), _v$194 = scope((() => {
 						var _c$38 = memo(() => {
@@ -6911,14 +9957,15 @@ var _d$26$2 = {
 						};
 					})()), _v$195 = scope(() => {
 						return escape(session.children.length);
-					}), _v$196 = escape(SessionStatusBadge(new _P$11$4(session))), ssr(_tmpl$43, _v$192, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$193, ssrStyleProperty("padding:", "0.75rem"), _v$194, ssrStyleProperty("padding:", "0.75rem"), _v$195, ssrStyleProperty("padding:", "0.75rem"), _v$196);
+					}), _v$196 = escape(SessionStatusBadge(new _P$11$4(session)));
+					return ssr(_tmpl$43, _v$192, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$193, ssrStyleProperty("padding:", "0.75rem"), _v$194, ssrStyleProperty("padding:", "0.75rem"), _v$195, ssrStyleProperty("padding:", "0.75rem"), _v$196);
 				}))), ssr(_tmpl$42, _v$190, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), _v$191)) : escape(EmptyState(new _P$13$4(allSessions, () => sessionList.clearFilters())));
 			};
 		})()), _v$32 = scope(() => {
 			return escape(filteredPayments().length);
 		}), _v$33 = () => {
 			return escape(_lv$6 = `/payments?family=${params.id}&record=1`, true);
-		}, _v$34 = () => {
+		}, _lv$6, _v$34 = () => {
 			return ssrLinkClaim({ href: _lv$6 });
 		}, _v$35 = escape(ListToolbar(new _P$14$2(allPayments, filteredPayments, paymentList, "Search invoice, method, notes, or status", [{
 			value: "date",
@@ -6933,8 +9980,7 @@ var _d$26$2 = {
 			return () => {
 				var _v$197, _v$198;
 				return _c$12() ? (_v$197 = ssrHydrationKey(), _v$198 = escape(For(new _P$16$2(filteredPayments, (payment) => {
-					var _v$199, _v$200, _v$201, _v$202, _v$203, _v$204;
-					return _v$199 = ssrHydrationKey(), _v$200 = scope(() => {
+					var _v$199 = ssrHydrationKey(), _v$200 = scope(() => {
 						return escape(formatDate(payment.createdAt));
 					}), _v$201 = scope(() => {
 						return escape(formatMoneyDisplay(payment.amount));
@@ -6942,10 +9988,12 @@ var _d$26$2 = {
 						return escape(payment.method || "N/A");
 					}), _v$203 = escape(PaymentStatusBadge(new _P$15$2(payment))), _v$204 = scope(() => {
 						return escape(payment.invoiceNumber || "-");
-					}), ssr(_tmpl$45, _v$199, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$200, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600"), _v$201, ssrStyleProperty("padding:", "0.75rem"), _v$202, ssrStyleProperty("padding:", "0.75rem"), _v$203, ssrStyleProperties("padding:", "0.75rem", "font-size:", "0.875rem"), _v$204);
+					});
+					return ssr(_tmpl$45, _v$199, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$200, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600"), _v$201, ssrStyleProperty("padding:", "0.75rem"), _v$202, ssrStyleProperty("padding:", "0.75rem"), _v$203, ssrStyleProperties("padding:", "0.75rem", "font-size:", "0.875rem"), _v$204);
 				}))), ssr(_tmpl$44, _v$197, ssrStyleProperty("overflow-x:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), _v$198)) : escape(EmptyState(new _P$17$2(allPayments, () => paymentList.clearFilters())));
 			};
-		})()), ssr(_tmpl$$14, _v$, ssrLinkClaim(_lk$$4), _v$2, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "margin-bottom:", "1rem", "color:", "var(--color-text)"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(250px, 1fr))", "gap:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$3, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$4, _v$5, _v$6, _v$7, _v$8, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$9, _v$10, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$11, _v$12, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$13, ssrLinkClaim(_lk$2$3), _g$, _g$, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), _v$16, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$17, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), _v$18, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$19, _v$20, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$21, _v$22, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$23, _v$24, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$25, _v$26, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$27, _v$28, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$29, _v$30, _v$31, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$32, _v$33, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$34, _v$35, _v$36);
+		})());
+		return ssr(_tmpl$$14, _v$, ssrLinkClaim(_lk$$4), _v$2, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "margin-bottom:", "1rem", "color:", "var(--color-text)"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(250px, 1fr))", "gap:", "1rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$3, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$4, _v$5, _v$6, _v$7, _v$8, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$9, _v$10, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$11, _v$12, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$13, ssrLinkClaim(_lk$2$3), _g$, _g$, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), _v$16, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$17, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.875rem", "font-weight:", "600"), _v$18, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$19, _v$20, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$21, _v$22, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$23, _v$24, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$25, _v$26, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$27, _v$28, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$29, _v$30, _v$31, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)"), _v$32, _v$33, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "text-decoration:", "none", "font-size:", "0.875rem"), _v$34, _v$35, _v$36);
 	},
 	enumerable: true,
 	configurable: true
@@ -6973,8 +10021,7 @@ function _P$18$2(_p35, _p36, _p37, _p38, _p39, _p40, _p41, _p42, _p43, _p44, _p4
 _P$18$2.prototype = Object.prototype;
 var _d$27$2 = {
 	get() {
-		const showInviteModal = this[_m$$16];
-		return !!showInviteModal();
+		return !!(0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -7012,8 +10059,7 @@ var _d$29$2 = {
 var _d$30$2 = {
 	get() {
 		const selectedSchedule = this[_m$2$12];
-		var _v$40, _v$41, _v$42, _v$43, _v$44, _v$45, _v$46, _v$47, _v$48, _v$49, _v$50, _v$51, _v$52;
-		return _v$40 = ssrHydrationKey(), _v$41 = scope(() => {
+		var _v$40 = ssrHydrationKey(), _v$41 = scope(() => {
 			return escape(selectedSchedule()?.service.name);
 		}), _v$42 = scope(() => {
 			return escape(selectedSchedule()?.recurrence);
@@ -7068,7 +10114,8 @@ var _d$30$2 = {
 					return escape(selectedSchedule()?.notes);
 				}), ssr(_tmpl$47, _v$207, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperties("margin:", "0.25rem 0 0 0", "color:", "var(--color-text-muted)"), _v$208)) : void 0;
 			};
-		})()), ssr(_tmpl$4$12, _v$40, ssrStyleProperties("display:", "grid", "gap:", "1rem", "margin-bottom:", "1.5rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$41, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$42, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$43, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$44, _v$45, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$46, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$47, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$48, _v$49, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$50, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$51, _v$52, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600"), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-border)", "color:", "var(--color-text)", "border:", "none", "border-radius:", "4px", "cursor:", "pointer"));
+		})());
+		return ssr(_tmpl$4$12, _v$40, ssrStyleProperties("display:", "grid", "gap:", "1rem", "margin-bottom:", "1.5rem"), ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$41, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$42, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$43, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$44, _v$45, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$46, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$47, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$48, _v$49, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$50, ssrStyleProperty("color:", "var(--color-text)"), ssrStyleProperty("margin:", "0.25rem 0 0 0"), _v$51, _v$52, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#805ad5", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600"), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-border)", "color:", "var(--color-text)", "border:", "none", "border-radius:", "4px", "cursor:", "pointer"));
 	},
 	enumerable: true,
 	configurable: true
@@ -7082,8 +10129,7 @@ function _P$20$2(_p53, _p54) {
 _P$20$2.prototype = Object.prototype;
 var _d$31$1 = {
 	get() {
-		const services = this[_m$$16];
-		return services();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -7096,8 +10142,7 @@ function _P$21$2(_p55, _p56) {
 _P$21$2.prototype = Object.prototype;
 var _d$32$1 = {
 	get() {
-		const children = this[_m$$16];
-		return children();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -7126,8 +10171,7 @@ var _d$34$1 = {
 		const createScheduleSubmission = this[_m$6$8];
 		const updateScheduleSubmission = this[_m$7$7];
 		const params = this[_m$8$7];
-		var _v$53, _v$54, _v$57, _s$, _v$59, _s$2, _v$60, _v$64, _v$68, _g$2, _v$71, _v$55, _v$56, _v$58, _v$61, _v$62, _v$63, _v$65, _v$66, _v$67;
-		return _v$53 = ssrHydrationKey(), _v$54 = () => {
+		var _v$53 = ssrHydrationKey(), _v$54 = () => {
 			return ssrAttribute("action", showScheduleDialog() === "create" ? escape(createCareSchedule, true) : escape(updateCareSchedule, true));
 		}, _v$57 = scope((() => {
 			var _c$17 = memo(() => {
@@ -7141,14 +10185,14 @@ var _d$34$1 = {
 			};
 		})()), _s$ = ssrSelect(selectedSchedule()?.serviceId || ""), _v$59 = ssrIn(_s$, () => {
 			return escape(For(new _P$21$2(services, (service) => {
-				var _v$211, _v$213, _v$214, _v$212;
-				return _v$211 = ssrHydrationKey(), _v$213 = () => {
+				var _v$211 = ssrHydrationKey(), _v$213 = () => {
 					return ssrOption(service.id);
 				}, _v$214 = scope(() => {
 					return escape(service.name);
 				}), _v$212 = () => {
 					return ssrAttribute("value", escape(service.id, true));
-				}, ssr(_tmpl$49, _v$211, _v$212, _v$213, _v$214);
+				};
+				return ssr(_tmpl$49, _v$211, _v$212, _v$213, _v$214);
 			})));
 		}), _s$2 = ssrSelect(selectedSchedule()?.recurrence || "WEEKLY"), _v$60 = escape(For({
 			each: [
@@ -7161,16 +10205,15 @@ var _d$34$1 = {
 				"SUNDAY"
 			],
 			children: (day) => {
-				var _v$215, _v$217, _v$216;
-				return _v$215 = ssrHydrationKey(), _v$217 = scope(() => {
+				var _v$215 = ssrHydrationKey(), _v$217 = scope(() => {
 					return escape(day.slice(0, 3));
 				}), _v$216 = () => {
 					return ssrAttribute("checked", escape((selectedSchedule()?.daysOfWeek ?? []).includes(day), true));
-				}, ssr(_tmpl$50, _v$215, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrAttribute("value", escape(day, true)), _v$216, ssrStyleProperty("font-size:", "0.875rem"), _v$217);
+				};
+				return ssr(_tmpl$50, _v$215, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrAttribute("value", escape(day, true)), _v$216, ssrStyleProperty("font-size:", "0.875rem"), _v$217);
 			}
 		})), _v$64 = escape(For(new _P$22$1(children, (child) => {
-			var _v$218, _v$221, _v$222, _v$219, _v$220;
-			return _v$218 = ssrHydrationKey(), _v$221 = scope(() => {
+			var _v$218 = ssrHydrationKey(), _v$221 = scope(() => {
 				return escape(child.firstName);
 			}), _v$222 = scope(() => {
 				return escape(child.lastName);
@@ -7178,7 +10221,8 @@ var _d$34$1 = {
 				return ssrAttribute("value", escape(child.id, true));
 			}, _v$220 = () => {
 				return ssrAttribute("checked", escape(selectedSchedule()?.children.some((c) => c.id === child.id), true));
-			}, ssr(_tmpl$51, _v$218, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem"), _v$219, _v$220, _v$221, _v$222);
+			};
+			return ssr(_tmpl$51, _v$218, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem"), _v$219, _v$220, _v$221, _v$222);
 		}))), _v$68 = () => {
 			return escape(selectedSchedule()?.notes || "");
 		}, _g$2 = ssrGroup(() => {
@@ -7208,7 +10252,8 @@ var _d$34$1 = {
 			return ssrAttribute("value", selectedSchedule()?.endDate ? escape(selectedSchedule().endDate.toString().split("T")[0], true) : "");
 		}, _v$67 = () => {
 			return ssrAttribute("checked", escape(selectedSchedule()?.isActive ?? true, true));
-		}, ssr(_tmpl$5$11, _v$53, _v$54, _v$55, _v$56, _v$57, ssrStyleProperties("display:", "grid", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$58, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrOption("", _s$), _v$59, ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrOption("ONCE", _s$2), ssrOption("WEEKLY", _s$2), ssrOption("BIWEEKLY", _s$2), ssrOption("MONTHLY", _s$2), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(4, 1fr)", "gap:", "0.5rem"), _v$60, ssrStyleProperties("display:", "grid", "grid-template-columns:", "1fr 1fr", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$61, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$62, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$63, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$64, ssrStyleProperties("display:", "grid", "grid-template-columns:", "1fr 1fr", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$65, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$66, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem"), _v$67, ssrStyleProperties("font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-family:", "inherit"), _v$68, ssrStyleProperties("display:", "flex", "gap:", "1rem", "justify-content:", "flex-end", "margin-top:", "1.5rem"), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-border)", "color:", "var(--color-text)", "border:", "none", "border-radius:", "4px", "cursor:", "pointer"), _g$2, _g$2, _v$71);
+		};
+		return ssr(_tmpl$5$11, _v$53, _v$54, _v$55, _v$56, _v$57, ssrStyleProperties("display:", "grid", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$58, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrOption("", _s$), _v$59, ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrOption("ONCE", _s$2), ssrOption("WEEKLY", _s$2), ssrOption("BIWEEKLY", _s$2), ssrOption("MONTHLY", _s$2), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(4, 1fr)", "gap:", "0.5rem"), _v$60, ssrStyleProperties("display:", "grid", "grid-template-columns:", "1fr 1fr", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$61, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$62, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$63, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$64, ssrStyleProperties("display:", "grid", "grid-template-columns:", "1fr 1fr", "gap:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$65, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), _v$66, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem"), _v$67, ssrStyleProperties("font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "500", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-family:", "inherit"), _v$68, ssrStyleProperties("display:", "flex", "gap:", "1rem", "justify-content:", "flex-end", "margin-top:", "1.5rem"), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-border)", "color:", "var(--color-text)", "border:", "none", "border-radius:", "4px", "cursor:", "pointer"), _g$2, _g$2, _v$71);
 	},
 	enumerable: true,
 	configurable: true
@@ -7228,16 +10273,14 @@ function _P$23$1(_p59, _p60, _p61, _p62, _p63, _p64, _p65, _p66) {
 _P$23$1.prototype = Object.prototype;
 var _d$35$1 = {
 	get() {
-		const showScheduleDialog = this[_m$$16];
-		return !!showScheduleDialog();
+		return !!(0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$36$1 = {
 	get() {
-		const scheduleDialogTitle = this[_m$2$12];
-		return scheduleDialogTitle();
+		return (0, this[_m$2$12])();
 	},
 	enumerable: true,
 	configurable: true
@@ -7276,8 +10319,7 @@ function _P$24$1(_p67, _p68, _p69, _p70, _p71, _p72, _p73, _p74, _p75, _p76, _p7
 _P$24$1.prototype = Object.prototype;
 var _d$38$1 = {
 	get() {
-		const showGenerateDialog = this[_m$$16];
-		return showGenerateDialog();
+		return (0, this[_m$$16])();
 	},
 	enumerable: true,
 	configurable: true
@@ -7396,8 +10438,7 @@ var route$16 = {
 	},
 	info: { ssr: false }
 };
-//#endregion
-//#region src/routes/families/[id]/members/[memberId]/edit.tsx?pick=route&lang.tsx
+// src/routes/families/[id]/members/[memberId]/edit.tsx?pick=route&lang.tsx
 var _tmpl$$13 = [
 	"<wa-button",
 	" href=\"",
@@ -7436,8 +10477,7 @@ var _m$2$11 = Symbol();
 var _m$3$11 = Symbol();
 var _d$$16 = {
 	get() {
-		const member = this[_m$$15];
-		return member();
+		return (0, this[_m$$15])();
 	},
 	enumerable: true,
 	configurable: true
@@ -7469,8 +10509,7 @@ var _d$3$12 = {
 			}, ssr(_tmpl$$13, _v$, _v$2)),
 			PageHeader({ title: "Edit Family Member" }),
 			Show(new _P$$16(member, (m) => {
-				var _v$4, _g$3, _g$2, _v$15, _g$, _v$18, _v$5, _v$6;
-				return _v$4 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+				var _v$4 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
 					return [
 						ssrAttribute("value", escape(m().firstName, true)),
 						ssrAttribute("value", escape(m().lastName, true)),
@@ -7502,7 +10541,8 @@ var _d$3$12 = {
 					return ssrAttribute("value", escape(m().id, true));
 				}, _v$6 = () => {
 					return ssrAttribute("value", escape(params.id, true));
-				}, ssr(_tmpl$3$12, _v$4, ssrAttribute("action", escape(updateFamilyMember, true)), _v$5, _v$6, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, _g$3, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _g$2, _g$2, _g$2, _v$15, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$18);
+				};
+				return ssr(_tmpl$3$12, _v$4, ssrAttribute("action", escape(updateFamilyMember, true)), _v$5, _v$6, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, _g$3, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _g$2, _g$2, _g$2, _v$15, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$18);
 			}))
 		];
 	},
@@ -7519,12 +10559,10 @@ _P$2$15.prototype = Object.prototype;
 var route$15 = { preload({ params }) {
 	return getFamilyMember(params.memberId);
 } };
-//#endregion
-//#region src/lib/schedule.ts
+// src/lib/schedule.ts
 var serverFunction_1$7 = registerServerReference("getCareSessionsForRange-a4324201", async (startDate, endDate) => {
 	await requireOwner();
-	const sessions = await live(db.careSession).where((session) => session.scheduledStart.gte(startDate)).where((session) => session.scheduledStart.lte(endDate)).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).all();
-	return serializeMoneyDeep(sessions.map((session) => ({
+	return serializeMoneyDeep((await live(db.careSession).where((session) => session.scheduledStart.gte(startDate)).where((session) => session.scheduledStart.lte(endDate)).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).all()).map((session) => ({
 		...session,
 		scheduledStart: session.scheduledStart instanceof Date ? session.scheduledStart.toISOString() : session.scheduledStart,
 		scheduledEnd: session.scheduledEnd instanceof Date ? session.scheduledEnd.toISOString() : session.scheduledEnd,
@@ -7541,8 +10579,7 @@ var serverFunction_2$7 = registerServerReference("getSessionsForDay-a4324201", a
 	await requireOwner();
 	const startOfDay = startOfDayUTC(date);
 	const endOfDay = endOfDayUTC(date);
-	const sessions = await live(db.careSession).where((session) => session.scheduledStart.gte(startOfDay)).where((session) => session.scheduledStart.lte(endOfDay)).where((session) => session.status.neq("CANCELLED")).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).all();
-	return serializeMoneyDeep(sessions);
+	return serializeMoneyDeep(await live(db.careSession).where((session) => session.scheduledStart.gte(startOfDay)).where((session) => session.scheduledStart.lte(endOfDay)).where((session) => session.status.neq("CANCELLED")).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).all());
 });
 var getSessionsForDay = query(createServerReference(serverFunction_2$7), "sessions-for-day");
 var serverFunction_3$7 = registerServerReference("getUpcomingSessions-a4324201", async (limit = 10) => {
@@ -7550,8 +10587,7 @@ var serverFunction_3$7 = registerServerReference("getUpcomingSessions-a4324201",
 	const now = /* @__PURE__ */ new Date();
 	const futureDate = /* @__PURE__ */ new Date();
 	futureDate.setDate(futureDate.getDate() + 7);
-	const sessions = await live(db.careSession).where((session) => session.scheduledStart.gte(now)).where((session) => session.scheduledStart.lte(futureDate)).where((session) => session.status.neq("CANCELLED")).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).limit(limit).all();
-	return serializeMoneyDeep(sessions);
+	return serializeMoneyDeep(await live(db.careSession).where((session) => session.scheduledStart.gte(now)).where((session) => session.scheduledStart.lte(futureDate)).where((session) => session.status.neq("CANCELLED")).include("family", (family) => family.select("id", "familyName")).include("service", (service) => service.select("id", "name", "code")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).limit(limit).all());
 });
 var getUpcomingSessions = query(createServerReference(serverFunction_3$7), "upcoming-sessions");
 var serverFunction_4$5 = registerServerReference("getCareSession-a4324201", async (id) => {
@@ -7579,21 +10615,20 @@ var serverFunction_6$4 = registerServerReference("updateCareSession-a4324201", a
 		const notes = String(formData.get("notes") || "");
 		if (!sessionId) return /* @__PURE__ */ new Error("Session ID is required");
 		await requireSessionFamilyAccess(sessionId);
-		const updatedSession = await db.careSession.where({ id: sessionId }).select("familyId").updateFirst({
+		return serverRedirect(`/families/${(await db.careSession.where({ id: sessionId }).select("familyId").updateFirst({
 			breakfastCount,
 			morningSnackCount,
 			lunchCount,
 			afternoonSnackCount,
 			dinnerCount,
 			notes: notes || null
-		});
-		return serverRedirect(`/families/${updatedSession?.familyId}/sessions/${sessionId}`);
+		}))?.familyId}/sessions/${sessionId}`);
 	} catch (err) {
 		console.error("Error updating care session:", err);
 		return new Error(err instanceof Error ? err.message : "Failed to update care session");
 	}
 });
-var updateCareSession = action$1(createServerReference(serverFunction_6$4));
+var updateCareSession = action(createServerReference(serverFunction_6$4));
 var serverFunction_7$3 = registerServerReference("editCareSessionFull-a4324201", async (formData) => {
 	await requireOwner();
 	try {
@@ -7624,14 +10659,13 @@ var serverFunction_7$3 = registerServerReference("editCareSessionFull-a4324201",
 		});
 		if (current?.children?.length) await db.careSession.where({ id: sessionId }).updateFirst({ children: (children) => children.disconnect(current.children.map((child) => ({ id: child.id }))) });
 		if (childIds.length) await db.careSession.where({ id: sessionId }).updateFirst({ children: (children) => children.connect(childIds.map((id) => ({ id }))) });
-		const familyId = updatedSession?.familyId ?? current?.familyId;
-		return serverRedirect(`/families/${familyId}/sessions/${sessionId}`);
+		return serverRedirect(`/families/${updatedSession?.familyId ?? current?.familyId}/sessions/${sessionId}`);
 	} catch (err) {
 		console.error("Error editing care session:", err);
 		return new Error(err instanceof Error ? err.message : "Failed to edit care session");
 	}
 });
-var editCareSessionFull = action$1(createServerReference(serverFunction_7$3));
+var editCareSessionFull = action(createServerReference(serverFunction_7$3));
 var serverFunction_8$1 = registerServerReference("deleteCareSession-a4324201", async (formData) => {
 	await requireOwner();
 	try {
@@ -7645,9 +10679,8 @@ var serverFunction_8$1 = registerServerReference("deleteCareSession-a4324201", a
 		return new Error(err instanceof Error ? err.message : "Failed to delete care session");
 	}
 });
-action$1(createServerReference(serverFunction_8$1));
-//#endregion
-//#region src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=route&lang.tsx
+action(createServerReference(serverFunction_8$1));
+// src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=route&lang.tsx
 var _tmpl$$12 = [
 	"<wa-button",
 	" href=\"",
@@ -7704,8 +10737,7 @@ var _m$4$9 = Symbol();
 var _m$5$8 = Symbol();
 var _d$$15 = {
 	get() {
-		const children = this[_m$$14];
-		return children();
+		return (0, this[_m$$14])();
 	},
 	enumerable: true,
 	configurable: true
@@ -7750,8 +10782,7 @@ var _d$2$14 = {
 					return () => {
 						var _v$18, _v$19;
 						return _c$() ? (_v$18 = ssrHydrationKey(), _v$19 = escape(For(new _P$$15(children, (child) => {
-							var _v$20, _g$3, _v$24, _v$25;
-							return _v$20 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+							var _v$20 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
 								return [
 									`child_${escape(child.id, true)}`,
 									ssrAttribute("value", escape(child.id, true)),
@@ -7761,7 +10792,8 @@ var _d$2$14 = {
 								return escape(child.firstName);
 							}), _v$25 = scope(() => {
 								return escape(child.lastName);
-							}), ssr(_tmpl$5$10, _v$20, _g$3, _g$3, _g$3, _v$24, _v$25);
+							});
+							return ssr(_tmpl$5$10, _v$20, _g$3, _g$3, _g$3, _v$24, _v$25);
 						}))), ssr(_tmpl$4$10, _v$18, ssrStyleProperties("padding:", "var(--wa-space-m)", "background-color:", "var(--wa-color-neutral-95)", "border-radius:", "var(--wa-border-radius-m)"), _v$19)) : void 0;
 					};
 				})()), _v$12 = () => {
@@ -7806,8 +10838,7 @@ var route$14 = { preload({ params }) {
 		getChildren(params.id);
 	}
 } };
-//#endregion
-//#region src/lib/notification-helpers.ts
+// src/lib/notification-helpers.ts
 async function createNotification(input) {
 	return db.notification.create({
 		userId: input.userId,
@@ -7836,8 +10867,7 @@ async function notifyIncidentReport(params) {
 }
 /** Extension point for future email/cron daily digest. */
 async function sendDailySummary(_familyId, _date) {}
-//#endregion
-//#region src/lib/session-reports.ts
+// src/lib/session-reports.ts
 var serverFunction_1$6 = registerServerReference("getSessionReports-e3ee11d2", async (careSessionId) => {
 	await requireOwner();
 	await requireSessionFamilyAccess(careSessionId);
@@ -7913,7 +10943,7 @@ var serverFunction_5$3 = registerServerReference("createSessionReport-e3ee11d2",
 		return new Error(err instanceof Error ? err.message : "Failed to create report");
 	}
 });
-var createSessionReport = action$1(createServerReference(serverFunction_5$3));
+var createSessionReport = action(createServerReference(serverFunction_5$3));
 var serverFunction_6$3 = registerServerReference("updateSessionReport-e3ee11d2", async (formData) => {
 	await requireOwner();
 	try {
@@ -7942,7 +10972,7 @@ var serverFunction_6$3 = registerServerReference("updateSessionReport-e3ee11d2",
 		return new Error(err instanceof Error ? err.message : "Failed to update report");
 	}
 });
-action$1(createServerReference(serverFunction_6$3));
+action(createServerReference(serverFunction_6$3));
 var serverFunction_7$2 = registerServerReference("deleteSessionReport-e3ee11d2", async (id) => {
 	await requireOwner();
 	try {
@@ -7953,7 +10983,7 @@ var serverFunction_7$2 = registerServerReference("deleteSessionReport-e3ee11d2",
 		return new Error(err instanceof Error ? err.message : "Failed to delete report");
 	}
 });
-action$1(createServerReference(serverFunction_7$2));
+action(createServerReference(serverFunction_7$2));
 var serverFunction_8 = registerServerReference("getFollowUpReports-e3ee11d2", async () => {
 	await requireOwner();
 	return await live(db.sessionReport).where({ followUpNeeded: true }).include("child", (child) => child.select("id", "firstName", "lastName")).include("careSession", (session) => session.include("family", (family) => family.select("id", "familyName"))).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc()).all();
@@ -7969,8 +10999,7 @@ var serverFunction_10 = registerServerReference("getReportLog-e3ee11d2", async (
 	return await live(db.sessionReport).include("child", (child) => child.select("id", "firstName", "lastName")).include("careSession", (session) => session.include("family", (family) => family.select("id", "familyName"))).include("reportedBy", (user) => user.select("id", "firstName", "lastName")).orderBy((report) => report.timestamp.desc()).all();
 });
 var getReportLog = query(createServerReference(serverFunction_10), "report-log");
-//#endregion
-//#region src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=route&lang.tsx
+// src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=route&lang.tsx
 var _tmpl$$11 = [
 	"<wa-button",
 	" href=\"",
@@ -8374,8 +11403,7 @@ var _m$24$1 = Symbol();
 var _m$25$1 = Symbol();
 var _d$$14 = {
 	get() {
-		const session = this[_m$$13];
-		return session()?.status || "";
+		return (0, this[_m$$13])()?.status || "";
 	},
 	enumerable: true,
 	configurable: true
@@ -8423,8 +11451,7 @@ function _P$2$13(_p2, _p3, _p4, _p5) {
 _P$2$13.prototype = Object.prototype;
 var _d$4$9 = {
 	get() {
-		const allPeople = this[_m$$13];
-		return allPeople();
+		return (0, this[_m$$13])();
 	},
 	enumerable: true,
 	configurable: true
@@ -8437,8 +11464,7 @@ function _P$3$10(_p6, _p7) {
 _P$3$10.prototype = Object.prototype;
 var _d$5$8 = {
 	get() {
-		const showDropOffForm = this[_m$$13];
-		return showDropOffForm();
+		return (0, this[_m$$13])();
 	},
 	enumerable: true,
 	configurable: true
@@ -8456,10 +11482,8 @@ var _d$7$7 = {
 		const allPeople = this[_m$2$9];
 		const dropOffSubmission = this[_m$3$9];
 		const params = this[_m$4$8];
-		var _v$43, _v$45, _g$, _v$49, _v$44, _v$46;
-		return _v$43 = ssrHydrationKey(), _v$45 = escape(For(new _P$3$10(allPeople, (member) => {
-			var _v$51, _g$2, _v$54, _v$55, _v$56;
-			return _v$51 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
+		var _v$43 = ssrHydrationKey(), _v$45 = escape(For(new _P$3$10(allPeople, (member) => {
+			var _v$51 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
 				return [`${escape(member.firstName, true)} ${escape(member.lastName, true)}`, ssrOption(`${member.firstName} ${member.lastName}`)];
 			}, 2), _v$54 = scope(() => {
 				return escape(member.firstName);
@@ -8467,7 +11491,8 @@ var _d$7$7 = {
 				return escape(member.lastName);
 			}), _v$56 = scope(() => {
 				return escape(member.relationship);
-			}), ssr(_tmpl$18$3, _v$51, _g$2, _g$2, _v$54, _v$55, _v$56);
+			});
+			return ssr(_tmpl$18$3, _v$51, _g$2, _g$2, _v$54, _v$55, _v$56);
 		}))), _g$ = ssrGroup(() => {
 			return [ssrAttribute("disabled", escape(dropOffSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", dropOffSubmission.pending ? "not-allowed" : "pointer", "font-weight:", "600")];
 		}, 2), _v$49 = () => {
@@ -8476,7 +11501,8 @@ var _d$7$7 = {
 			return ssrAttribute("value", escape(params.sessionId, true));
 		}, _v$46 = () => {
 			return ssrAttribute("value", escape(utcToDatetimeLocal(/* @__PURE__ */ new Date()), true));
-		}, ssr(_tmpl$16$5, _v$43, ssrAttribute("action", escape(recordDropOff, true)), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px"), _v$44, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), _v$45, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$46, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _g$, _g$, _v$49, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"));
+		};
+		return ssr(_tmpl$16$5, _v$43, ssrAttribute("action", escape(recordDropOff, true)), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px"), _v$44, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), _v$45, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$46, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _g$, _g$, _v$49, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"));
 	},
 	enumerable: true,
 	configurable: true
@@ -8493,8 +11519,7 @@ function _P$4$8(_p8, _p9, _p0, _p1) {
 _P$4$8.prototype = Object.prototype;
 var _d$8$7 = {
 	get() {
-		const allPeople = this[_m$$13];
-		return allPeople();
+		return (0, this[_m$$13])();
 	},
 	enumerable: true,
 	configurable: true
@@ -8507,8 +11532,7 @@ function _P$5$7(_p10, _p11) {
 _P$5$7.prototype = Object.prototype;
 var _d$9$6 = {
 	get() {
-		const showPickUpForm = this[_m$$13];
-		return showPickUpForm();
+		return (0, this[_m$$13])();
 	},
 	enumerable: true,
 	configurable: true
@@ -8526,10 +11550,8 @@ var _d$11$5 = {
 		const allPeople = this[_m$2$9];
 		const pickUpSubmission = this[_m$3$9];
 		const params = this[_m$4$8];
-		var _v$61, _v$63, _g$3, _v$67, _v$62, _v$64;
-		return _v$61 = ssrHydrationKey(), _v$63 = escape(For(new _P$5$7(allPeople, (member) => {
-			var _v$69, _g$4, _v$72, _v$73, _v$74;
-			return _v$69 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+		var _v$61 = ssrHydrationKey(), _v$63 = escape(For(new _P$5$7(allPeople, (member) => {
+			var _v$69 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
 				return [`${escape(member.firstName, true)} ${escape(member.lastName, true)}`, ssrOption(`${member.firstName} ${member.lastName}`)];
 			}, 2), _v$72 = scope(() => {
 				return escape(member.firstName);
@@ -8537,7 +11559,8 @@ var _d$11$5 = {
 				return escape(member.lastName);
 			}), _v$74 = scope(() => {
 				return escape(member.relationship);
-			}), ssr(_tmpl$18$3, _v$69, _g$4, _g$4, _v$72, _v$73, _v$74);
+			});
+			return ssr(_tmpl$18$3, _v$69, _g$4, _g$4, _v$72, _v$73, _v$74);
 		}))), _g$3 = ssrGroup(() => {
 			return [ssrAttribute("disabled", escape(pickUpSubmission.pending, true)), ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-primary)", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", pickUpSubmission.pending ? "not-allowed" : "pointer", "font-weight:", "600")];
 		}, 2), _v$67 = () => {
@@ -8546,7 +11569,8 @@ var _d$11$5 = {
 			return ssrAttribute("value", escape(params.sessionId, true));
 		}, _v$64 = () => {
 			return ssrAttribute("value", escape(utcToDatetimeLocal(/* @__PURE__ */ new Date()), true));
-		}, ssr(_tmpl$21$2, _v$61, ssrAttribute("action", escape(recordPickUp, true)), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px"), _v$62, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), _v$63, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$64, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _g$3, _g$3, _v$67, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"));
+		};
+		return ssr(_tmpl$21$2, _v$61, ssrAttribute("action", escape(recordPickUp, true)), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "padding:", "1rem", "border-radius:", "4px"), _v$62, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), _v$63, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$64, ssrStyleProperties("width:", "100%", "padding:", "0.5rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px"), ssrStyleProperties("display:", "flex", "gap:", "0.5rem"), _g$3, _g$3, _v$67, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer"));
 	},
 	enumerable: true,
 	configurable: true
@@ -8563,8 +11587,7 @@ function _P$6$7(_p12, _p13, _p14, _p15) {
 _P$6$7.prototype = Object.prototype;
 var _d$12$5 = {
 	get() {
-		const reports = this[_m$$13];
-		return reports();
+		return (0, this[_m$$13])();
 	},
 	enumerable: true,
 	configurable: true
@@ -8577,8 +11600,7 @@ function _P$7$7(_p16, _p17) {
 _P$7$7.prototype = Object.prototype;
 var _d$13$4 = {
 	get() {
-		const expenses = this[_m$$13];
-		return expenses();
+		return (0, this[_m$$13])();
 	},
 	enumerable: true,
 	configurable: true
@@ -8965,8 +11987,7 @@ var route$13 = {
 	},
 	info: { ssr: false }
 };
-//#endregion
-//#region src/routes/families/index.tsx?pick=route&lang.tsx
+// src/routes/families/index.tsx?pick=route&lang.tsx
 var _tmpl$$10 = [
 	"<div",
 	" class=\"wa-stack wa-gap-m\"><a href=\"/\" class=\"wa-body-s wa-color-text-quiet\"",
@@ -9158,8 +12179,7 @@ var _m$9$5 = Symbol();
 var _m$10$5 = Symbol();
 var _d$$13 = {
 	get() {
-		const view = this[_m$$12];
-		return view() === "families";
+		return (0, this[_m$$12])() === "families";
 	},
 	enumerable: true,
 	configurable: true
@@ -9174,8 +12194,8 @@ var _d$2$12 = {
 };
 var _d$3$10 = {
 	get() {
-		var _v$8;
-		return _v$8 = ssrHydrationKey(), ssr(_tmpl$3$9, _v$8, ssrLinkClaim(_lk$2$2));
+		var _v$8 = ssrHydrationKey();
+		return ssr(_tmpl$3$9, _v$8, ssrLinkClaim(_lk$2$2));
 	},
 	enumerable: true,
 	configurable: true
@@ -9189,8 +12209,7 @@ function _P$$13(_p) {
 _P$$13.prototype = Object.prototype;
 var _d$4$8 = {
 	get() {
-		const view = this[_m$$12];
-		return view() === "families" ? "Manage Families" : "All Children";
+		return (0, this[_m$$12])() === "families" ? "Manage Families" : "All Children";
 	},
 	enumerable: true,
 	configurable: true
@@ -9211,8 +12230,7 @@ function _P$2$12(_p2) {
 _P$2$12.prototype = Object.prototype;
 var _d$6$6 = {
 	get() {
-		const view = this[_m$$12];
-		return view() === "families" ? "Search name, email, phone, city, or child" : "Search name, family, allergies, or school";
+		return (0, this[_m$$12])() === "families" ? "Search name, email, phone, city, or child" : "Search name, family, allergies, or school";
 	},
 	enumerable: true,
 	configurable: true
@@ -9230,8 +12248,7 @@ var _d$7$6 = {
 };
 var _d$8$6 = {
 	get() {
-		const view = this[_m$$12];
-		return view() === "families" ? FAMILY_SORTS : CHILD_SORTS;
+		return (0, this[_m$$12])() === "families" ? FAMILY_SORTS : CHILD_SORTS;
 	},
 	enumerable: true,
 	configurable: true
@@ -9322,8 +12339,7 @@ function _P$5$6(_p10, _p11, _p12, _p13) {
 _P$5$6.prototype = Object.prototype;
 var _d$14$3 = {
 	get() {
-		const filteredFamilies = this[_m$$12];
-		return filteredFamilies();
+		return (0, this[_m$$12])();
 	},
 	enumerable: true,
 	configurable: true
@@ -9336,8 +12352,7 @@ function _P$6$6(_p14, _p15) {
 _P$6$6.prototype = Object.prototype;
 var _d$15$3 = {
 	get() {
-		const families = this[_m$$12];
-		return (families()?.length ?? 0) === 0 ? "No families yet. Add a family to get started." : "No families match these filters.";
+		return ((0, this[_m$$12])()?.length ?? 0) === 0 ? "No families yet. Add a family to get started." : "No families match these filters.";
 	},
 	enumerable: true,
 	configurable: true
@@ -9361,8 +12376,7 @@ function _P$7$6(_p16, _p17, _p18) {
 _P$7$6.prototype = Object.prototype;
 var _d$17$3 = {
 	get() {
-		const view = this[_m$$12];
-		return view() === "families";
+		return (0, this[_m$$12])() === "families";
 	},
 	enumerable: true,
 	configurable: true
@@ -9384,16 +12398,14 @@ var _d$18$3 = {
 				return memo(() => {
 					return !!filteredFamilies()?.length;
 				})() ? (_v$11 = ssrHydrationKey(), _v$12 = escape(For(new _P$6$6(filteredFamilies, (family, index) => {
-					var _v$13, _v$14, _v$15, _v$16, _v$17, _v$18, _v$19, _v$20, _v$21;
-					return _v$13 = ssrHydrationKey(), _v$14 = () => {
+					var _v$13 = ssrHydrationKey(), _v$14 = () => {
 						return ssrStyleProperties("borderBottom:", "1px solid var(--color-border)", "cursor:", "pointer", "transition:", "background-color 0.2s", "background-color:", index() % 2 === 0 ? "var(--color-surface)" : "var(--color-surface-muted)");
 					}, _v$15 = scope(() => {
 						return escape(family.familyName);
 					}), _v$16 = scope(() => {
 						return escape(formatParentNames(family.parentFirstName, family.parentLastName, family.familyMembers));
 					}), _v$17 = escape(For(new _P$4$7(family, (child) => {
-						var _lv$, _v$22, _v$23, _v$24, _v$25, _v$26, _v$27;
-						return _v$22 = ssrHydrationKey(), _v$23 = () => {
+						var _lv$, _v$22 = ssrHydrationKey(), _v$23 = () => {
 							return escape(_lv$ = `/families/${family.id}/children/${child.id}`, true);
 						}, _v$24 = () => {
 							return ssrLinkClaim({ href: _lv$ });
@@ -9411,7 +12423,8 @@ var _d$18$3 = {
 									return [ssrAttribute("aria-label", escape(allergyLabel(child.allergies), true)), ssrAttribute("title", escape(allergyLabel(child.allergies), true))];
 								}, 2), ssr(_tmpl$9$6, _v$28, _g$2, _g$2)) : escape(child.allergies);
 							};
-						})()), ssr(_tmpl$8$6, _v$22, _v$23, ssrStyleProperties("color:", "var(--color-primary)", "text-decoration:", "none", "font-size:", "0.8125rem"), _v$24, _v$25, _v$26, _v$27);
+						})());
+						return ssr(_tmpl$8$6, _v$22, _v$23, ssrStyleProperties("color:", "var(--color-primary)", "text-decoration:", "none", "font-size:", "0.8125rem"), _v$24, _v$25, _v$26, _v$27);
 					}))), _v$18 = scope((() => {
 						var _c$ = memo(() => {
 							return !!(!family.children || family.children.length === 0);
@@ -9442,15 +12455,16 @@ var _d$18$3 = {
 					})()), _v$20 = scope(() => {
 						return escape(formatDate(family.createdAt));
 					}), _v$21 = escape(Show(new _P$5$6(openDropdown, family, dropdownPosition, (pos) => {
-						var _lv$2, _lv$3, _v$38, _g$4, _g$3, _v$43;
-						return _v$38 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+						var _lv$2, _lv$3, _v$38 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
 							return [ssrStyleProperties("position:", "fixed", "top:", `${escape(pos().top, true)}px`, "right:", `${escape(pos().right, true)}px`, "background-color:", "var(--color-surface)", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "box-shadow:", "0 4px 6px rgba(0, 0, 0, 0.1)", "z-index:", 1e3, "min-width:", "120px"), escape(_lv$2 = `/families/${family.id}`, true)];
 						}, 2), _g$3 = ssrGroup(() => {
 							return [ssrLinkClaim({ href: _lv$2 }), escape(_lv$3 = `/families/${family.id}/edit`, true)];
 						}, 2), _v$43 = () => {
 							return ssrLinkClaim({ href: _lv$3 });
-						}, ssr(_tmpl$14$5, _v$38, _g$4, _g$4, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _g$3, _g$3, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _v$43, ssrStyleProperties("width:", "100%", "justify-content:", "flex-start"));
-					}))), ssr(_tmpl$7$7, _v$13, _v$14, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$15, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$16, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("display:", "flex", "flex-wrap:", "wrap", "gap:", "0.25rem"), _v$17, _v$18, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-size:", "0.875rem"), _v$19, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$20, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), ssrStyleProperties("position:", "relative", "display:", "inline-block"), ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.75rem", "display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrStyleProperty("font-size:", "0.625rem"), _v$21);
+						};
+						return ssr(_tmpl$14$5, _v$38, _g$4, _g$4, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _g$3, _g$3, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _v$43, ssrStyleProperties("width:", "100%", "justify-content:", "flex-start"));
+					})));
+					return ssr(_tmpl$7$7, _v$13, _v$14, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$15, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$16, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("display:", "flex", "flex-wrap:", "wrap", "gap:", "0.25rem"), _v$17, _v$18, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-size:", "0.875rem"), _v$19, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$20, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), ssrStyleProperties("position:", "relative", "display:", "inline-block"), ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.75rem", "display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrStyleProperty("font-size:", "0.625rem"), _v$21);
 				}))), ssr(_tmpl$6$7, _v$11, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$12)) : EmptyState(new _P$7$6(families, list, () => list.clearFilters()));
 			}) : (_v$10 = ssrHydrationKey(), ssr(_tmpl$5$8, _v$10, ssrStyleProperties("text-align:", "center", "padding:", "2rem")));
 		});
@@ -9492,8 +12506,7 @@ function _P$9$4(_p26, _p27, _p28, _p29) {
 _P$9$4.prototype = Object.prototype;
 var _d$20$3 = {
 	get() {
-		const filteredChildren = this[_m$$12];
-		return filteredChildren();
+		return (0, this[_m$$12])();
 	},
 	enumerable: true,
 	configurable: true
@@ -9506,8 +12519,7 @@ function _P$10$3(_p30, _p31) {
 _P$10$3.prototype = Object.prototype;
 var _d$21$3 = {
 	get() {
-		const children = this[_m$$12];
-		return (children()?.length ?? 0) === 0 ? "No children yet. Add children from a family." : "No children match these filters.";
+		return ((0, this[_m$$12])()?.length ?? 0) === 0 ? "No children yet. Add children from a family." : "No children match these filters.";
 	},
 	enumerable: true,
 	configurable: true
@@ -9531,8 +12543,7 @@ function _P$11$3(_p32, _p33, _p34) {
 _P$11$3.prototype = Object.prototype;
 var _d$23$3 = {
 	get() {
-		const view = this[_m$$12];
-		return view() === "children";
+		return (0, this[_m$$12])() === "children";
 	},
 	enumerable: true,
 	configurable: true
@@ -9555,8 +12566,7 @@ var _d$24$2 = {
 				return memo(() => {
 					return !!filteredChildren()?.length;
 				})() ? (_v$45 = ssrHydrationKey(), _v$46 = escape(For(new _P$10$3(filteredChildren, (child, index) => {
-					var _v$47, _v$48, _v$49, _v$50, _v$51, _v$52, _v$53, _v$54, _v$55, _v$56, _v$57, _v$58;
-					return _v$47 = ssrHydrationKey(), _v$48 = () => {
+					var _v$47 = ssrHydrationKey(), _v$48 = () => {
 						return ssrStyleProperties("borderBottom:", "1px solid var(--color-border)", "cursor:", "pointer", "transition:", "background-color 0.2s", "background-color:", index() % 2 === 0 ? "var(--color-surface)" : "var(--color-surface-muted)");
 					}, _v$49 = scope(() => {
 						return escape(child.lastName);
@@ -9595,15 +12605,16 @@ var _d$24$2 = {
 					}), _v$57 = scope(() => {
 						return escape(formatDate(child.createdAt));
 					}), _v$58 = escape(Show(new _P$9$4(openDropdown, child, dropdownPosition, (pos) => {
-						var _lv$4, _lv$5, _v$62, _g$6, _g$5, _v$67;
-						return _v$62 = ssrHydrationKey(), _g$6 = ssrGroup(() => {
+						var _lv$4, _lv$5, _v$62 = ssrHydrationKey(), _g$6 = ssrGroup(() => {
 							return [ssrStyleProperties("position:", "fixed", "top:", `${escape(pos().top, true)}px`, "right:", `${escape(pos().right, true)}px`, "background-color:", "var(--color-surface)", "border:", "1px solid var(--color-border)", "border-radius:", "4px", "box-shadow:", "0 4px 6px rgba(0, 0, 0, 0.1)", "z-index:", 1e3, "min-width:", "120px"), escape(_lv$4 = `/families/${child.familyId}/children/${child.id}`, true)];
 						}, 2), _g$5 = ssrGroup(() => {
 							return [ssrLinkClaim({ href: _lv$4 }), escape(_lv$5 = `/families/${child.familyId}/children/${child.id}/edit`, true)];
 						}, 2), _v$67 = () => {
 							return ssrLinkClaim({ href: _lv$5 });
-						}, ssr(_tmpl$14$5, _v$62, _g$6, _g$6, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _g$5, _g$5, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _v$67, ssrStyleProperties("width:", "100%", "justify-content:", "flex-start"));
-					}))), ssr(_tmpl$17$3, _v$47, _v$48, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$49, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.25rem"), _v$50, _v$51, _v$52, _v$53, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$54, _v$55, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$56, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$57, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), ssrStyleProperties("position:", "relative", "display:", "inline-block"), ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.75rem", "display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrStyleProperty("font-size:", "0.625rem"), _v$58);
+						};
+						return ssr(_tmpl$14$5, _v$62, _g$6, _g$6, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _g$5, _g$5, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "padding:", "0.5rem 0.75rem", "color:", "var(--color-text)", "text-decoration:", "none", "font-size:", "0.875rem", "transition:", "background-color 0.2s"), _v$67, ssrStyleProperties("width:", "100%", "justify-content:", "flex-start"));
+					})));
+					return ssr(_tmpl$17$3, _v$47, _v$48, ssrStyleProperties("padding:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$49, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.25rem"), _v$50, _v$51, _v$52, _v$53, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$54, _v$55, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$56, ssrStyleProperties("padding:", "0.75rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"), _v$57, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center"), ssrStyleProperties("position:", "relative", "display:", "inline-block"), ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-size:", "0.75rem", "display:", "flex", "align-items:", "center", "gap:", "0.25rem"), ssrStyleProperty("font-size:", "0.625rem"), _v$58);
 				}))), ssr(_tmpl$16$4, _v$45, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$46)) : EmptyState(new _P$11$3(children, list, () => list.clearFilters()));
 			}) : (_v$44 = ssrHydrationKey(), ssr(_tmpl$15$4, _v$44, ssrStyleProperties("text-align:", "center", "padding:", "2rem")));
 		});
@@ -9705,8 +12716,7 @@ var CHILD_SORTS = [
 		label: "Family"
 	}
 ];
-//#endregion
-//#region src/lib/stats.ts
+// src/lib/stats.ts
 var serverFunction_1$5 = registerServerReference("getStatsForPeriod-8847209d", async (period) => {
 	await requireOwner();
 	const now = /* @__PURE__ */ new Date();
@@ -9751,12 +12761,9 @@ var serverFunction_1$5 = registerServerReference("getStatsForPeriod-8847209d", a
 	}, 0);
 	const moneyAmounts = [];
 	for (const session of sessions) {
-		const sessionHours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
-		const rate = session.hourlyRate || 0;
-		const sessionAmount = calculateSessionCost(sessionHours, rate);
+		const sessionAmount = calculateSessionCost(calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd)), session.hourlyRate || 0);
 		moneyAmounts.push(sessionAmount);
-		const expenses = session.expenses || [];
-		const expenseTotal = sumMoney(expenses.map((exp) => exp.amount));
+		const expenseTotal = sumMoney((session.expenses || []).map((exp) => exp.amount));
 		if (isPositiveMoney(expenseTotal)) moneyAmounts.push(expenseTotal);
 	}
 	return {
@@ -9789,12 +12796,9 @@ var serverFunction_2$5 = registerServerReference("getWeeklyStats-8847209d", asyn
 	const calculateMoney = (sessions) => {
 		const moneyAmounts = [];
 		for (const session of sessions) {
-			const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
-			const rate = session.hourlyRate || 0;
-			const sessionAmount = calculateSessionCost(hours, rate);
+			const sessionAmount = calculateSessionCost(calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd)), session.hourlyRate || 0);
 			moneyAmounts.push(sessionAmount);
-			const expenses = session.expenses || [];
-			const expenseTotal = sumMoney(expenses.map((exp) => exp.amount));
+			const expenseTotal = sumMoney((session.expenses || []).map((exp) => exp.amount));
 			if (isPositiveMoney(expenseTotal)) moneyAmounts.push(expenseTotal);
 		}
 		return roundMoney(sumMoney(moneyAmounts));
@@ -9836,12 +12840,9 @@ var serverFunction_3$5 = registerServerReference("getDashboardStats-8847209d", a
 	const thisMonthSessionsWithExpenses = await live(db.careSession).where((session) => session.scheduledStart.gte(thisMonthStart)).where((session) => session.scheduledStart.lte(thisMonthEnd)).where((session) => session.status.in(["COMPLETED", "IN_PROGRESS"])).include("expenses", (expenses) => expenses.select("amount")).all();
 	const thisMonthMoneyAmounts = [];
 	for (const session of thisMonthSessionsWithExpenses) {
-		const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
-		const rate = session.hourlyRate || 0;
-		const sessionAmount = calculateSessionCost(hours, rate);
+		const sessionAmount = calculateSessionCost(calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd)), session.hourlyRate || 0);
 		thisMonthMoneyAmounts.push(sessionAmount);
-		const expenses = session.expenses || [];
-		const expenseTotal = sumMoney(expenses.map((exp) => exp.amount));
+		const expenseTotal = sumMoney((session.expenses || []).map((exp) => exp.amount));
 		if (isPositiveMoney(expenseTotal)) thisMonthMoneyAmounts.push(expenseTotal);
 	}
 	const thisMonthMoney = roundMoney(sumMoney(thisMonthMoneyAmounts));
@@ -9856,8 +12857,7 @@ var serverFunction_3$5 = registerServerReference("getDashboardStats-8847209d", a
 	};
 });
 var getDashboardStats = query(createServerReference(serverFunction_3$5), "dashboard-stats");
-//#endregion
-//#region src/routes/index.tsx?pick=route&lang.tsx
+// src/routes/index.tsx?pick=route&lang.tsx
 var _tmpl$$9 = [
 	"<wa-callout",
 	" variant=\"brand\">View your family&apos;s schedule, sessions, and updates on the <a href=\"",
@@ -10177,16 +13177,15 @@ var _m$25 = Symbol();
 var _m$26 = Symbol();
 var _d$$12 = {
 	get() {
-		const isOwner = this[_m$$11];
-		return isOwner();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$2$11 = {
 	get() {
-		var _v$53;
-		return _v$53 = ssrHydrationKey(), ssr(_tmpl$8$5, _v$53);
+		var _v$53 = ssrHydrationKey();
+		return ssr(_tmpl$8$5, _v$53);
 	},
 	enumerable: true,
 	configurable: true
@@ -10237,10 +13236,10 @@ var _d$5$6 = {
 var _d$6$5 = {
 	get() {
 		const user = this[_m$$11];
-		var _v$, _g$, _lv$;
-		return _v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
+		var _v$ = ssrHydrationKey(), _g$ = ssrGroup(() => {
 			return [escape(_lv$ = `/families/${user().familyId}`, true), ssrLinkClaim({ href: _lv$ })];
-		}, 2), ssr(_tmpl$$9, _v$, _g$, _g$);
+		}, 2), _lv$;
+		return ssr(_tmpl$$9, _v$, _g$, _g$);
 	},
 	enumerable: true,
 	configurable: true
@@ -10254,8 +13253,7 @@ function _P$3$8(_p5, _p6) {
 _P$3$8.prototype = Object.prototype;
 var _d$7$5 = {
 	get() {
-		const getCalendarDays = this[_m$$11];
-		return getCalendarDays();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10268,8 +13266,7 @@ function _P$4$6(_p7, _p8) {
 _P$4$6.prototype = Object.prototype;
 var _d$8$5 = {
 	get() {
-		const yesterdaySessions = this[_m$$11];
-		return yesterdaySessions();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10282,8 +13279,7 @@ function _P$5$5(_p9, _p0) {
 _P$5$5.prototype = Object.prototype;
 var _d$9$4 = {
 	get() {
-		const todaySessions = this[_m$$11];
-		return todaySessions();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10296,8 +13292,7 @@ function _P$6$5(_p1, _p10) {
 _P$6$5.prototype = Object.prototype;
 var _d$10$4 = {
 	get() {
-		const tomorrowSessions = this[_m$$11];
-		return tomorrowSessions();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10310,8 +13305,7 @@ function _P$7$5(_p11, _p12) {
 _P$7$5.prototype = Object.prototype;
 var _d$11$3 = {
 	get() {
-		const isOwner = this[_m$$11];
-		return isOwner();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10322,8 +13316,7 @@ var _d$12$3 = {
 		const hoursStats = this[_m$3$7];
 		const moneyPeriod = this[_m$4$6];
 		const moneyStats = this[_m$5$5];
-		var _v$15, _g$3, _v$24, _g$2, _v$33;
-		return _v$15 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+		var _v$15 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
 			return [
 				ssrAttribute("appearance", hoursPeriod() === "lastWeek" ? "filled" : "outlined"),
 				ssrAttribute("variant", hoursPeriod() === "lastWeek" ? "brand" : "neutral"),
@@ -10365,7 +13358,8 @@ var _d$12$3 = {
 					return escape(formatMoneyDisplay(moneyStats()?.money));
 				}), ssr(_tmpl$14$4, _v$94, ssrStyleProperty("color:", "var(--wa-color-success-40)"), _v$95)) : void 0;
 			};
-		})()), ssr(_tmpl$4$7, _v$15, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _v$24, ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _v$33);
+		})());
+		return ssr(_tmpl$4$7, _v$15, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _g$3, _v$24, ssrStyleProperty("margin-bottom:", "var(--wa-space-s)"), _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _g$2, _v$33);
 	},
 	enumerable: true,
 	configurable: true
@@ -10391,10 +13385,10 @@ var _d$13$2 = {
 var _d$14$2 = {
 	get() {
 		const dashboardStats = this[_m$$11];
-		var _v$105, _v$106;
-		return _v$105 = ssrHydrationKey(), _v$106 = scope(() => {
+		var _v$105 = ssrHydrationKey(), _v$106 = scope(() => {
 			return escape(formatMoneyDisplay(dashboardStats()?.averageHourlyRate));
-		}), ssr(_tmpl$19$1, _v$105, _v$106);
+		});
+		return ssr(_tmpl$19$1, _v$105, _v$106);
 	},
 	enumerable: true,
 	configurable: true
@@ -10407,8 +13401,7 @@ function _P$9$3(_p18) {
 _P$9$3.prototype = Object.prototype;
 var _d$15$2 = {
 	get() {
-		const dashboardStats = this[_m$$11];
-		return dashboardStats();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10417,8 +13410,7 @@ var _d$16$2 = {
 	get() {
 		const isOwner = this[_m$2$7];
 		const dashboardStats = this[_m$$11];
-		var _v$34, _v$35, _v$36, _v$37, _v$38;
-		return _v$34 = ssrHydrationKey(), _v$35 = scope((() => {
+		var _v$34 = ssrHydrationKey(), _v$35 = scope((() => {
 			var _c$6 = memo(() => {
 				return !!isOwner();
 			});
@@ -10458,7 +13450,8 @@ var _d$16$2 = {
 					Show(new _P$9$3(dashboardStats))
 				]) : void 0;
 			};
-		})()), ssr(_tmpl$5$7, _v$34, ssrStyleProperty("--min-column-size:", "180px"), _v$35, _v$36, ssrStyleProperty("color:", "var(--wa-color-brand-50)"), _v$37, _v$38);
+		})());
+		return ssr(_tmpl$5$7, _v$34, ssrStyleProperty("--min-column-size:", "180px"), _v$35, _v$36, ssrStyleProperty("color:", "var(--wa-color-brand-50)"), _v$37, _v$38);
 	},
 	enumerable: true,
 	configurable: true
@@ -10484,8 +13477,7 @@ function _P$11$2(_p21) {
 _P$11$2.prototype = Object.prototype;
 var _d$18$2 = {
 	get() {
-		const upcomingSessions = this[_m$$11];
-		return upcomingSessions();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10498,8 +13490,7 @@ function _P$12$2(_p22, _p23) {
 _P$12$2.prototype = Object.prototype;
 var _d$19$2 = {
 	get() {
-		const recentIncidents = this[_m$$11];
-		return recentIncidents();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10512,8 +13503,7 @@ function _P$13$2(_p24, _p25) {
 _P$13$2.prototype = Object.prototype;
 var _d$20$2 = {
 	get() {
-		const selectedFamily = this[_m$$11];
-		return selectedFamily()?.services || [];
+		return (0, this[_m$$11])()?.services || [];
 	},
 	enumerable: true,
 	configurable: true
@@ -10526,8 +13516,7 @@ function _P$14$1(_p26, _p27) {
 _P$14$1.prototype = Object.prototype;
 var _d$21$2 = {
 	get() {
-		const services = this[_m$$11];
-		return services();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10552,10 +13541,10 @@ var _d$22$2 = {
 var _d$23$2 = {
 	get() {
 		const selectedFamilyId = this[_m$$11];
-		var _v$143, _g$4, _lv$7;
-		return _v$143 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
+		var _v$143 = ssrHydrationKey(), _g$4 = ssrGroup(() => {
 			return [escape(_lv$7 = `/families/${selectedFamilyId()}/edit`, true), ssrLinkClaim({ href: _lv$7 })];
-		}, 2), ssr(_tmpl$28$1, _v$143, _g$4, _g$4);
+		}, 2), _lv$7;
+		return ssr(_tmpl$28$1, _v$143, _g$4, _g$4);
 	},
 	enumerable: true,
 	configurable: true
@@ -10569,8 +13558,7 @@ function _P$16$1(_p30, _p31) {
 _P$16$1.prototype = Object.prototype;
 var _d$24$1 = {
 	get() {
-		const families = this[_m$$11];
-		return families();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10599,8 +13587,7 @@ function _P$18$1(_p34, _p35, _p36) {
 _P$18$1.prototype = Object.prototype;
 var _d$26$1 = {
 	get() {
-		const showQuickAddModal = this[_m$$11];
-		return showQuickAddModal();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
@@ -10615,8 +13602,7 @@ var _d$27$1 = {
 		const getCurrentDate = this[_m$7$4];
 		const getCurrentTime = this[_m$8$4];
 		const submission = this[_m$9$4];
-		var _v$42, _v$44, _v$45, _v$46, _v$47, _v$48, _v$49, _v$50, _v$51, _v$52, _v$43;
-		return _v$42 = ssrHydrationKey(), _v$44 = scope((() => {
+		var _v$42 = ssrHydrationKey(), _v$44 = scope((() => {
 			var _c$11 = memo(() => {
 				return !!services();
 			});
@@ -10631,8 +13617,7 @@ var _d$27$1 = {
 					return () => {
 						var _v$147;
 						return _c$20() ? escape(For(new _P$14$1(selectedFamily, (fs) => {
-							var _v$148, _v$149, _v$150, _v$151;
-							return _v$148 = ssrHydrationKey(), _v$149 = () => {
+							var _v$148 = ssrHydrationKey(), _v$149 = () => {
 								return ssrAttribute("value", escape(fs.service.id, true));
 							}, _v$150 = scope(() => {
 								return escape(fs.service.name);
@@ -10643,10 +13628,10 @@ var _d$27$1 = {
 								return () => {
 									return _c$21() ? ` ($${escape(fs.service.defaultHourlyRate)}/hr${fs.service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(fs.service.defaultHourlyRate);
 								};
-							})()), ssr(_tmpl$31$1, _v$148, _v$149, _v$150, _v$151);
+							})());
+							return ssr(_tmpl$31$1, _v$148, _v$149, _v$150, _v$151);
 						}))) : escape([(_v$147 = ssrHydrationKey(), ssr(_tmpl$30$1, _v$147)), For(new _P$15$1(services, (service) => {
-							var _v$152, _v$153, _v$154, _v$155;
-							return _v$152 = ssrHydrationKey(), _v$153 = () => {
+							var _v$152 = ssrHydrationKey(), _v$153 = () => {
 								return ssrAttribute("value", escape(service.id, true));
 							}, _v$154 = scope(() => {
 								return escape(service.name);
@@ -10657,7 +13642,8 @@ var _d$27$1 = {
 								return () => {
 									return _c$22() ? ` ($${escape(service.defaultHourlyRate)}/hr${service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(service.defaultHourlyRate);
 								};
-							})()), ssr(_tmpl$31$1, _v$152, _v$153, _v$154, _v$155);
+							})());
+							return ssr(_tmpl$31$1, _v$152, _v$153, _v$154, _v$155);
 						}))]);
 					};
 				})()), ssr(_tmpl$27$1, _v$140, _v$141, _v$142)), Show(new _P$16$1(selectedFamilyId, selectedFamily))]) : (_v$146 = ssrHydrationKey(), ssr(_tmpl$29$1, _v$146));
@@ -10665,12 +13651,12 @@ var _d$27$1 = {
 		})()), _v$45 = () => {
 			return ssrAttribute("value", escape(selectedFamilyId(), true));
 		}, _v$46 = escape(For(new _P$17$1(families, (family) => {
-			var _v$156, _v$157, _v$158;
-			return _v$156 = ssrHydrationKey(), _v$157 = () => {
+			var _v$156 = ssrHydrationKey(), _v$157 = () => {
 				return ssrAttribute("value", escape(family.id, true));
 			}, _v$158 = scope(() => {
 				return escape(family.familyName);
-			}), ssr(_tmpl$32$1, _v$156, _v$157, _v$158);
+			});
+			return ssr(_tmpl$32$1, _v$156, _v$157, _v$158);
 		}))), _v$47 = scope((() => {
 			var _c$12 = memo(() => {
 				return !!(selectedFamilyId() && selectedFamily());
@@ -10687,8 +13673,7 @@ var _d$27$1 = {
 							return (services()?.find((s) => s.id === serviceId()))?.requiresChildren ? "Children *" : "Student (optional)";
 						})();
 					}), _v$161 = escape(For(new _P$18$1(selectedFamilyId, selectedFamily, (child) => {
-						var _v$162, _v$164, _v$165, _v$166, _v$163;
-						return _v$162 = ssrHydrationKey(), _v$164 = scope(() => {
+						var _v$162 = ssrHydrationKey(), _v$164 = scope(() => {
 							return escape(child.firstName);
 						}), _v$165 = scope(() => {
 							return escape(child.lastName);
@@ -10696,7 +13681,8 @@ var _d$27$1 = {
 							return child.allergies && " ⚠️";
 						}), _v$163 = () => {
 							return ssrAttribute("value", escape(child.id, true));
-						}, ssr(_tmpl$34$1, _v$162, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$163, ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), _v$164, _v$165, _v$166);
+						};
+						return ssr(_tmpl$34$1, _v$162, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$163, ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), _v$164, _v$165, _v$166);
 					}))), ssr(_tmpl$33$1, _v$159, ssrStyleProperty("margin-bottom:", "1.5rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$160, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$161)) : void 0;
 				})) : void 0;
 			};
@@ -10720,7 +13706,8 @@ var _d$27$1 = {
 			return submission.pending ? "Creating..." : "Create Session";
 		}, _v$43 = () => {
 			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).getTimezoneOffset(), true) * -1);
-		}, ssr(_tmpl$7$6, _v$42, ssrAttribute("action", escape(createCareSchedule, true)), _v$43, _v$44, _v$45, _v$46, _v$47, _v$48, ssrStyleProperty("--min-column-size:", "140px"), _v$49, _v$50, ssrStyleProperty("justify-content:", "flex-end"), _v$51, _v$52);
+		};
+		return ssr(_tmpl$7$6, _v$42, ssrAttribute("action", escape(createCareSchedule, true)), _v$43, _v$44, _v$45, _v$46, _v$47, _v$48, ssrStyleProperty("--min-column-size:", "140px"), _v$49, _v$50, ssrStyleProperty("justify-content:", "flex-end"), _v$51, _v$52);
 	},
 	enumerable: true,
 	configurable: true
@@ -10743,25 +13730,14 @@ function _P$19$1(_p37, _p38, _p39, _p40, _p41, _p42, _p43, _p44, _p45, _p46, _p4
 _P$19$1.prototype = Object.prototype;
 var _d$28$1 = {
 	get() {
-		const isOwner = this[_m$$11];
-		return isOwner();
+		return (0, this[_m$$11])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$29$1 = {
 	get() {
-		const showQuickAddModal = this[_m$2$7];
-		const services = this[_m$3$7];
-		const serviceId = this[_m$4$6];
-		const selectedFamily = this[_m$5$5];
-		const selectedFamilyId = this[_m$6$5];
-		const families = this[_m$7$4];
-		const getCurrentDate = this[_m$8$4];
-		const getCurrentTime = this[_m$9$4];
-		const submission = this[_m$10$4];
-		const handleCloseModal = this[_m$11$3];
-		return Dialog(new _P$19$1(showQuickAddModal, services, serviceId, selectedFamily, selectedFamilyId, families, getCurrentDate, getCurrentTime, submission, "Quick Add Session", handleCloseModal));
+		return Dialog(new _P$19$1(this[_m$2$7], this[_m$3$7], this[_m$4$6], this[_m$5$5], this[_m$6$5], this[_m$7$4], this[_m$8$4], this[_m$9$4], this[_m$10$4], "Quick Add Session", this[_m$11$3]));
 	},
 	enumerable: true,
 	configurable: true
@@ -10830,8 +13806,8 @@ var _d$30$1 = {
 					"Sat"
 				],
 				children: (day) => {
-					var _v$54, _v$55;
-					return _v$54 = ssrHydrationKey(), _v$55 = escape(day), ssr(_tmpl$9$5, _v$54, ssrStyleProperties("padding:", "0.25rem", "text-align:", "center", "font-size:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text-muted)"), _v$55);
+					var _v$54 = ssrHydrationKey(), _v$55 = escape(day);
+					return ssr(_tmpl$9$5, _v$54, ssrStyleProperties("padding:", "0.25rem", "text-align:", "center", "font-size:", "0.75rem", "font-weight:", "600", "color:", "var(--color-text-muted)"), _v$55);
 				}
 			})), _v$7 = escape(For(new _P$4$6(getCalendarDays, (day) => {
 				const isCurrentMonthDay = isCurrentMonth(day);
@@ -10852,8 +13828,7 @@ var _d$30$1 = {
 				return () => {
 					var _v$59, _v$60, _v$61;
 					return _c$() ? (_v$59 = ssrHydrationKey(), _v$60 = escape(For(new _P$5$5(yesterdaySessions, (session) => {
-						var _lv$2, _v$62, _v$63, _v$64, _v$65, _v$66, _v$67, _v$68, _v$69;
-						return _v$62 = ssrHydrationKey(), _v$63 = () => {
+						var _lv$2, _v$62 = ssrHydrationKey(), _v$63 = () => {
 							return escape(_lv$2 = `/families/${session.family.id}/sessions/${session.id}`, true);
 						}, _v$64 = () => {
 							return ssrLinkClaim({ href: _lv$2 });
@@ -10872,7 +13847,8 @@ var _d$30$1 = {
 							return () => {
 								return _c$14() && ` • ${escape(session.children.length)} child${session.children.length > 1 ? "ren" : ""}`;
 							};
-						})(), ssr(_tmpl$12$5, _v$62, _v$63, ssrStyleProperties("padding:", "0.5rem 0.75rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$64, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$65, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$66, _v$67, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$68, _v$69);
+						})();
+						return ssr(_tmpl$12$5, _v$62, _v$63, ssrStyleProperties("padding:", "0.5rem 0.75rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$64, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$65, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$66, _v$67, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$68, _v$69);
 					}))), ssr(_tmpl$9$5, _v$59, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.375rem"), _v$60)) : (_v$61 = ssrHydrationKey(), ssr(_tmpl$11$5, _v$61, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.875rem", "text-align:", "center", "padding:", "0.75rem")));
 				};
 			})()), _v$11 = scope(() => {
@@ -10884,8 +13860,7 @@ var _d$30$1 = {
 				return () => {
 					var _v$70, _v$71, _v$72;
 					return _c$2() ? (_v$70 = ssrHydrationKey(), _v$71 = escape(For(new _P$6$5(todaySessions, (session) => {
-						var _lv$3, _v$73, _v$74, _v$75, _v$76, _v$77, _v$78, _v$79, _v$80;
-						return _v$73 = ssrHydrationKey(), _v$74 = () => {
+						var _lv$3, _v$73 = ssrHydrationKey(), _v$74 = () => {
 							return escape(_lv$3 = `/families/${session.family.id}/sessions/${session.id}`, true);
 						}, _v$75 = () => {
 							return ssrLinkClaim({ href: _lv$3 });
@@ -10904,7 +13879,8 @@ var _d$30$1 = {
 							return () => {
 								return _c$15() && ` • ${escape(session.children.length)} child${session.children.length > 1 ? "ren" : ""}`;
 							};
-						})(), ssr(_tmpl$12$5, _v$73, _v$74, ssrStyleProperties("padding:", "0.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$75, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$76, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$77, _v$78, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$79, _v$80);
+						})();
+						return ssr(_tmpl$12$5, _v$73, _v$74, ssrStyleProperties("padding:", "0.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$75, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$76, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$77, _v$78, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$79, _v$80);
 					}))), ssr(_tmpl$9$5, _v$70, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$71)) : (_v$72 = ssrHydrationKey(), ssr(_tmpl$11$5, _v$72, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.875rem", "text-align:", "center", "padding:", "0.75rem")));
 				};
 			})()), _v$13 = scope(() => {
@@ -10916,8 +13892,7 @@ var _d$30$1 = {
 				return () => {
 					var _v$81, _v$82, _v$83;
 					return _c$3() ? (_v$81 = ssrHydrationKey(), _v$82 = escape(For(new _P$7$5(tomorrowSessions, (session) => {
-						var _lv$4, _v$84, _v$85, _v$86, _v$87, _v$88, _v$89, _v$90, _v$91;
-						return _v$84 = ssrHydrationKey(), _v$85 = () => {
+						var _lv$4, _v$84 = ssrHydrationKey(), _v$85 = () => {
 							return escape(_lv$4 = `/families/${session.family.id}/sessions/${session.id}`, true);
 						}, _v$86 = () => {
 							return ssrLinkClaim({ href: _lv$4 });
@@ -10936,7 +13911,8 @@ var _d$30$1 = {
 							return () => {
 								return _c$16() && ` • ${escape(session.children.length)} child${session.children.length > 1 ? "ren" : ""}`;
 							};
-						})(), ssr(_tmpl$12$5, _v$84, _v$85, ssrStyleProperties("padding:", "0.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$86, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$87, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$88, _v$89, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$90, _v$91);
+						})();
+						return ssr(_tmpl$12$5, _v$84, _v$85, ssrStyleProperties("padding:", "0.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$86, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$87, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$88, _v$89, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$90, _v$91);
 					}))), ssr(_tmpl$9$5, _v$81, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$82)) : (_v$83 = ssrHydrationKey(), ssr(_tmpl$11$5, _v$83, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.875rem", "text-align:", "center", "padding:", "0.75rem")));
 				};
 			})()), ssr(_tmpl$3$8, _v$8, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$9, _v$10, ssrStyleProperty("border:", "2px solid var(--wa-color-brand-50)"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$11, _v$12, ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$13, _v$14)),
@@ -11143,8 +14119,7 @@ var route$11 = {
 	},
 	info: { ssr: false }
 };
-//#endregion
-//#region src/lib/payments.ts
+// src/lib/payments.ts
 var unpaidSessionsQuery = function unpaidSessionsQuery(familyId) {
 	let queryBuilder = live(db.careSession).where({ isConfirmed: true }).where((session) => session.status.in([
 		"SCHEDULED",
@@ -11157,15 +14132,13 @@ var unpaidSessionsQuery = function unpaidSessionsQuery(familyId) {
 var serverFunction_1$4 = registerServerReference("getUnpaidSessions-1d0bf669", async (familyId) => {
 	await requireOwner();
 	await assertFamilyExists(familyId);
-	const unpaidSessions = await unpaidSessionsQuery(familyId).all();
-	return serializeMoneyDeep(unpaidSessions);
+	return serializeMoneyDeep(await unpaidSessionsQuery(familyId).all());
 });
 var getUnpaidSessions = query(createServerReference(serverFunction_1$4), "unpaidSessions");
 var serverFunction_2$4 = registerServerReference("getUnpaidQueue-1d0bf669", async (familyId) => {
 	await requireOwner();
 	if (familyId) await assertFamilyExists(familyId);
-	const unpaidSessions = await unpaidSessionsQuery(familyId).all();
-	return serializeMoneyDeep(unpaidSessions);
+	return serializeMoneyDeep(await unpaidSessionsQuery(familyId).all());
 });
 var getUnpaidQueue = query(createServerReference(serverFunction_2$4), "unpaidQueue");
 var serverFunction_3$4 = registerServerReference("createPayment-1d0bf669", async (formData) => {
@@ -11184,26 +14157,21 @@ var serverFunction_3$4 = registerServerReference("createPayment-1d0bf669", async
 		if (sessions.length === 0) return /* @__PURE__ */ new Error("No sessions found");
 		const sessionAmounts = [];
 		for (const session of sessions) {
-			const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
-			const sessionCost = calculateSessionCost(hours, session.hourlyRate);
+			const sessionCost = calculateSessionCost(calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd)), session.hourlyRate);
 			sessionAmounts.push(sessionCost);
 			const expenses = await live(db.sessionExpense).where({ sessionId: session.id }).select("amount").all();
 			sessionAmounts.push(sumMoney(expenses.map((exp) => exp.amount)));
 		}
 		const tipsAmount = parseMoney(tips);
 		if (isPositiveMoney(tipsAmount)) sessionAmounts.push(tipsAmount);
-		const totalAmount = sumMoney(sessionAmounts);
-		if (!isPositiveMoney(totalAmount)) return /* @__PURE__ */ new Error("Total amount must be greater than 0");
+		if (!isPositiveMoney(sumMoney(sessionAmounts))) return /* @__PURE__ */ new Error("Total amount must be greater than 0");
 		const today = /* @__PURE__ */ new Date();
 		const baseInvoiceNumber = `INV-${today.toISOString().split("T")[0].replace(/-/g, "")}-${Math.floor(Math.random() * 1e3).toString().padStart(3, "0")}`;
 		let sessionIndex = 0;
 		for (const sessionId of sessionIds) {
 			const session = sessions.find((s) => s.id === sessionId);
 			if (session) {
-				const hours = calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd));
-				const sessionAmount = calculateSessionCost(hours, session.hourlyRate);
-				const expenses = await live(db.sessionExpense).where({ sessionId }).select("amount").all();
-				const totalSessionAmount = addMoney(sessionAmount, sumMoney(expenses.map((exp) => exp.amount)));
+				const totalSessionAmount = addMoney(calculateSessionCost(calculateHours(new Date(session.scheduledStart), new Date(session.scheduledEnd)), session.hourlyRate), sumMoney((await live(db.sessionExpense).where({ sessionId }).select("amount").all()).map((exp) => exp.amount)));
 				await db.payment.create({
 					familyId,
 					careSessionId: sessionId,
@@ -11234,7 +14202,7 @@ var serverFunction_3$4 = registerServerReference("createPayment-1d0bf669", async
 		return new Error(err instanceof Error ? err.message : "Failed to create payment");
 	}
 });
-var createPayment = action$1(createServerReference(serverFunction_3$4));
+var createPayment = action(createServerReference(serverFunction_3$4));
 var serverFunction_4$3 = registerServerReference("getPayments-1d0bf669", async (year) => {
 	await requireOwner();
 	let queryBuilder = live(db.payment);
@@ -11243,12 +14211,10 @@ var serverFunction_4$3 = registerServerReference("getPayments-1d0bf669", async (
 		const endOfYear = new Date(year, 11, 31, 23, 59, 59);
 		queryBuilder = queryBuilder.where((payment) => or(and(payment.paidDate.gte(startOfYear), payment.paidDate.lte(endOfYear)), and(payment.paidDate.isNull(), payment.createdAt.gte(startOfYear), payment.createdAt.lte(endOfYear))));
 	}
-	const payments = await queryBuilder.include("family", (family) => family.select("id", "familyName")).include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd")).orderBy((payment) => payment.createdAt.desc()).all();
-	return serializeMoneyDeep(payments);
+	return serializeMoneyDeep(await queryBuilder.include("family", (family) => family.select("id", "familyName")).include("careSession", (session) => session.select("id", "scheduledStart", "scheduledEnd")).orderBy((payment) => payment.createdAt.desc()).all());
 });
 var getPayments = query(createServerReference(serverFunction_4$3), "payments");
-//#endregion
-//#region src/routes/payments/index.tsx?pick=route&lang.tsx
+// src/routes/payments/index.tsx?pick=route&lang.tsx
 var _tmpl$$8 = [
 	"<wa-card",
 	">",
@@ -11487,8 +14453,7 @@ function _P$$11(_p, _p2, _p3) {
 _P$$11.prototype = Object.prototype;
 var _d$2$10 = {
 	get() {
-		const families = this[_m$$10];
-		return families() ?? [];
+		return (0, this[_m$$10])() ?? [];
 	},
 	enumerable: true,
 	configurable: true
@@ -11586,10 +14551,10 @@ var _d$7$4 = {
 				return ssrAttribute("value", escape(String(selectedYear()), true));
 			}, _v$17 = scope(() => {
 				return escape(Array.from({ length: 5 }, (_, i) => currentYear - i).map((year) => {
-					var _v$18, _v$19, _v$20;
-					return _v$18 = ssrHydrationKey(), _v$19 = () => {
+					var _v$18 = ssrHydrationKey(), _v$19 = () => {
 						return ssrAttribute("value", escape(String(year), true));
-					}, _v$20 = escape(year), ssr(_tmpl$5$6, _v$18, _v$19, _v$20);
+					}, _v$20 = escape(year);
+					return ssr(_tmpl$5$6, _v$18, _v$19, _v$20);
 				}));
 			}), ssr(_tmpl$4$6, _v$15, _v$16, _v$17)) : void 0;
 		});
@@ -11631,8 +14596,7 @@ function _P$3$7(_p13) {
 _P$3$7.prototype = Object.prototype;
 var _d$9$3 = {
 	get() {
-		const filteredUnpaid = this[_m$$10];
-		return filteredUnpaid();
+		return (0, this[_m$$10])();
 	},
 	enumerable: true,
 	configurable: true
@@ -11645,8 +14609,7 @@ function _P$4$5(_p14, _p15) {
 _P$4$5.prototype = Object.prototype;
 var _d$10$3 = {
 	get() {
-		const unpaidQueue = this[_m$$10];
-		return (unpaidQueue()?.length ?? 0) === 0 ? "No unpaid sessions. Confirmed sessions without a paid payment show up here." : "No unpaid sessions match these filters.";
+		return ((0, this[_m$$10])()?.length ?? 0) === 0 ? "No unpaid sessions. Confirmed sessions without a paid payment show up here." : "No unpaid sessions match these filters.";
 	},
 	enumerable: true,
 	configurable: true
@@ -11682,8 +14645,7 @@ function _P$6$4(_p19) {
 _P$6$4.prototype = Object.prototype;
 var _d$13$1 = {
 	get() {
-		const filteredAndSortedPayments = this[_m$$10];
-		return filteredAndSortedPayments();
+		return (0, this[_m$$10])();
 	},
 	enumerable: true,
 	configurable: true
@@ -11749,8 +14711,7 @@ var _d$17$1 = {
 					return memo(() => {
 						return filteredUnpaid().length > 0;
 					})() ? (_v$24 = ssrHydrationKey(), _v$25 = escape(For(new _P$4$5(filteredUnpaid, (session) => {
-						var _lv$, _v$26, _g$, _v$29, _v$30, _v$31, _v$32, _v$33, _v$34;
-						return _v$26 = ssrHydrationKey(), _g$ = ssrGroup(() => {
+						var _lv$, _v$26 = ssrHydrationKey(), _g$ = ssrGroup(() => {
 							return [escape(_lv$ = `/families/${session.familyId}/sessions/${session.id}`, true), ssrLinkClaim({ href: _lv$ })];
 						}, 2), _v$29 = scope(() => {
 							return escape(formatDate(session.scheduledStart));
@@ -11762,7 +14723,8 @@ var _d$17$1 = {
 							return escape(session.children?.map((child) => child.firstName).join(", ") || "—");
 						}), _v$33 = escape(SessionStatusBadge(new _P$3$7(session))), _v$34 = scope(() => {
 							return escape(formatMoneyDisplay(sessionAmount(session)));
-						}), ssr(_tmpl$8$4, _v$26, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _g$, _g$, _v$29, _v$30, ssrStyleProperty("padding:", "0.75rem"), _v$31, ssrStyleProperty("padding:", "0.75rem"), _v$32, ssrStyleProperty("padding:", "0.75rem"), _v$33, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$34, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"));
+						});
+						return ssr(_tmpl$8$4, _v$26, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _g$, _g$, _v$29, _v$30, ssrStyleProperty("padding:", "0.75rem"), _v$31, ssrStyleProperty("padding:", "0.75rem"), _v$32, ssrStyleProperty("padding:", "0.75rem"), _v$33, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$34, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"));
 					}))), ssr(_tmpl$7$5, _v$24, ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), _v$25)) : EmptyState(new _P$5$4(unpaidQueue, list, () => list.clearFilters()));
 				})) : (_v$23 = ssrHydrationKey(), ssr(_tmpl$6$5, _v$23, ssrStyleProperty("text-align:", "center")));
 			};
@@ -11780,8 +14742,7 @@ var _d$18$1 = {
 		const formatDate = this[_m$4$5];
 		const selectedYear = this[_m$10$3];
 		const list = this[_m$$10];
-		var _v$, _v$2;
-		return _v$ = ssrHydrationKey(), _v$2 = scope((() => {
+		var _v$ = ssrHydrationKey(), _v$2 = scope((() => {
 			var _c$ = memo(() => {
 				return !!allPayments();
 			});
@@ -11819,7 +14780,8 @@ var _d$18$1 = {
 					}), ssr(_tmpl$10$4, _v$36, ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$37, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$38, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$39, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)", "cursor:", "pointer", "user-select:", "none"), _v$40, ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "border-bottom:", "2px solid var(--color-border)"), _v$41, ssrStyleProperties("background-color:", "var(--color-surface-muted)", "border-top:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "font-weight:", "700", "text-align:", "right"), _v$42, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "700", "font-size:", "1.125rem", "color:", "#48bb78"), _v$43)) : EmptyState(new _P$8$3(allPayments, selectedYear, list, () => list.clearFilters()));
 				})) : (_v$35 = ssrHydrationKey(), ssr(_tmpl$9$4, _v$35, ssrStyleProperties("text-align:", "center", "padding:", "3rem", "color:", "var(--color-text-muted)")));
 			};
-		})()), ssr(_tmpl$$8, _v$, _v$2);
+		})());
+		return ssr(_tmpl$$8, _v$, _v$2);
 	},
 	enumerable: true,
 	configurable: true
@@ -11842,8 +14804,7 @@ function _P$9$2(_p26, _p27, _p28, _p29, _p30, _p31, _p32, _p33, _p34, _p35) {
 _P$9$2.prototype = Object.prototype;
 var _d$19$1 = {
 	get() {
-		const families = this[_m$$10];
-		return families();
+		return (0, this[_m$$10])();
 	},
 	enumerable: true,
 	configurable: true
@@ -11856,8 +14817,7 @@ function _P$10$1(_p36, _p37) {
 _P$10$1.prototype = Object.prototype;
 var _d$20$1 = {
 	get() {
-		const unpaidSessions = this[_m$$10];
-		return unpaidSessions();
+		return (0, this[_m$$10])();
 	},
 	enumerable: true,
 	configurable: true
@@ -11870,8 +14830,7 @@ function _P$11$1(_p38, _p39) {
 _P$11$1.prototype = Object.prototype;
 var _d$21$1 = {
 	get() {
-		const showRecordPayment = this[_m$$10];
-		return showRecordPayment();
+		return (0, this[_m$$10])();
 	},
 	enumerable: true,
 	configurable: true
@@ -11890,16 +14849,15 @@ var _d$22$1 = {
 		const notes = this[_m$11$2];
 		const calculateTotal = this[_m$12$2];
 		const submission = this[_m$13$1];
-		var _v$3, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$4, _v$5;
-		return _v$3 = ssrHydrationKey(), _v$6 = () => {
+		var _v$3 = ssrHydrationKey(), _v$6 = () => {
 			return ssrAttribute("value", escape(selectedFamilyId(), true));
 		}, _v$7 = escape(For(new _P$10$1(families, (family) => {
-			var _v$51, _v$52, _v$53;
-			return _v$51 = ssrHydrationKey(), _v$52 = () => {
+			var _v$51 = ssrHydrationKey(), _v$52 = () => {
 				return ssrAttribute("value", escape(family.id, true));
 			}, _v$53 = scope(() => {
 				return escape(family.familyName);
-			}), ssr(_tmpl$5$6, _v$51, _v$52, _v$53);
+			});
+			return ssr(_tmpl$5$6, _v$51, _v$52, _v$53);
 		}))), _v$8 = scope((() => {
 			var _c$2 = memo(() => {
 				return !!selectedFamilyId();
@@ -11990,7 +14948,8 @@ var _d$22$1 = {
 			return ssrAttribute("value", escape(selectedFamilyId(), true));
 		}, _v$5 = () => {
 			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).toISOString(), true));
-		}, ssr(_tmpl$2$7, _v$3, ssrAttribute("action", escape(createPayment, true)), _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, ssrStyleProperty("justify-content:", "flex-end"), _v$11, _v$12);
+		};
+		return ssr(_tmpl$2$7, _v$3, ssrAttribute("action", escape(createPayment, true)), _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, ssrStyleProperty("justify-content:", "flex-end"), _v$11, _v$12);
 	},
 	enumerable: true,
 	configurable: true
@@ -12090,8 +15049,7 @@ var route$10 = { preload() {
 	getPayments((/* @__PURE__ */ new Date()).getFullYear());
 	getUnpaidQueue();
 } };
-//#endregion
-//#region src/lib/route-guards.ts
+// src/lib/route-guards.ts
 var serverFunction_1$3 = registerServerReference("ensureOwner-6896560", async () => {
 	await requireOwner();
 });
@@ -12106,8 +15064,7 @@ var serverFunction_3$3 = registerServerReference("ensureParent-6896560", async (
 });
 /** Route preload guard: parent portal users only. Redirects owners to /. */
 var ensureParent = query(createServerReference(serverFunction_3$3), "ensure-parent");
-//#endregion
-//#region src/lib/portal.ts
+// src/lib/portal.ts
 var serverFunction_1$2 = registerServerReference("getMyFamily-83d26547", async () => {
 	const user = await requireParent();
 	const family = await live(db.family).where({ id: user.familyId }).include("children", (children) => children.orderBy((child) => child.firstName.asc())).first();
@@ -12118,8 +15075,7 @@ var getMyFamily = query(createServerReference(serverFunction_1$2), "portal-famil
 var serverFunction_2$2 = registerServerReference("getMyUpcomingSessions-83d26547", async () => {
 	const user = await requireParent();
 	const now = /* @__PURE__ */ new Date();
-	const sessions = await live(db.careSession).where({ familyId: user.familyId }).where((session) => session.scheduledStart.gte(now)).where((session) => session.status.neq("CANCELLED")).include("service", (service) => service.select("name")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).limit(10).all();
-	return serializeMoneyDeep(sessions);
+	return serializeMoneyDeep(await live(db.careSession).where({ familyId: user.familyId }).where((session) => session.scheduledStart.gte(now)).where((session) => session.status.neq("CANCELLED")).include("service", (service) => service.select("name")).include("children", (children) => children.select("id", "firstName", "lastName")).orderBy((session) => session.scheduledStart.asc()).limit(10).all());
 });
 var getMyUpcomingSessions = query(createServerReference(serverFunction_2$2), "portal-upcoming-sessions");
 var serverFunction_3$2 = registerServerReference("getMyChildren-83d26547", async () => {
@@ -12141,7 +15097,7 @@ var serverFunction_5$2 = registerServerReference("getMyDailyDigest-83d26547", as
 	start.setHours(0, 0, 0, 0);
 	const end = new Date(day);
 	end.setHours(23, 59, 59, 999);
-	await sendDailySummary(user.familyId, start);
+	await /* @__PURE__ */ sendDailySummary(user.familyId, start);
 	return (await live(db.careSession).where({ familyId: user.familyId }).where((session) => session.scheduledStart.gte(start)).where((session) => session.scheduledStart.lte(end)).where((session) => session.status.neq("CANCELLED")).include("children", (children) => children.select("firstName", "lastName")).include("reports", (reports) => reports.include("child", (child) => child.select("firstName", "lastName"))).orderBy((session) => session.scheduledStart.asc()).all()).map((session) => ({
 		id: session.id,
 		scheduledStart: session.scheduledStart,
@@ -12168,18 +15124,16 @@ var serverFunction_6$2 = registerServerReference("confirmMySession-83d26547", as
 	await db.careSession.where({ id: sessionId }).updateFirst({ isConfirmed: true });
 	return reload();
 });
-var confirmMySession = action$1(createServerReference(serverFunction_6$2));
+var confirmMySession = action(createServerReference(serverFunction_6$2));
 var serverFunction_7$1 = registerServerReference("getPortalContext-83d26547", async () => {
 	return { familyId: await getCurrentFamilyId() };
 });
 query(createServerReference(serverFunction_7$1), "portal-context");
-//#endregion
-//#region src/routes/portal/index.tsx?pick=route&lang.tsx
+// src/routes/portal/index.tsx?pick=route&lang.tsx
 var _m$$9 = Symbol();
 var _d$$10 = {
 	get() {
-		const family = this[_m$$9];
-		return family();
+		return (0, this[_m$$9])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12192,8 +15146,7 @@ function _P$$10(_p, _p2) {
 _P$$10.prototype = Object.prototype;
 var _d$2$9 = {
 	get() {
-		const sessions = this[_m$$9];
-		return sessions();
+		return (0, this[_m$$9])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12206,8 +15159,7 @@ function _P$2$9(_p3, _p4) {
 _P$2$9.prototype = Object.prototype;
 var _d$3$7 = {
 	get() {
-		const reports = this[_m$$9];
-		return reports();
+		return (0, this[_m$$9])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12225,8 +15177,7 @@ var route$9 = { preload() {
 	getMyUpcomingSessions();
 	getMyChildReports();
 } };
-//#endregion
-//#region src/routes/portal/today.tsx?pick=route&lang.tsx
+// src/routes/portal/today.tsx?pick=route&lang.tsx
 var _m$$8 = Symbol();
 var _d$$9 = {
 	get() {
@@ -12243,8 +15194,7 @@ function _P$$9(_p, _p2) {
 _P$$9.prototype = Object.prototype;
 var _d$2$8 = {
 	get() {
-		const digest = this[_m$$8];
-		return digest();
+		return (0, this[_m$$8])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12260,8 +15210,7 @@ var route$8 = { preload() {
 	getUser();
 	getMyDailyDigest();
 } };
-//#endregion
-//#region src/routes/reports/activity.tsx?pick=route&lang.tsx
+// src/routes/reports/activity.tsx?pick=route&lang.tsx
 var _tmpl$$7 = [
 	"<a",
 	" href=\"/reports\"",
@@ -12340,16 +15289,14 @@ function _P$$8(_p, _p2) {
 _P$$8.prototype = Object.prototype;
 var _d$2$7 = {
 	get() {
-		const reports = this[_m$$7];
-		return reports()?.length ?? 0;
+		return (0, this[_m$$7])()?.length ?? 0;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$3$6 = {
 	get() {
-		const filtered = this[_m$2$5];
-		return filtered().length;
+		return (0, this[_m$2$5])().length;
 	},
 	enumerable: true,
 	configurable: true
@@ -12391,8 +15338,7 @@ function _P$4$4(_p0) {
 _P$4$4.prototype = Object.prototype;
 var _d$6$3 = {
 	get() {
-		const filtered = this[_m$$7];
-		return filtered();
+		return (0, this[_m$$7])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12405,16 +15351,14 @@ function _P$5$3(_p1, _p10) {
 _P$5$3.prototype = Object.prototype;
 var _d$7$3 = {
 	get() {
-		const reports = this[_m$$7];
-		return (reports()?.length ?? 0) === 0 ? "No session reports yet." : "No reports match these filters.";
+		return ((0, this[_m$$7])()?.length ?? 0) === 0 ? "No session reports yet." : "No reports match these filters.";
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$8$3 = {
 	get() {
-		const reports = this[_m$$7];
-		return (reports()?.length ?? 0) > 0 ? "Clear filters" : void 0;
+		return ((0, this[_m$$7])()?.length ?? 0) > 0 ? "Clear filters" : void 0;
 	},
 	enumerable: true,
 	configurable: true
@@ -12428,8 +15372,7 @@ function _P$6$3(_p11, _p12) {
 _P$6$3.prototype = Object.prototype;
 var _d$9$2 = {
 	get() {
-		const reports = this[_m$$7];
-		return reports();
+		return (0, this[_m$$7])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12453,8 +15396,7 @@ var _d$11$1 = {
 			return memo(() => {
 				return filtered().length > 0;
 			})() ? (_v$3 = ssrHydrationKey(), _v$4 = escape(For(new _P$5$3(filtered, (report) => {
-				var _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$13;
-				return _v$5 = ssrHydrationKey(), _v$6 = scope(() => {
+				var _v$5 = ssrHydrationKey(), _v$6 = scope(() => {
 					return escape(formatWhen(report.timestamp));
 				}), _v$7 = scope(() => {
 					return escape(report.child.firstName);
@@ -12484,7 +15426,8 @@ var _d$11$1 = {
 						var _v$20;
 						return _c$2() ? (_v$20 = ssrHydrationKey(), ssr(_tmpl$7$4, _v$20)) : void 0;
 					};
-				})()), ssr(_tmpl$4$5, _v$5, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$6, ssrStyleProperty("padding:", "0.75rem"), _v$7, _v$8, ssrStyleProperty("padding:", "0.75rem"), _v$9, ssrStyleProperty("padding:", "0.75rem"), _v$10, ssrStyleProperty("padding:", "0.75rem"), _v$11, ssrStyleProperty("padding:", "0.75rem"), _v$12, _v$13);
+				})());
+				return ssr(_tmpl$4$5, _v$5, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$6, ssrStyleProperty("padding:", "0.75rem"), _v$7, _v$8, ssrStyleProperty("padding:", "0.75rem"), _v$9, ssrStyleProperty("padding:", "0.75rem"), _v$10, ssrStyleProperty("padding:", "0.75rem"), _v$11, ssrStyleProperty("padding:", "0.75rem"), _v$12, _v$13);
 			}))), ssr(_tmpl$3$6, _v$3, ssrStyleProperties("overflow:", "hidden", "padding:", 0), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), _v$4)) : EmptyState(new _P$6$3(reports, () => list.clearFilters()));
 		});
 	},
@@ -12552,8 +15495,7 @@ _P$8$2.prototype = Object.prototype;
 var route$7 = { preload() {
 	getReportLog();
 } };
-//#endregion
-//#region src/routes/reports/calendar.tsx?pick=route&lang.tsx
+// src/routes/reports/calendar.tsx?pick=route&lang.tsx
 var _tmpl$$6 = [
 	"<div",
 	" class=\"no-print wa-stack wa-gap-m\"><wa-button href=\"/reports\" appearance=\"plain\" size=\"small\">&#8592; Back to Reports</wa-button><!--$-->",
@@ -12657,8 +15599,7 @@ var _m$11$1 = Symbol();
 var _m$12$1 = Symbol();
 var _d$$7 = {
 	get() {
-		const monthName = this[_m$$6];
-		return monthName();
+		return (0, this[_m$$6])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12680,9 +15621,7 @@ function _P$$7(_p, _p2) {
 _P$$7.prototype = Object.prototype;
 var _d$3$5 = {
 	get() {
-		const getSessionsForDay = this[_m$$6];
-		const day = this[_m$2$4];
-		return getSessionsForDay(day);
+		return (0, this[_m$$6])(this[_m$2$4]);
 	},
 	enumerable: true,
 	configurable: true
@@ -12696,8 +15635,7 @@ function _P$2$6(_p3, _p4, _p5) {
 _P$2$6.prototype = Object.prototype;
 var _d$4$4 = {
 	get() {
-		const calendarDays = this[_m$$6];
-		return calendarDays();
+		return (0, this[_m$$6])();
 	},
 	enumerable: true,
 	configurable: true
@@ -12727,12 +15665,12 @@ var _d$5$3 = {
 			(_v$ = ssrHydrationKey(), _v$2 = escape(PageHeader(new _P$$7(monthName, "Care Sessions Calendar"))), _s$ = ssrSelect(selectedMonth()), _v$3 = scope(() => {
 				return ssrIn(_s$, () => {
 					return escape(Array.from({ length: 12 }, (_, i) => {
-						var _v$14, _v$15, _v$16;
-						return _v$14 = ssrHydrationKey(), _v$15 = () => {
+						var _v$14 = ssrHydrationKey(), _v$15 = () => {
 							return ssrOption(i);
 						}, _v$16 = scope(() => {
 							return escape(new Date(selectedYear(), i, 1).toLocaleDateString("en-US", { month: "long" }));
-						}), ssr(_tmpl$6$3, _v$14, ssrAttribute("value", escape(i, true)), _v$15, _v$16);
+						});
+						return ssr(_tmpl$6$3, _v$14, ssrAttribute("value", escape(i, true)), _v$15, _v$16);
 					}));
 				});
 			}), _s$2 = ssrSelect(selectedYear()), _v$4 = scope(() => {
@@ -12764,8 +15702,8 @@ var _d$5$3 = {
 					"Sat"
 				],
 				children: (day) => {
-					var _v$20, _v$21;
-					return _v$20 = ssrHydrationKey(), _v$21 = escape(day), ssr(_tmpl$7$3, _v$20, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$21);
+					var _v$20 = ssrHydrationKey(), _v$21 = escape(day);
+					return ssr(_tmpl$7$3, _v$20, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "font-size:", "0.875rem"), _v$21);
 				}
 			})), _v$11 = scope((() => {
 				var _c$ = memo(() => {
@@ -12843,8 +15781,7 @@ var route$6 = { preload() {
 	const today = /* @__PURE__ */ new Date();
 	getCareSessionsForRange(new Date(today.getFullYear(), today.getMonth() - 1, 1), new Date(today.getFullYear(), today.getMonth(), 0, 23, 59, 59));
 } };
-//#endregion
-//#region src/routes/reports/index.tsx?pick=route&lang.tsx
+// src/routes/reports/index.tsx?pick=route&lang.tsx
 var _tmpl$$5 = [
 	"<wa-tab-group",
 	"><wa-tab slot=\"nav\" panel=\"reports\" active>Reports</wa-tab><wa-tab slot=\"nav\" panel=\"services\">Services</wa-tab><wa-tab-panel name=\"reports\"><div class=\"wa-grid wa-gap-l\" style=\"",
@@ -12945,8 +15882,7 @@ var _m$5$2 = Symbol();
 var _m$6$2 = Symbol();
 var _d$$6 = {
 	get() {
-		const allServices = this[_m$$5];
-		return allServices();
+		return (0, this[_m$$5])();
 	},
 	enumerable: true,
 	configurable: true
@@ -13050,8 +15986,7 @@ var _d$2$5 = {
 					return memo(() => {
 						return !!allServices()?.length;
 					})() ? (_v$28 = ssrHydrationKey(), _v$29 = escape(For(new _P$$6(allServices, (service) => {
-						var _v$31, _v$32, _v$33, _v$34, _v$35, _v$36, _v$37;
-						return _v$31 = ssrHydrationKey(), _v$32 = scope(() => {
+						var _v$31 = ssrHydrationKey(), _v$32 = scope(() => {
 							return escape(service.name);
 						}), _v$33 = scope(() => {
 							return escape(service.code);
@@ -13093,7 +16028,8 @@ var _d$2$5 = {
 								var _v$44;
 								return _c$11() ? (_v$44 = ssrHydrationKey(), ssr(_tmpl$14$2, _v$44)) : void 0;
 							};
-						})()), ssr(_tmpl$10$2, _v$31, ssrStyleProperty("flex:", "1"), _v$32, _v$33, _v$34, _v$35, _v$36, _v$37);
+						})());
+						return ssr(_tmpl$10$2, _v$31, ssrStyleProperty("flex:", "1"), _v$32, _v$33, _v$34, _v$35, _v$36, _v$37);
 					}))), ssr(_tmpl$8$2, _v$28, _v$29)) : (_v$30 = ssrHydrationKey(), ssr(_tmpl$9$2, _v$30, ssrStyleProperty("text-align:", "center")));
 				})) : (_v$27 = ssrHydrationKey(), ssr(_tmpl$7$2, _v$27, ssrStyleProperties("text-align:", "center", "padding:", "3rem")));
 			};
@@ -13116,8 +16052,7 @@ var route$5 = { preload() {
 	getUser();
 	getAllServices();
 } };
-//#endregion
-//#region src/lib/reports.ts
+// src/lib/reports.ts
 var buildYearEndCsv = function buildYearEndCsv(report, taxSummary) {
 	const rows = [];
 	rows.push(`Year-End Report ${taxSummary.year},${csvEscape(report.familyName)}`);
@@ -13227,11 +16162,10 @@ var generateYearEndReport = async function generateYearEndReport(familyId, year)
 			status: session.status
 		};
 	});
-	const allPayments = await dbIncludingDeleted.payment.where({
+	const totalPaidFromPayments = sumMoney((await dbIncludingDeleted.payment.where({
 		familyId,
 		status: "PAID"
-	}).where((payment) => payment.paidDate.gte(startDate)).where((payment) => payment.paidDate.lte(endDate)).select("amount").all();
-	const totalPaidFromPayments = sumMoney(allPayments.map((pay) => pay.amount));
+	}).where((payment) => payment.paidDate.gte(startDate)).where((payment) => payment.paidDate.lte(endDate)).select("amount").all()).map((pay) => pay.amount));
 	if (compareMoney(totalPaidFromPayments, totalPaid) > 0) totalPaid = totalPaidFromPayments;
 	const standaloneExpenses = await dbIncludingDeleted.expense.where({ familyId: family.id }).where((expense) => expense.expenseDate.gte(startDate)).where((expense) => expense.expenseDate.lte(endDate)).select("amount", "description", "category", "expenseDate").all();
 	const totalStandaloneExpenses = sumMoney(standaloneExpenses.map((exp) => exp.amount));
@@ -13432,14 +16366,12 @@ var serverFunction_6$1 = registerServerReference("exportYearEndCsv-ea5a4f78", as
 	};
 });
 query(createServerReference(serverFunction_6$1), "export-year-end-csv");
-//#endregion
-//#region src/routes/reports/tax-summary.tsx?pick=route&lang.tsx
+// src/routes/reports/tax-summary.tsx?pick=route&lang.tsx
 var _tmpl$3$3 = ["<p", " class=\"empty-state\">Loading tax summary&#8230;</p>"];
 var _m$$4 = Symbol();
 var _d$$5 = {
 	get() {
-		const families = this[_m$$4];
-		return families();
+		return (0, this[_m$$4])();
 	},
 	enumerable: true,
 	configurable: true
@@ -13452,8 +16384,7 @@ function _P$$5(_p, _p2) {
 _P$$5.prototype = Object.prototype;
 var _d$2$4 = {
 	get() {
-		const data = this[_m$$4];
-		return data().byCategory;
+		return (0, this[_m$$4])().byCategory;
 	},
 	enumerable: true,
 	configurable: true
@@ -13466,8 +16397,7 @@ function _P$2$4(_p3, _p4) {
 _P$2$4.prototype = Object.prototype;
 var _d$3$4 = {
 	get() {
-		const summary = this[_m$$4];
-		return summary();
+		return (0, this[_m$$4])();
 	},
 	enumerable: true,
 	configurable: true
@@ -13492,8 +16422,7 @@ var route$4 = { preload() {
 	getUser();
 	getAllFamiliesForReports();
 } };
-//#endregion
-//#region src/routes/reports/year-end.tsx?pick=route&lang.tsx
+// src/routes/reports/year-end.tsx?pick=route&lang.tsx
 var _tmpl$$4 = ["<wa-button", " href=\"/reports\" appearance=\"plain\" size=\"small\">&#8592; Back to Reports</wa-button>"];
 var _tmpl$2$3 = [
 	"<div",
@@ -13735,8 +16664,7 @@ var _m$9$1 = Symbol();
 var _m$10$1 = Symbol();
 var _d$$4 = {
 	get() {
-		const families = this[_m$$3];
-		return families();
+		return (0, this[_m$$3])();
 	},
 	enumerable: true,
 	configurable: true
@@ -13749,8 +16677,7 @@ function _P$$4(_p, _p2) {
 _P$$4.prototype = Object.prototype;
 var _d$2$3 = {
 	get() {
-		const report = this[_m$$3];
-		return report().children;
+		return (0, this[_m$$3])().children;
 	},
 	enumerable: true,
 	configurable: true
@@ -13763,8 +16690,7 @@ function _P$2$3(_p3, _p4) {
 _P$2$3.prototype = Object.prototype;
 var _d$3$3 = {
 	get() {
-		const report = this[_m$$3];
-		return report().sessions;
+		return (0, this[_m$$3])().sessions;
 	},
 	enumerable: true,
 	configurable: true
@@ -13777,8 +16703,7 @@ function _P$3$2(_p5, _p6) {
 _P$3$2.prototype = Object.prototype;
 var _d$4$2 = {
 	get() {
-		const report = this[_m$$3];
-		return report().standaloneExpenses;
+		return (0, this[_m$$3])().standaloneExpenses;
 	},
 	enumerable: true,
 	configurable: true
@@ -13809,8 +16734,7 @@ function _P$5$2(_p9, _p0, _p1) {
 _P$5$2.prototype = Object.prototype;
 var _d$6$2 = {
 	get() {
-		const reports = this[_m$$3];
-		return reports();
+		return (0, this[_m$$3])();
 	},
 	enumerable: true,
 	configurable: true
@@ -13853,10 +16777,10 @@ var _d$8$2 = {
 var _d$9$1 = {
 	get() {
 		const selectedYear = this[_m$3$2];
-		var _v$5, _v$6;
-		return _v$5 = ssrHydrationKey(), _v$6 = scope(() => {
+		var _v$5 = ssrHydrationKey(), _v$6 = scope(() => {
 			return escape(selectedYear());
-		}), ssr(_tmpl$3$2, _v$5, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "3rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "text-align:", "center"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.5rem"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$6);
+		});
+		return ssr(_tmpl$3$2, _v$5, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "3rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "text-align:", "center"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.5rem"), ssrStyleProperty("color:", "var(--color-text-muted)"), _v$6);
 	},
 	enumerable: true,
 	configurable: true
@@ -13891,10 +16815,10 @@ var _d$10$1 = {
 			(_v$2 = ssrHydrationKey(), _s$ = ssrSelect(selectedYear()), _v$3 = scope(() => {
 				return ssrIn(_s$, () => {
 					return escape(Array.from({ length: 5 }, (_, i) => currentYear - i).map((year) => {
-						var _v$7, _v$8, _v$9;
-						return _v$7 = ssrHydrationKey(), _v$8 = () => {
+						var _v$7 = ssrHydrationKey(), _v$8 = () => {
 							return ssrOption(year);
-						}, _v$9 = escape(year), ssr(_tmpl$4$2, _v$7, ssrAttribute("value", escape(year, true)), _v$8, _v$9);
+						}, _v$9 = escape(year);
+						return ssr(_tmpl$4$2, _v$7, ssrAttribute("value", escape(year, true)), _v$8, _v$9);
 					}));
 				});
 			}), _s$2 = ssrSelect(viewMode()), _v$4 = scope((() => {
@@ -13905,8 +16829,7 @@ var _d$10$1 = {
 					var _v$10, _s$3, _v$11;
 					return _c$() ? (_v$10 = ssrHydrationKey(), _s$3 = ssrSelect(selectedFamilyId()), _v$11 = ssrIn(_s$3, () => {
 						return escape(For(new _P$$4(families, (family) => {
-							var _v$12, _v$14, _v$15, _v$16, _v$13;
-							return _v$12 = ssrHydrationKey(), _v$14 = () => {
+							var _v$12 = ssrHydrationKey(), _v$14 = () => {
 								return ssrOption(family.id);
 							}, _v$15 = scope(() => {
 								return escape(family.familyName);
@@ -13914,14 +16837,14 @@ var _d$10$1 = {
 								return escape(formatParentNames(family.parentFirstName, family.parentLastName, family.familyMembers));
 							}), _v$13 = () => {
 								return ssrAttribute("value", escape(family.id, true));
-							}, ssr(_tmpl$6$1, _v$12, _v$13, _v$14, _v$15, _v$16);
+							};
+							return ssr(_tmpl$6$1, _v$12, _v$13, _v$14, _v$15, _v$16);
 						})));
 					}), ssr(_tmpl$5$2, _v$10, ssrStyleProperties("flex:", "2", "min-width:", "250px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrOption("", _s$3), _v$11)) : void 0;
 				};
 			})()), ssr(_tmpl$2$3, _v$2, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "gap:", "1rem", "flex-wrap:", "wrap", "align-items:", "end"), ssrStyleProperties("flex:", "1", "min-width:", "200px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), _v$3, ssrStyleProperties("flex:", "1", "min-width:", "200px"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrOption("all", _s$2), ssrOption("single", _s$2), _v$4)),
 			Show(new _P$5$2(viewMode, singleReport, (report) => {
-				var _v$17, _v$18, _v$19, _v$20, _v$21, _v$22, _v$23, _v$24, _v$25, _v$26, _v$27, _v$28, _v$29, _v$30, _v$31, _v$32;
-				return _v$17 = ssrHydrationKey(), _v$18 = scope(() => {
+				var _v$17 = ssrHydrationKey(), _v$18 = scope(() => {
 					return escape(report().familyName);
 				}), _v$19 = scope(() => {
 					return escape(selectedYear());
@@ -13963,8 +16886,7 @@ var _d$10$1 = {
 				}))), _v$25 = scope(() => {
 					return escape(report().totalSessions);
 				}), _v$26 = escape(For(new _P$3$2(report, (session) => {
-					var _v$42, _v$43, _v$44, _v$45, _v$46, _v$47, _v$48, _v$49, _v$50, _v$51;
-					return _v$42 = ssrHydrationKey(), _v$43 = scope(() => {
+					var _v$42 = ssrHydrationKey(), _v$43 = scope(() => {
 						return escape(formatDate(session.date));
 					}), _v$44 = scope(() => {
 						return escape(session.serviceName);
@@ -13987,7 +16909,8 @@ var _d$10$1 = {
 						return escape(formatCurrency(session.sessionAmount));
 					}), _v$51 = scope(() => {
 						return escape(formatCurrency(session.totalAmount));
-					}), ssr(_tmpl$11$1, _v$42, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$43, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$44, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$45, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$46, _v$47, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$48, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$49, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$50, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right", "font-weight:", "600"), _v$51);
+					});
+					return ssr(_tmpl$11$1, _v$42, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$43, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$44, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$45, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)"), _v$46, _v$47, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$48, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$49, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right"), _v$50, ssrStyleProperties("padding:", "0.75rem", "border:", "1px solid var(--color-border)", "text-align:", "right", "font-weight:", "600"), _v$51);
 				}))), _v$27 = scope(() => {
 					return escape(report().totalSessions);
 				}), _v$28 = scope(() => {
@@ -14015,8 +16938,7 @@ var _d$10$1 = {
 						return _c$5() ? (_v$54 = ssrHydrationKey(), _v$55 = scope(() => {
 							return escape(report().standaloneExpenses.length);
 						}), _v$56 = escape(For(new _P$4$2(report, (expense) => {
-							var _v$58, _v$59, _v$60, _v$61, _v$62;
-							return _v$58 = ssrHydrationKey(), _v$59 = scope(() => {
+							var _v$58 = ssrHydrationKey(), _v$59 = scope(() => {
 								return escape(formatDate(expense.expenseDate));
 							}), _v$60 = scope(() => {
 								return escape(expense.description);
@@ -14024,20 +16946,20 @@ var _d$10$1 = {
 								return escape(expense.category || "Uncategorized");
 							}), _v$62 = scope(() => {
 								return escape(formatCurrency(expense.amount));
-							}), ssr(_tmpl$14$1, _v$58, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$59, ssrStyleProperty("padding:", "0.75rem"), _v$60, ssrStyleProperty("padding:", "0.75rem"), ssrStyleProperties("display:", "inline-block", "padding:", "0.25rem 0.75rem", "border-radius:", "12px", "font-size:", "0.875rem", "font-weight:", "600", "background-color:", "#e6fffa", "color:", "#234e52"), _v$61, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$62);
+							});
+							return ssr(_tmpl$14$1, _v$58, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$59, ssrStyleProperty("padding:", "0.75rem"), _v$60, ssrStyleProperty("padding:", "0.75rem"), ssrStyleProperties("display:", "inline-block", "padding:", "0.25rem 0.75rem", "border-radius:", "12px", "font-size:", "0.875rem", "font-weight:", "600", "background-color:", "#e6fffa", "color:", "#234e52"), _v$61, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$62);
 						}))), _v$57 = scope(() => {
 							return escape(formatCurrency(report().totalStandaloneExpenses));
 						}), ssr(_tmpl$13$1, _v$54, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), _v$55, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperties("background-color:", "var(--color-surface-muted)", "border-bottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)"), _v$56, ssrStyleProperties("background-color:", "var(--color-surface-muted)", "font-weight:", "700"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"), _v$57)) : void 0;
 					};
-				})()), ssr(_tmpl$7$1, _v$17, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "2rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "2rem", "flex-wrap:", "wrap", "gap:", "1rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$18, _v$19, ssrStyleProperties("display:", "flex", "gap:", "0.5rem", "flex-wrap:", "wrap"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "var(--color-text)", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "transition:", "background-color 0.2s"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "#38a169", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "transition:", "background-color 0.2s"), ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(250px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$20, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$21, _v$22, _v$23, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "flex", "flex-wrap:", "wrap", "gap:", "1rem"), _v$24, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), _v$25, ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), _v$26, ssrStyleProperties("padding:", "1.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "8px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$27, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$28, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$29, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "#38a169"), _v$30, _v$31, _v$32);
+				})());
+				return ssr(_tmpl$7$1, _v$17, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "2rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "2rem", "flex-wrap:", "wrap", "gap:", "1rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$18, _v$19, ssrStyleProperties("display:", "flex", "gap:", "0.5rem", "flex-wrap:", "wrap"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "var(--color-text)", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "transition:", "background-color 0.2s"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "#38a169", "color:", "#fff", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600", "transition:", "background-color 0.2s"), ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(250px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$20, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$21, _v$22, _v$23, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "flex", "flex-wrap:", "wrap", "gap:", "1rem"), _v$24, ssrStyleProperty("margin-bottom:", "2rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), _v$25, ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600", "color:", "var(--color-text)", "border:", "1px solid var(--color-border)"), _v$26, ssrStyleProperties("padding:", "1.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "8px", "border:", "1px solid var(--color-border)"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "1rem"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(200px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$27, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$28, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$29, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)", "margin-bottom:", "0.25rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "#38a169"), _v$30, _v$31, _v$32);
 			})),
 			Show(new _P$7$2(viewMode, allReports, (reports) => {
-				var _v$63, _v$64, _v$65;
-				return _v$63 = ssrHydrationKey(), _v$64 = scope(() => {
+				var _v$63 = ssrHydrationKey(), _v$64 = scope(() => {
 					return escape(selectedYear());
 				}), _v$65 = escape(For(new _P$6$2(reports, (report) => {
-					var _lv$, _v$66, _v$67, _v$68, _v$69, _v$70, _v$71, _v$72, _v$73, _v$74, _v$75;
-					return _v$66 = ssrHydrationKey(), _v$67 = scope(() => {
+					var _lv$, _v$66 = ssrHydrationKey(), _v$67 = scope(() => {
 						return escape(report.familyName);
 					}), _v$68 = scope(() => {
 						return escape(report.parentName);
@@ -14063,8 +16985,10 @@ var _d$10$1 = {
 								return escape(formatCurrency(report.totalOutstanding));
 							}), ssr(_tmpl$12$1, _v$76, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "#e53e3e"), _v$77));
 						};
-					})()), ssr(_tmpl$16$1, _v$66, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem", "flex-wrap:", "wrap", "gap:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.25rem"), _v$67, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$68, _v$69, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-text)", "color:", "#fff", "text-decoration:", "none", "border-radius:", "4px", "font-weight:", "600", "transition:", "background-color 0.2s"), _v$70, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(150px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$71, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$72, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$73, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "#38a169"), _v$74, _v$75);
-				}))), ssr(_tmpl$15$1, _v$63, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "1.5rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$64, _v$65);
+					})());
+					return ssr(_tmpl$16$1, _v$66, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "box-shadow:", "0 1px 3px rgba(0,0,0,0.1)"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem", "flex-wrap:", "wrap", "gap:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.25rem"), _v$67, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), _v$68, _v$69, ssrStyleProperties("padding:", "0.5rem 1rem", "background-color:", "var(--color-text)", "color:", "#fff", "text-decoration:", "none", "border-radius:", "4px", "font-weight:", "600", "transition:", "background-color 0.2s"), _v$70, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(auto-fit, minmax(150px, 1fr))", "gap:", "1rem"), ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$71, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$72, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)"), _v$73, ssrStyleProperties("font-size:", "0.875rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("font-weight:", "600", "color:", "#38a169"), _v$74, _v$75);
+				})));
+				return ssr(_tmpl$15$1, _v$63, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "1.5rem"), ssrStyleProperties("font-size:", "1.5rem", "font-weight:", "700", "color:", "var(--color-text)"), _v$64, _v$65);
 			})),
 			Show(new _P$8$1(viewMode, selectedFamilyId, selectedYear))
 		];
@@ -14090,8 +17014,7 @@ var route$3 = { preload() {
 	getUser();
 	getAllFamiliesForReports();
 } };
-//#endregion
-//#region src/components/ClientTime.tsx
+// src/components/ClientTime.tsx
 var _tmpl$$3 = [
 	"<span",
 	"",
@@ -14138,8 +17061,7 @@ function ClientTime(props) {
 		}, 2), ssr(_tmpl$2$2, _v$7, _g$2, _g$2));
 	});
 }
-//#endregion
-//#region src/routes/schedule/index.tsx?pick=route&lang.tsx
+// src/routes/schedule/index.tsx?pick=route&lang.tsx
 var _tmpl$$2 = [
 	"<div",
 	" class=\"wa-flank wa-gap-m calendar-controls flex-row-mobile\" style=\"",
@@ -14487,8 +17409,7 @@ function _P$$3(_p, _p2) {
 _P$$3.prototype = Object.prototype;
 var _d$2$2 = {
 	get() {
-		const upcomingUnavailabilities = this[_m$$2];
-		return upcomingUnavailabilities();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
@@ -14501,8 +17422,7 @@ function _P$2$2(_p3, _p4) {
 _P$2$2.prototype = Object.prototype;
 var _d$3$2 = {
 	get() {
-		const showUnavailabilityPanel = this[_m$$2];
-		return showUnavailabilityPanel();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
@@ -14512,16 +17432,14 @@ var _d$4$1 = {
 		const upcomingUnavailabilities = this[_m$2$1];
 		const formatDate = this[_m$3$1];
 		const formatTime = this[_m$4];
-		var _v$12, _v$13;
-		return _v$12 = ssrHydrationKey(), _v$13 = scope((() => {
+		var _v$12 = ssrHydrationKey(), _v$13 = scope((() => {
 			var _c$2 = memo(() => {
 				return !!upcomingUnavailabilities()?.length;
 			});
 			return () => {
 				var _v$30, _v$31, _v$32;
 				return _c$2() ? (_v$30 = ssrHydrationKey(), _v$31 = escape(For(new _P$2$2(upcomingUnavailabilities, (unavailability) => {
-					var _v$33, _v$34, _v$35, _v$36, _v$37, _v$38, _v$39, _v$40, _v$41;
-					return _v$33 = ssrHydrationKey(), _v$34 = scope(() => {
+					var _v$33 = ssrHydrationKey(), _v$34 = scope(() => {
 						return escape(unavailability.reason || "Time Off");
 					}), _v$35 = () => {
 						return unavailability.allDay ? "All Day" : "Specific Hours";
@@ -14555,10 +17473,12 @@ var _d$4$1 = {
 						};
 					})()), _v$41 = () => {
 						return `/unavailability/${escape(unavailability.id, true)}/edit`;
-					}, ssr(_tmpl$8, _v$33, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--wa-color-danger-fill-quiet)", "border:", "1px solid #feb2b2", "border-radius:", "4px", "display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.75rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0, "font-size:", "1rem"), _v$34, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "9999px", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "font-size:", "0.75rem", "font-weight:", "600"), _v$35, ssrStyleProperties("display:", "flex", "gap:", "2rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text-muted)"), ssrStyleProperties("color:", "var(--color-text)", "font-weight:", "500"), _v$36, _v$37, ssrStyleProperty("color:", "var(--color-text-muted)"), ssrStyleProperties("color:", "var(--color-text)", "font-weight:", "500"), _v$38, _v$39, _v$40, _v$41);
+					};
+					return ssr(_tmpl$8, _v$33, ssrStyleProperties("padding:", "1rem", "background-color:", "var(--wa-color-danger-fill-quiet)", "border:", "1px solid #feb2b2", "border-radius:", "4px", "display:", "flex", "justify-content:", "space-between", "align-items:", "start"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.75rem", "margin-bottom:", "0.5rem"), ssrStyleProperties("color:", "var(--color-text)", "margin:", 0, "font-size:", "1rem"), _v$34, ssrStyleProperties("padding:", "0.25rem 0.5rem", "border-radius:", "9999px", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "font-size:", "0.75rem", "font-weight:", "600"), _v$35, ssrStyleProperties("display:", "flex", "gap:", "2rem", "font-size:", "0.875rem"), ssrStyleProperty("color:", "var(--color-text-muted)"), ssrStyleProperties("color:", "var(--color-text)", "font-weight:", "500"), _v$36, _v$37, ssrStyleProperty("color:", "var(--color-text-muted)"), ssrStyleProperties("color:", "var(--color-text)", "font-weight:", "500"), _v$38, _v$39, _v$40, _v$41);
 				}))), ssr(_tmpl$6, _v$30, ssrStyleProperties("display:", "grid", "gap:", "0.5rem"), _v$31)) : (_v$32 = ssrHydrationKey(), ssr(_tmpl$7, _v$32, ssrStyleProperties("color:", "var(--color-text-muted)", "text-align:", "center", "padding:", "2rem")));
 			};
-		})()), ssr(_tmpl$2$1, _v$12, ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$13);
+		})());
+		return ssr(_tmpl$2$1, _v$12, ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$13);
 	},
 	enumerable: true,
 	configurable: true
@@ -14574,32 +17494,28 @@ function _P$3$1(_p5, _p6, _p7, _p8) {
 _P$3$1.prototype = Object.prototype;
 var _d$5$1 = {
 	get() {
-		const families = this[_m$$2];
-		return families() ?? [];
+		return (0, this[_m$$2])() ?? [];
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$6$1 = {
 	get() {
-		const services = this[_m$2$1];
-		return services() ?? [];
+		return (0, this[_m$2$1])() ?? [];
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$7$1 = {
 	get() {
-		const sessions = this[_m$3$1];
-		return sessions()?.length ?? 0;
+		return (0, this[_m$3$1])()?.length ?? 0;
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$8$1 = {
 	get() {
-		const filteredSessions = this[_m$4];
-		return filteredSessions().length;
+		return (0, this[_m$4])().length;
 	},
 	enumerable: true,
 	configurable: true
@@ -14634,8 +17550,7 @@ var _d$9 = {
 };
 var _d$10 = {
 	get() {
-		const sessions = this[_m$$2];
-		return (sessions()?.length ?? 0) > 0 ? "Clear filters" : void 0;
+		return ((0, this[_m$$2])()?.length ?? 0) > 0 ? "Clear filters" : void 0;
 	},
 	enumerable: true,
 	configurable: true
@@ -14681,24 +17596,21 @@ function _P$6$1(_p18, _p19, _p20, _p21) {
 _P$6$1.prototype = Object.prototype;
 var _d$13 = {
 	get() {
-		const currentDate = this[_m$$2];
-		return currentDate();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$14 = {
 	get() {
-		const filteredSessions = this[_m$2$1];
-		return filteredSessions();
+		return (0, this[_m$2$1])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$15 = {
 	get() {
-		const unavailabilities = this[_m$3$1];
-		return unavailabilities() || [];
+		return (0, this[_m$3$1])() || [];
 	},
 	enumerable: true,
 	configurable: true
@@ -14715,24 +17627,21 @@ function _P$7$1(_p22, _p23, _p24, _p25) {
 _P$7$1.prototype = Object.prototype;
 var _d$16 = {
 	get() {
-		const currentDate = this[_m$$2];
-		return currentDate();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$17 = {
 	get() {
-		const filteredSessions = this[_m$2$1];
-		return filteredSessions();
+		return (0, this[_m$2$1])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$18 = {
 	get() {
-		const unavailabilities = this[_m$3$1];
-		return unavailabilities() || [];
+		return (0, this[_m$3$1])() || [];
 	},
 	enumerable: true,
 	configurable: true
@@ -14748,24 +17657,21 @@ function _P$8(_p26, _p27, _p28) {
 _P$8.prototype = Object.prototype;
 var _d$19 = {
 	get() {
-		const currentDate = this[_m$$2];
-		return currentDate();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$20 = {
 	get() {
-		const filteredSessions = this[_m$2$1];
-		return filteredSessions();
+		return (0, this[_m$2$1])();
 	},
 	enumerable: true,
 	configurable: true
 };
 var _d$21 = {
 	get() {
-		const unavailabilities = this[_m$3$1];
-		return unavailabilities() || [];
+		return (0, this[_m$3$1])() || [];
 	},
 	enumerable: true,
 	configurable: true
@@ -14781,8 +17687,7 @@ function _P$9(_p29, _p30, _p31) {
 _P$9.prototype = Object.prototype;
 var _d$22 = {
 	get() {
-		const sortedSessions = this[_m$$2];
-		return sortedSessions();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
@@ -14864,8 +17769,7 @@ function _P$11(_p33, _p34, _p35, _p36, _p37, _p38, _p39, _p40) {
 _P$11.prototype = Object.prototype;
 var _d$26 = {
 	get() {
-		const selectedFamily = this[_m$$2];
-		return selectedFamily()?.services || [];
+		return (0, this[_m$$2])()?.services || [];
 	},
 	enumerable: true,
 	configurable: true
@@ -14878,8 +17782,7 @@ function _P$12(_p41, _p42) {
 _P$12.prototype = Object.prototype;
 var _d$27 = {
 	get() {
-		const services = this[_m$$2];
-		return services();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
@@ -14904,10 +17807,10 @@ var _d$28 = {
 var _d$29 = {
 	get() {
 		const selectedFamilyId = this[_m$$2];
-		var _v$48, _g$3, _lv$;
-		return _v$48 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
+		var _v$48 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
 			return [escape(_lv$ = `/families/${selectedFamilyId()}/edit`, true), ssrLinkClaim({ href: _lv$ })];
-		}, 2), ssr(_tmpl$12, _v$48, _g$3, _g$3);
+		}, 2), _lv$;
+		return ssr(_tmpl$12, _v$48, _g$3, _g$3);
 	},
 	enumerable: true,
 	configurable: true
@@ -14921,8 +17824,7 @@ function _P$14(_p45, _p46) {
 _P$14.prototype = Object.prototype;
 var _d$30 = {
 	get() {
-		const families = this[_m$$2];
-		return families();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
@@ -14951,8 +17853,7 @@ function _P$16(_p49, _p50, _p51) {
 _P$16.prototype = Object.prototype;
 var _d$32 = {
 	get() {
-		const showAddSessionModal = this[_m$$2];
-		return showAddSessionModal();
+		return (0, this[_m$$2])();
 	},
 	enumerable: true,
 	configurable: true
@@ -14967,8 +17868,7 @@ var _d$33 = {
 		const getCurrentDate = this[_m$7];
 		const getCurrentTime = this[_m$8];
 		const submission = this[_m$9];
-		var _v$14, _v$16, _v$17, _v$18, _v$19, _v$20, _v$21, _v$22, _v$23, _v$24, _v$15;
-		return _v$14 = ssrHydrationKey(), _v$16 = scope((() => {
+		var _v$14 = ssrHydrationKey(), _v$16 = scope((() => {
 			var _c$3 = memo(() => {
 				return !!services();
 			});
@@ -14983,8 +17883,7 @@ var _d$33 = {
 					return () => {
 						var _v$52;
 						return _c$9() ? escape(For(new _P$12(selectedFamily, (fs) => {
-							var _v$53, _v$54, _v$55, _v$56;
-							return _v$53 = ssrHydrationKey(), _v$54 = () => {
+							var _v$53 = ssrHydrationKey(), _v$54 = () => {
 								return ssrAttribute("value", escape(fs.service.id, true));
 							}, _v$55 = scope(() => {
 								return escape(fs.service.name);
@@ -14995,10 +17894,10 @@ var _d$33 = {
 								return () => {
 									return _c$10() ? ` ($${escape(fs.service.defaultHourlyRate)}/hr${fs.service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(fs.service.defaultHourlyRate);
 								};
-							})()), ssr(_tmpl$15, _v$53, _v$54, _v$55, _v$56);
+							})());
+							return ssr(_tmpl$15, _v$53, _v$54, _v$55, _v$56);
 						}))) : escape([(_v$52 = ssrHydrationKey(), ssr(_tmpl$14, _v$52)), For(new _P$13(services, (service) => {
-							var _v$57, _v$58, _v$59, _v$60;
-							return _v$57 = ssrHydrationKey(), _v$58 = () => {
+							var _v$57 = ssrHydrationKey(), _v$58 = () => {
 								return ssrAttribute("value", escape(service.id, true));
 							}, _v$59 = scope(() => {
 								return escape(service.name);
@@ -15009,7 +17908,8 @@ var _d$33 = {
 								return () => {
 									return _c$11() ? ` ($${escape(service.defaultHourlyRate)}/hr${service.pricingType === "PER_CHILD" ? " per child" : ""})` : escape(service.defaultHourlyRate);
 								};
-							})()), ssr(_tmpl$15, _v$57, _v$58, _v$59, _v$60);
+							})());
+							return ssr(_tmpl$15, _v$57, _v$58, _v$59, _v$60);
 						}))]);
 					};
 				})()), ssr(_tmpl$11, _v$45, _v$46, _v$47)), Show(new _P$14(selectedFamilyId, selectedFamily))]) : (_v$51 = ssrHydrationKey(), ssr(_tmpl$13, _v$51, ssrStyleProperty("padding:", "0.75rem")));
@@ -15017,12 +17917,12 @@ var _d$33 = {
 		})()), _v$17 = () => {
 			return ssrAttribute("value", escape(selectedFamilyId(), true));
 		}, _v$18 = escape(For(new _P$15(families, (family) => {
-			var _v$61, _v$62, _v$63;
-			return _v$61 = ssrHydrationKey(), _v$62 = () => {
+			var _v$61 = ssrHydrationKey(), _v$62 = () => {
 				return ssrAttribute("value", escape(family.id, true));
 			}, _v$63 = scope(() => {
 				return escape(family.familyName);
-			}), ssr(_tmpl$16, _v$61, _v$62, _v$63);
+			});
+			return ssr(_tmpl$16, _v$61, _v$62, _v$63);
 		}))), _v$19 = scope((() => {
 			var _c$4 = memo(() => {
 				return !!(selectedFamilyId() && selectedFamily());
@@ -15039,8 +17939,7 @@ var _d$33 = {
 							return (services()?.find((s) => s.id === serviceId()))?.requiresChildren ? "Children *" : "Student (optional)";
 						})();
 					}), _v$66 = escape(For(new _P$16(selectedFamilyId, selectedFamily, (child) => {
-						var _v$67, _v$69, _v$70, _v$71, _v$68;
-						return _v$67 = ssrHydrationKey(), _v$69 = scope(() => {
+						var _v$67 = ssrHydrationKey(), _v$69 = scope(() => {
 							return escape(child.firstName);
 						}), _v$70 = scope(() => {
 							return escape(child.lastName);
@@ -15048,7 +17947,8 @@ var _d$33 = {
 							return child.allergies && " ⚠️";
 						}), _v$68 = () => {
 							return ssrAttribute("value", escape(child.id, true));
-						}, ssr(_tmpl$18, _v$67, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$68, ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), _v$69, _v$70, _v$71);
+						};
+						return ssr(_tmpl$18, _v$67, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$68, ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), _v$69, _v$70, _v$71);
 					}))), ssr(_tmpl$17, _v$64, ssrStyleProperty("margin-bottom:", "1.5rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), _v$65, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$66)) : void 0;
 				})) : void 0;
 			};
@@ -15072,7 +17972,8 @@ var _d$33 = {
 			return submission.pending ? "Creating..." : "Create Session";
 		}, _v$15 = () => {
 			return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).getTimezoneOffset(), true) * -1);
-		}, ssr(_tmpl$3$1, _v$14, ssrAttribute("action", escape(createCareSchedule, true)), _v$15, _v$16, _v$17, _v$18, _v$19, _v$20, ssrStyleProperty("--min-column-size:", "140px"), _v$21, _v$22, ssrStyleProperty("justify-content:", "flex-end"), _v$23, _v$24);
+		};
+		return ssr(_tmpl$3$1, _v$14, ssrAttribute("action", escape(createCareSchedule, true)), _v$15, _v$16, _v$17, _v$18, _v$19, _v$20, ssrStyleProperty("--min-column-size:", "140px"), _v$21, _v$22, ssrStyleProperty("justify-content:", "flex-end"), _v$23, _v$24);
 	},
 	enumerable: true,
 	configurable: true
@@ -15391,8 +18292,8 @@ function MonthView(props) {
 			"Sat"
 		],
 		children: (day) => {
-			var _v$94, _v$95;
-			return _v$94 = ssrHydrationKey(), _v$95 = escape(day), ssr(_tmpl$6, _v$94, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)"), _v$95);
+			var _v$94 = ssrHydrationKey(), _v$95 = escape(day);
+			return ssr(_tmpl$6, _v$94, ssrStyleProperties("padding:", "0.75rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)"), _v$95);
 		}
 	})), _v$93 = escape(For({
 		each: days,
@@ -15408,12 +18309,12 @@ function MonthView(props) {
 			}), _v$99 = escape(For({
 				each: dayUnavailabilities,
 				children: (unav) => {
-					var _v$102, _v$103, _v$104;
-					return _v$102 = ssrHydrationKey(), _v$103 = () => {
+					var _v$102 = ssrHydrationKey(), _v$103 = () => {
 						return ssrAttribute("title", escape(unav.reason || "Unavailable", true));
 					}, _v$104 = () => {
 						return unav.allDay ? "🚫 Unavailable" : "🚫 Busy";
-					}, ssr(_tmpl$26, _v$102, ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "border-radius:", "4px", "font-size:", "0.75rem", "font-weight:", "600"), _v$103, _v$104);
+					};
+					return ssr(_tmpl$26, _v$102, ssrStyleProperties("padding:", "0.25rem 0.5rem", "background-color:", "var(--wa-color-danger-fill-normal)", "color:", "#c53030", "border-radius:", "4px", "font-size:", "0.75rem", "font-weight:", "600"), _v$103, _v$104);
 				}
 			})), _v$100 = escape(For(new _P$24(daySessions, (session) => {
 				var _lv$3;
@@ -15501,12 +18402,12 @@ function WeekView(props) {
 	var _v$115 = ssrHydrationKey(), _v$116 = escape(For({
 		each: days,
 		children: (day) => {
-			var _v$118, _v$119, _v$120;
-			return _v$118 = ssrHydrationKey(), _v$119 = scope(() => {
+			var _v$118 = ssrHydrationKey(), _v$119 = scope(() => {
 				return escape(day.toLocaleDateString("en-US", { weekday: "short" }));
 			}), _v$120 = scope(() => {
 				return escape(day.getDate());
-			}), ssr(_tmpl$30, _v$118, ssrStyleProperties("padding:", "1rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "borderLeft:", "1px solid var(--color-border)"), _v$119, ssrStyleProperties("font-size:", "1.25rem", "margin-top:", "0.25rem"), _v$120);
+			});
+			return ssr(_tmpl$30, _v$118, ssrStyleProperties("padding:", "1rem", "text-align:", "center", "font-weight:", "600", "color:", "var(--color-text)", "borderLeft:", "1px solid var(--color-border)"), _v$119, ssrStyleProperties("font-size:", "1.25rem", "margin-top:", "0.25rem"), _v$120);
 		}
 	})), _v$117 = escape(For({
 		each: hours,
@@ -15624,10 +18525,10 @@ function DayView(props) {
 			}), ssr(_tmpl$6, _v$137, ssrStyleProperties("padding:", "0.5rem", "font-size:", "0.875rem", "color:", "var(--color-text-muted)", "borderTop:", "1px solid var(--color-border)", "min-height:", "60px"), _v$138)), (_v$139 = ssrHydrationKey(), _v$140 = escape(For({
 				each: intervalUnavailabilities,
 				children: (unav) => {
-					var _v$142, _v$143;
-					return _v$142 = ssrHydrationKey(), _v$143 = () => {
+					var _v$142 = ssrHydrationKey(), _v$143 = () => {
 						return ssrAttribute("title", escape(unav.reason || "Unavailable", true));
-					}, ssr(_tmpl$35, _v$142, ssrStyleProperties("position:", "absolute", "top:", 0, "left:", 0, "right:", 0, "bottom:", 0, "background-color:", "var(--wa-color-danger-fill-normal)", "opacity:", .3, "z-index:", 1), _v$143);
+					};
+					return ssr(_tmpl$35, _v$142, ssrStyleProperties("position:", "absolute", "top:", 0, "left:", 0, "right:", 0, "bottom:", 0, "background-color:", "var(--wa-color-danger-fill-normal)", "opacity:", .3, "z-index:", 1), _v$143);
 				}
 			})), _v$141 = escape(For({
 				each: intervalSessions,
@@ -15678,13 +18579,11 @@ function DayView(props) {
 	}));
 	return ssr(_tmpl$34, _v$134, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "auto"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "120px 1fr"), ssrStyleProperties("padding:", "1rem", "font-weight:", "600", "color:", "var(--color-text)", "borderBottom:", "2px solid var(--color-border)"), ssrStyleProperties("padding:", "1rem", "font-weight:", "600", "color:", "var(--color-text)", "borderBottom:", "2px solid var(--color-border)", "text-align:", "center"), _v$135, _v$136);
 }
-//#endregion
-//#region src/routes/services/index.tsx?pick=route&lang.tsx
+// src/routes/services/index.tsx?pick=route&lang.tsx
 var route$1 = { preload() {
 	throw serverRedirect("/reports");
 } };
-//#endregion
-//#region src/lib/unavailability.ts
+// src/lib/unavailability.ts
 var serverFunction_1 = registerServerReference("getUnavailabilities-a104bfbe", async (userId) => {
 	await requireOwner();
 	let queryBuilder = live(db.unavailability);
@@ -15732,7 +18631,7 @@ var serverFunction_3 = registerServerReference("createUnavailability-a104bfbe", 
 		return new Error(err instanceof Error ? err.message : "Failed to create unavailability");
 	}
 });
-var createUnavailability = action$1(createServerReference(serverFunction_3));
+var createUnavailability = action(createServerReference(serverFunction_3));
 var serverFunction_4 = registerServerReference("updateUnavailability-a104bfbe", async (formData) => {
 	await requireOwner();
 	try {
@@ -15767,7 +18666,7 @@ var serverFunction_4 = registerServerReference("updateUnavailability-a104bfbe", 
 		return new Error(err instanceof Error ? err.message : "Failed to update unavailability");
 	}
 });
-var updateUnavailability = action$1(createServerReference(serverFunction_4));
+var updateUnavailability = action(createServerReference(serverFunction_4));
 var serverFunction_5 = registerServerReference("deleteUnavailability-a104bfbe", async (id) => {
 	await requireOwner();
 	try {
@@ -15778,7 +18677,7 @@ var serverFunction_5 = registerServerReference("deleteUnavailability-a104bfbe", 
 		return new Error(err instanceof Error ? err.message : "Failed to delete unavailability");
 	}
 });
-action$1(createServerReference(serverFunction_5));
+action(createServerReference(serverFunction_5));
 var serverFunction_6 = registerServerReference("checkAvailability-a104bfbe", async (date, startTime, endTime) => {
 	await requireOwner();
 	const conflicts = await live(db.unavailability).where((row) => row.startDate.lte(date)).where((row) => row.endDate.gte(date)).all();
@@ -15799,8 +18698,7 @@ var serverFunction_7 = registerServerReference("getUpcomingUnavailabilities-a104
 	return await queryBuilder.orderBy((row) => row.startDate.asc()).all();
 });
 var getUpcomingUnavailabilities = query(createServerReference(serverFunction_7), "upcoming-unavailabilities");
-//#endregion
-//#region src/routes/unavailability/[id]/edit.tsx?pick=route&lang.tsx
+// src/routes/unavailability/[id]/edit.tsx?pick=route&lang.tsx
 var _tmpl$$1 = ["<wa-button", " href=\"/schedule\" appearance=\"plain\" size=\"small\">&#8592; Back to Schedule</wa-button>"];
 var _tmpl$2 = ["<p", " class=\"wa-color-text-quiet\">Loading...</p>"];
 var _tmpl$3 = [
@@ -15840,8 +18738,7 @@ var _m$2 = Symbol();
 var _m$3 = Symbol();
 var _d$$2 = {
 	get() {
-		const unavailability = this[_m$$1];
-		return unavailability();
+		return (0, this[_m$$1])();
 	},
 	enumerable: true,
 	configurable: true
@@ -15871,8 +18768,7 @@ var _d$3$1 = {
 			(_v$ = ssrHydrationKey(), ssr(_tmpl$$1, _v$)),
 			PageHeader({ title: "Edit Blocked Time" }),
 			Show(new _P$$2(unavailability, (item) => {
-				var _v$3, _v$5, _g$2, _v$8, _g$, _v$11, _v$12, _v$13, _v$4;
-				return _v$3 = ssrHydrationKey(), _v$5 = () => {
+				var _v$3 = ssrHydrationKey(), _v$5 = () => {
 					return ssrAttribute("checked", escape(allDay() || void 0, true));
 				}, _g$2 = ssrGroup(() => {
 					return [ssrAttribute("value", escape(toDateInput(item().startDate), true)), ssrAttribute("value", escape(toDateInput(item().endDate), true))];
@@ -15909,7 +18805,8 @@ var _d$3$1 = {
 					return submission.pending ? "Saving..." : "Save Changes";
 				}, _v$4 = () => {
 					return ssrAttribute("value", escape(item().id, true));
-				}, ssr(_tmpl$3, _v$3, ssrAttribute("action", escape(updateUnavailability, true)), _v$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$5, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _v$8, _g$, _g$, _v$11, ssrStyleProperty("justify-content:", "flex-end"), _v$12, _v$13);
+				};
+				return ssr(_tmpl$3, _v$3, ssrAttribute("action", escape(updateUnavailability, true)), _v$4, ssrStyleProperties("border:", "1px solid var(--wa-color-neutral-90)", "border-radius:", "var(--wa-border-radius-m)", "padding:", "var(--wa-space-m)", "margin:", 0), _v$5, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _v$8, _g$, _g$, _v$11, ssrStyleProperty("justify-content:", "flex-end"), _v$12, _v$13);
 			}))
 		];
 	},
@@ -15929,14 +18826,13 @@ var route = { preload({ params }) {
 function toDateInput(value) {
 	return new Date(value).toISOString().split("T")[0];
 }
-//#endregion
-//#region virtual:file-routes
+// virtual:file-routes
 var route0 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/_.404_-sWpv_e5B.js"),
-		"import": () => import("./assets/_.404_-sWpv_e5B.js")
+		"build": () => import("./assets/_.404_-DjeKSUpy.js"),
+		"import": () => import("./assets/_.404_-DjeKSUpy.js")
 	},
 	"path": "/*404"
 };
@@ -15944,8 +18840,8 @@ var route1 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/account-C4ky_Tas.js"),
-		"import": () => import("./assets/account-C4ky_Tas.js")
+		"build": () => import("./assets/account-BmrEfSO3.js"),
+		"import": () => import("./assets/account-BmrEfSO3.js")
 	},
 	"$$route": { "require": () => ({ "route": route$24 }) },
 	"path": "/account"
@@ -15954,8 +18850,8 @@ var route2 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/children/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-D43wAp-F.js"),
-		"import": () => import("./assets/edit-D43wAp-F.js")
+		"build": () => import("./assets/edit-BSCCf1Lp.js"),
+		"import": () => import("./assets/edit-BSCCf1Lp.js")
 	},
 	"$$route": { "require": () => ({ "route": route$23 }) },
 	"path": "/children/:id/edit"
@@ -15964,8 +18860,8 @@ var route3 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/children/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BSAeRIG6.js"),
-		"import": () => import("./assets/index-BSAeRIG6.js")
+		"build": () => import("./assets/index-BVSW9UnM.js"),
+		"import": () => import("./assets/index-BVSW9UnM.js")
 	},
 	"$$route": { "require": () => ({ "route": route$22 }) },
 	"path": "/children/:id/"
@@ -15974,8 +18870,8 @@ var route4 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/children/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-uXTpvTTx.js"),
-		"import": () => import("./assets/index-uXTpvTTx.js")
+		"build": () => import("./assets/index-BU7WdXry.js"),
+		"import": () => import("./assets/index-BU7WdXry.js")
 	},
 	"$$route": { "require": () => ({ "route": route$21 }) },
 	"path": "/children/"
@@ -15984,8 +18880,8 @@ var route5 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-D8jkOWNw.js"),
-		"import": () => import("./assets/index-D8jkOWNw.js")
+		"build": () => import("./assets/index-BQszcCqp.js"),
+		"import": () => import("./assets/index-BQszcCqp.js")
 	},
 	"$$route": { "require": () => ({ "route": route$20 }) },
 	"path": "/expenses/"
@@ -15994,8 +18890,8 @@ var route6 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-DQS6Y1Ho.js"),
-		"import": () => import("./assets/edit-DQS6Y1Ho.js")
+		"build": () => import("./assets/edit-D1WrYo0x.js"),
+		"import": () => import("./assets/edit-D1WrYo0x.js")
 	},
 	"$$route": { "require": () => ({ "route": route$19 }) },
 	"path": "/families/:id/children/:childId/edit"
@@ -16004,8 +18900,8 @@ var route7 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BXfelLFc.js"),
-		"import": () => import("./assets/index-BXfelLFc.js")
+		"build": () => import("./assets/index-B3kAR6LH.js"),
+		"import": () => import("./assets/index-B3kAR6LH.js")
 	},
 	"$$route": { "require": () => ({ "route": route$18 }) },
 	"path": "/families/:id/children/:childId/"
@@ -16014,8 +18910,8 @@ var route8 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-eYy4GJey.js"),
-		"import": () => import("./assets/new-eYy4GJey.js")
+		"build": () => import("./assets/new-Q-HIjrhB.js"),
+		"import": () => import("./assets/new-Q-HIjrhB.js")
 	},
 	"path": "/families/:id/children/new"
 };
@@ -16023,8 +18919,8 @@ var route9 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-D0lIaBGM.js"),
-		"import": () => import("./assets/edit-D0lIaBGM.js")
+		"build": () => import("./assets/edit-C1rYt0RJ.js"),
+		"import": () => import("./assets/edit-C1rYt0RJ.js")
 	},
 	"$$route": { "require": () => ({ "route": route$17 }) },
 	"path": "/families/:id/edit"
@@ -16033,8 +18929,8 @@ var route10 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-yUKk2tJk.js"),
-		"import": () => import("./assets/index-yUKk2tJk.js")
+		"build": () => import("./assets/index-B3qvnYPM.js"),
+		"import": () => import("./assets/index-B3qvnYPM.js")
 	},
 	"$$route": { "require": () => ({ "route": route$16 }) },
 	"path": "/families/:id/"
@@ -16043,8 +18939,8 @@ var route11 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-B5y8MaIe.js"),
-		"import": () => import("./assets/edit-B5y8MaIe.js")
+		"build": () => import("./assets/edit-LYIi50wu.js"),
+		"import": () => import("./assets/edit-LYIi50wu.js")
 	},
 	"$$route": { "require": () => ({ "route": route$15 }) },
 	"path": "/families/:id/members/:memberId/edit"
@@ -16053,8 +18949,8 @@ var route12 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-8qzuIeLY.js"),
-		"import": () => import("./assets/new-8qzuIeLY.js")
+		"build": () => import("./assets/new-96Vvc89P.js"),
+		"import": () => import("./assets/new-96Vvc89P.js")
 	},
 	"path": "/families/:id/members/new"
 };
@@ -16062,8 +18958,8 @@ var route13 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-CUTKpewe.js"),
-		"import": () => import("./assets/new-CUTKpewe.js")
+		"build": () => import("./assets/new-B0vRu64G.js"),
+		"import": () => import("./assets/new-B0vRu64G.js")
 	},
 	"path": "/families/:id/schedules/new"
 };
@@ -16071,8 +18967,8 @@ var route14 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-Dc4wE7oX.js"),
-		"import": () => import("./assets/edit-Dc4wE7oX.js")
+		"build": () => import("./assets/edit-D_zpPpbf.js"),
+		"import": () => import("./assets/edit-D_zpPpbf.js")
 	},
 	"$$route": { "require": () => ({ "route": route$14 }) },
 	"path": "/families/:id/sessions/:sessionId/edit"
@@ -16081,8 +18977,8 @@ var route15 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BXYS7rBY.js"),
-		"import": () => import("./assets/index-BXYS7rBY.js")
+		"build": () => import("./assets/index-BfAgOR04.js"),
+		"import": () => import("./assets/index-BfAgOR04.js")
 	},
 	"$$route": { "require": () => ({ "route": route$13 }) },
 	"path": "/families/:id/sessions/:sessionId/"
@@ -16091,8 +18987,8 @@ var route16 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-BXhXeb9h.js"),
-		"import": () => import("./assets/new-BXhXeb9h.js")
+		"build": () => import("./assets/new-B0z-7tLJ.js"),
+		"import": () => import("./assets/new-B0z-7tLJ.js")
 	},
 	"path": "/families/:id/sessions/:sessionId/reports/new"
 };
@@ -16100,8 +18996,8 @@ var route17 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BNFxT_kK.js"),
-		"import": () => import("./assets/index-BNFxT_kK.js")
+		"build": () => import("./assets/index-BrC_T5-8.js"),
+		"import": () => import("./assets/index-BrC_T5-8.js")
 	},
 	"$$route": { "require": () => ({ "route": route$12 }) },
 	"path": "/families/"
@@ -16110,8 +19006,8 @@ var route18 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-i3k5gZIf.js"),
-		"import": () => import("./assets/new-i3k5gZIf.js")
+		"build": () => import("./assets/new-D3i7oYe3.js"),
+		"import": () => import("./assets/new-D3i7oYe3.js")
 	},
 	"path": "/families/new"
 };
@@ -16119,8 +19015,8 @@ var route19 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-CS9Fvd5p.js"),
-		"import": () => import("./assets/index-CS9Fvd5p.js")
+		"build": () => import("./assets/index-BRhJwDH9.js"),
+		"import": () => import("./assets/index-BRhJwDH9.js")
 	},
 	"$$route": { "require": () => ({ "route": route$11 }) },
 	"path": "/"
@@ -16129,8 +19025,8 @@ var route20 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/login.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/login-CksfnCVP.js"),
-		"import": () => import("./assets/login-CksfnCVP.js")
+		"build": () => import("./assets/login-Bp2KFKCT.js"),
+		"import": () => import("./assets/login-Bp2KFKCT.js")
 	},
 	"path": "/login"
 };
@@ -16138,8 +19034,8 @@ var route21 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BnYR2HBb.js"),
-		"import": () => import("./assets/index-BnYR2HBb.js")
+		"build": () => import("./assets/index-7sXbBKnN.js"),
+		"import": () => import("./assets/index-7sXbBKnN.js")
 	},
 	"$$route": { "require": () => ({ "route": route$10 }) },
 	"path": "/payments/"
@@ -16148,8 +19044,8 @@ var route22 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-CrLrKyr5.js"),
-		"import": () => import("./assets/index-CrLrKyr5.js")
+		"build": () => import("./assets/index-DHM8q7Ja.js"),
+		"import": () => import("./assets/index-DHM8q7Ja.js")
 	},
 	"$$route": { "require": () => ({ "route": route$9 }) },
 	"path": "/portal/"
@@ -16158,8 +19054,8 @@ var route23 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/today-BiOHWyug.js"),
-		"import": () => import("./assets/today-BiOHWyug.js")
+		"build": () => import("./assets/today-OHXkhDDP.js"),
+		"import": () => import("./assets/today-OHXkhDDP.js")
 	},
 	"$$route": { "require": () => ({ "route": route$8 }) },
 	"path": "/portal/today"
@@ -16168,8 +19064,8 @@ var route24 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/activity-Padf6CA1.js"),
-		"import": () => import("./assets/activity-Padf6CA1.js")
+		"build": () => import("./assets/activity-DAPAGr1r.js"),
+		"import": () => import("./assets/activity-DAPAGr1r.js")
 	},
 	"$$route": { "require": () => ({ "route": route$7 }) },
 	"path": "/reports/activity"
@@ -16178,8 +19074,8 @@ var route25 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/calendar-ASkgqB1Y.js"),
-		"import": () => import("./assets/calendar-ASkgqB1Y.js")
+		"build": () => import("./assets/calendar-zY1OmLsd.js"),
+		"import": () => import("./assets/calendar-zY1OmLsd.js")
 	},
 	"$$route": { "require": () => ({ "route": route$6 }) },
 	"path": "/reports/calendar"
@@ -16188,8 +19084,8 @@ var route26 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-DPKUADbm.js"),
-		"import": () => import("./assets/index-DPKUADbm.js")
+		"build": () => import("./assets/index-CU4s3xpy.js"),
+		"import": () => import("./assets/index-CU4s3xpy.js")
 	},
 	"$$route": { "require": () => ({ "route": route$5 }) },
 	"path": "/reports/"
@@ -16198,8 +19094,8 @@ var route27 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/tax-summary-BWPXdq3l.js"),
-		"import": () => import("./assets/tax-summary-BWPXdq3l.js")
+		"build": () => import("./assets/tax-summary-C5XaSKGu.js"),
+		"import": () => import("./assets/tax-summary-C5XaSKGu.js")
 	},
 	"$$route": { "require": () => ({ "route": route$4 }) },
 	"path": "/reports/tax-summary"
@@ -16208,8 +19104,8 @@ var route28 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/year-end-5ewfOM93.js"),
-		"import": () => import("./assets/year-end-5ewfOM93.js")
+		"build": () => import("./assets/year-end-BCT3E5yh.js"),
+		"import": () => import("./assets/year-end-BCT3E5yh.js")
 	},
 	"$$route": { "require": () => ({ "route": route$3 }) },
 	"path": "/reports/year-end"
@@ -16218,8 +19114,8 @@ var route29 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-B3LrDHoi.js"),
-		"import": () => import("./assets/index-B3LrDHoi.js")
+		"build": () => import("./assets/index-DVVxXFvc.js"),
+		"import": () => import("./assets/index-DVVxXFvc.js")
 	},
 	"$$route": { "require": () => ({ "route": route$2 }) },
 	"path": "/schedule/"
@@ -16228,8 +19124,8 @@ var route30 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/services/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-tchxf5fe.js"),
-		"import": () => import("./assets/index-tchxf5fe.js")
+		"build": () => import("./assets/index-DrADs0Hr.js"),
+		"import": () => import("./assets/index-DrADs0Hr.js")
 	},
 	"$$route": { "require": () => ({ "route": route$1 }) },
 	"path": "/services/"
@@ -16238,8 +19134,8 @@ var route31 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-DcZzTwTg.js"),
-		"import": () => import("./assets/edit-DcZzTwTg.js")
+		"build": () => import("./assets/edit-VKAZxZkn.js"),
+		"import": () => import("./assets/edit-VKAZxZkn.js")
 	},
 	"$$route": { "require": () => ({ "route": route }) },
 	"path": "/unavailability/:id/edit"
@@ -16248,8 +19144,8 @@ var route32 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-KV6HgrhU.js"),
-		"import": () => import("./assets/index-KV6HgrhU.js")
+		"build": () => import("./assets/index-Dr33D2Wa.js"),
+		"import": () => import("./assets/index-Dr33D2Wa.js")
 	},
 	"path": "/unavailability/"
 };
@@ -16257,8 +19153,8 @@ var route33 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-yEgIJjjz.js"),
-		"import": () => import("./assets/new-yEgIJjjz.js")
+		"build": () => import("./assets/new-DoE2jJ14.js"),
+		"import": () => import("./assets/new-DoE2jJ14.js")
 	},
 	"path": "/unavailability/new"
 };
@@ -16298,7 +19194,48 @@ var routes = [
 	route32,
 	route33
 ];
-var pageRoutes = [
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/fs.js
+/**
+* Converts the nested page entries of a file-system route manifest into
+* route definitions: code-split `$component` refs become `lazy` components
+* (their `src` doubles as the `moduleUrl` core resolves assets and islands
+* against), eager refs — a manifest delivered with `codeSplitting: false` —
+* pass their component through as-is (no `lazy` wrapper; the module is
+* already statically imported), and each entry's `route` config export is
+* spread into its definition. Pass the result to `createRouter({ routes })`.
+*/
+function fileRoutes(entries) {
+	const components = /* @__PURE__ */ new Map();
+	const componentOf = (entry, config) => {
+		const ref = entry.$component;
+		if ("require" in ref) return ref.require().default;
+		let component = components.get(ref.src);
+		if (!component) {
+			component = lazy(DEV ? () => ref.import().then((mod) => {
+				if (isServerFunction(mod.default)) throw new Error(`Route module "${ref.src}" exports a server function as its page, but it was delivered as a client page. Enable \`serverComponents: true\` on the file-routes plugin and make the \`"use server"\` directive the first statement of the inline default export.`);
+				return mod;
+			}) : ref.import, void 0, ref.src);
+			components.set(ref.src, component);
+		}
+		return component;
+	};
+	const toRoute = (entry) => {
+		const config = entry.$$route?.require().route ?? {};
+		return {
+			...config,
+			path: entry.path,
+			component: entry.$component ? componentOf(entry, config) : void 0,
+			info: {
+				...config.info,
+				filesystem: true
+			},
+			children: entry.children ? entry.children.map(toRoute) : void 0
+		};
+	};
+	return entries.map(toRoute);
+}
+// src/router.tsx
+var Router = createRouter({ routes: fileRoutes([
 	{
 		...route19,
 		id: "/",
@@ -16469,54 +19406,9 @@ var pageRoutes = [
 		id: "/families/:id/sessions/:sessionId/reports/new",
 		path: "/families/:id/sessions/:sessionId/reports/new"
 	}
-];
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/fs.js
-/**
-* Converts the nested page entries of a file-system route manifest into
-* route definitions: code-split `$component` refs become `lazy` components
-* (their `src` doubles as the `moduleUrl` core resolves assets and islands
-* against), eager refs — a manifest delivered with `codeSplitting: false` —
-* pass their component through as-is (no `lazy` wrapper; the module is
-* already statically imported), and each entry's `route` config export is
-* spread into its definition. Pass the result to `createRouter({ routes })`.
-*/
-function fileRoutes(entries) {
-	const components = /* @__PURE__ */ new Map();
-	const componentOf = (entry, config) => {
-		const ref = entry.$component;
-		if ("require" in ref) return ref.require().default;
-		let component = components.get(ref.src);
-		if (!component) {
-			component = lazy(DEV ? () => ref.import().then((mod) => {
-				if (isServerFunction(mod.default)) throw new Error(`Route module "${ref.src}" exports a server function as its page, but it was delivered as a client page. Enable \`serverComponents: true\` on the file-routes plugin and make the \`"use server"\` directive the first statement of the inline default export.`);
-				return mod;
-			}) : ref.import, void 0, ref.src);
-			components.set(ref.src, component);
-		}
-		return component;
-	};
-	const toRoute = (entry) => {
-		const config = entry.$$route?.require().route ?? {};
-		return {
-			...config,
-			path: entry.path,
-			component: entry.$component ? componentOf(entry, config) : void 0,
-			info: {
-				...config.info,
-				filesystem: true
-			},
-			children: entry.children ? entry.children.map(toRoute) : void 0
-		};
-	};
-	return entries.map(toRoute);
-}
-//#endregion
-//#region src/router.tsx
-var Router = createRouter({ routes: fileRoutes(pageRoutes) });
+]) });
 var { paths } = Router;
-//#endregion
-//#region src/app.tsx
+// src/app.tsx
 var _tmpl$ = ["<div", " class=\"page-loading\">Loading...</div>"];
 var _m$ = Symbol();
 var _d$$1 = {
@@ -16555,8 +19447,7 @@ function _P$2(_p2) {
 _P$2.prototype = Object.prototype;
 var _d$4 = {
 	get() {
-		const props = this[_m$];
-		return AppErrorBoundary(new _P$2(props));
+		return AppErrorBoundary(new _P$2(this[_m$]));
 	},
 	enumerable: true,
 	configurable: true
@@ -16568,8 +19459,7 @@ function _P$3(_p3) {
 _P$3.prototype = Object.prototype;
 var _d$5 = {
 	get() {
-		const props = this[_m$];
-		return AppShell(new _P$3(props));
+		return AppShell(new _P$3(this[_m$]));
 	},
 	enumerable: true,
 	configurable: true
@@ -16638,8 +19528,7 @@ function AppRoot(props) {
 function App() {
 	return Router({ children: (props) => AppRoot(new _P$7(props)) });
 }
-//#endregion
-//#region src/entry-server.tsx
+// src/entry-server.tsx
 var _d$ = {
 	get() {
 		return App({});
@@ -16654,8 +19543,7 @@ _P$.prototype = Object.prototype;
 function render(request, context) {
 	return renderToStream(() => Document(new _P$()), { manifest });
 }
-//#endregion
-//#region src/middleware/index.ts
+// src/middleware/index.ts
 async function resolveSessionProfile(userId) {
 	const user = await db.user.where({ id: userId }).select("isOwner").include("familyMember", (member) => member.select("familyId")).first();
 	if (!user) return null;
@@ -16693,8 +19581,7 @@ async function authMiddleware(event, next) {
 	return next();
 }
 var middleware_default = [createAPIHandler(routes), authMiddleware];
-//#endregion
-//#region node_modules/.pnpm/@solidjs+router@2.0.0-next._e182ae2e07538822a572988b1ebe0890/node_modules/@solidjs/router/dist/server.js
+// node_modules/.pnpm/@solidjs+router@2.0.1_@soli_dbe56f79b6e5aac55d80f56b77441fb7/node_modules/@solidjs/router/dist/server.js
 function isRouterInstance(options) {
 	return typeof options === "function";
 }
@@ -16736,7 +19623,7 @@ function createFlightDataCollector(options) {
 		const event = { ...sourceEvent };
 		event.request = new Request(targetUrl, { headers: outcome.foldedHeaders });
 		event.router = {
-			dataOnly: revalidateKeys || true,
+			dataOnly: !revalidateKeys?.includes("*") && revalidateKeys || true,
 			previousUrl,
 			data: {}
 		};
@@ -16794,19 +19681,18 @@ function runPreloads(event, branches, url, previousUrl, rootPreload) {
 		});
 	}
 }
-//#endregion
-//#region src/server-config.ts
+// src/server-config.ts
 configureServerFunctionsServer$1({ collectFlightData: createFlightDataCollector(Router) });
-//#endregion
-//#region virtual:solid-server-function-handler
-globalThis.__SOLID_SECRET__ ??= "718c23455082518477457807589968b454c1d280d916c08c854c819836e44f15";
+// virtual:solid-server-function-handler
+globalThis.__SOLID_SECRET__ ??= "becbd62eac704ca7eec3a8305e5bbc4287b43e29e07f37ced561ef87b9b413f8";
 configureServerFunctionsServer({
 	provideEvent: provideRequestEvent,
-	endpoint: "/_server"
+	endpoint: "/_server",
+	buildId: "53974de4cda7fea0"
 });
-function handleServerFunctionRequest$1(request, options) {
+function handleServerFunctionRequest(request, options) {
 	const { event: eventInit, ...rest } = options || {};
-	return handleServerFunctionRequest(request, {
+	return handleServerFunctionRequest$1(request, {
 		provideEvent: provideRequestEvent,
 		...eventInit ? { createEvent: (req) => ({
 			request: req,
@@ -16816,8 +19702,7 @@ function handleServerFunctionRequest$1(request, options) {
 		...rest
 	});
 }
-//#endregion
-//#region virtual:solid-ssr-handler
+// virtual:solid-ssr-handler
 function joinAssetPath(base, file) {
 	if (typeof base !== "string" || !base) base = "/";
 	if (base[base.length - 1] !== "/") base += "/";
@@ -16900,7 +19785,7 @@ function createHtmlChunkTransform(clientEntry, extraHead, nonce) {
 async function dispatchRequest(event, options, consumed) {
 	const request = event.request;
 	const requestPath = new URL(request.url).pathname;
-	if (requestPath === "/_server" || requestPath.startsWith("/_server/")) return handleServerFunctionRequest$1(request, {
+	if (requestPath === "/_server" || requestPath.startsWith("/_server/")) return handleServerFunctionRequest(request, {
 		createEvent: () => event,
 		...options.serverFunctions
 	});
@@ -16953,5 +19838,4 @@ async function handleRequest(request, options = {}) {
 var virtual_solid_ssr_handler_default = { fetch(request) {
 	return handleRequest(request);
 } };
-//#endregion
-export { EXPENSE_CATEGORY_OPTIONS as $, getUser as $t, getUnavailabilitiesForRange as A, formatDateTimeLocal as At, createService as B, EmptyState as Bt, getRecentReports as C, getExpenses as Ct, getCareSession as D, updateStandaloneExpense as Dt, editCareSessionFull as E, updateExpense as Et, generateSessionsFromSchedule as F, formatParentNames as Ft, createFamilyMember as G, updateChild as Gt, getService as H, getAllChildren as Ht, getCareSchedules as I, getFamilies as It, updateFamilyMember as J, setSetting as Jt, getFamilyMember as K, getDefaultHourlyRate as Kt, recordDropOff as L, getFamily as Lt, updateCareSession as M, isSameDay as Mt, createCareSchedule as N, utcToDatetimeLocal as Nt, getCareSessionsForRange as O, ensureDate as Ot, deleteCareSchedule as P, createFamily as Pt, SessionStatusBadge as Q, Dialog as Qt, recordPickUp as R, updateFamily as Rt, createSessionReport as S, deleteExpense as St, getSessionReports as T, getSessionExpenses as Tt, getServices as U, getChild as Ut, getAllServices as V, createChild as Vt, updateService as W, getChildren as Wt, ReportSeverityBadge as X, PageHeader as Xt, PaymentStatusBadge as Y, PageContent as Yt, ReportTypeBadge as Z, useConfirm as Zt, getUnpaidQueue as _, moneyDisplay as _t, ClientTime as a, compareStatus as at, getStatsForPeriod as b, createExpense as bt, getAnnualTaxSummary as c, matchesQuery as ct, getMyChildReports as d, virtual_solid_ssr_handler_default as default, parseDateParam as dt, loginOrRegister as en, REPORT_SEVERITY_OPTIONS as et, getMyDailyDigest as f, paymentSearchParts as ft, getPayments as g, hoursDisplay as gt, createPayment as h, handleRequest, formatMoneyDisplay as ht, updateUnavailability as i, compareSort as it, getUpcomingSessions as j, formatTimeLocal as jt, getSessionsForDay as k, formatDateLocal as kt, getYearEndFamilyReport as l, moneyNumber as lt, getMyUpcomingSessions as m, sessionSearchParts as mt, getUnavailability as n, updateUser as nn, SESSION_STATUS_OPTIONS as nt, getAllFamiliesForReports as o, formatDateInput as ot, getMyFamily as p, reportSearchParts as pt, getFamilyMembers as q, getDefaultPianoLessonRate as qt, getUpcomingUnavailabilities as r, useSubmission as rn, SESSION_STATUS_ORDER as rt, getAllYearEndReports as s, inDateRange as st, createUnavailability as t, updatePassword as tn, REPORT_TYPE_OPTIONS as tt, confirmMySession as u, optionLabel as ut, getUnpaidSessions as v, allergyLabel as vt, getReportLog as w, getSessionExpenseTotal as wt, getWeeklyStats as x, createStandaloneExpense as xt, getDashboardStats as y, formatCaregiverName as yt, updateCareSchedule as z, ListToolbar as zt };
+export { EXPENSE_CATEGORY_OPTIONS as $, getUser as $t, getUnavailabilitiesForRange as A, formatDateTimeLocal as At, createService as B, EmptyState as Bt, getRecentReports as C, getExpenses as Ct, getCareSession as D, updateStandaloneExpense as Dt, editCareSessionFull as E, updateExpense as Et, generateSessionsFromSchedule as F, formatParentNames as Ft, createFamilyMember as G, updateChild as Gt, getService as H, getAllChildren as Ht, getCareSchedules as I, getFamilies as It, updateFamilyMember as J, setSetting as Jt, getFamilyMember as K, getDefaultHourlyRate as Kt, recordDropOff as L, getFamily as Lt, updateCareSession as M, isSameDay as Mt, createCareSchedule as N, utcToDatetimeLocal as Nt, getCareSessionsForRange as O, ensureDate as Ot, deleteCareSchedule as P, createFamily as Pt, SessionStatusBadge as Q, Dialog as Qt, recordPickUp as R, updateFamily as Rt, createSessionReport as S, deleteExpense as St, getSessionReports as T, getSessionExpenses as Tt, getServices as U, getChild as Ut, getAllServices as V, createChild as Vt, updateService as W, getChildren as Wt, ReportSeverityBadge as X, PageHeader as Xt, PaymentStatusBadge as Y, PageContent as Yt, ReportTypeBadge as Z, useConfirm as Zt, getUnpaidQueue as _, moneyDisplay as _t, ClientTime as a, useNavigate as an, compareStatus as at, getStatsForPeriod as b, createExpense as bt, getAnnualTaxSummary as c, matchesQuery as ct, getMyChildReports as d, virtual_solid_ssr_handler_default as default, parseDateParam as dt, loginOrRegister as en, REPORT_SEVERITY_OPTIONS as et, getMyDailyDigest as f, paymentSearchParts as ft, getPayments as g, hoursDisplay as gt, createPayment as h, handleRequest, formatMoneyDisplay as ht, updateUnavailability as i, useAction as in, compareSort as it, getUpcomingSessions as j, formatTimeLocal as jt, getSessionsForDay as k, formatDateLocal as kt, getYearEndFamilyReport as l, moneyNumber as lt, getMyUpcomingSessions as m, sessionSearchParts as mt, getUnavailability as n, updateUser as nn, SESSION_STATUS_OPTIONS as nt, getAllFamiliesForReports as o, useParams as on, formatDateInput as ot, getMyFamily as p, reportSearchParts as pt, getFamilyMembers as q, getDefaultPianoLessonRate as qt, getUpcomingUnavailabilities as r, useSubmission as rn, SESSION_STATUS_ORDER as rt, getAllYearEndReports as s, useSearchParams as sn, inDateRange as st, createUnavailability as t, updatePassword as tn, REPORT_TYPE_OPTIONS as tt, confirmMySession as u, optionLabel as ut, getUnpaidSessions as v, allergyLabel as vt, getReportLog as w, getSessionExpenseTotal as wt, getWeeklyStats as x, createStandaloneExpense as xt, getDashboardStats as y, formatCaregiverName as yt, updateCareSchedule as z, ListToolbar as zt };

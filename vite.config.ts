@@ -21,7 +21,7 @@ export default defineConfig({
       },
       ssr: true,
       serverFunctions: {
-        configure: "./src/server-config.ts",
+        serverSetup: "./src/server-config.ts",
       },
       extensions: [".jsx", ".tsx"],
     }),

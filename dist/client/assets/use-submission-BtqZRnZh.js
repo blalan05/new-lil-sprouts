@@ -1,1 +1,0 @@
-import{q as e}from"./web-BKygQrWf.js";import{r as t}from"./deprecated-BDxpwAIp.js";function n(n){let r=t(n),i=e(()=>{let e=r.at(-1);return{pending:!!e&&e.result===void 0&&e.error===void 0,error:e?.error,result:e?.result}});return{get pending(){return i().pending},get error(){return i().error},get result(){return i().result}}}export{n as t};

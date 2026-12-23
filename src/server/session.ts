@@ -1,6 +1,6 @@
 import { createCookie } from "@remix-run/cookie";
 import { getRequestEvent } from "@solidjs/web";
-import { env } from "virtual:env/server";
+import { env } from "virtual:solid-env/server";
 
 export type SessionData = {
   userId?: string;

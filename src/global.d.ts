@@ -15,7 +15,7 @@ declare module "virtual:file-routes" {
   export default routes;
 }
 
-declare module "virtual:env/server" {
+declare module "virtual:solid-env/server" {
   export const env: {
     SESSION_SECRET: string;
     DATABASE_URL: string;
@@ -23,6 +23,6 @@ declare module "virtual:env/server" {
   };
 }
 
-declare module "virtual:env/client" {
+declare module "virtual:solid-env/client" {
   export const env: Record<string, never>;
 }

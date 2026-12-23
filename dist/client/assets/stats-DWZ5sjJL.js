@@ -1,1 +1,0 @@
-import{M as e,i as t}from"./query-BJBvU92u.js";var n=t(e(`getStatsForPeriod-8847209d`),`stats-for-period`),r=t(e(`getWeeklyStats-8847209d`),`weekly-stats`),i=t(e(`getDashboardStats-8847209d`),`dashboard-stats`);export{n,r,i as t};

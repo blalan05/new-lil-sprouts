@@ -1,1 +1,0 @@
-import{t as e}from"./deprecated-BDxpwAIp.js";import{M as t,i as n}from"./query-BJBvU92u.js";var r=n(t(`getChildren-b12af1cb`),`children`),i=n(t(`getChild-b12af1cb`),`child`),a=n(t(`getAllChildren-b12af1cb`),`all-children`),o=e(t(`createChild-b12af1cb`)),s=e(t(`updateChild-b12af1cb`)),c=e(t(`deleteChild-b12af1cb`));export{r as a,i,c as n,s as o,a as r,o as t};
