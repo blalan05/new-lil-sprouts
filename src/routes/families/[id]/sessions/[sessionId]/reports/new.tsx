@@ -1,6 +1,6 @@
 import { useParams } from "@solidjs/router";
 import { useSubmission } from "~/lib/use-submission";
-import { Show, For, createSignal } from "solid-js";
+import { Show, For, createSignal, createMemo } from "solid-js";
 import PageContent, { PageHeader } from "~/components/wa/PageContent";
 import { createSessionReport } from "~/lib/session-reports";
 import { getFamily } from "~/lib/families";

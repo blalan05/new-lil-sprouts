@@ -28,31 +28,30 @@ var __exportAll = (all, flags) => {
 // \0virtual:solid-manifest
 var manifest = {
 	"src/entry-client.tsx": {
-		"file": "assets/entry-client-DHfQ0_mZ.js",
+		"file": "assets/entry-client-Cr27JI2m.js",
 		"name": "entry-client",
 		"src": "src/entry-client.tsx",
 		"isEntry": true,
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
-			"_lib-CDZIXLx_.js",
-			"_deprecated-D0fVc7tz.js",
-			"_ConfirmProvider-D0RBD3WS.js",
-			"_settings-D9bwRV2n.js",
-			"_children-CP6BbBkp.js",
-			"_families-DVk0yY2t.js",
-			"_expenses-BD8lOUgO.js",
-			"_family-members-GVzeIMSg.js",
-			"_care-schedules-Dou7L551.js",
-			"_services-8JNBQUoE.js",
-			"_schedule-CDSYtr6k.js",
-			"_session-reports-fNfeXOdb.js",
-			"_stats-DH_X3jpg.js",
-			"_payments-BNpkgI2W.js",
-			"_portal-Be-TM7Um.js",
-			"_reports-CDYZYrec.js",
-			"_unavailability-DboNaiII.js"
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
+			"_lib-B2kyGMRd.js",
+			"_deprecated-BPejkTDU.js",
+			"_ConfirmProvider-rikv3e-u.js",
+			"_children-DV0RrgQW.js",
+			"_families-D2sA82B2.js",
+			"_expenses-Cwit6M6u.js",
+			"_family-members-B8TZC7mb.js",
+			"_care-schedules-CdFu12TH.js",
+			"_services-AlrET1bm.js",
+			"_schedule-DmbJO47-.js",
+			"_session-reports-B3cL4Re9.js",
+			"_stats-C5-lsuwj.js",
+			"_payments-DGpUws5-.js",
+			"_portal-DxlrBBdI.js",
+			"_reports-CU-4uz-y.js",
+			"_unavailability-DwdY-0Z2.js"
 		],
 		"dynamicImports": [
 			"node_modules/.pnpm/@web.awesome.me+webawesome-_dc6e4093297ecd2233baa319636bd884/node_modules/@web.awesome.me/webawesome-pro/dist/components/icon/library.system.regular.js",
@@ -108,13 +107,13 @@ var manifest = {
 		],
 		"css": ["assets/entry-client-DviIkYZM.css"]
 	},
-	"_ConfirmProvider-D0RBD3WS.js": {
-		"file": "assets/ConfirmProvider-D0RBD3WS.js",
+	"_ConfirmProvider-rikv3e-u.js": {
+		"file": "assets/ConfirmProvider-rikv3e-u.js",
 		"name": "ConfirmProvider",
-		"imports": ["_web-Bag6IgjX.js", "_Dialog-CEASP8mo.js"]
+		"imports": ["_web-Bag6IgjX.js", "_Dialog-DoaI7IOS.js"]
 	},
-	"_Dialog-CEASP8mo.js": {
-		"file": "assets/Dialog-CEASP8mo.js",
+	"_Dialog-DoaI7IOS.js": {
+		"file": "assets/Dialog-DoaI7IOS.js",
 		"name": "Dialog",
 		"imports": ["_web-Bag6IgjX.js"]
 	},
@@ -128,119 +127,114 @@ var manifest = {
 		"name": "StatusBadge",
 		"imports": ["_web-Bag6IgjX.js", "_display-BhQtk1-J.js"]
 	},
-	"_care-schedules-Dou7L551.js": {
-		"file": "assets/care-schedules-Dou7L551.js",
+	"_care-schedules-CdFu12TH.js": {
+		"file": "assets/care-schedules-CdFu12TH.js",
 		"name": "care-schedules",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_children-CP6BbBkp.js": {
-		"file": "assets/children-CP6BbBkp.js",
+	"_children-DV0RrgQW.js": {
+		"file": "assets/children-DV0RrgQW.js",
 		"name": "children",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
 	"_datetime-BmoZ_SHX.js": {
 		"file": "assets/datetime-BmoZ_SHX.js",
 		"name": "datetime"
 	},
-	"_deprecated-D0fVc7tz.js": {
-		"file": "assets/deprecated-D0fVc7tz.js",
+	"_deprecated-BPejkTDU.js": {
+		"file": "assets/deprecated-BPejkTDU.js",
 		"name": "deprecated",
-		"imports": ["_web-Bag6IgjX.js", "_query-Fx3rtksU.js"],
+		"imports": ["_web-Bag6IgjX.js", "_query-BxMabZOd.js"],
 		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/server-functions/dist/server.js"]
 	},
 	"_display-BhQtk1-J.js": {
 		"file": "assets/display-BhQtk1-J.js",
 		"name": "display"
 	},
-	"_expenses-BD8lOUgO.js": {
-		"file": "assets/expenses-BD8lOUgO.js",
+	"_expenses-Cwit6M6u.js": {
+		"file": "assets/expenses-Cwit6M6u.js",
 		"name": "expenses",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_families-DVk0yY2t.js": {
-		"file": "assets/families-DVk0yY2t.js",
+	"_families-D2sA82B2.js": {
+		"file": "assets/families-D2sA82B2.js",
 		"name": "families",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_family-members-GVzeIMSg.js": {
-		"file": "assets/family-members-GVzeIMSg.js",
+	"_family-members-B8TZC7mb.js": {
+		"file": "assets/family-members-B8TZC7mb.js",
 		"name": "family-members",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_lib-CDZIXLx_.js": {
-		"file": "assets/lib-CDZIXLx_.js",
+	"_lib-B2kyGMRd.js": {
+		"file": "assets/lib-B2kyGMRd.js",
 		"name": "lib",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
 	"_money-display-BdSv_jQN.js": {
 		"file": "assets/money-display-BdSv_jQN.js",
 		"name": "money-display"
 	},
-	"_payments-BNpkgI2W.js": {
-		"file": "assets/payments-BNpkgI2W.js",
+	"_payments-DGpUws5-.js": {
+		"file": "assets/payments-DGpUws5-.js",
 		"name": "payments",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_portal-Be-TM7Um.js": {
-		"file": "assets/portal-Be-TM7Um.js",
+	"_portal-DxlrBBdI.js": {
+		"file": "assets/portal-DxlrBBdI.js",
 		"name": "portal",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_query-Fx3rtksU.js": {
-		"file": "assets/query-Fx3rtksU.js",
+	"_query-BxMabZOd.js": {
+		"file": "assets/query-BxMabZOd.js",
 		"name": "query",
 		"imports": ["_web-Bag6IgjX.js"],
 		"dynamicImports": ["node_modules/.pnpm/@solidjs+web@2.0.6_solid-js@2.0.6/node_modules/@solidjs/web/serialization/dist/decode.js"]
 	},
-	"_reports-CDYZYrec.js": {
-		"file": "assets/reports-CDYZYrec.js",
+	"_reports-CU-4uz-y.js": {
+		"file": "assets/reports-CU-4uz-y.js",
 		"name": "reports",
-		"imports": ["_query-Fx3rtksU.js"]
+		"imports": ["_query-BxMabZOd.js"]
 	},
-	"_schedule-CDSYtr6k.js": {
-		"file": "assets/schedule-CDSYtr6k.js",
+	"_schedule-DmbJO47-.js": {
+		"file": "assets/schedule-DmbJO47-.js",
 		"name": "schedule",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_services-8JNBQUoE.js": {
-		"file": "assets/services-8JNBQUoE.js",
+	"_services-AlrET1bm.js": {
+		"file": "assets/services-AlrET1bm.js",
 		"name": "services",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_session-reports-fNfeXOdb.js": {
-		"file": "assets/session-reports-fNfeXOdb.js",
+	"_session-reports-B3cL4Re9.js": {
+		"file": "assets/session-reports-B3cL4Re9.js",
 		"name": "session-reports",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_settings-D9bwRV2n.js": {
-		"file": "assets/settings-D9bwRV2n.js",
-		"name": "settings",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
-	},
-	"_stats-DH_X3jpg.js": {
-		"file": "assets/stats-DH_X3jpg.js",
+	"_stats-C5-lsuwj.js": {
+		"file": "assets/stats-C5-lsuwj.js",
 		"name": "stats",
-		"imports": ["_query-Fx3rtksU.js"]
+		"imports": ["_query-BxMabZOd.js"]
 	},
-	"_unavailability-DboNaiII.js": {
-		"file": "assets/unavailability-DboNaiII.js",
+	"_unavailability-DwdY-0Z2.js": {
+		"file": "assets/unavailability-DwdY-0Z2.js",
 		"name": "unavailability",
-		"imports": ["_query-Fx3rtksU.js", "_deprecated-D0fVc7tz.js"]
+		"imports": ["_query-BxMabZOd.js", "_deprecated-BPejkTDU.js"]
 	},
-	"_use-list-query-Bf2BvFaj.js": {
-		"file": "assets/use-list-query-Bf2BvFaj.js",
+	"_use-list-query-DjsnlfpZ.js": {
+		"file": "assets/use-list-query-DjsnlfpZ.js",
 		"name": "use-list-query",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
+			"_query-BxMabZOd.js",
 			"_display-BhQtk1-J.js",
 			"_money-display-BdSv_jQN.js"
 		]
 	},
-	"_use-submission-CMWm59Hy.js": {
-		"file": "assets/use-submission-CMWm59Hy.js",
+	"_use-submission-CEXII2n3.js": {
+		"file": "assets/use-submission-CEXII2n3.js",
 		"name": "use-submission",
-		"imports": ["_deprecated-D0fVc7tz.js", "_web-Bag6IgjX.js"]
+		"imports": ["_deprecated-BPejkTDU.js", "_web-Bag6IgjX.js"]
 	},
 	"_web-Bag6IgjX.js": {
 		"file": "assets/web-Bag6IgjX.js",
@@ -355,10 +349,10 @@ var manifest = {
 		"isDynamicEntry": true
 	},
 	"src/lib/schedule.ts": {
-		"file": "assets/schedule-Cecz-iQg.js",
+		"file": "assets/schedule-DltEmeHk.js",
 		"name": "schedule",
 		"src": "src/lib/schedule.ts",
-		"imports": ["_schedule-CDSYtr6k.js"],
+		"imports": ["_schedule-DmbJO47-.js"],
 		"isDynamicEntry": true
 	},
 	"src/routes/[...404].tsx?pick=default&pick=$css&lang.tsx": {
@@ -369,15 +363,16 @@ var manifest = {
 		"isDynamicEntry": true
 	},
 	"src/routes/account.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/account-DNj3HSlx.js",
+		"file": "assets/account-Dve-4FXC.js",
 		"name": "account",
 		"src": "src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_use-submission-CMWm59Hy.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_lib-CDZIXLx_.js",
-			"_settings-D9bwRV2n.js"
+			"_lib-B2kyGMRd.js",
+			"_query-BxMabZOd.js",
+			"_deprecated-BPejkTDU.js"
 		],
 		"isDynamicEntry": true
 	},
@@ -400,378 +395,378 @@ var manifest = {
 		"isDynamicEntry": true
 	},
 	"src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-jajqELeX.js",
+		"file": "assets/index-PhYVwLfz.js",
 		"name": "index",
 		"src": "src/routes/expenses/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_use-submission-CMWm59Hy.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_use-list-query-Bf2BvFaj.js",
-			"_ConfirmProvider-D0RBD3WS.js",
-			"_families-DVk0yY2t.js",
-			"_expenses-BD8lOUgO.js",
+			"_use-list-query-DjsnlfpZ.js",
+			"_ConfirmProvider-rikv3e-u.js",
+			"_families-D2sA82B2.js",
+			"_expenses-Cwit6M6u.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-DGmfZ7KR.js",
+		"file": "assets/edit-Dv0He-vR.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_children-CP6BbBkp.js"
+			"_children-DV0RrgQW.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-XkoGTv3L.js",
+		"file": "assets/index-T88OeykC.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
+			"_query-BxMabZOd.js",
 			"_PageContent-CSylmAES.js",
 			"_StatusBadge-BrZvxExd.js",
-			"_children-CP6BbBkp.js"
+			"_children-DV0RrgQW.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-DadI9j0E.js",
+		"file": "assets/new-DZwm7VBK.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/children/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_children-CP6BbBkp.js"
+			"_children-DV0RrgQW.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-Dm9WIKtX.js",
+		"file": "assets/edit-U01YJjMN.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_families-DVk0yY2t.js",
-			"_services-8JNBQUoE.js"
+			"_families-D2sA82B2.js",
+			"_services-AlrET1bm.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-nxh3_4_1.js",
+		"file": "assets/index-BJ_XlxQ0.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
-			"_Dialog-CEASP8mo.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
+			"_Dialog-DoaI7IOS.js",
 			"_PageContent-CSylmAES.js",
-			"_use-list-query-Bf2BvFaj.js",
-			"_ConfirmProvider-D0RBD3WS.js",
+			"_use-list-query-DjsnlfpZ.js",
+			"_ConfirmProvider-rikv3e-u.js",
 			"_StatusBadge-BrZvxExd.js",
-			"_families-DVk0yY2t.js",
-			"_lib-CDZIXLx_.js",
+			"_families-D2sA82B2.js",
+			"_lib-B2kyGMRd.js",
 			"_display-BhQtk1-J.js",
 			"_money-display-BdSv_jQN.js",
-			"_family-members-GVzeIMSg.js",
-			"_care-schedules-Dou7L551.js",
-			"_children-CP6BbBkp.js",
-			"_services-8JNBQUoE.js",
+			"_family-members-B8TZC7mb.js",
+			"_care-schedules-CdFu12TH.js",
+			"_children-DV0RrgQW.js",
+			"_services-AlrET1bm.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"dynamicImports": ["src/lib/schedule.ts"],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-fSbUejW4.js",
+		"file": "assets/edit-DWPMZXK1.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_family-members-GVzeIMSg.js"
+			"_family-members-B8TZC7mb.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-Bcdo_xXn.js",
+		"file": "assets/new-DxorSEKe.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/members/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_family-members-GVzeIMSg.js"
+			"_family-members-B8TZC7mb.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-BGs-wTEe.js",
+		"file": "assets/new-DyLT9nzr.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_care-schedules-Dou7L551.js",
-			"_families-DVk0yY2t.js",
-			"_services-8JNBQUoE.js"
+			"_care-schedules-CdFu12TH.js",
+			"_families-D2sA82B2.js",
+			"_services-AlrET1bm.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-D44etB99.js",
+		"file": "assets/edit-BnsMmUfD.js",
 		"name": "edit",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_schedule-CDSYtr6k.js",
-			"_children-CP6BbBkp.js",
+			"_schedule-DmbJO47-.js",
+			"_children-DV0RrgQW.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-CNVMYOv7.js",
+		"file": "assets/index-B9fi6Gha.js",
 		"name": "index",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_ConfirmProvider-D0RBD3WS.js",
+			"_ConfirmProvider-rikv3e-u.js",
 			"_StatusBadge-BrZvxExd.js",
-			"_schedule-CDSYtr6k.js",
+			"_schedule-DmbJO47-.js",
 			"_datetime-BmoZ_SHX.js",
-			"_care-schedules-Dou7L551.js",
-			"_session-reports-fNfeXOdb.js",
-			"_family-members-GVzeIMSg.js",
-			"_expenses-BD8lOUgO.js",
+			"_care-schedules-CdFu12TH.js",
+			"_session-reports-B3cL4Re9.js",
+			"_family-members-B8TZC7mb.js",
+			"_expenses-Cwit6M6u.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"dynamicImports": ["src/lib/schedule.ts"],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-BI8qqY8C.js",
+		"file": "assets/new-Dpbwalzc.js",
 		"name": "new",
 		"src": "src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_session-reports-fNfeXOdb.js",
-			"_families-DVk0yY2t.js"
+			"_session-reports-B3cL4Re9.js",
+			"_families-D2sA82B2.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-DeX4zr0f.js",
+		"file": "assets/index-C4l6Ptbs.js",
 		"name": "index",
 		"src": "src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
+			"_query-BxMabZOd.js",
 			"_PageContent-CSylmAES.js",
-			"_use-list-query-Bf2BvFaj.js",
-			"_ConfirmProvider-D0RBD3WS.js",
-			"_families-DVk0yY2t.js",
-			"_children-CP6BbBkp.js",
+			"_use-list-query-DjsnlfpZ.js",
+			"_ConfirmProvider-rikv3e-u.js",
+			"_families-D2sA82B2.js",
+			"_children-DV0RrgQW.js",
 			"_display-BhQtk1-J.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-BUIkhmu8.js",
+		"file": "assets/new-RrKujSkP.js",
 		"name": "new",
 		"src": "src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_use-submission-CMWm59Hy.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_families-DVk0yY2t.js",
-			"_services-8JNBQUoE.js"
+			"_families-D2sA82B2.js",
+			"_services-AlrET1bm.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-DzlxVRoi.js",
+		"file": "assets/index-CWQt4QhR.js",
 		"name": "index",
 		"src": "src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_use-submission-CMWm59Hy.js",
-			"_Dialog-CEASP8mo.js",
+			"_use-submission-CEXII2n3.js",
+			"_Dialog-DoaI7IOS.js",
 			"_PageContent-CSylmAES.js",
 			"_StatusBadge-BrZvxExd.js",
-			"_lib-CDZIXLx_.js",
-			"_schedule-CDSYtr6k.js",
-			"_session-reports-fNfeXOdb.js",
-			"_families-DVk0yY2t.js",
-			"_care-schedules-Dou7L551.js",
-			"_services-8JNBQUoE.js",
-			"_stats-DH_X3jpg.js",
+			"_lib-B2kyGMRd.js",
+			"_schedule-DmbJO47-.js",
+			"_session-reports-B3cL4Re9.js",
+			"_families-D2sA82B2.js",
+			"_care-schedules-CdFu12TH.js",
+			"_services-AlrET1bm.js",
+			"_stats-C5-lsuwj.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/login.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/login-Csqnr3wv.js",
+		"file": "assets/login-Te_NPahc.js",
 		"name": "login",
 		"src": "src/routes/login.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_use-submission-CMWm59Hy.js",
-			"_lib-CDZIXLx_.js"
+			"_use-submission-CEXII2n3.js",
+			"_lib-B2kyGMRd.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-FV7clXFm.js",
+		"file": "assets/index-UG3UzhtF.js",
 		"name": "index",
 		"src": "src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
-			"_Dialog-CEASP8mo.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
+			"_Dialog-DoaI7IOS.js",
 			"_PageContent-CSylmAES.js",
-			"_use-list-query-Bf2BvFaj.js",
+			"_use-list-query-DjsnlfpZ.js",
 			"_StatusBadge-BrZvxExd.js",
-			"_families-DVk0yY2t.js",
-			"_payments-BNpkgI2W.js",
+			"_families-D2sA82B2.js",
+			"_payments-DGpUws5-.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-D6mqmsb2.js",
+		"file": "assets/index-BSI7xNkK.js",
 		"name": "index",
 		"src": "src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_deprecated-D0fVc7tz.js",
-			"_query-Fx3rtksU.js",
-			"_lib-CDZIXLx_.js",
-			"_portal-Be-TM7Um.js",
+			"_deprecated-BPejkTDU.js",
+			"_query-BxMabZOd.js",
+			"_lib-B2kyGMRd.js",
+			"_portal-DxlrBBdI.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/today-CMu8_89z.js",
+		"file": "assets/today-C_1pKpCq.js",
 		"name": "today",
 		"src": "src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_lib-CDZIXLx_.js",
-			"_portal-Be-TM7Um.js",
+			"_query-BxMabZOd.js",
+			"_lib-B2kyGMRd.js",
+			"_portal-DxlrBBdI.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/activity-fBslkr_b.js",
+		"file": "assets/activity-W1_5oKwN.js",
 		"name": "activity",
 		"src": "src/routes/reports/activity.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
 			"_PageContent-CSylmAES.js",
-			"_use-list-query-Bf2BvFaj.js",
+			"_use-list-query-DjsnlfpZ.js",
 			"_StatusBadge-BrZvxExd.js",
-			"_session-reports-fNfeXOdb.js"
+			"_session-reports-B3cL4Re9.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/calendar-CnKPe5XO.js",
+		"file": "assets/calendar-CBXwyMlw.js",
 		"name": "calendar",
 		"src": "src/routes/reports/calendar.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
 			"_PageContent-CSylmAES.js",
-			"_schedule-CDSYtr6k.js",
+			"_schedule-DmbJO47-.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-MMn5MLo4.js",
+		"file": "assets/index-BHG2n6Qg.js",
 		"name": "index",
 		"src": "src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
 			"_PageContent-CSylmAES.js",
-			"_services-8JNBQUoE.js",
-			"_use-submission-CMWm59Hy.js",
+			"_services-AlrET1bm.js",
+			"_use-submission-CEXII2n3.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/tax-summary-DYwu5o2U.js",
+		"file": "assets/tax-summary-BZzid4EI.js",
 		"name": "tax-summary",
 		"src": "src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
-		"imports": ["_web-Bag6IgjX.js", "_reports-CDYZYrec.js"],
+		"imports": ["_web-Bag6IgjX.js", "_reports-CU-4uz-y.js"],
 		"isDynamicEntry": true
 	},
 	"src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/year-end-G3sz0_oz.js",
+		"file": "assets/year-end--Um8lpkf.js",
 		"name": "year-end",
 		"src": "src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
 			"_PageContent-CSylmAES.js",
-			"_reports-CDYZYrec.js",
-			"_families-DVk0yY2t.js",
+			"_reports-CU-4uz-y.js",
+			"_families-D2sA82B2.js",
 			"_datetime-BmoZ_SHX.js",
 			"_money-display-BdSv_jQN.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-DAGL-M_o.js",
+		"file": "assets/index-DEgw7-dZ.js",
 		"name": "index",
 		"src": "src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_use-submission-CMWm59Hy.js",
-			"_Dialog-CEASP8mo.js",
+			"_use-submission-CEXII2n3.js",
+			"_Dialog-DoaI7IOS.js",
 			"_PageContent-CSylmAES.js",
-			"_use-list-query-Bf2BvFaj.js",
-			"_ConfirmProvider-D0RBD3WS.js",
+			"_use-list-query-DjsnlfpZ.js",
+			"_ConfirmProvider-rikv3e-u.js",
 			"_StatusBadge-BrZvxExd.js",
-			"_schedule-CDSYtr6k.js",
-			"_unavailability-DboNaiII.js",
-			"_services-8JNBQUoE.js",
-			"_care-schedules-Dou7L551.js",
-			"_families-DVk0yY2t.js",
+			"_schedule-DmbJO47-.js",
+			"_unavailability-DwdY-0Z2.js",
+			"_services-AlrET1bm.js",
+			"_care-schedules-CdFu12TH.js",
+			"_families-D2sA82B2.js",
 			"_datetime-BmoZ_SHX.js"
 		],
 		"isDynamicEntry": true
@@ -783,39 +778,39 @@ var manifest = {
 		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/edit-BeBu3ZpG.js",
+		"file": "assets/edit-D2TJQpzv.js",
 		"name": "edit",
 		"src": "src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_query-Fx3rtksU.js",
-			"_use-submission-CMWm59Hy.js",
+			"_query-BxMabZOd.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_unavailability-DboNaiII.js"
+			"_unavailability-DwdY-0Z2.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/index-C86ZvFxX.js",
+		"file": "assets/index-UY6sa-ie.js",
 		"name": "index",
 		"src": "src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
 			"_PageContent-CSylmAES.js",
-			"_ConfirmProvider-D0RBD3WS.js",
-			"_unavailability-DboNaiII.js"
+			"_ConfirmProvider-rikv3e-u.js",
+			"_unavailability-DwdY-0Z2.js"
 		],
 		"isDynamicEntry": true
 	},
 	"src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx": {
-		"file": "assets/new-Bi2Nbi7t.js",
+		"file": "assets/new-BaiaCRhU.js",
 		"name": "new",
 		"src": "src/routes/unavailability/new.tsx?pick=default&pick=$css&lang.tsx",
 		"imports": [
 			"_web-Bag6IgjX.js",
-			"_use-submission-CMWm59Hy.js",
+			"_use-submission-CEXII2n3.js",
 			"_PageContent-CSylmAES.js",
-			"_unavailability-DboNaiII.js"
+			"_unavailability-DwdY-0Z2.js"
 		],
 		"isDynamicEntry": true
 	},
@@ -2331,7 +2326,7 @@ function _P$$28(_p, _p2, _p3, _p4) {
 	Object.defineProperty(this, "children", _d$2$26);
 }
 _P$$28.prototype = Object.prototype;
-var _d$3$22 = {
+var _d$3$20 = {
 	get() {
 		return this[_m$$27].outlet();
 	},
@@ -2341,23 +2336,23 @@ var _d$3$22 = {
 function _P$2$25(_p5, _p6) {
 	this[_m$$27] = _p5;
 	this.value = _p6;
-	Object.defineProperty(this, "children", _d$3$22);
+	Object.defineProperty(this, "children", _d$3$20);
 }
 _P$2$25.prototype = Object.prototype;
-var _d$4$17 = {
+var _d$4$16 = {
 	get() {
 		return (0, this[_m$$27])();
 	},
 	enumerable: true,
 	configurable: true
 };
-function _P$3$17(_p7, _p8, _p9) {
+function _P$3$15(_p7, _p8, _p9) {
 	this[_m$$27] = _p7;
-	Object.defineProperty(this, "when", _d$4$17);
+	Object.defineProperty(this, "when", _d$4$16);
 	this.keyed = _p8;
 	this.children = _p9;
 }
-_P$3$17.prototype = Object.prototype;
+_P$3$15.prototype = Object.prototype;
 function Root(props) {
 	isServer && props.routerState.submissions[0]();
 	const location = props.routerState.location;
@@ -2439,7 +2434,7 @@ function Routes(props) {
 	return memo(outlet);
 }
 var createOutlet = (child) => {
-	return () => Show(new _P$3$17(child, true, (c) => RouteContextObj(new _P$2$25(c, c))));
+	return () => Show(new _P$3$15(child, true, (c) => RouteContextObj(new _P$2$25(c, c))));
 };
 function dataOnly(event, routerState, branches) {
 	const url = new URL(event.request.url);
@@ -4316,10 +4311,19 @@ var sessionCookie = createCookie("lilsprouts_session", {
 	httpOnly: true,
 	maxAge: 2592e3
 });
+function parseSessionData(raw) {
+	if (!raw) return {};
+	try {
+		const parsed = JSON.parse(raw);
+		return parsed && typeof parsed === "object" ? parsed : {};
+	} catch {
+		return {};
+	}
+}
 async function readSessionData(request) {
 	const event = getRequestEvent();
 	const cookieHeader = (request ?? event?.request)?.headers.get("Cookie") ?? "";
-	return await sessionCookie.parse(cookieHeader) ?? {};
+	return parseSessionData(await sessionCookie.parse(cookieHeader));
 }
 async function getSession(request) {
 	const event = getRequestEvent();
@@ -4332,7 +4336,7 @@ async function getSession(request) {
 			const next = { ...data };
 			updater(next);
 			data = next;
-			const serialized = await sessionCookie.serialize(next);
+			const serialized = await sessionCookie.serialize(JSON.stringify(next));
 			event?.response.headers.append("Set-Cookie", serialized);
 		},
 		async destroy() {
@@ -4683,7 +4687,7 @@ var _tmpl$2$25 = [
 	"</wa-button></form></nav><!--$-->",
 	"<!--/--></wa-page>"
 ];
-var _tmpl$3$22 = [
+var _tmpl$3$21 = [
 	"<a",
 	"",
 	" class=\"brand-link wa-cluster wa-gap-s wa-align-items-center\"",
@@ -4742,7 +4746,7 @@ function _P$$27(_p) {
 	Object.defineProperty(this, "children", _d$2$25);
 }
 _P$$27.prototype = Object.prototype;
-var _d$3$21 = {
+var _d$3$19 = {
 	get() {
 		return (0, this[_m$$26])();
 	},
@@ -4751,23 +4755,23 @@ var _d$3$21 = {
 };
 function _P$2$24(_p2, _p3) {
 	this[_m$$26] = _p2;
-	Object.defineProperty(this, "each", _d$3$21);
+	Object.defineProperty(this, "each", _d$3$19);
 	this.children = _p3;
 }
 _P$2$24.prototype = Object.prototype;
-var _d$4$16 = {
+var _d$4$15 = {
 	get() {
 		return (0, this[_m$$26])() ?? [];
 	},
 	enumerable: true,
 	configurable: true
 };
-function _P$3$16(_p4, _p5) {
+function _P$3$14(_p4, _p5) {
 	this[_m$$26] = _p4;
-	Object.defineProperty(this, "each", _d$4$16);
+	Object.defineProperty(this, "each", _d$4$15);
 	this.children = _p5;
 }
-_P$3$16.prototype = Object.prototype;
+_P$3$14.prototype = Object.prototype;
 var _d$5$15 = {
 	get() {
 		return this[_m$$26].href;
@@ -4920,7 +4924,7 @@ function AppShell(props) {
 			var _lv$3, _v$25, _g$3, _v$28;
 			return _c$() ? (_v$25 = ssrHydrationKey(), _g$3 = ssrGroup(() => {
 				return [ssrAttribute("href", escape(_lv$3 = homeHref(), true)), ssrLinkClaim({ href: _lv$3 })];
-			}, 2), ssr(_tmpl$3$22, _v$25, _g$3, _g$3)) : (_v$28 = ssrHydrationKey(), ssr(_tmpl$4$19, _v$28));
+			}, 2), ssr(_tmpl$3$21, _v$25, _g$3, _g$3)) : (_v$28 = ssrHydrationKey(), ssr(_tmpl$4$19, _v$28));
 		};
 	})()), _v$10 = scope((() => {
 		var _c$2 = memo(() => {
@@ -4958,7 +4962,7 @@ function AppShell(props) {
 				});
 				return () => {
 					var _v$35;
-					return _c$8() ? escape(For(new _P$3$16(notifications, (n) => {
+					return _c$8() ? escape(For(new _P$3$14(notifications, (n) => {
 						var _v$36 = ssrHydrationKey(), _v$38 = () => {
 							return ((_v$37) => _v$37 == null ? "" : ssrAttribute("class", ssrClassName(_v$37)))(["notif-item", { unread: !n.read }]);
 						}, _v$39 = scope(() => {
@@ -5057,6 +5061,7 @@ var _tmpl$2$24 = [
 function Dialog(props) {
 	createEffect(() => props.open, (open) => {});
 	createEffect(() => props.open, (open) => {
+		if (typeof document === "undefined") return;
 		if (open) {
 			document.body.style.overflow = "hidden";
 			return () => {
@@ -5114,14 +5119,14 @@ var _d$2$24 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$3$20 = {
+var _d$3$18 = {
 	get() {
 		return this[_m$$24].onCancel;
 	},
 	enumerable: true,
 	configurable: true
 };
-var _d$4$15 = {
+var _d$4$14 = {
 	get() {
 		const props = this[_m$$24];
 		var _v$3 = ssrHydrationKey(), _v$4 = scope(() => {
@@ -5152,8 +5157,8 @@ function _P$$25(_p, _p2) {
 	Object.defineProperty(this, "open", _d$$25);
 	Object.defineProperty(this, "title", _d$2$24);
 	this.maxWidth = _p2;
-	Object.defineProperty(this, "onClose", _d$3$20);
-	Object.defineProperty(this, "footer", _d$4$15);
+	Object.defineProperty(this, "onClose", _d$3$18);
+	Object.defineProperty(this, "footer", _d$4$14);
 	Object.defineProperty(this, "children", _d$5$14);
 }
 _P$$25.prototype = Object.prototype;
@@ -5179,14 +5184,14 @@ var _d$2$23 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$3$19 = {
+var _d$3$17 = {
 	get() {
 		return (0, this[_m$2$18])().message;
 	},
 	enumerable: true,
 	configurable: true
 };
-var _d$4$14 = {
+var _d$4$13 = {
 	get() {
 		return (0, this[_m$2$18])().confirmLabel;
 	},
@@ -5212,8 +5217,8 @@ function _P$$24(_p, _p2, _p3, _p4) {
 	this[_m$2$18] = _p2;
 	Object.defineProperty(this, "open", _d$$24);
 	Object.defineProperty(this, "title", _d$2$23);
-	Object.defineProperty(this, "message", _d$3$19);
-	Object.defineProperty(this, "confirmLabel", _d$4$14);
+	Object.defineProperty(this, "message", _d$3$17);
+	Object.defineProperty(this, "confirmLabel", _d$4$13);
 	Object.defineProperty(this, "cancelLabel", _d$5$13);
 	Object.defineProperty(this, "variant", _d$6$11);
 	this.onConfirm = _p3;
@@ -5280,7 +5285,7 @@ var _tmpl$2$22 = [
 	"<!--/--></div><!--$-->",
 	"<!--/--></header>"
 ];
-var _tmpl$3$21 = [
+var _tmpl$3$20 = [
 	"<p",
 	" class=\"wa-body-m wa-color-text-quiet\">",
 	"</p>"
@@ -5309,7 +5314,7 @@ function PageHeader(props) {
 			var _v$9, _v$10;
 			return _c$() ? (_v$9 = ssrHydrationKey(), _v$10 = scope(() => {
 				return escape(props.description);
-			}), ssr(_tmpl$3$21, _v$9, _v$10)) : escape(props.description);
+			}), ssr(_tmpl$3$20, _v$9, _v$10)) : escape(props.description);
 		};
 	})()), _v$8 = scope((() => {
 		var _c$2 = memo(() => {
@@ -5452,7 +5457,7 @@ var _tmpl$2$21 = [
 	">",
 	"</wa-button></div></form></div></wa-card></div>"
 ];
-var _tmpl$3$20 = [
+var _tmpl$3$19 = [
 	"<wa-card",
 	"><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">Business Settings</h2><form",
 	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"key\" value=\"defaultHourlyRate\"><input type=\"hidden\" name=\"type\" value=\"number\"><wa-input label=\"Default Hourly Rate (per child)\" name=\"value\" type=\"number\" step=\"0.01\" min=\"0\"",
@@ -5496,7 +5501,7 @@ function _P$$23(_p, _p2) {
 	this.children = _p2;
 }
 _P$$23.prototype = Object.prototype;
-var _d$3$18 = {
+var _d$3$16 = {
 	get() {
 		const user = this[_m$$22];
 		const hourlyRateValue = this[_m$2$17];
@@ -5544,7 +5549,7 @@ var _d$3$18 = {
 						};
 					})()), _v$17 = () => {
 						return ssrAttribute("value", escape(pianoLessonRateValue(), true));
-					}, ssr(_tmpl$3$20, _v$15, ssrAttribute("action", escape(setSetting, true)), _v$16, ssrAttribute("action", escape(setSetting, true)), _v$17, _v$18, _v$19)) : void 0;
+					}, ssr(_tmpl$3$19, _v$15, ssrAttribute("action", escape(setSetting, true)), _v$16, ssrAttribute("action", escape(setSetting, true)), _v$17, _v$18, _v$19)) : void 0;
 				};
 			})()), _v$8 = () => {
 				return ssrAttribute("value", escape(userData().username, true));
@@ -5604,13 +5609,11 @@ function _P$2$22(_p3, _p4, _p5, _p6, _p7, _p8) {
 	this[_m$4$15] = _p6;
 	this[_m$5$12] = _p7;
 	this[_m$6$10] = _p8;
-	Object.defineProperty(this, "children", _d$3$18);
+	Object.defineProperty(this, "children", _d$3$16);
 }
 _P$2$22.prototype = Object.prototype;
 var route$24 = { preload() {
 	getUser();
-	getDefaultHourlyRate();
-	getDefaultPianoLessonRate();
 } };
 // src/lib/children.ts
 var serverFunction_1$13 = registerServerReference("getChildren-b12af1cb", async (familyId) => {
@@ -5753,7 +5756,7 @@ var _tmpl$2$20 = [
 	"><wa-button appearance=\"outlined\">",
 	"</wa-button></div>"
 ];
-var _tmpl$3$19 = [
+var _tmpl$3$18 = [
 	"<div",
 	"><a",
 	"",
@@ -5783,7 +5786,7 @@ function EmptyState(props) {
 				return [ssrAttribute("href", escape(_lv$ = props.actionHref, true)), ssrLinkClaim({ href: _lv$ })];
 			}, 2), _v$10 = scope(() => {
 				return escape(props.actionLabel);
-			}), ssr(_tmpl$3$19, _v$7, _g$, _g$, _v$10)) : void 0;
+			}), ssr(_tmpl$3$18, _v$7, _g$, _g$, _v$10)) : void 0;
 		};
 	})());
 	return ssr(_tmpl$$21, _v$, ssrStyleProperties("text-align:", "center", "padding:", "2rem"), ssrStyleProperty("margin:", 0), _v$2, _v$3, _v$4);
@@ -5813,7 +5816,7 @@ var _tmpl$2$19 = [
 	"><wa-option value>All families</wa-option><!--$-->",
 	"<!--/--></wa-select>"
 ];
-var _tmpl$3$18 = [
+var _tmpl$3$17 = [
 	"<wa-option",
 	"",
 	">",
@@ -5888,20 +5891,20 @@ function _P$2$21(_p3, _p4) {
 	this.children = _p4;
 }
 _P$2$21.prototype = Object.prototype;
-var _d$3$17 = {
+var _d$3$15 = {
 	get() {
 		return this[_m$$21].sortOptions;
 	},
 	enumerable: true,
 	configurable: true
 };
-function _P$3$15(_p5, _p6) {
+function _P$3$13(_p5, _p6) {
 	this[_m$$21] = _p5;
-	Object.defineProperty(this, "each", _d$3$17);
+	Object.defineProperty(this, "each", _d$3$15);
 	this.children = _p6;
 }
-_P$3$15.prototype = Object.prototype;
-var _d$4$13 = {
+_P$3$13.prototype = Object.prototype;
+var _d$4$12 = {
 	get() {
 		return this[_m$$21].options;
 	},
@@ -5910,7 +5913,7 @@ var _d$4$13 = {
 };
 function _P$4$12(_p7, _p8) {
 	this[_m$$21] = _p7;
-	Object.defineProperty(this, "each", _d$4$13);
+	Object.defineProperty(this, "each", _d$4$12);
 	this.children = _p8;
 }
 _P$4$12.prototype = Object.prototype;
@@ -5944,7 +5947,7 @@ function ListToolbar(props) {
 				}, _v$19 = scope(() => {
 					return escape(family.familyName);
 				});
-				return ssr(_tmpl$3$18, _v$17, _v$18, _v$19);
+				return ssr(_tmpl$3$17, _v$17, _v$18, _v$19);
 			}))), ssr(_tmpl$2$19, _v$14, _v$15, _v$16)) : void 0;
 		};
 	})()), _v$5 = scope((() => {
@@ -5961,7 +5964,7 @@ function ListToolbar(props) {
 				}, _v$25 = scope(() => {
 					return escape(service.name);
 				});
-				return ssr(_tmpl$3$18, _v$23, _v$24, _v$25);
+				return ssr(_tmpl$3$17, _v$23, _v$24, _v$25);
 			}))), ssr(_tmpl$4$16, _v$20, _v$21, _v$22)) : void 0;
 		};
 	})()), _v$6 = scope((() => {
@@ -5984,13 +5987,13 @@ function ListToolbar(props) {
 			var _v$30, _v$31, _v$32;
 			return _c$4() ? (_v$30 = ssrHydrationKey(), _v$31 = () => {
 				return ssrAttribute("value", escape(props.sortValue ?? props.query.sort(), true));
-			}, _v$32 = escape(For(new _P$3$15(props, (option) => {
+			}, _v$32 = escape(For(new _P$3$13(props, (option) => {
 				var _v$33 = ssrHydrationKey(), _v$34 = () => {
 					return ssrAttribute("value", escape(option.value, true));
 				}, _v$35 = scope(() => {
 					return escape(option.label);
 				});
-				return ssr(_tmpl$3$18, _v$33, _v$34, _v$35);
+				return ssr(_tmpl$3$17, _v$33, _v$34, _v$35);
 			}))), ssr(_tmpl$7$13, _v$30, _v$31, _v$32)) : void 0;
 		};
 	})()), _v$8 = scope((() => {
@@ -6900,7 +6903,7 @@ var _tmpl$2$18 = [
 	"\">Actions</th></tr></thead><tbody>",
 	"</tbody></table></div></wa-card>"
 ];
-var _tmpl$3$17 = [
+var _tmpl$3$16 = [
 	"<div",
 	" style=\"",
 	"\"><wa-card style=\"",
@@ -7010,14 +7013,14 @@ var _d$2$20 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$3$16 = {
+var _d$3$14 = {
 	get() {
 		return (0, this[_m$2$16])()?.length ?? 0;
 	},
 	enumerable: true,
 	configurable: true
 };
-var _d$4$12 = {
+var _d$4$11 = {
 	get() {
 		return (0, this[_m$3$16])().length;
 	},
@@ -7034,8 +7037,8 @@ function _P$2$20(_p3, _p4, _p5, _p6, _p7, _p8, _p9, _p0) {
 	this.chipGroups = _p8;
 	this.sortOptions = _p9;
 	this.dateRange = _p0;
-	Object.defineProperty(this, "total", _d$3$16);
-	Object.defineProperty(this, "visible", _d$4$12);
+	Object.defineProperty(this, "total", _d$3$14);
+	Object.defineProperty(this, "visible", _d$4$11);
 }
 _P$2$20.prototype = Object.prototype;
 var _d$5$11 = {
@@ -7045,12 +7048,12 @@ var _d$5$11 = {
 	enumerable: true,
 	configurable: true
 };
-function _P$3$14(_p1, _p10) {
+function _P$3$12(_p1, _p10) {
 	this[_m$$20] = _p1;
 	Object.defineProperty(this, "each", _d$5$11);
 	this.children = _p10;
 }
-_P$3$14.prototype = Object.prototype;
+_P$3$12.prototype = Object.prototype;
 var _d$6$10 = {
 	get() {
 		return ((0, this[_m$$20])()?.length ?? 0) === 0 ? "No standalone expenses yet." : "No expenses match these filters.";
@@ -7121,7 +7124,7 @@ var _d$10$9 = {
 		}))), _v$15 = () => {
 			return ssrAttribute("disabled", escape(createSubmission.pending || void 0, true));
 		};
-		return ssr(_tmpl$3$17, _v$11, ssrStyleProperties("position:", "fixed", "inset:", 0, "background-color:", "rgba(0, 0, 0, 0.5)", "display:", "flex", "align-items:", "center", "justify-content:", "center", "z-index:", 1e3, "padding:", "1.5rem"), ssrStyleProperties("max-width:", "500px", "width:", "90%", "max-height:", "90vh", "overflow:", "auto"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), ssrAttribute("action", escape(createStandaloneExpense, true)), _v$12, _v$13, _v$14, ssrStyleProperty("justify-content:", "flex-end"), _v$15);
+		return ssr(_tmpl$3$16, _v$11, ssrStyleProperties("position:", "fixed", "inset:", 0, "background-color:", "rgba(0, 0, 0, 0.5)", "display:", "flex", "align-items:", "center", "justify-content:", "center", "z-index:", 1e3, "padding:", "1.5rem"), ssrStyleProperties("max-width:", "500px", "width:", "90%", "max-height:", "90vh", "overflow:", "auto"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), ssrAttribute("action", escape(createStandaloneExpense, true)), _v$12, _v$13, _v$14, ssrStyleProperty("justify-content:", "flex-end"), _v$15);
 	},
 	enumerable: true,
 	configurable: true
@@ -7224,7 +7227,7 @@ var _d$13$6 = {
 				});
 				return () => {
 					var _v$17, _v$18;
-					return _c$() ? escape(For(new _P$3$14(filteredExpenses, (expense) => {
+					return _c$() ? escape(For(new _P$3$12(filteredExpenses, (expense) => {
 						var _v$19 = ssrHydrationKey(), _v$20 = scope(() => {
 							return escape(formatDate(expense.expenseDate));
 						}), _v$21 = scope(() => {
@@ -7357,7 +7360,7 @@ var _tmpl$2$17 = [
 	">",
 	"</wa-button></div></form></wa-card>"
 ];
-var _tmpl$3$16 = [
+var _tmpl$3$15 = [
 	"<wa-callout",
 	" variant=\"danger\">",
 	"</wa-callout>"
@@ -7418,7 +7421,7 @@ var _d$2$19 = {
 						var _v$21, _v$22;
 						return _c$() ? (_v$21 = ssrHydrationKey(), _v$22 = scope(() => {
 							return escape(submission.result.message);
-						}), ssr(_tmpl$3$16, _v$21, _v$22)) : void 0;
+						}), ssr(_tmpl$3$15, _v$21, _v$22)) : void 0;
 					};
 				})()), _g$ = ssrGroup(() => {
 					return [`/families/${escape(params.id, true)}/children/${escape(params.childId, true)}`, ssrAttribute("disabled", escape(submission.pending || void 0, true))];
@@ -7529,7 +7532,7 @@ var _tmpl$2$15 = [
 	"<!--/--> years old</p></div><!--$-->",
 	"<!--/--></div></div></wa-card>"
 ];
-var _tmpl$3$15 = [
+var _tmpl$3$14 = [
 	"<wa-card",
 	"><div class=\"wa-stack wa-gap-m\"><h2 class=\"wa-heading-l\">School Information</h2><div class=\"wa-grid wa-gap-m\" style=\"",
 	"\"><!--$-->",
@@ -7658,7 +7661,7 @@ function _P$$19(_p, _p2) {
 	Object.defineProperty(this, "actions", _d$2$18);
 }
 _P$$19.prototype = Object.prototype;
-var _d$3$15 = {
+var _d$3$13 = {
 	get() {
 		const child = this[_m$$18];
 		return child()?.schoolName || child()?.schoolGrade || child()?.schoolTeacher;
@@ -7666,7 +7669,7 @@ var _d$3$15 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$4$11 = {
+var _d$4$10 = {
 	get() {
 		const child = this[_m$$18];
 		var _v$7 = ssrHydrationKey(), _v$8 = scope((() => {
@@ -7700,15 +7703,15 @@ var _d$4$11 = {
 				}), ssr(_tmpl$12$9, _v$29, _v$30)) : void 0;
 			};
 		})());
-		return ssr(_tmpl$3$15, _v$7, ssrStyleProperty("--min-column-size:", "200px"), _v$8, _v$9, _v$10);
+		return ssr(_tmpl$3$14, _v$7, ssrStyleProperty("--min-column-size:", "200px"), _v$8, _v$9, _v$10);
 	},
 	enumerable: true,
 	configurable: true
 };
 function _P$2$18(_p3) {
 	this[_m$$18] = _p3;
-	Object.defineProperty(this, "when", _d$3$15);
-	Object.defineProperty(this, "children", _d$4$11);
+	Object.defineProperty(this, "when", _d$3$13);
+	Object.defineProperty(this, "children", _d$4$10);
 }
 _P$2$18.prototype = Object.prototype;
 var _d$5$10 = {
@@ -7758,12 +7761,12 @@ var _d$6$9 = {
 	enumerable: true,
 	configurable: true
 };
-function _P$3$13(_p4) {
+function _P$3$11(_p4) {
 	this[_m$$18] = _p4;
 	Object.defineProperty(this, "when", _d$5$10);
 	Object.defineProperty(this, "children", _d$6$9);
 }
-_P$3$13.prototype = Object.prototype;
+_P$3$11.prototype = Object.prototype;
 var _d$7$9 = {
 	get() {
 		return (0, this[_m$$18])()?.notes;
@@ -7855,7 +7858,7 @@ var _d$11$7 = {
 					};
 				})()), ssr(_tmpl$2$15, _v$3, ssrStyleProperty("--min-column-size:", "200px"), _v$4, _v$5, _v$6)),
 				Show(new _P$2$18(child)),
-				Show(new _P$3$13(child)),
+				Show(new _P$3$11(child)),
 				Show(new _P$4$10(child)),
 				(_v$17 = ssrHydrationKey(), _v$18 = scope(() => {
 					return escape(child()?.careSessions?.length || 0);
@@ -7936,7 +7939,7 @@ var _tmpl$2$14 = [
 	">",
 	"</wa-button></div></form></wa-card>"
 ];
-var _tmpl$3$14 = [
+var _tmpl$3$13 = [
 	"<div",
 	" style=\"",
 	"\">",
@@ -8001,7 +8004,7 @@ function _P$2$17(_p3, _p4) {
 	this.children = _p4;
 }
 _P$2$17.prototype = Object.prototype;
-var _d$3$14 = {
+var _d$3$12 = {
 	get() {
 		const params = this[_m$$17];
 		const family = this[_m$2$13];
@@ -8059,7 +8062,7 @@ var _d$3$14 = {
 								return ssrAttribute("value", escape(service.id, true));
 							};
 							return ssr(_tmpl$5$12, _v$25, ssrStyleProperties("display:", "flex", "align-items:", "center", "gap:", "0.5rem", "cursor:", "pointer", "padding:", "0.5rem", "border-radius:", "4px", "transition:", "background-color 0.2s"), _v$26, ssrAttribute("checked", escape(isAssigned, true)), ssrStyleProperties("width:", "1.25rem", "height:", "1.25rem", "cursor:", "pointer"), ssrStyleProperty("flex:", "1"), ssrStyleProperties("font-weight:", "500", "color:", "var(--color-text)"), _v$27, _v$28);
-						}))), ssr(_tmpl$3$14, _v$22, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.75rem"), _v$23)) : (_v$24 = ssrHydrationKey(), ssr(_tmpl$4$13, _v$24, ssrStyleProperties("padding:", "1rem", "color:", "var(--color-text-muted)")));
+						}))), ssr(_tmpl$3$13, _v$22, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.75rem"), _v$23)) : (_v$24 = ssrHydrationKey(), ssr(_tmpl$4$13, _v$24, ssrStyleProperties("padding:", "1rem", "color:", "var(--color-text-muted)")));
 					};
 				})()), _v$17 = () => {
 					return ssrAttribute("value", escape(familyData().notes || "", true));
@@ -8087,14 +8090,14 @@ var _d$3$14 = {
 	enumerable: true,
 	configurable: true
 };
-function _P$3$12(_p5, _p6, _p7, _p8) {
+function _P$3$10(_p5, _p6, _p7, _p8) {
 	this[_m$$17] = _p5;
 	this[_m$2$13] = _p6;
 	this[_m$3$13] = _p7;
 	this[_m$4$11] = _p8;
-	Object.defineProperty(this, "children", _d$3$14);
+	Object.defineProperty(this, "children", _d$3$12);
 }
-_P$3$12.prototype = Object.prototype;
+_P$3$10.prototype = Object.prototype;
 var route$17 = { preload({ params }) {
 	if (params.id) getFamily(params.id);
 } };
@@ -8692,7 +8695,7 @@ var _tmpl$2$13 = [
 	" style=\"",
 	"\">Create login credentials for this family member. No email is sent &#8212; you will need to share the username and password with them directly.</p>"
 ];
-var _tmpl$3$13 = [
+var _tmpl$3$12 = [
 	"<form",
 	"><input type=\"hidden\" name=\"memberId\"",
 	"><div style=\"",
@@ -9280,7 +9283,7 @@ function _P$$17(_p, _p2) {
 	Object.defineProperty(this, "actions", _d$2$16);
 }
 _P$$17.prototype = Object.prototype;
-var _d$3$13 = {
+var _d$3$11 = {
 	get() {
 		return (0, this[_m$$16])()?.children;
 	},
@@ -9289,22 +9292,22 @@ var _d$3$13 = {
 };
 function _P$2$16(_p3, _p4) {
 	this[_m$$16] = _p3;
-	Object.defineProperty(this, "each", _d$3$13);
+	Object.defineProperty(this, "each", _d$3$11);
 	this.children = _p4;
 }
 _P$2$16.prototype = Object.prototype;
-var _d$4$10 = {
+var _d$4$9 = {
 	get() {
 		return this[_m$$16].status;
 	},
 	enumerable: true,
 	configurable: true
 };
-function _P$3$11(_p5) {
+function _P$3$9(_p5) {
 	this[_m$$16] = _p5;
-	Object.defineProperty(this, "status", _d$4$10);
+	Object.defineProperty(this, "status", _d$4$9);
 }
-_P$3$11.prototype = Object.prototype;
+_P$3$9.prototype = Object.prototype;
 var _d$5$9 = {
 	get() {
 		return (0, this[_m$$16])();
@@ -9732,7 +9735,7 @@ var _d$26$2 = {
 						return escape(formatDateTime(session.scheduledStart));
 					}), _v$123 = scope(() => {
 						return escape(session.children?.map((c) => c.firstName).join(", ") || "N/A");
-					}), _v$124 = escape(SessionStatusBadge(new _P$3$11(session))), _v$125 = scope((() => {
+					}), _v$124 = escape(SessionStatusBadge(new _P$3$9(session))), _v$125 = scope((() => {
 						var _c$28 = memo(() => {
 							return !!session.isConfirmed;
 						});
@@ -10032,7 +10035,7 @@ var _d$28$2 = {
 		var _v$37, _v$38, _v$39;
 		return [(_v$37 = ssrHydrationKey(), ssr(_tmpl$2$13, _v$37, ssrStyleProperties("margin-bottom:", "1.5rem", "color:", "var(--color-text-muted)", "font-size:", "0.875rem"))), (_v$38 = ssrHydrationKey(), _v$39 = () => {
 			return ssrAttribute("value", escape(showInviteModal(), true));
-		}, ssr(_tmpl$3$13, _v$38, _v$39, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrStyleProperty("margin-bottom:", "1.5rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrStyleProperties("margin-top:", "0.5rem", "font-size:", "0.75rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("display:", "flex", "gap:", "1rem", "justify-content:", "flex-end"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600")))];
+		}, ssr(_tmpl$3$12, _v$38, _v$39, ssrStyleProperty("margin-bottom:", "1rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrStyleProperty("margin-bottom:", "1.5rem"), ssrStyleProperties("display:", "block", "margin-bottom:", "0.5rem", "font-weight:", "600", "color:", "var(--color-text)"), ssrStyleProperties("width:", "100%", "padding:", "0.75rem", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "font-size:", "1rem"), ssrStyleProperties("margin-top:", "0.5rem", "font-size:", "0.75rem", "color:", "var(--color-text-muted)"), ssrStyleProperties("display:", "flex", "gap:", "1rem", "justify-content:", "flex-end"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "var(--color-hover)", "color:", "var(--color-text)", "border:", "1px solid var(--color-border-strong)", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600"), ssrStyleProperties("padding:", "0.75rem 1.5rem", "background-color:", "#48bb78", "color:", "white", "border:", "none", "border-radius:", "4px", "cursor:", "pointer", "font-weight:", "600")))];
 	},
 	enumerable: true,
 	configurable: true
@@ -10445,7 +10448,7 @@ var _tmpl$$13 = [
 	"\" appearance=\"plain\" size=\"small\">&#8592; Back to Family</wa-button>"
 ];
 var _tmpl$2$12 = ["<p", " class=\"wa-color-text-quiet\">Loading...</p>"];
-var _tmpl$3$12 = [
+var _tmpl$3$11 = [
 	"<wa-card",
 	"><form",
 	" method=\"post\" class=\"wa-stack wa-gap-m\"><input type=\"hidden\" name=\"id\"",
@@ -10497,7 +10500,7 @@ function _P$$16(_p, _p2) {
 	this.children = _p2;
 }
 _P$$16.prototype = Object.prototype;
-var _d$3$12 = {
+var _d$3$10 = {
 	get() {
 		const params = this[_m$$15];
 		const member = this[_m$2$11];
@@ -10542,7 +10545,7 @@ var _d$3$12 = {
 				}, _v$6 = () => {
 					return ssrAttribute("value", escape(params.id, true));
 				};
-				return ssr(_tmpl$3$12, _v$4, ssrAttribute("action", escape(updateFamilyMember, true)), _v$5, _v$6, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, _g$3, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _g$2, _g$2, _g$2, _v$15, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$18);
+				return ssr(_tmpl$3$11, _v$4, ssrAttribute("action", escape(updateFamilyMember, true)), _v$5, _v$6, ssrStyleProperty("--min-column-size:", "200px"), _g$3, _g$3, _g$3, ssrStyleProperty("--min-column-size:", "200px"), _g$2, _g$2, _g$2, _g$2, _g$2, _v$15, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$18);
 			}))
 		];
 	},
@@ -10553,7 +10556,7 @@ function _P$2$15(_p3, _p4, _p5) {
 	this[_m$$15] = _p3;
 	this[_m$2$11] = _p4;
 	this[_m$3$11] = _p5;
-	Object.defineProperty(this, "children", _d$3$12);
+	Object.defineProperty(this, "children", _d$3$10);
 }
 _P$2$15.prototype = Object.prototype;
 var route$15 = { preload({ params }) {
@@ -10705,7 +10708,7 @@ var _tmpl$2$11 = [
 	">",
 	"</wa-button></div></form></wa-card>"
 ];
-var _tmpl$3$11 = [
+var _tmpl$3$10 = [
 	"<div",
 	" style=\"",
 	"\" class=\"wa-color-text-quiet\">Loading...</div>"
@@ -10817,7 +10820,7 @@ var _d$2$14 = {
 				}, _v$5 = () => {
 					return ssrAttribute("value", escape((/* @__PURE__ */ new Date()).getTimezoneOffset(), true) * -1);
 				}, ssr(_tmpl$2$11, _v$3, ssrAttribute("action", escape(editCareSessionFull, true)), _v$4, _v$5, _g$2, _g$2, _g$2, _g$2, _g$2, _v$11, _v$12, _v$13, ssrStyleProperty("justify-content:", "flex-end"), _g$, _g$, _v$16))
-			] : (_v$17 = ssrHydrationKey(), ssr(_tmpl$3$11, _v$17, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-2xl)")));
+			] : (_v$17 = ssrHydrationKey(), ssr(_tmpl$3$10, _v$17, ssrStyleProperties("text-align:", "center", "padding:", "var(--wa-space-2xl)")));
 		});
 	},
 	enumerable: true,
@@ -11022,7 +11025,7 @@ var _tmpl$2$10 = [
 	"<!--/--><!--$-->",
 	"<!--/--></div>"
 ];
-var _tmpl$3$10 = [
+var _tmpl$3$9 = [
 	"<div",
 	" style=\"",
 	"\"><div style=\"",
@@ -11424,7 +11427,7 @@ var _d$2$13 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$3$11 = {
+var _d$3$9 = {
 	get() {
 		const params = this[_m$3$9];
 		const session = this[_m$$13];
@@ -11446,22 +11449,22 @@ function _P$2$13(_p2, _p3, _p4, _p5) {
 	this[_m$3$9] = _p4;
 	this.title = _p5;
 	Object.defineProperty(this, "description", _d$2$13);
-	Object.defineProperty(this, "actions", _d$3$11);
+	Object.defineProperty(this, "actions", _d$3$9);
 }
 _P$2$13.prototype = Object.prototype;
-var _d$4$9 = {
+var _d$4$8 = {
 	get() {
 		return (0, this[_m$$13])();
 	},
 	enumerable: true,
 	configurable: true
 };
-function _P$3$10(_p6, _p7) {
+function _P$3$8(_p6, _p7) {
 	this[_m$$13] = _p6;
-	Object.defineProperty(this, "each", _d$4$9);
+	Object.defineProperty(this, "each", _d$4$8);
 	this.children = _p7;
 }
-_P$3$10.prototype = Object.prototype;
+_P$3$8.prototype = Object.prototype;
 var _d$5$8 = {
 	get() {
 		return (0, this[_m$$13])();
@@ -11482,7 +11485,7 @@ var _d$7$7 = {
 		const allPeople = this[_m$2$9];
 		const dropOffSubmission = this[_m$3$9];
 		const params = this[_m$4$8];
-		var _v$43 = ssrHydrationKey(), _v$45 = escape(For(new _P$3$10(allPeople, (member) => {
+		var _v$43 = ssrHydrationKey(), _v$45 = escape(For(new _P$3$8(allPeople, (member) => {
 			var _v$51 = ssrHydrationKey(), _g$2 = ssrGroup(() => {
 				return [`${escape(member.firstName, true)} ${escape(member.lastName, true)}`, ssrOption(`${member.firstName} ${member.lastName}`)];
 			}, 2), _v$54 = scope(() => {
@@ -11719,7 +11722,7 @@ var _d$14$4 = {
 							return escape(session()?.dropOffBy);
 						}), ssr(_tmpl$15$5, _v$40, ssrStyleProperties("background-color:", "#f0fff4", "padding:", "1rem", "border-radius:", "4px", "border:", "1px solid #c6f6d5"), ssrStyleProperty("margin-bottom:", "0.5rem"), ssrStyleProperty("color:", "#276749"), ssrStyleProperty("color:", "var(--color-text)"), _v$41, ssrStyleProperty("color:", "#276749"), ssrStyleProperty("color:", "var(--color-text)"), _v$42)) : escape(Show(new _P$4$8(showDropOffForm, allPeople, dropOffSubmission, params)));
 					};
-				})()), ssr(_tmpl$3$10, _v$10, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)", "margin:", 0), _v$11, _v$12)),
+				})()), ssr(_tmpl$3$9, _v$10, ssrStyleProperties("background-color:", "var(--color-surface)", "padding:", "1.5rem", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "margin-bottom:", "2rem"), ssrStyleProperties("display:", "flex", "justify-content:", "space-between", "align-items:", "center", "margin-bottom:", "1rem"), ssrStyleProperties("font-size:", "1.25rem", "color:", "var(--color-text)", "margin:", 0), _v$11, _v$12)),
 				(_v$13 = ssrHydrationKey(), _v$14 = scope((() => {
 					var _c$8 = memo(() => {
 						return !!(!session()?.pickUpTime && !showPickUpForm());
@@ -12002,7 +12005,7 @@ var _tmpl$2$9 = [
 	"",
 	">All Children</wa-button></div>"
 ];
-var _tmpl$3$9 = [
+var _tmpl$3$8 = [
 	"<a",
 	" href=\"/families/new\"",
 	"><wa-button variant=\"brand\" appearance=\"filled\">+ Add New Family</wa-button></a>"
@@ -12192,10 +12195,10 @@ var _d$2$12 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$3$10 = {
+var _d$3$8 = {
 	get() {
 		var _v$8 = ssrHydrationKey();
-		return ssr(_tmpl$3$9, _v$8, ssrLinkClaim(_lk$2$2));
+		return ssr(_tmpl$3$8, _v$8, ssrLinkClaim(_lk$2$2));
 	},
 	enumerable: true,
 	configurable: true
@@ -12204,10 +12207,10 @@ function _P$$13(_p) {
 	this[_m$$12] = _p;
 	Object.defineProperty(this, "when", _d$$13);
 	Object.defineProperty(this, "fallback", _d$2$12);
-	Object.defineProperty(this, "children", _d$3$10);
+	Object.defineProperty(this, "children", _d$3$8);
 }
 _P$$13.prototype = Object.prototype;
-var _d$4$8 = {
+var _d$4$7 = {
 	get() {
 		return (0, this[_m$$12])() === "families" ? "Manage Families" : "All Children";
 	},
@@ -12224,7 +12227,7 @@ var _d$5$7 = {
 };
 function _P$2$12(_p2) {
 	this[_m$$12] = _p2;
-	Object.defineProperty(this, "title", _d$4$8);
+	Object.defineProperty(this, "title", _d$4$7);
 	Object.defineProperty(this, "actions", _d$5$7);
 }
 _P$2$12.prototype = Object.prototype;
@@ -12288,7 +12291,7 @@ var _d$11$4 = {
 	enumerable: true,
 	configurable: true
 };
-function _P$3$9(_p3, _p4, _p5, _p6, _p7, _p8, _p9) {
+function _P$3$7(_p3, _p4, _p5, _p6, _p7, _p8, _p9) {
 	this[_m$$12] = _p3;
 	this[_m$2$8] = _p4;
 	this[_m$3$8] = _p5;
@@ -12303,7 +12306,7 @@ function _P$3$9(_p3, _p4, _p5, _p6, _p7, _p8, _p9) {
 	Object.defineProperty(this, "total", _d$10$5);
 	Object.defineProperty(this, "visible", _d$11$4);
 }
-_P$3$9.prototype = Object.prototype;
+_P$3$7.prototype = Object.prototype;
 var _d$12$4 = {
 	get() {
 		return this[_m$$12].children;
@@ -12658,7 +12661,7 @@ var _d$25$2 = {
 					ssrAttribute("variant", view() === "children" ? "brand" : "neutral")
 				];
 			}, 4), ssr(_tmpl$2$9, _v$3, _g$, _g$, _g$, _g$)),
-			ListToolbar(new _P$3$9(view, families, list, children, filteredFamilies, filteredChildren, list)),
+			ListToolbar(new _P$3$7(view, families, list, children, filteredFamilies, filteredChildren, list)),
 			Show(new _P$8$5(view, families, filteredFamilies, formatDate, openDropdown, dropdownPosition, list)),
 			Show(new _P$12$3(view, children, filteredChildren, calculateAge, formatDate, openDropdown, dropdownPosition, list))
 		];
@@ -12875,7 +12878,7 @@ var _tmpl$2$8 = [
 	"<!--/--><!--$-->",
 	"<!--/--></div></div></wa-card>"
 ];
-var _tmpl$3$8 = [
+var _tmpl$3$7 = [
 	"<div",
 	" class=\"wa-grid wa-gap-m grid-responsive\" style=\"",
 	"\"><wa-card><div class=\"wa-flank wa-gap-s\" style=\"",
@@ -13196,7 +13199,7 @@ function _P$$12(_p) {
 	Object.defineProperty(this, "children", _d$2$11);
 }
 _P$$12.prototype = Object.prototype;
-var _d$3$9 = {
+var _d$3$7 = {
 	get() {
 		const user = this[_m$$11];
 		return memo(() => {
@@ -13206,7 +13209,7 @@ var _d$3$9 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$4$7 = {
+var _d$4$6 = {
 	get() {
 		const isOwner = this[_m$2$7];
 		return Show(new _P$$12(isOwner));
@@ -13218,8 +13221,8 @@ function _P$2$11(_p2, _p3, _p4) {
 	this[_m$$11] = _p2;
 	this[_m$2$7] = _p3;
 	this.title = _p4;
-	Object.defineProperty(this, "description", _d$3$9);
-	Object.defineProperty(this, "actions", _d$4$7);
+	Object.defineProperty(this, "description", _d$3$7);
+	Object.defineProperty(this, "actions", _d$4$6);
 }
 _P$2$11.prototype = Object.prototype;
 var _d$5$6 = {
@@ -13244,13 +13247,13 @@ var _d$6$5 = {
 	enumerable: true,
 	configurable: true
 };
-function _P$3$8(_p5, _p6) {
+function _P$3$6(_p5, _p6) {
 	this[_m$$11] = _p5;
 	this[_m$2$7] = _p6;
 	Object.defineProperty(this, "when", _d$5$6);
 	Object.defineProperty(this, "children", _d$6$5);
 }
-_P$3$8.prototype = Object.prototype;
+_P$3$6.prototype = Object.prototype;
 var _d$7$5 = {
 	get() {
 		return (0, this[_m$$11])();
@@ -13789,7 +13792,7 @@ var _d$30$1 = {
 		var _v$4, _v$5, _v$6, _v$7, _v$8, _v$9, _v$10, _v$11, _v$12, _v$13, _v$14, _v$39, _v$40, _v$41;
 		return [
 			PageHeader(new _P$2$11(user, isOwner, "Dashboard")),
-			Show(new _P$3$8(user, isOwner)),
+			Show(new _P$3$6(user, isOwner)),
 			(_v$4 = ssrHydrationKey(), _v$5 = scope(() => {
 				return escape(calendarMonth().toLocaleDateString("en-US", {
 					month: "long",
@@ -13915,7 +13918,7 @@ var _d$30$1 = {
 						return ssr(_tmpl$12$5, _v$84, _v$85, ssrStyleProperties("padding:", "0.5rem", "background-color:", "var(--color-surface-muted)", "border-radius:", "4px", "border:", "1px solid var(--color-border)", "text-decoration:", "none", "color:", "inherit", "transition:", "all 0.2s"), _v$86, ssrStyleProperties("font-weight:", "600", "color:", "var(--color-text)", "margin-bottom:", "0.125rem", "font-size:", "0.875rem"), _v$87, ssrStyleProperties("font-size:", "0.8125rem", "color:", "var(--color-text-muted)"), _v$88, _v$89, ssrStyleProperties("font-size:", "0.75rem", "color:", "var(--color-text-subtle)", "margin-top:", "0.125rem"), _v$90, _v$91);
 					}))), ssr(_tmpl$9$5, _v$81, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.5rem"), _v$82)) : (_v$83 = ssrHydrationKey(), ssr(_tmpl$11$5, _v$83, ssrStyleProperties("color:", "var(--color-text-subtle)", "font-size:", "0.875rem", "text-align:", "center", "padding:", "0.75rem")));
 				};
-			})()), ssr(_tmpl$3$8, _v$8, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$9, _v$10, ssrStyleProperty("border:", "2px solid var(--wa-color-brand-50)"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$11, _v$12, ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$13, _v$14)),
+			})()), ssr(_tmpl$3$7, _v$8, ssrStyleProperty("--min-column-size:", "280px"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$9, _v$10, ssrStyleProperty("border:", "2px solid var(--wa-color-brand-50)"), ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$11, _v$12, ssrStyleProperty("margin-bottom:", "var(--wa-space-m)"), _v$13, _v$14)),
 			Show(new _P$8$4(isOwner, hoursPeriod, hoursStats, moneyPeriod, moneyStats)),
 			Show(new _P$10$2(dashboardStats, isOwner)),
 			(_v$39 = ssrHydrationKey(), _v$40 = scope((() => {
@@ -14235,7 +14238,7 @@ var _tmpl$2$7 = [
 	">",
 	"</wa-button></div></form>"
 ];
-var _tmpl$3$7 = [
+var _tmpl$3$6 = [
 	"<wa-button",
 	" variant=\"success\" appearance=\"filled\">",
 	"</wa-button>"
@@ -14439,7 +14442,7 @@ var _d$$11 = {
 		var _v$13 = ssrHydrationKey(), _v$14 = () => {
 			return showRecordPayment() ? "Hide Record Payment" : "+ Record Payment";
 		};
-		return ssr(_tmpl$3$7, _v$13, _v$14);
+		return ssr(_tmpl$3$6, _v$13, _v$14);
 	},
 	enumerable: true,
 	configurable: true
@@ -14458,7 +14461,7 @@ var _d$2$10 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$3$8 = {
+var _d$3$6 = {
 	get() {
 		return this[_m$2$6].queue() === "unpaid" ? [
 			{
@@ -14495,7 +14498,7 @@ var _d$3$8 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$4$6 = {
+var _d$4$5 = {
 	get() {
 		const list = this[_m$2$6];
 		return memo(() => {
@@ -14575,8 +14578,8 @@ function _P$2$10(_p4, _p5, _p6, _p7, _p8, _p9, _p0, _p1, _p10, _p11, _p12) {
 	this.searchPlaceholder = _p11;
 	Object.defineProperty(this, "families", _d$2$10);
 	this.chipGroups = _p12;
-	Object.defineProperty(this, "sortOptions", _d$3$8);
-	Object.defineProperty(this, "sortValue", _d$4$6);
+	Object.defineProperty(this, "sortOptions", _d$3$6);
+	Object.defineProperty(this, "sortValue", _d$4$5);
 	Object.defineProperty(this, "total", _d$5$5);
 	Object.defineProperty(this, "visible", _d$6$4);
 	Object.defineProperty(this, "children", _d$7$4);
@@ -14589,11 +14592,11 @@ var _d$8$4 = {
 	enumerable: true,
 	configurable: true
 };
-function _P$3$7(_p13) {
+function _P$3$5(_p13) {
 	this[_m$$10] = _p13;
 	Object.defineProperty(this, "status", _d$8$4);
 }
-_P$3$7.prototype = Object.prototype;
+_P$3$5.prototype = Object.prototype;
 var _d$9$3 = {
 	get() {
 		return (0, this[_m$$10])();
@@ -14721,7 +14724,7 @@ var _d$17$1 = {
 							return escape(session.family?.familyName || "N/A");
 						}), _v$32 = scope(() => {
 							return escape(session.children?.map((child) => child.firstName).join(", ") || "—");
-						}), _v$33 = escape(SessionStatusBadge(new _P$3$7(session))), _v$34 = scope(() => {
+						}), _v$33 = escape(SessionStatusBadge(new _P$3$5(session))), _v$34 = scope(() => {
 							return escape(formatMoneyDisplay(sessionAmount(session)));
 						});
 						return ssr(_tmpl$8$4, _v$26, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _g$, _g$, _v$29, _v$30, ssrStyleProperty("padding:", "0.75rem"), _v$31, ssrStyleProperty("padding:", "0.75rem"), _v$32, ssrStyleProperty("padding:", "0.75rem"), _v$33, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right", "font-weight:", "600"), _v$34, ssrStyleProperties("padding:", "0.75rem", "text-align:", "right"));
@@ -15140,7 +15143,7 @@ var _d$$10 = {
 };
 function _P$$10(_p, _p2) {
 	this[_m$$9] = _p;
-	Object.defineProperty(this, "when", _d$$10);
+	Object.defineProperty(this, "each", _d$$10);
 	this.children = _p2;
 }
 _P$$10.prototype = Object.prototype;
@@ -15157,19 +15160,6 @@ function _P$2$9(_p3, _p4) {
 	this.children = _p4;
 }
 _P$2$9.prototype = Object.prototype;
-var _d$3$7 = {
-	get() {
-		return (0, this[_m$$9])();
-	},
-	enumerable: true,
-	configurable: true
-};
-function _P$3$6(_p5, _p6) {
-	this[_m$$9] = _p5;
-	Object.defineProperty(this, "each", _d$3$7);
-	this.children = _p6;
-}
-_P$3$6.prototype = Object.prototype;
 var route$9 = { preload() {
 	ensureParent();
 	getUser();
@@ -15221,7 +15211,7 @@ var _tmpl$2$6 = [
 	" class=\"wa-body-m wa-color-text-quiet\" style=\"",
 	"\">Loading reports...</p>"
 ];
-var _tmpl$3$6 = [
+var _tmpl$3$5 = [
 	"<wa-card",
 	" style=\"",
 	"\"><div style=\"",
@@ -15294,7 +15284,7 @@ var _d$2$7 = {
 	enumerable: true,
 	configurable: true
 };
-var _d$3$6 = {
+var _d$3$5 = {
 	get() {
 		return (0, this[_m$2$5])().length;
 	},
@@ -15309,21 +15299,21 @@ function _P$2$7(_p3, _p4, _p5, _p6, _p7, _p8) {
 	this.chipGroups = _p7;
 	this.sortOptions = _p8;
 	Object.defineProperty(this, "total", _d$2$7);
-	Object.defineProperty(this, "visible", _d$3$6);
+	Object.defineProperty(this, "visible", _d$3$5);
 }
 _P$2$7.prototype = Object.prototype;
-var _d$4$5 = {
+var _d$4$4 = {
 	get() {
 		return this[_m$$7].type;
 	},
 	enumerable: true,
 	configurable: true
 };
-function _P$3$5(_p9) {
+function _P$3$4(_p9) {
 	this[_m$$7] = _p9;
-	Object.defineProperty(this, "type", _d$4$5);
+	Object.defineProperty(this, "type", _d$4$4);
 }
-_P$3$5.prototype = Object.prototype;
+_P$3$4.prototype = Object.prototype;
 var _d$5$4 = {
 	get() {
 		return this[_m$$7].severity;
@@ -15404,7 +15394,7 @@ var _d$11$1 = {
 					return escape(report.child.lastName);
 				}), _v$9 = scope(() => {
 					return escape(report.careSession.family?.familyName ?? "—");
-				}), _v$10 = escape(ReportTypeBadge(new _P$3$5(report))), _v$11 = escape(ReportSeverityBadge(new _P$4$4(report))), _v$12 = scope((() => {
+				}), _v$10 = escape(ReportTypeBadge(new _P$3$4(report))), _v$11 = escape(ReportSeverityBadge(new _P$4$4(report))), _v$12 = scope((() => {
 					var _c$ = memo(() => {
 						return !!report.careSession.family;
 					});
@@ -15428,7 +15418,7 @@ var _d$11$1 = {
 					};
 				})());
 				return ssr(_tmpl$4$5, _v$5, ssrStyleProperty("border-bottom:", "1px solid var(--color-border)"), ssrStyleProperty("padding:", "0.75rem"), _v$6, ssrStyleProperty("padding:", "0.75rem"), _v$7, _v$8, ssrStyleProperty("padding:", "0.75rem"), _v$9, ssrStyleProperty("padding:", "0.75rem"), _v$10, ssrStyleProperty("padding:", "0.75rem"), _v$11, ssrStyleProperty("padding:", "0.75rem"), _v$12, _v$13);
-			}))), ssr(_tmpl$3$6, _v$3, ssrStyleProperties("overflow:", "hidden", "padding:", 0), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), _v$4)) : EmptyState(new _P$6$3(reports, () => list.clearFilters()));
+			}))), ssr(_tmpl$3$5, _v$3, ssrStyleProperties("overflow:", "hidden", "padding:", 0), ssrStyleProperty("overflow:", "auto"), ssrStyleProperties("width:", "100%", "border-collapse:", "collapse"), ssrStyleProperty("background-color:", "var(--color-surface-muted)"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), ssrStyleProperties("padding:", "0.75rem", "text-align:", "left"), _v$4)) : EmptyState(new _P$6$3(reports, () => list.clearFilters()));
 		});
 	},
 	enumerable: true,
@@ -15519,7 +15509,7 @@ var _tmpl$2$5 = [
 	"<!--/--> | Total Hours: <!--$-->",
 	"<!--/-->h</div></div>"
 ];
-var _tmpl$3$5 = [
+var _tmpl$3$4 = [
 	"<div",
 	" style=\"",
 	"\" class=\"calendar-container\"><div style=\"",
@@ -15619,7 +15609,7 @@ function _P$$7(_p, _p2) {
 	Object.defineProperty(this, "actions", _d$2$6);
 }
 _P$$7.prototype = Object.prototype;
-var _d$3$5 = {
+var _d$3$4 = {
 	get() {
 		return (0, this[_m$$6])(this[_m$2$4]);
 	},
@@ -15629,23 +15619,23 @@ var _d$3$5 = {
 function _P$2$6(_p3, _p4, _p5) {
 	this[_m$$6] = _p3;
 	this[_m$2$4] = _p4;
-	Object.defineProperty(this, "each", _d$3$5);
+	Object.defineProperty(this, "each", _d$3$4);
 	this.children = _p5;
 }
 _P$2$6.prototype = Object.prototype;
-var _d$4$4 = {
+var _d$4$3 = {
 	get() {
 		return (0, this[_m$$6])();
 	},
 	enumerable: true,
 	configurable: true
 };
-function _P$3$4(_p6, _p7) {
+function _P$3$3(_p6, _p7) {
 	this[_m$$6] = _p6;
-	Object.defineProperty(this, "each", _d$4$4);
+	Object.defineProperty(this, "each", _d$4$3);
 	this.children = _p7;
 }
-_P$3$4.prototype = Object.prototype;
+_P$3$3.prototype = Object.prototype;
 var _d$5$3 = {
 	get() {
 		const monthName = this[_m$$6];
@@ -15711,7 +15701,7 @@ var _d$5$3 = {
 				});
 				return () => {
 					var _v$22, _v$23, _v$24;
-					return _c$() ? (_v$22 = ssrHydrationKey(), _v$23 = escape(For(new _P$3$4(calendarDays, (day) => {
+					return _c$() ? (_v$22 = ssrHydrationKey(), _v$23 = escape(For(new _P$3$3(calendarDays, (day) => {
 						const daySessions = createMemo(() => {
 							if (!sessions()) return [];
 							return getSessionsForDay(day);
@@ -15754,7 +15744,7 @@ var _d$5$3 = {
 						return ssr(_tmpl$10$3, _v$25, ssrStyleProperties("minHeight:", "120px", "border:", "1px solid var(--color-border)", "padding:", "0.5rem", "background-color:", isCurrentMonthDay ? "var(--color-surface)" : "var(--color-surface-muted)", "position:", "relative"), ssrStyleProperties("font-weight:", isToday ? "700" : "400", "color:", isCurrentMonthDay ? "var(--color-text)" : "var(--color-text-subtle)", "margin-bottom:", "0.25rem", "font-size:", isToday ? "1rem" : "0.875rem"), _v$26, ssrStyleProperties("display:", "flex", "flex-direction:", "column", "gap:", "0.25rem"), _v$27);
 					}))), ssr(_tmpl$8$3, _v$22, ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)"), _v$23)) : (_v$24 = ssrHydrationKey(), ssr(_tmpl$9$3, _v$24, ssrStyleProperties("padding:", "2rem", "text-align:", "center", "color:", "var(--color-text-muted)")));
 				};
-			})()), ssr(_tmpl$3$5, _v$9, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)", "background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), _v$10, _v$11)),
+			})()), ssr(_tmpl$3$4, _v$9, ssrStyleProperties("background-color:", "var(--color-surface)", "border-radius:", "8px", "border:", "1px solid var(--color-border)", "overflow:", "hidden"), ssrStyleProperties("display:", "grid", "grid-template-columns:", "repeat(7, 1fr)", "background-color:", "var(--color-surface-muted)", "borderBottom:", "2px solid var(--color-border)"), _v$10, _v$11)),
 			(_v$12 = ssrHydrationKey(), ssr(_tmpl$4$4, _v$12))
 		];
 	},
@@ -15798,7 +15788,7 @@ var _tmpl$$5 = [
 	"<!--/--></div></wa-tab-panel></wa-tab-group>"
 ];
 var _tmpl$2$4 = ["<wa-button", " variant=\"brand\">+ Add Service</wa-button>"];
-var _tmpl$3$4 = [
+var _tmpl$3$3 = [
 	"<wa-card",
 	"><div class=\"wa-stack wa-gap-l\"><h2 class=\"wa-heading-m\">",
 	"</h2><form",
@@ -15973,7 +15963,7 @@ var _d$2$5 = {
 					return () => {
 						return _c$7() ? "Saving..." : editingServiceId() ? "Update Service" : "Create Service";
 					};
-				})(), ssr(_tmpl$3$4, _v$6, _v$7, _v$8, _v$9, ssrStyleProperty("--min-column-size:", "16rem"), _g$2, _g$2, _g$2, _g$2, _v$14, _v$15, ssrStyleProperty("--min-column-size:", "14rem"), _g$, _g$, ssrStyleProperty("font-weight:", "600"), _v$18, _v$19, _v$20, _v$21)) : void 0;
+				})(), ssr(_tmpl$3$3, _v$6, _v$7, _v$8, _v$9, ssrStyleProperty("--min-column-size:", "16rem"), _g$2, _g$2, _g$2, _g$2, _v$14, _v$15, ssrStyleProperty("--min-column-size:", "14rem"), _g$, _g$, ssrStyleProperty("font-weight:", "600"), _v$18, _v$19, _v$20, _v$21)) : void 0;
 			};
 		})()), _v$4 = scope((() => {
 			var _c$3 = memo(() => {
@@ -16367,7 +16357,6 @@ var serverFunction_6$1 = registerServerReference("exportYearEndCsv-ea5a4f78", as
 });
 query(createServerReference(serverFunction_6$1), "export-year-end-csv");
 // src/routes/reports/tax-summary.tsx?pick=route&lang.tsx
-var _tmpl$3$3 = ["<p", " class=\"empty-state\">Loading tax summary&#8230;</p>"];
 var _m$$4 = Symbol();
 var _d$$5 = {
 	get() {
@@ -16395,28 +16384,6 @@ function _P$2$4(_p3, _p4) {
 	this.children = _p4;
 }
 _P$2$4.prototype = Object.prototype;
-var _d$3$4 = {
-	get() {
-		return (0, this[_m$$4])();
-	},
-	enumerable: true,
-	configurable: true
-};
-var _d$4$3 = {
-	get() {
-		var _v$12 = ssrHydrationKey();
-		return ssr(_tmpl$3$3, _v$12);
-	},
-	enumerable: true,
-	configurable: true
-};
-function _P$3$3(_p5, _p6) {
-	this[_m$$4] = _p5;
-	Object.defineProperty(this, "when", _d$3$4);
-	Object.defineProperty(this, "fallback", _d$4$3);
-	this.children = _p6;
-}
-_P$3$3.prototype = Object.prototype;
 var route$4 = { preload() {
 	ensureOwner();
 	getUser();
@@ -18840,8 +18807,8 @@ var route1 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/account.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/account-BmrEfSO3.js"),
-		"import": () => import("./assets/account-BmrEfSO3.js")
+		"build": () => import("./assets/account-CN_2_fOh.js"),
+		"import": () => import("./assets/account-CN_2_fOh.js")
 	},
 	"$$route": { "require": () => ({ "route": route$24 }) },
 	"path": "/account"
@@ -18890,8 +18857,8 @@ var route6 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/children/[childId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-D1WrYo0x.js"),
-		"import": () => import("./assets/edit-D1WrYo0x.js")
+		"build": () => import("./assets/edit-DvCr7pNd.js"),
+		"import": () => import("./assets/edit-DvCr7pNd.js")
 	},
 	"$$route": { "require": () => ({ "route": route$19 }) },
 	"path": "/families/:id/children/:childId/edit"
@@ -18900,8 +18867,8 @@ var route7 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/children/[childId]/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-B3kAR6LH.js"),
-		"import": () => import("./assets/index-B3kAR6LH.js")
+		"build": () => import("./assets/index-313Cz4Ng.js"),
+		"import": () => import("./assets/index-313Cz4Ng.js")
 	},
 	"$$route": { "require": () => ({ "route": route$18 }) },
 	"path": "/families/:id/children/:childId/"
@@ -18919,8 +18886,8 @@ var route9 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-C1rYt0RJ.js"),
-		"import": () => import("./assets/edit-C1rYt0RJ.js")
+		"build": () => import("./assets/edit-BBg6jpnm.js"),
+		"import": () => import("./assets/edit-BBg6jpnm.js")
 	},
 	"$$route": { "require": () => ({ "route": route$17 }) },
 	"path": "/families/:id/edit"
@@ -18939,8 +18906,8 @@ var route11 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/members/[memberId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-LYIi50wu.js"),
-		"import": () => import("./assets/edit-LYIi50wu.js")
+		"build": () => import("./assets/edit-U-LGMN3H.js"),
+		"import": () => import("./assets/edit-U-LGMN3H.js")
 	},
 	"$$route": { "require": () => ({ "route": route$15 }) },
 	"path": "/families/:id/members/:memberId/edit"
@@ -18958,8 +18925,8 @@ var route13 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/schedules/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-B0vRu64G.js"),
-		"import": () => import("./assets/new-B0vRu64G.js")
+		"build": () => import("./assets/new-J9apn8SJ.js"),
+		"import": () => import("./assets/new-J9apn8SJ.js")
 	},
 	"path": "/families/:id/schedules/new"
 };
@@ -18967,8 +18934,8 @@ var route14 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/sessions/[sessionId]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-D_zpPpbf.js"),
-		"import": () => import("./assets/edit-D_zpPpbf.js")
+		"build": () => import("./assets/edit-BRRG74sw.js"),
+		"import": () => import("./assets/edit-BRRG74sw.js")
 	},
 	"$$route": { "require": () => ({ "route": route$14 }) },
 	"path": "/families/:id/sessions/:sessionId/edit"
@@ -18977,8 +18944,8 @@ var route15 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/sessions/[sessionId]/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BfAgOR04.js"),
-		"import": () => import("./assets/index-BfAgOR04.js")
+		"build": () => import("./assets/index-kqfoHiYk.js"),
+		"import": () => import("./assets/index-kqfoHiYk.js")
 	},
 	"$$route": { "require": () => ({ "route": route$13 }) },
 	"path": "/families/:id/sessions/:sessionId/"
@@ -18987,8 +18954,8 @@ var route16 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/[id]/sessions/[sessionId]/reports/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-B0z-7tLJ.js"),
-		"import": () => import("./assets/new-B0z-7tLJ.js")
+		"build": () => import("./assets/new-DH-7sl7s.js"),
+		"import": () => import("./assets/new-DH-7sl7s.js")
 	},
 	"path": "/families/:id/sessions/:sessionId/reports/new"
 };
@@ -18996,8 +18963,8 @@ var route17 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BrC_T5-8.js"),
-		"import": () => import("./assets/index-BrC_T5-8.js")
+		"build": () => import("./assets/index-D4Zp6Ots.js"),
+		"import": () => import("./assets/index-D4Zp6Ots.js")
 	},
 	"$$route": { "require": () => ({ "route": route$12 }) },
 	"path": "/families/"
@@ -19006,8 +18973,8 @@ var route18 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/families/new.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/new-D3i7oYe3.js"),
-		"import": () => import("./assets/new-D3i7oYe3.js")
+		"build": () => import("./assets/new-CsURaRoV.js"),
+		"import": () => import("./assets/new-CsURaRoV.js")
 	},
 	"path": "/families/new"
 };
@@ -19015,8 +18982,8 @@ var route19 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-BRhJwDH9.js"),
-		"import": () => import("./assets/index-BRhJwDH9.js")
+		"build": () => import("./assets/index-sNjPxdxL.js"),
+		"import": () => import("./assets/index-sNjPxdxL.js")
 	},
 	"$$route": { "require": () => ({ "route": route$11 }) },
 	"path": "/"
@@ -19034,8 +19001,8 @@ var route21 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/payments/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-7sXbBKnN.js"),
-		"import": () => import("./assets/index-7sXbBKnN.js")
+		"build": () => import("./assets/index-CJk_P1_z.js"),
+		"import": () => import("./assets/index-CJk_P1_z.js")
 	},
 	"$$route": { "require": () => ({ "route": route$10 }) },
 	"path": "/payments/"
@@ -19044,8 +19011,8 @@ var route22 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/portal/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-DHM8q7Ja.js"),
-		"import": () => import("./assets/index-DHM8q7Ja.js")
+		"build": () => import("./assets/index-C4Wyw76F.js"),
+		"import": () => import("./assets/index-C4Wyw76F.js")
 	},
 	"$$route": { "require": () => ({ "route": route$9 }) },
 	"path": "/portal/"
@@ -19054,8 +19021,8 @@ var route23 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/portal/today.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/today-OHXkhDDP.js"),
-		"import": () => import("./assets/today-OHXkhDDP.js")
+		"build": () => import("./assets/today-D7x6hFmq.js"),
+		"import": () => import("./assets/today-D7x6hFmq.js")
 	},
 	"$$route": { "require": () => ({ "route": route$8 }) },
 	"path": "/portal/today"
@@ -19084,8 +19051,8 @@ var route26 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-CU4s3xpy.js"),
-		"import": () => import("./assets/index-CU4s3xpy.js")
+		"build": () => import("./assets/index-Cc3mV3pd.js"),
+		"import": () => import("./assets/index-Cc3mV3pd.js")
 	},
 	"$$route": { "require": () => ({ "route": route$5 }) },
 	"path": "/reports/"
@@ -19094,8 +19061,8 @@ var route27 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/tax-summary.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/tax-summary-C5XaSKGu.js"),
-		"import": () => import("./assets/tax-summary-C5XaSKGu.js")
+		"build": () => import("./assets/tax-summary-DRrGlVgr.js"),
+		"import": () => import("./assets/tax-summary-DRrGlVgr.js")
 	},
 	"$$route": { "require": () => ({ "route": route$4 }) },
 	"path": "/reports/tax-summary"
@@ -19104,8 +19071,8 @@ var route28 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/reports/year-end.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/year-end-BCT3E5yh.js"),
-		"import": () => import("./assets/year-end-BCT3E5yh.js")
+		"build": () => import("./assets/year-end-DGAfCNUz.js"),
+		"import": () => import("./assets/year-end-DGAfCNUz.js")
 	},
 	"$$route": { "require": () => ({ "route": route$3 }) },
 	"path": "/reports/year-end"
@@ -19114,8 +19081,8 @@ var route29 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/schedule/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-DVVxXFvc.js"),
-		"import": () => import("./assets/index-DVVxXFvc.js")
+		"build": () => import("./assets/index-DyN8Kmkl.js"),
+		"import": () => import("./assets/index-DyN8Kmkl.js")
 	},
 	"$$route": { "require": () => ({ "route": route$2 }) },
 	"path": "/schedule/"
@@ -19134,8 +19101,8 @@ var route31 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/unavailability/[id]/edit.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/edit-VKAZxZkn.js"),
-		"import": () => import("./assets/edit-VKAZxZkn.js")
+		"build": () => import("./assets/edit-KGEFXRw4.js"),
+		"import": () => import("./assets/edit-KGEFXRw4.js")
 	},
 	"$$route": { "require": () => ({ "route": route }) },
 	"path": "/unavailability/:id/edit"
@@ -19144,8 +19111,8 @@ var route32 = {
 	"page": true,
 	"$component": {
 		"src": "src/routes/unavailability/index.tsx?pick=default&pick=$css&lang.tsx",
-		"build": () => import("./assets/index-Dr33D2Wa.js"),
-		"import": () => import("./assets/index-Dr33D2Wa.js")
+		"build": () => import("./assets/index-DGzbfWVD.js"),
+		"import": () => import("./assets/index-DGzbfWVD.js")
 	},
 	"path": "/unavailability/"
 };
@@ -19684,11 +19651,11 @@ function runPreloads(event, branches, url, previousUrl, rootPreload) {
 // src/server-config.ts
 configureServerFunctionsServer$1({ collectFlightData: createFlightDataCollector(Router) });
 // virtual:solid-server-function-handler
-globalThis.__SOLID_SECRET__ ??= "becbd62eac704ca7eec3a8305e5bbc4287b43e29e07f37ced561ef87b9b413f8";
+globalThis.__SOLID_SECRET__ ??= "33ba097fb6000a1b759304473b9e76bc3ca7eb81af276392a857ee5815ced608";
 configureServerFunctionsServer({
 	provideEvent: provideRequestEvent,
 	endpoint: "/_server",
-	buildId: "53974de4cda7fea0"
+	buildId: "f3b66d1ff886877c"
 });
 function handleServerFunctionRequest(request, options) {
 	const { event: eventInit, ...rest } = options || {};

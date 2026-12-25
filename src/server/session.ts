@@ -14,12 +14,21 @@ const sessionCookie = createCookie("lilsprouts_session", {
   maxAge: 60 * 60 * 24 * 30,
 });
 
+function parseSessionData(raw: string | null): SessionData {
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw) as SessionData;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 export async function readSessionData(request?: Request): Promise<SessionData> {
   const event = getRequestEvent();
   const req = request ?? event?.request;
   const cookieHeader = req?.headers.get("Cookie") ?? "";
-  const data = (await sessionCookie.parse(cookieHeader)) as SessionData | null;
-  return data ?? {};
+  return parseSessionData(await sessionCookie.parse(cookieHeader));
 }
 
 export async function getSession(request?: Request) {
@@ -34,7 +43,7 @@ export async function getSession(request?: Request) {
       const next = { ...data };
       updater(next);
       data = next;
-      const serialized = await sessionCookie.serialize(next);
+      const serialized = await sessionCookie.serialize(JSON.stringify(next));
       event?.response.headers.append("Set-Cookie", serialized);
     },
     async destroy() {
@@ -46,7 +55,7 @@ export async function getSession(request?: Request) {
 }
 
 export async function commitSession(data: SessionData) {
-  return sessionCookie.serialize(data);
+  return sessionCookie.serialize(JSON.stringify(data));
 }
 
 export async function destroySessionCookie() {

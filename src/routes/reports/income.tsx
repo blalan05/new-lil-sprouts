@@ -1,5 +1,5 @@
 
-import { createSignal, Show, For } from "solid-js";
+import { createSignal, Show, For, createMemo } from "solid-js";
 import PageContent, { PageHeader } from "~/components/wa/PageContent";
 import { getUser } from "~/lib";
 import { getIncomeReport, type IncomeReport } from "~/lib/reports";

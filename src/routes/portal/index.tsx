@@ -1,6 +1,6 @@
 import { ensureParent } from "~/lib/route-guards";
 import { useAction, useNavigate } from "@solidjs/router";
-import { createSignal, For, Show, createEffect } from "solid-js";
+import { createSignal, For, Show, createEffect, createMemo } from "solid-js";
 import { getUser } from "~/lib";
 import {
   getMyFamily,
@@ -30,10 +30,12 @@ export default function ParentPortal() {
   const [confirmingId, setConfirmingId] = createSignal<string | null>(null);
 
   // Belt-and-suspenders: owners should never stay on the parent portal
-  createEffect(() => {
-    const u = user();
-    if (u?.isOwner) navigate("/", { replace: true });
-  });
+  createEffect(
+    () => user(),
+    (u) => {
+      if (u?.isOwner) navigate("/", { replace: true });
+    },
+  );
 
   const handleConfirm = async (sessionId: string) => {
     setConfirmingId(sessionId);

@@ -1,6 +1,6 @@
 import { useParams } from "@solidjs/router";
 import { useSubmission } from "~/lib/use-submission";
-import { Show, For, createSignal, createEffect } from "solid-js";
+import { Show, For, createSignal, createEffect, createMemo } from "solid-js";
 import PageContent, { PageHeader } from "~/components/wa/PageContent";
 import { createCareSchedule } from "~/lib/care-schedules";
 import { getFamily } from "~/lib/families";
@@ -29,16 +29,18 @@ export default function NewCareSchedule() {
   const [serviceId, setServiceId] = createSignal<string>(defaultServiceId());
   
   // Update service ID when family data loads
-  createEffect(() => {
-    const familyData = family();
-    const allServices = services();
-    if (familyData && allServices) {
-      const defaultId = defaultServiceId();
-      if (defaultId) {
+  createEffect(
+    () => ({
+      familyData: family(),
+      allServices: services(),
+      defaultId: defaultServiceId(),
+    }),
+    ({ familyData, allServices, defaultId }) => {
+      if (familyData && allServices && defaultId) {
         setServiceId(defaultId);
       }
-    }
-  });
+    },
+  );
 
   // Get today's date in YYYY-MM-DD format for default
   const today = new Date().toISOString().split("T")[0];

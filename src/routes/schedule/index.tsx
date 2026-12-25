@@ -43,11 +43,14 @@ export default function SchedulePage() {
     return "month";
   };
   const [currentDate, setCurrentDate] = createSignal(parseDateParam(list.date()) ?? new Date());
-  createEffect(() => {
-    const parsed = parseDateParam(list.date());
-    if (!parsed) return;
-    if (formatDateInput(parsed) !== formatDateInput(currentDate())) setCurrentDate(parsed);
-  });
+  createEffect(
+    () => [list.date(), currentDate()] as const,
+    ([dateParam, current]) => {
+      const parsed = parseDateParam(dateParam);
+      if (!parsed) return;
+      if (formatDateInput(parsed) !== formatDateInput(current)) setCurrentDate(parsed);
+    },
+  );
   const services = createMemo(() => getServices());
 
   // Calculate date range based on view
@@ -125,26 +128,29 @@ export default function SchedulePage() {
     return "";
   };
 
-  createEffect(() => {
-    const family = selectedFamily();
-    const allServices = services();
-    const currentServiceId = serviceId();
-
-    if (allServices && allServices.length > 0) {
-      const defaultId = defaultServiceId();
-      if (
-        !currentServiceId ||
-        currentServiceId === "" ||
-        (family && defaultId && defaultId !== currentServiceId)
-      ) {
-        if (defaultId) {
-          setServiceId(defaultId);
-        } else if (allServices.length > 0) {
-          setServiceId(allServices[0].id);
+  createEffect(
+    () => ({
+      family: selectedFamily(),
+      allServices: services(),
+      currentServiceId: serviceId(),
+      defaultId: defaultServiceId(),
+    }),
+    ({ family, allServices, currentServiceId, defaultId }) => {
+      if (allServices && allServices.length > 0) {
+        if (
+          !currentServiceId ||
+          currentServiceId === "" ||
+          (family && defaultId && defaultId !== currentServiceId)
+        ) {
+          if (defaultId) {
+            setServiceId(defaultId);
+          } else if (allServices.length > 0) {
+            setServiceId(allServices[0].id);
+          }
         }
       }
-    }
-  });
+    },
+  );
 
   const getCurrentDate = () => {
     return selectedDate() || new Date().toISOString().split("T")[0];
@@ -169,12 +175,15 @@ export default function SchedulePage() {
     setShowAddSessionModal(true);
   };
 
-  createEffect(() => {
-    if (submission.result && !(submission.result instanceof Error)) {
-      handleCloseModal();
-      window.location.reload();
-    }
-  });
+  createEffect(
+    () => submission.result,
+    (result) => {
+      if (result && !(result instanceof Error)) {
+        handleCloseModal();
+        window.location.reload();
+      }
+    },
+  );
 
   const navigateDate = (direction: "prev" | "next") => {
     const date = new Date(currentDate());

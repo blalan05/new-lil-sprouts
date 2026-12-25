@@ -1,6 +1,6 @@
 import { ensureParent } from "~/lib/route-guards";
 import { useNavigate } from "@solidjs/router";
-import { createSignal, For, Show, createEffect } from "solid-js";
+import { createSignal, For, Show, createEffect, createMemo } from "solid-js";
 import { getUser } from "~/lib";
 import { getMyDailyDigest } from "~/lib/portal";
 import { formatTimeLocal } from "~/lib/datetime";
@@ -22,10 +22,12 @@ export default function PortalToday() {
     today.toISOString().slice(0, 10),
   );
 
-  createEffect(() => {
-    const u = user();
-    if (u?.isOwner) navigate("/", { replace: true });
-  });
+  createEffect(
+    () => user(),
+    (u) => {
+      if (u?.isOwner) navigate("/", { replace: true });
+    },
+  );
 
   const digest = createMemo(() => {
     const [y, m, d] = selectedDate().split("-").map(Number);

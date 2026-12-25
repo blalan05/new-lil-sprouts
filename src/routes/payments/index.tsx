@@ -59,10 +59,12 @@ export default function PaymentsPage() {
     }
   });
 
-  createEffect(() => {
-    const familyId = list.family();
-    if (familyId !== selectedFamilyId()) setSelectedFamilyId(familyId);
-  });
+  createEffect(
+    () => [list.family(), selectedFamilyId()] as const,
+    ([familyId, current]) => {
+      if (familyId !== current) setSelectedFamilyId(familyId);
+    },
+  );
   const [selectedSessionIds, setSelectedSessionIds] = createSignal<string[]>([]);
   const [tips, setTips] = createSignal<string>("0");
   const [method, setMethod] = createSignal<string>("");
@@ -135,11 +137,13 @@ export default function PaymentsPage() {
   };
 
   // Reset selections when family changes
-  createEffect(() => {
-    selectedFamilyId();
-    setSelectedSessionIds([]);
-    setTips("0");
-  });
+  createEffect(
+    () => selectedFamilyId(),
+    () => {
+      setSelectedSessionIds([]);
+      setTips("0");
+    },
+  );
 
   const sortMark = (field: SortField) => {
     if (list.sort() !== field) return "";
@@ -214,17 +218,20 @@ export default function PaymentsPage() {
   };
 
   // Watch for successful submission
-  createEffect(() => {
-    if (submission.result && !(submission.result instanceof Error)) {
-      setSelectedFamilyId("");
-      setSelectedSessionIds([]);
-      setTips("0");
-      setMethod("");
-      setNotes("");
-      setShowRecordPayment(false);
-      window.location.reload();
-    }
-  });
+  createEffect(
+    () => submission.result,
+    (result) => {
+      if (result && !(result instanceof Error)) {
+        setSelectedFamilyId("");
+        setSelectedSessionIds([]);
+        setTips("0");
+        setMethod("");
+        setNotes("");
+        setShowRecordPayment(false);
+        window.location.reload();
+      }
+    },
+  );
 
   return (
     <PageContent>

@@ -90,16 +90,18 @@ export default function CareSessionDetail() {
   const [dinnerCount, setDinnerCount] = createSignal(0);
 
   // Initialize meal counts when editing starts or session loads
-  createEffect(() => {
-    const currentSession = session();
-    if (currentSession) {
-      setBreakfastCount(currentSession.breakfastCount || 0);
-      setMorningSnackCount(currentSession.morningSnackCount || 0);
-      setLunchCount(currentSession.lunchCount || 0);
-      setAfternoonSnackCount(currentSession.afternoonSnackCount || 0);
-      setDinnerCount(currentSession.dinnerCount || 0);
-    }
-  });
+  createEffect(
+    () => session(),
+    (currentSession) => {
+      if (currentSession) {
+        setBreakfastCount(currentSession.breakfastCount || 0);
+        setMorningSnackCount(currentSession.morningSnackCount || 0);
+        setLunchCount(currentSession.lunchCount || 0);
+        setAfternoonSnackCount(currentSession.afternoonSnackCount || 0);
+        setDinnerCount(currentSession.dinnerCount || 0);
+      }
+    },
+  );
 
   const formatDate = formatDateLocal;
   const formatDateTime = formatDateTimeLocal;

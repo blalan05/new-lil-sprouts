@@ -161,34 +161,35 @@ export default function FamiliesPage() {
   };
 
   // Close dropdown when clicking outside
-  createEffect(() => {
-    const dropdownId = openDropdown();
-    if (dropdownId !== null) {
-      const handleClickOutside = (e: MouseEvent) => {
-        const target = e.target as HTMLElement;
-        // Check if click is inside any dropdown container or button
-        const container = target.closest('[data-dropdown-container]');
-        const isButton = target.closest('button[data-dropdown-button]');
-        const isDropdown = target.closest('[data-dropdown-menu]');
-        if (!container && !isButton && !isDropdown) {
-          setOpenDropdown(null);
-          setDropdownPosition(null);
-        }
-      };
-      
-      // Add listener after current event loop to avoid immediate trigger
-      const timeoutId = setTimeout(() => {
-        window.addEventListener('click', handleClickOutside, true);
-      }, 10);
-      
-      return () => {
-        clearTimeout(timeoutId);
-        window.removeEventListener('click', handleClickOutside, true);
-      };
-    } else {
+  createEffect(
+    () => openDropdown(),
+    (dropdownId) => {
+      if (dropdownId !== null) {
+        const handleClickOutside = (e: MouseEvent) => {
+          const target = e.target as HTMLElement;
+          // Check if click is inside any dropdown container or button
+          const container = target.closest('[data-dropdown-container]');
+          const isButton = target.closest('button[data-dropdown-button]');
+          const isDropdown = target.closest('[data-dropdown-menu]');
+          if (!container && !isButton && !isDropdown) {
+            setOpenDropdown(null);
+            setDropdownPosition(null);
+          }
+        };
+
+        // Add listener after current event loop to avoid immediate trigger
+        const timeoutId = setTimeout(() => {
+          window.addEventListener('click', handleClickOutside, true);
+        }, 10);
+
+        return () => {
+          clearTimeout(timeoutId);
+          window.removeEventListener('click', handleClickOutside, true);
+        };
+      }
       setDropdownPosition(null);
-    }
-  });
+    },
+  );
 
   return (
     <PageContent>

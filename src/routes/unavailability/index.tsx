@@ -1,6 +1,6 @@
 
 
-import { Show, For } from "solid-js";
+import { Show, For, createMemo } from "solid-js";
 
 import PageContent, { PageHeader } from "~/components/wa/PageContent";
 

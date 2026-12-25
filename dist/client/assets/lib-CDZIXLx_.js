@@ -1,1 +1,0 @@
-import{E as e,i as t}from"./query-Fx3rtksU.js";import{t as n}from"./deprecated-D0fVc7tz.js";var r=t(e(`getUser-734af9b4`),`user`),i=n(e(`updateUser-734af9b4`),`update-user`),a=n(e(`updatePassword-734af9b4`),`update-password`),o=n(e(`loginOrRegister-734af9b4`),`login-or-register`),s=n(e(`logout-734af9b4`),`logout`);export{i as a,a as i,o as n,s as r,r as t};

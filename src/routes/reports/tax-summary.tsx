@@ -1,6 +1,6 @@
 import { ensureOwner } from "~/lib/route-guards";
 
-import { createSignal, Show, For } from "solid-js";
+import { createSignal, Show, For, createMemo } from "solid-js";
 import { getUser } from "~/lib";
 import { getAnnualTaxSummary, getAllFamiliesForReports } from "~/lib/reports";
 

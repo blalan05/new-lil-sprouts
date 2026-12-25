@@ -99,28 +99,31 @@ export default function Home() {
   const [serviceId, setServiceId] = createSignal<string>("");
 
   // Update service ID when family or services change
-  createEffect(() => {
-    const family = selectedFamily();
-    const allServices = services();
-    const currentServiceId = serviceId();
-
-    if (allServices && allServices.length > 0) {
-      const defaultId = defaultServiceId();
-      // Set serviceId if it's empty or if the family changed and we have a new default
-      if (
-        !currentServiceId ||
-        currentServiceId === "" ||
-        (family && defaultId && defaultId !== currentServiceId)
-      ) {
-        if (defaultId) {
-          setServiceId(defaultId);
-        } else if (allServices.length > 0) {
-          // Fallback to first service if no family-specific default
-          setServiceId(allServices[0].id);
+  createEffect(
+    () => ({
+      family: selectedFamily(),
+      allServices: services(),
+      currentServiceId: serviceId(),
+      defaultId: defaultServiceId(),
+    }),
+    ({ family, allServices, currentServiceId, defaultId }) => {
+      if (allServices && allServices.length > 0) {
+        // Set serviceId if it's empty or if the family changed and we have a new default
+        if (
+          !currentServiceId ||
+          currentServiceId === "" ||
+          (family && defaultId && defaultId !== currentServiceId)
+        ) {
+          if (defaultId) {
+            setServiceId(defaultId);
+          } else if (allServices.length > 0) {
+            // Fallback to first service if no family-specific default
+            setServiceId(allServices[0].id);
+          }
         }
       }
-    }
-  });
+    },
+  );
   const submission = useSubmission(createCareSchedule);
 
   // Get current date and time
@@ -186,12 +189,15 @@ export default function Home() {
   };
 
   // Watch for successful submission
-  createEffect(() => {
-    if (submission.result && !(submission.result instanceof Error)) {
-      handleCloseModal();
-      window.location.reload();
-    }
-  });
+  createEffect(
+    () => submission.result,
+    (result) => {
+      if (result && !(result instanceof Error)) {
+        handleCloseModal();
+        window.location.reload();
+      }
+    },
+  );
 
   return (
     <PageContent>

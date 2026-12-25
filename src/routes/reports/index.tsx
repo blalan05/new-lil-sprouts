@@ -27,17 +27,20 @@ export default function Reports() {
   });
 
   // Watch for successful submission
-  createEffect(() => {
-    if (
-      (createSubmission.result && !(createSubmission.result instanceof Error)) ||
-      (updateSubmission.result && !(updateSubmission.result instanceof Error))
-    ) {
-      setShowCreateForm(false);
-      setEditingServiceId(null);
-      // Reload services
-      window.location.reload();
-    }
-  });
+  createEffect(
+    () => [createSubmission.result, updateSubmission.result] as const,
+    ([createResult, updateResult]) => {
+      if (
+        (createResult && !(createResult instanceof Error)) ||
+        (updateResult && !(updateResult instanceof Error))
+      ) {
+        setShowCreateForm(false);
+        setEditingServiceId(null);
+        // Reload services
+        window.location.reload();
+      }
+    },
+  );
 
   return (
     <PageContent>

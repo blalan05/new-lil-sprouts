@@ -1,6 +1,6 @@
 
 import { useSubmission } from "~/lib/use-submission";
-import { Show, createSignal, createEffect } from "solid-js";
+import { Show, createSignal, createEffect, createMemo } from "solid-js";
 import PageContent, { PageHeader } from "~/components/wa/PageContent";
 import { getUser, updateUser, updatePassword } from "~/lib";
 import { getDefaultHourlyRate, getDefaultPianoLessonRate, setSetting } from "~/lib/settings";
@@ -8,8 +8,6 @@ import { getDefaultHourlyRate, getDefaultPianoLessonRate, setSetting } from "~/l
 export const route = {
   preload() {
     getUser();
-    getDefaultHourlyRate();
-    getDefaultPianoLessonRate();
   },
 };
 
@@ -19,24 +17,30 @@ export default function AccountPage() {
   const passwordSubmission = useSubmission(updatePassword);
   const settingSubmission = useSubmission(setSetting);
 
-  const defaultHourlyRate = createMemo(() => getDefaultHourlyRate());
-  const defaultPianoLessonRate = createMemo(() => getDefaultPianoLessonRate());
+  const defaultHourlyRate = createMemo(() => (user()?.isOwner ? getDefaultHourlyRate() : null));
+  const defaultPianoLessonRate = createMemo(() =>
+    user()?.isOwner ? getDefaultPianoLessonRate() : null,
+  );
   const [hourlyRateValue, setHourlyRateValue] = createSignal<string>("");
   const [pianoLessonRateValue, setPianoLessonRateValue] = createSignal<string>("");
 
-  createEffect(() => {
-    const rate = defaultHourlyRate();
-    if (rate !== null && rate !== undefined) {
-      setHourlyRateValue(rate.toString());
-    }
-  });
+  createEffect(
+    () => defaultHourlyRate(),
+    (rate) => {
+      if (rate !== null && rate !== undefined) {
+        setHourlyRateValue(rate.toString());
+      }
+    },
+  );
 
-  createEffect(() => {
-    const rate = defaultPianoLessonRate();
-    if (rate !== null && rate !== undefined) {
-      setPianoLessonRateValue(rate.toString());
-    }
-  });
+  createEffect(
+    () => defaultPianoLessonRate(),
+    (rate) => {
+      if (rate !== null && rate !== undefined) {
+        setPianoLessonRateValue(rate.toString());
+      }
+    },
+  );
 
   return (
     <PageContent>

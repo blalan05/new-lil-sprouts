@@ -1,6 +1,6 @@
 import { useParams } from "@solidjs/router";
 import { useSubmission } from "~/lib/use-submission";
-import { Show, createSignal, createEffect } from "solid-js";
+import { Show, createSignal, createEffect, createMemo } from "solid-js";
 import PageContent, { PageHeader } from "~/components/wa/PageContent";
 import { getUnavailability, updateUnavailability } from "~/lib/unavailability";
 
@@ -20,10 +20,12 @@ export default function EditUnavailability() {
   const submission = useSubmission(updateUnavailability);
   const [allDay, setAllDay] = createSignal(true);
 
-  createEffect(() => {
-    const item = unavailability();
-    if (item) setAllDay(item.allDay);
-  });
+  createEffect(
+    () => unavailability(),
+    (item) => {
+      if (item) setAllDay(item.allDay);
+    },
+  );
 
   return (
     <PageContent>

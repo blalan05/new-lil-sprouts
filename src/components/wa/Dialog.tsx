@@ -30,6 +30,7 @@ export default function Dialog(props: DialogProps) {
   createEffect(
     () => props.open,
     (open) => {
+      if (typeof document === "undefined") return;
       if (open) {
         document.body.style.overflow = "hidden";
         return () => {
